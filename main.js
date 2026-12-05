@@ -5,10 +5,10 @@ import {
 } from "./chunk-XS5GW5JD.js";
 import {
   ThemeManager
-} from "./chunk-5IENGQLT.js";
+} from "./chunk-R67GDFBK.js";
 import {
   mapApiManifestToRoutes
-} from "./chunk-Z4HB5WBF.js";
+} from "./chunk-3XQPCCDU.js";
 import {
   DEFAULT_PAGES,
   PAGE_PREFIX
@@ -20,7 +20,7 @@ import {
 } from "./chunk-D23KQ2I7.js";
 import {
   ErrorSnackBar
-} from "./chunk-3TKQJ5MO.js";
+} from "./chunk-AMDMXI6Q.js";
 import {
   MatSnackBar
 } from "./chunk-GRY3RHA2.js";
@@ -56,7 +56,7 @@ import {
   setCookieConsent,
   shouldReduceMotion,
   windowProvider
-} from "./chunk-PKFBNYK3.js";
+} from "./chunk-KO4AI7EC.js";
 import {
   takeUntilDestroyed,
   toObservable
@@ -1485,7 +1485,7 @@ var require_navigation_entries = __commonJS({
         label: "\u5F00\u53D1\u8005\u6D3B\u52A8",
         children: [
           {
-            label: "Angular v22 Release",
+            label: "Angular v22 \u53D1\u5E03",
             path: "events/v22",
             contentPath: "events/v22",
             status: "new"
@@ -2036,7 +2036,7 @@ var require_navigation_entries = __commonJS({
             contentPath: "reference/migrations/common-to-standalone"
           },
           {
-            label: "Injectable to Service",
+            label: "\u4ECE Injectable \u5230 Service",
             path: "reference/migrations/injectable-to-service",
             contentPath: "reference/migrations/injectable-to-service"
           }
@@ -2120,7 +2120,7 @@ var environment_default = {
  * found in the LICENSE file at https://angular.dev/license
  */
 var PREVIEWS_COMPONENTS_MAP = {
-  ["adev/src/content/examples/v21-game-world/src/app/app.ts"]: () => import("./chunk-B3VHZJ2Q.js").then((c) => c.App),
+  ["adev/src/content/examples/v21-game-world/src/app/app.ts"]: () => import("./chunk-MOWSFKSA.js").then((c) => c.App),
   ["adev/src/content/examples/accessibility/src/app/app.component.ts"]: () => import("./chunk-FCRDEVES.js").then((c) => c.AppComponent),
   ["adev/src/content/examples/accessibility/src/app/progress-bar.component.ts"]: () => import("./chunk-B2ZQYM6A.js").then((c) => c.ExampleProgressbarComponent),
   ["adev/src/content/examples/angular-compiler-options/src/app/app.component.ts"]: () => import("./chunk-DHT6DS6I.js").then((c) => c.AppComponent),
@@ -2514,7 +2514,7 @@ var CustomErrorHandler = class {
     this.snackBar.openFromComponent(ErrorSnackBar, {
       panelClass: "docs-invert-mode",
       data: {
-        message: `Our docs have been updated, reload the page to see the latest.`,
+        message: `\u6211\u4EEC\u7684\u6587\u6863\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u5237\u65B0\u9875\u9762\u4EE5\u67E5\u770B\u6700\u65B0\u5185\u5BB9\u3002`,
         actionText: `Reload`,
         pose: "greeting"
       }
@@ -2968,7 +2968,7 @@ var REDIRECT_ROUTES = [
  * found in the LICENSE file at https://angular.dev/license
  */
 var DOCS_ROUTES = mapNavigationItemsToRoutes(flatNavigationData(SUB_NAVIGATION_DATA.docs).filter((route) => !route.path?.startsWith(PAGE_PREFIX.TUTORIALS) && route.path !== PAGE_PREFIX.PLAYGROUND), __spreadValues({
-  loadComponent: () => import("./chunk-ZL4KUMPK.js"),
+  loadComponent: () => import("./chunk-GF72RTLT.js"),
   data: {
     displaySecondaryNav: true
   }
@@ -2978,18 +2978,18 @@ var commonReferenceRouteData = {
   displaySecondaryNav: true
 };
 var referencePageRoutes = mapNavigationItemsToRoutes(referenceNavigationItems.filter((r) => r.path === DEFAULT_PAGES.REFERENCE), __spreadValues({
-  loadComponent: () => import("./chunk-KTSDA3JA.js"),
+  loadComponent: () => import("./chunk-NJYBOSXB.js"),
   data: commonReferenceRouteData
 }, false ? { \u0275entryName: "src/app/features/references/api-reference-list/api-reference-list.component.ts" } : {}));
 var updateGuidePageRoute = __spreadValues({
   path: referenceNavigationItems.find((r) => r.path === DEFAULT_PAGES.UPDATE).path,
-  loadComponent: () => import("./chunk-7CCUFFHN.js"),
+  loadComponent: () => import("./chunk-SQJEOKKG.js"),
   data: __spreadProps(__spreadValues({}, commonReferenceRouteData), {
-    label: "Update guide"
+    label: "\u66F4\u65B0\u6307\u5357"
   })
 }, false ? { \u0275entryName: "src/app/features/update/update.component.ts" } : {});
 var cliReferencePageRoutes = mapNavigationItemsToRoutes(referenceNavigationItems.filter((r) => r.path?.startsWith(`${PAGE_PREFIX.CLI}/`)), __spreadValues({
-  loadComponent: () => import("./chunk-C3664EJJ.js"),
+  loadComponent: () => import("./chunk-7FQG3F7W.js"),
   data: commonReferenceRouteData
 }, false ? { \u0275entryName: "src/app/features/references/cli-reference-details-page/cli-reference-details-page.component.ts" } : {})).map((route) => __spreadProps(__spreadValues({}, route), {
   resolve: {
@@ -2997,7 +2997,7 @@ var cliReferencePageRoutes = mapNavigationItemsToRoutes(referenceNavigationItems
   }
 }));
 var docsReferencePageRoutes = mapNavigationItemsToRoutes(referenceNavigationItems.filter((r) => r.path !== DEFAULT_PAGES.REFERENCE && r.path !== DEFAULT_PAGES.UPDATE && !r.path?.startsWith(`${PAGE_PREFIX.API}/`) && !r.path?.startsWith(`${PAGE_PREFIX.CLI}/`)), __spreadValues({
-  loadComponent: () => import("./chunk-ZL4KUMPK.js"),
+  loadComponent: () => import("./chunk-GF72RTLT.js"),
   data: __spreadValues({}, commonReferenceRouteData)
 }, false ? { \u0275entryName: "src/app/features/docs/docs.component.ts" } : {}));
 var REFERENCE_ROUTES = [
@@ -3010,11 +3010,11 @@ var commonTutorialRouteData = {
   hideFooter: true
 };
 var docsTutorialsRoutes = mapNavigationItemsToRoutes(tutorialsNavigationItems.filter((route) => route.path === DEFAULT_PAGES.TUTORIALS), __spreadValues({
-  loadComponent: () => import("./chunk-ZL4KUMPK.js"),
+  loadComponent: () => import("./chunk-GF72RTLT.js"),
   data: __spreadValues({}, commonTutorialRouteData)
 }, false ? { \u0275entryName: "src/app/features/docs/docs.component.ts" } : {}));
 var tutorialComponentRoutes = mapNavigationItemsToRoutes(tutorialsNavigationItems.filter((route) => route.path !== DEFAULT_PAGES.TUTORIALS), __spreadValues({
-  loadComponent: () => import("./chunk-JVQ5DUVA.js"),
+  loadComponent: () => import("./chunk-BAQIGHJE.js"),
   data: __spreadValues({}, commonTutorialRouteData)
 }, false ? { \u0275entryName: "src/app/features/tutorial/tutorial.component.ts" } : {}));
 var TUTORIALS_ROUTES = [...docsTutorialsRoutes, ...tutorialComponentRoutes];
@@ -3023,7 +3023,7 @@ var SUB_NAVIGATION_ROUTES = [
   ...REFERENCE_ROUTES,
   ...TUTORIALS_ROUTES
 ];
-var FOOTER_ROUTES = mapNavigationItemsToRoutes(flatNavigationData(SUB_NAVIGATION_DATA.footer), __spreadValues({ loadComponent: () => import("./chunk-ZL4KUMPK.js") }, false ? { \u0275entryName: "src/app/features/docs/docs.component.ts" } : {}));
+var FOOTER_ROUTES = mapNavigationItemsToRoutes(flatNavigationData(SUB_NAVIGATION_DATA.footer), __spreadValues({ loadComponent: () => import("./chunk-GF72RTLT.js") }, false ? { \u0275entryName: "src/app/features/docs/docs.component.ts" } : {}));
 var API_REFERENCE_ROUTES = mapApiManifestToRoutes();
 var routes = [
   {
@@ -3032,8 +3032,8 @@ var routes = [
     children: [
       __spreadValues({
         path: "",
-        loadComponent: () => import("./chunk-QOO5U3RQ.js"),
-        data: { label: "Home" }
+        loadComponent: () => import("./chunk-HTBBNUL5.js"),
+        data: { label: "\u9996\u9875" }
       }, false ? { \u0275entryName: "src/app/features/home/home.component.ts" } : {}),
       {
         path: PAGE_PREFIX.DOCS,
@@ -3045,8 +3045,8 @@ var routes = [
       },
       __spreadValues({
         path: PAGE_PREFIX.PLAYGROUND,
-        loadComponent: () => import("./chunk-VMVHQXKS.js"),
-        data: __spreadProps(__spreadValues({}, commonTutorialRouteData), { label: "Playground" })
+        loadComponent: () => import("./chunk-IOQ3WCGD.js"),
+        data: __spreadProps(__spreadValues({}, commonTutorialRouteData), { label: "\u6E38\u4E50\u573A" })
       }, false ? { \u0275entryName: "src/app/features/playground/playground.component.ts" } : {}),
       ...SUB_NAVIGATION_ROUTES,
       ...API_REFERENCE_ROUTES,
@@ -3058,8 +3058,8 @@ var routes = [
   // Error page
   __spreadValues({
     path: "**",
-    loadComponent: () => import("./chunk-NQ67ENCI.js").then((m) => m.NotFound),
-    data: { label: "Page not found" }
+    loadComponent: () => import("./chunk-JHK7Q3EO.js").then((m) => m.NotFound),
+    data: { label: "\u9875\u9762\u672A\u627E\u5230" }
   }, false ? { \u0275entryName: "src/app/features/not-found/not-found.ts" } : {})
 ];
 
@@ -3181,16 +3181,16 @@ var Footer = class _Footer {
   static \u0275fac = function Footer_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Footer)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Footer, selectors: [["footer", "adev-footer", ""]], decls: 98, vars: 8, consts: [[1, "adev-footer-container"], [1, "adev-footer-columns"], ["title", "Angular blog", 3, "href"], ["title", "X (formerly Twitter)", 3, "href"], ["title", "Bluesky", 3, "href"], ["title", "YouTube", 3, "href"], ["title", "Join the discussions at Angular Community Discord server.", 3, "href"], ["title", "GitHub", 3, "href"], ["title", "Stack Overflow: where the community answers your technical Angular questions.", 3, "href"], ["href", "https://github.com/angular/angular/blob/main/CONTRIBUTING.md", "title", "Contribute to Angular"], ["href", "https://github.com/angular/code-of-conduct/blob/main/CODE_OF_CONDUCT.md", "title", "Treating each other with respect."], ["href", "https://github.com/angular/angular/issues", "title", "Post issues and suggestions on GitHub."], ["href", "https://devlibrary.withgoogle.com/products/angular?sort=updated", "title", "Google's DevLibrary"], ["href", "https://developers.google.com/community/experts/directory?specialization=angular", "title", "Angular Google Developer Experts"], ["routerLink", "/press-kit", "title", "Press contacts, logos, and branding."], ["routerLink", "/roadmap", "title", "Roadmap"], ["href", "https://angular.az/", "title", "Az\u0259rbaycanca"], ["href", "https://docs.angular.lat/", "title", "Espa\xF1ol"], ["href", "https://docs.angulardevs.fr/", "title", "Fran\xE7ais"], ["href", "https://ilyoskhuja.github.io/angular-uz/", "title", "O\u02BBzbekcha"], ["href", "https://angular-docs.tr/", "title", "T\xFCrk\xE7e"], ["href", "https://angular-docs.ru/", "title", "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"], ["href", "https://angular.kr/", "title", "\uD55C\uAD6D\uC5B4"], ["href", "https://angular.jp/", "title", "\u65E5\u672C\u8A9E\u7248"], ["href", "https://angular.cn/", "title", "\u7B80\u4F53\u4E2D\u6587\u7248"], ["href", "https://dev.angular.tw/", "title", "\u6B63\u9AD4\u4E2D\u6587\u7248"], [1, "docs-license"], ["routerLink", "/license", "title", "License text"], ["href", "https://creativecommons.org/licenses/by/4.0/"]], template: function Footer_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Footer, selectors: [["footer", "adev-footer", ""]], decls: 98, vars: 8, consts: [[1, "adev-footer-container"], [1, "adev-footer-columns"], ["title", "Angular \u535A\u5BA2", 3, "href"], ["title", "X\uFF08\u539F Twitter\uFF09", 3, "href"], ["title", "Bluesky", 3, "href"], ["title", "YouTube", 3, "href"], ["title", "\u52A0\u5165 Angular \u793E\u533A Discord \u670D\u52A1\u5668\u7684\u8BA8\u8BBA\u3002", 3, "href"], ["title", "GitHub", 3, "href"], ["title", "Stack Overflow\uFF1A\u793E\u533A\u89E3\u7B54\u4F60 Angular \u6280\u672F\u95EE\u9898\u7684\u5730\u65B9\u3002", 3, "href"], ["href", "https://github.com/angular/angular/blob/main/CONTRIBUTING.md", "title", "\u4E3A Angular \u505A\u8D21\u732E"], ["href", "https://github.com/angular/code-of-conduct/blob/main/CODE_OF_CONDUCT.md", "title", "\u4EE5\u5C0A\u91CD\u5F7C\u6B64\u7684\u65B9\u5F0F\u76F8\u5904\u3002"], ["href", "https://github.com/angular/angular/issues", "title", "\u5728 GitHub \u4E0A\u63D0\u4EA4\u95EE\u9898\u548C\u5EFA\u8BAE\u3002"], ["href", "https://devlibrary.withgoogle.com/products/angular?sort=updated", "title", "Google's DevLibrary"], ["href", "https://developers.google.com/community/experts/directory?specialization=angular", "title", "Angular Google Developer Experts"], ["routerLink", "/press-kit", "title", "\u5A92\u4F53\u8054\u7CFB\u65B9\u5F0F\u3001\u5FBD\u6807\u548C\u54C1\u724C\u8D44\u6599\u3002"], ["routerLink", "/roadmap", "title", "\u8DEF\u7EBF\u56FE"], ["href", "https://angular.az/", "title", "Az\u0259rbaycanca"], ["href", "https://docs.angular.lat/", "title", "Espa\xF1ol"], ["href", "https://docs.angulardevs.fr/", "title", "Fran\xE7ais"], ["href", "https://ilyoskhuja.github.io/angular-uz/", "title", "O\u02BBzbekcha"], ["href", "https://angular-docs.tr/", "title", "T\xFCrk\xE7e"], ["href", "https://angular-docs.ru/", "title", "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"], ["href", "https://angular.kr/", "title", "\uD55C\uAD6D\uC5B4"], ["href", "https://angular.jp/", "title", "\u65E5\u672C\u8A9E\u7248"], ["href", "https://angular.cn/", "title", "\u7B80\u4F53\u4E2D\u6587\u7248"], ["href", "https://dev.angular.tw/", "title", "\u6B63\u9AD4\u4E2D\u6587\u7248"], [1, "docs-license"], ["routerLink", "/license", "title", "\u8BB8\u53EF\u8BC1\u6587\u672C"], ["href", "https://creativecommons.org/licenses/by/4.0/"]], template: function Footer_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "div", 1)(2, "div")(3, "h2");
       \u0275\u0275text(4, "\u793E\u4EA4\u5A92\u4F53");
       \u0275\u0275elementEnd();
       \u0275\u0275elementStart(5, "ul")(6, "li")(7, "a", 2);
-      \u0275\u0275text(8, "Blog");
+      \u0275\u0275text(8, "\u535A\u5BA2");
       \u0275\u0275elementEnd()();
       \u0275\u0275elementStart(9, "li")(10, "a", 3);
-      \u0275\u0275text(11, "X (formerly Twitter)");
+      \u0275\u0275text(11, "X\uFF08\u539F Twitter\uFF09");
       \u0275\u0275elementEnd()();
       \u0275\u0275elementStart(12, "li")(13, "a", 4);
       \u0275\u0275text(14, "Bluesky");
@@ -3268,9 +3268,9 @@ var Footer = class _Footer {
       \u0275\u0275text(89, "\u6B63\u9AD4\u4E2D\u6587\u7248");
       \u0275\u0275elementEnd()()()()();
       \u0275\u0275elementStart(90, "p", 26);
-      \u0275\u0275text(91, " Super-powered by Google \xA92010-2026. Code licensed under an ");
+      \u0275\u0275text(91, " \u7531 Google \u5F3A\u529B\u9A71\u52A8 \xA92010-2026\u3002\u4EE3\u7801\u4F9D\u636E ");
       \u0275\u0275elementStart(92, "a", 27);
-      \u0275\u0275text(93, "MIT-style License");
+      \u0275\u0275text(93, "MIT \u98CE\u683C\u8BB8\u53EF\u8BC1");
       \u0275\u0275elementEnd();
       \u0275\u0275text(94, " . Documentation licensed under ");
       \u0275\u0275elementStart(95, "a", 28);
@@ -3308,10 +3308,10 @@ var Footer = class _Footer {
       <h2>\u793E\u4EA4\u5A92\u4F53</h2>
       <ul>
         <li>
-          <a [href]="ngLinks.MEDIUM" title="Angular blog">Blog</a>
+          <a [href]="ngLinks.MEDIUM" title="Angular \u535A\u5BA2">\u535A\u5BA2</a>
         </li>
         <li>
-          <a [href]="ngLinks.X" title="X (formerly Twitter)">X (formerly Twitter)</a>
+          <a [href]="ngLinks.X" title="X\uFF08\u539F Twitter\uFF09">X\uFF08\u539F Twitter\uFF09</a>
         </li>
         <li>
           <a [href]="ngLinks.BLUESKY" title="Bluesky">Bluesky</a>
@@ -3322,7 +3322,7 @@ var Footer = class _Footer {
         <li>
           <a
             [href]="ngLinks.DISCORD"
-            title="Join the discussions at Angular Community Discord server."
+            title="\u52A0\u5165 Angular \u793E\u533A Discord \u670D\u52A1\u5668\u7684\u8BA8\u8BBA\u3002"
           >
             Discord
           </a>
@@ -3333,7 +3333,7 @@ var Footer = class _Footer {
         <li>
           <a
             [href]="ngLinks.STACKOVERFLOW"
-            title="Stack Overflow: where the community answers your technical Angular questions."
+            title="Stack Overflow\uFF1A\u793E\u533A\u89E3\u7B54\u4F60 Angular \u6280\u672F\u95EE\u9898\u7684\u5730\u65B9\u3002"
           >
             Stack Overflow
           </a>
@@ -3346,19 +3346,19 @@ var Footer = class _Footer {
         <li>
           <a
             href="https://github.com/angular/angular/blob/main/CONTRIBUTING.md"
-            title="Contribute to Angular"
+            title="\u4E3A Angular \u505A\u8D21\u732E"
           >\u8D21\u732E</a>
         </li>
         <li>
           <a
             href="https://github.com/angular/code-of-conduct/blob/main/CODE_OF_CONDUCT.md"
-            title="Treating each other with respect."
+            title="\u4EE5\u5C0A\u91CD\u5F7C\u6B64\u7684\u65B9\u5F0F\u76F8\u5904\u3002"
           >\u884C\u4E3A\u51C6\u5219</a>
         </li>
         <li>
           <a
             href="https://github.com/angular/angular/issues"
-            title="Post issues and suggestions on GitHub."
+            title="\u5728 GitHub \u4E0A\u63D0\u4EA4\u95EE\u9898\u548C\u5EFA\u8BAE\u3002"
           >\u62A5\u544A\u95EE\u9898</a>
         </li>
         <li>
@@ -3383,10 +3383,10 @@ var Footer = class _Footer {
       <h2>\u8D44\u6E90</h2>
       <ul>
         <li>
-          <a routerLink="/press-kit" title="Press contacts, logos, and branding.">\u5A92\u4F53\u8D44\u6599</a>
+          <a routerLink="/press-kit" title="\u5A92\u4F53\u8054\u7CFB\u65B9\u5F0F\u3001\u5FBD\u6807\u548C\u54C1\u724C\u8D44\u6599\u3002">\u5A92\u4F53\u8D44\u6599</a>
         </li>
         <li>
-          <a routerLink="/roadmap" title="Roadmap">\u8DEF\u7EBF\u56FE</a>
+          <a routerLink="/roadmap" title="\u8DEF\u7EBF\u56FE">\u8DEF\u7EBF\u56FE</a>
         </li>
       </ul>
     </div>
@@ -3428,8 +3428,8 @@ var Footer = class _Footer {
     </div>
   </div>
   <p class="docs-license">
-    Super-powered by Google \xA92010-2026. Code licensed under an
-    <a routerLink="/license" title="License text">MIT-style License</a>
+    \u7531 Google \u5F3A\u529B\u9A71\u52A8 \xA92010-2026\u3002\u4EE3\u7801\u4F9D\u636E
+    <a routerLink="/license" title="\u8BB8\u53EF\u8BC1\u6587\u672C">MIT \u98CE\u683C\u8BB8\u53EF\u8BC1</a>
     . Documentation licensed under
     <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
     . Built by Angular at v{{ angularVersion }}.
@@ -3998,7 +3998,7 @@ var Navigation = class _Navigation {
   static \u0275fac = function Navigation_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Navigation)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Navigation, selectors: [["div", 8, "adev-nav"]], decls: 87, vars: 47, consts: [["docsVersionMiniMenu", ""], ["socialMiniMenu", ""], ["themeMiniMenu", ""], [1, "wrapper", 3, "docsClickOutside", "docsClickOutsideIgnore"], [1, "adev-mobile-nav-bar"], ["type", "button", "aria-label", "Toggle mobile navigation", 1, "adev-mobile-nav-button", 3, "click"], ["xmlns", "http://www.w3.org/2000/svg", "fill", "none", "viewBox", "0 0 223 236", "width", "32"], ["clip-path", "url(#2a)"], ["fill", "url(#2b)", "d", "m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"], ["fill", "url(#2c)", "d", "m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"], ["id", "2b", "x1", "49.009", "x2", "225.829", "y1", "213.75", "y2", "129.722", "gradientUnits", "userSpaceOnUse"], ["stop-color", "#E40035"], ["offset", ".24", "stop-color", "#F60A48"], ["offset", ".352", "stop-color", "#F20755"], ["offset", ".494", "stop-color", "#DC087D"], ["offset", ".745", "stop-color", "#9717E7"], ["offset", "1", "stop-color", "#6C00F5"], ["id", "2c", "x1", "41.025", "x2", "156.741", "y1", "28.344", "y2", "160.344", "gradientUnits", "userSpaceOnUse"], ["stop-color", "#FF31D9"], ["offset", "1", "stop-color", "#FF5BE1", "stop-opacity", "0"], ["id", "2a"], ["fill", "#fff", "d", "M0 0h223v236H0z"], ["role", "presentation"], [1, "adev-nav-primary", "docs-scroll-hide"], ["type", "button", "aria-label", "Close navigation", 1, "adev-close-nav", 3, "click"], [1, "adev-nav__top"], [1, "adev-nav-item", "adev-nav-item--logo"], ["aria-label", "Angular homepage", "routerLink", "/"], ["xmlns", "http://www.w3.org/2000/svg", "fill", "none", "viewBox", "0 0 223 236", "width", "32", 1, "angular-logo"], ["src", "assets/images/uwu.png", "alt", "Angular logo", "height", "34", 1, "uwu-logo", 2, "width", "auto", "margin", "0"], [1, "adev-nav-item"], ["type", "button", "aria-label", "Select Angular version", "role", "menu", 1, "adev-version-button", 3, "cdkMenuClosed", "click", "cdkMenuTriggerFor", "cdkMenuPosition"], ["xmlns", "http://www.w3.org/2000/svg", "height", "15", "viewBox", "0 -960 960 960", "width", "15", "fill", "inherit"], ["d", "M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"], ["type", "button", "title", "Search docs", 1, "adev-nav-button", 3, "click", "aria-label"], ["aria-hidden", "true", "xmlns", "http://www.w3.org/2000/svg", "width", "16", "height", "16", "fill", "inherit"], ["d", "M14.583 15.48 9.104 10a4.591 4.591 0 0 1-1.458.844 5.156 5.156 0 0 1-1.771.302c-1.5 0-2.77-.52-3.813-1.563C1.022 8.542.5 7.285.5 5.813c0-1.473.52-2.73 1.563-3.771C3.103 1 4.367.479 5.854.479 7.326.48 8.58 1 9.614 2.042c1.035 1.041 1.553 2.298 1.553 3.77 0 .598-.098 1.174-.292 1.73A5.287 5.287 0 0 1 10 9.104l5.5 5.459-.917.916ZM5.854 9.895c1.125 0 2.083-.4 2.875-1.198a3.95 3.95 0 0 0 1.188-2.885 3.95 3.95 0 0 0-1.188-2.886C7.938 2.13 6.98 1.73 5.854 1.73c-1.139 0-2.107.4-2.906 1.198-.799.799-1.198 1.76-1.198 2.886 0 1.125.4 2.086 1.198 2.885.799.799 1.767 1.198 2.906 1.198Z"], [1, "adev-nav-item__label", "adev-search-desktop"], [3, "routerLink"], ["aria-hidden", "true", "xmlns", "http://www.w3.org/2000/svg", "width", "14", "height", "18", "fill", "inherit"], ["d", "M3.645 13.792h6.708v-1.25H3.645v1.25Zm0-3.542h6.708V9H3.645v1.25Zm-2.063 7.083a1.2 1.2 0 0 1-.875-.375 1.2 1.2 0 0 1-.375-.875V1.917a1.2 1.2 0 0 1 .375-.875 1.2 1.2 0 0 1 .875-.375h7.52l4.563 4.562v10.854a1.2 1.2 0 0 1-.375.875 1.2 1.2 0 0 1-.875.375H1.582ZM8.478 5.792V1.917H1.582v14.166h10.833V5.792H8.478Z"], [1, "adev-nav-item__label"], ["aria-hidden", "true", "xmlns", "http://www.w3.org/2000/svg", "width", "18", "height", "10", "fill", "inherit"], ["d", "m5.668 10-5-5 5-5 1.187 1.188L3.022 5.02l3.813 3.812L5.668 10Zm6.667 0-1.188-1.188L14.98 4.98l-3.812-3.812L12.335 0l5 5-5 5Z"], ["xmlns", "http://www.w3.org/2000/svg", "height", "24", "viewBox", "0 -960 960 960", "width", "24"], ["d", "M450.001-611.691v-32.386q-39.385-9.923-64.692-41.897-25.308-31.975-25.308-74.025 0-49.922 35.038-84.96 35.039-35.038 84.961-35.038t84.961 35.038q35.038 35.038 35.038 84.96 0 42.05-25.308 74.025-25.307 31.974-64.692 41.897v32.386l273.846 157.538q17.173 9.912 26.663 26.582 9.491 16.671 9.491 36.495v62.152q0 19.824-9.491 36.495-9.49 16.67-26.663 26.582L516.154-111.771q-17.203 9.846-36.217 9.846t-36.091-9.846L176.155-265.847q-17.173-9.912-26.663-26.582-9.491-16.671-9.491-36.495v-62.152q0-19.824 9.491-36.495 9.49-16.67 26.663-26.582l273.846-157.538Zm-6.155 364.537L200-387.461v58.537q0 3.078 1.539 5.962 1.538 2.885 4.615 4.808l267.692 154.692q3.077 1.923 6.154 1.923t6.154-1.923l267.692-154.692q3.077-1.923 4.615-4.808 1.539-2.884 1.539-5.962v-58.537L516.154-247.154q-17.203 9.847-36.217 9.847t-36.091-9.847Zm6.155-162.847V-542.77L250.46-427.691l223.386 128.846q3.077 1.924 6.154 1.924t6.154-1.924l223.001-128.846L509.999-542.77v132.769h-59.998ZM480-699.999q25 0 42.5-17.5t17.5-42.5q0-25-17.5-42.5t-42.5-17.5q-25 0-42.5 17.5t-17.5 42.5q0 25 17.5 42.5t42.5 17.5Zm-2.308 538.46Z"], [1, "adev-nav__bottom"], ["type", "button", "aria-label", "Open social media links", "aria-controls", "social-mini-menu", 3, "cdkMenuClosed", "cdkMenuOpened", "cdkMenuTriggerFor", "cdkMenuPosition"], ["type", "button", "aria-controls", "theme-mini-menu", "aria-haspopup", "menu", 3, "cdkMenuClosed", "cdkMenuOpened", "cdkMenuTriggerFor", "cdkMenuPosition", "aria-label", "aria-expanded"], ["role", "presentation", 1, "adev-theme-icon"], [1, "adev-secondary-tablet-bar"], ["clip-path", "url(#a)"], ["fill", "url(#b)", "d", "m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"], ["fill", "url(#c)", "d", "m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"], ["id", "b", "x1", "49.009", "x2", "225.829", "y1", "213.75", "y2", "129.722", "gradientUnits", "userSpaceOnUse"], ["id", "c", "x1", "41.025", "x2", "156.741", "y1", "28.344", "y2", "160.344", "gradientUnits", "userSpaceOnUse"], ["id", "a"], ["cdkMenu", "", 1, "adev-mini-menu", "adev-mini-menu--version", "adev-version-picker"], ["type", "button", "cdkMenuItem", "", 3, "href", "aria-label"], ["cdkMenu", "", "id", "social-mini-menu", 1, "adev-mini-menu", "adev-mini-menu--social"], ["cdkMenuItem", "", "title", "Angular YouTube channel", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 20 15", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M18.7556 2.94783C18.5803 1.98018 17.745 1.27549 16.7756 1.05549C15.325 0.747832 12.6403 0.527832 9.73563 0.527832C6.83266 0.527832 4.105 0.747832 2.65266 1.05549C1.685 1.27549 0.847969 1.93549 0.672656 2.94783C0.495625 4.04783 0.320312 5.58783 0.320312 7.56783C0.320312 9.54783 0.495625 11.0878 0.715625 12.1878C0.892656 13.1555 1.72797 13.8602 2.69563 14.0802C4.23563 14.3878 6.87563 14.6078 9.78031 14.6078C12.685 14.6078 15.325 14.3878 16.865 14.0802C17.8327 13.8602 18.668 13.2002 18.845 12.1878C19.0203 11.0878 19.2403 9.50314 19.285 7.56783C19.1956 5.58783 18.9756 4.04783 18.7556 2.94783ZM7.36031 10.6478V4.48783L12.728 7.56783L7.36031 10.6478Z"], ["cdkMenuItem", "", "title", "Angular X (formerly Twitter) profile", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 17 16", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M0.04145 0.04432l6.56351 8.77603L0 15.95564h1.48651l5.78263-6.24705 4.6722 6.24705h5.05865l-6.9328-9.26967L16.21504.04432h-1.48651l-5.32552 5.75341L5.1001.04432H.04145Zm2.18602 1.09497h2.32396l10.26221 13.72122h-2.32396L2.22747 1.13928Z"], ["cdkMenuItem", "", "title", "Angular Bluesky profile", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 16 16", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.697-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948Z"], ["cdkMenuItem", "", "title", "Angular Medium blog", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 24 24", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M7 6A7 7 0 107 20 7 7 0 107 6zM18 6.5A3 6.5 0 1018 19.5 3 6.5 0 1018 6.5zM23 8A1 5 0 1023 18 1 5 0 1023 8z"], ["cdkMenuItem", "", "title", "Angular GitHub", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 20 20", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["fill-rule", "evenodd", "clip-rule", "evenodd", "d", "M7.59948 19.0428C7.59948 18.8069 7.59118 18.182 7.58656 17.3526C4.89071 17.9526 4.32164 16.0201 4.32164 16.0201C3.88087 14.8718 3.24533 14.5663 3.24533 14.5663C2.36518 13.9492 3.31179 13.9621 3.31179 13.9621C4.28471 14.0323 4.79656 14.9868 4.79656 14.9868C5.66102 16.5052 7.06456 16.0672 7.61748 15.8125C7.70564 15.17 7.95579 14.732 8.23271 14.4837C6.08056 14.2331 3.81764 13.3801 3.81764 9.57199C3.81764 8.48737 4.19564 7.6003 4.81548 6.90522C4.71625 6.65414 4.38302 5.64384 4.91056 4.27537C4.91056 4.27537 5.72471 4.00814 7.57594 5.29399C8.34856 5.07384 9.17795 4.96307 10.0027 4.95937C10.8256 4.96307 11.6546 5.07384 12.429 5.29399C14.2793 4.00814 15.0921 4.27537 15.0921 4.27537C15.621 5.64337 15.2883 6.65368 15.1881 6.90522C15.8093 7.6003 16.1841 8.48737 16.1841 9.57199C16.1841 13.3898 13.9179 14.2298 11.7589 14.4758C12.1073 14.7828 12.4166 15.3892 12.4166 16.3165C12.4166 17.6452 12.4041 18.7174 12.4041 19.0428C12.4041 19.3091 12.579 19.6178 13.071 19.5205C16.9193 18.2041 19.6936 14.4814 19.6936 10.0926C19.6936 4.60353 15.3538 0.154297 10.0009 0.154297C4.64887 0.154297 0.309021 4.60353 0.309021 10.0926C0.309483 14.4828 3.08656 18.2078 6.9381 19.5218C7.42225 19.6128 7.59948 19.3058 7.59948 19.0428Z"], ["cdkMenuItem", "", "title", "Angular Discord", "target", "_blank", "rel", "noopener", 3, "href"], ["xmlns", "http://www.w3.org/2000/svg", "viewBox", "0 0 127.14 96.36", "width", "20", "height", "20", "fill", "none"], ["fill-rule", "evenodd", "clip-rule", "evenodd", "d", "M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,110.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"], ["cdkMenuItem", "", "title", "Angular Stack Overflow", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 26 31", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "m22.18 16.32.05.02-.02.01za19 19 0 0 0-2.45 4.14l-.03.07q-.94 2.19-1.29 4.6v.03a18 18 0 0 0-.05 4.85H.01v-4.88h15.94l.1-.6L.69 20.48l1.28-4.7 15.55 4.1.22-.46-13.96-7.96 2.47-4.22 14.16 8.07.34-.4L9.15 3.47 12.65 0l11.78 11.64 1.25 1.23q-1.97 1.5-3.5 3.44"], ["cdkMenu", "", "id", "theme-mini-menu", "role", "menu", "aria-label", "Theme options", 1, "adev-mini-menu", "adev-mini-menu--theme"], ["role", "none"], ["type", "button", "cdkMenuItem", "", "role", "menuitemradio", "aria-label", "Set default system theme", 3, "click", "aria-checked"], ["aria-hidden", "true", 1, "docs-icon_high-contrast"], ["type", "button", "cdkMenuItem", "", "role", "menuitemradio", "aria-label", "Set dark theme", 3, "click", "aria-checked"], ["type", "button", "cdkMenuItem", "", "role", "menuitemradio", "aria-label", "Set light theme", 3, "click", "aria-checked"], ["type", "button", 3, "click"], [1, "docs-icon_high-contrast"]], template: function Navigation_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Navigation, selectors: [["div", 8, "adev-nav"]], decls: 87, vars: 47, consts: [["docsVersionMiniMenu", ""], ["socialMiniMenu", ""], ["themeMiniMenu", ""], [1, "wrapper", 3, "docsClickOutside", "docsClickOutsideIgnore"], [1, "adev-mobile-nav-bar"], ["type", "button", "aria-label", "\u5207\u6362\u79FB\u52A8\u7AEF\u5BFC\u822A", 1, "adev-mobile-nav-button", 3, "click"], ["xmlns", "http://www.w3.org/2000/svg", "fill", "none", "viewBox", "0 0 223 236", "width", "32"], ["clip-path", "url(#2a)"], ["fill", "url(#2b)", "d", "m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"], ["fill", "url(#2c)", "d", "m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"], ["id", "2b", "x1", "49.009", "x2", "225.829", "y1", "213.75", "y2", "129.722", "gradientUnits", "userSpaceOnUse"], ["stop-color", "#E40035"], ["offset", ".24", "stop-color", "#F60A48"], ["offset", ".352", "stop-color", "#F20755"], ["offset", ".494", "stop-color", "#DC087D"], ["offset", ".745", "stop-color", "#9717E7"], ["offset", "1", "stop-color", "#6C00F5"], ["id", "2c", "x1", "41.025", "x2", "156.741", "y1", "28.344", "y2", "160.344", "gradientUnits", "userSpaceOnUse"], ["stop-color", "#FF31D9"], ["offset", "1", "stop-color", "#FF5BE1", "stop-opacity", "0"], ["id", "2a"], ["fill", "#fff", "d", "M0 0h223v236H0z"], ["role", "presentation"], [1, "adev-nav-primary", "docs-scroll-hide"], ["type", "button", "aria-label", "\u5173\u95ED\u5BFC\u822A", 1, "adev-close-nav", 3, "click"], [1, "adev-nav__top"], [1, "adev-nav-item", "adev-nav-item--logo"], ["aria-label", "Angular \u4E3B\u9875", "routerLink", "/"], ["xmlns", "http://www.w3.org/2000/svg", "fill", "none", "viewBox", "0 0 223 236", "width", "32", 1, "angular-logo"], ["src", "assets/images/uwu.png", "alt", "Angular \u5FBD\u6807", "height", "34", 1, "uwu-logo", 2, "width", "auto", "margin", "0"], [1, "adev-nav-item"], ["type", "button", "aria-label", "\u9009\u62E9 Angular \u7248\u672C", "role", "menu", 1, "adev-version-button", 3, "cdkMenuClosed", "click", "cdkMenuTriggerFor", "cdkMenuPosition"], ["xmlns", "http://www.w3.org/2000/svg", "height", "15", "viewBox", "0 -960 960 960", "width", "15", "fill", "inherit"], ["d", "M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"], ["type", "button", "title", "\u641C\u7D22\u6587\u6863", 1, "adev-nav-button", 3, "click", "aria-label"], ["aria-hidden", "true", "xmlns", "http://www.w3.org/2000/svg", "width", "16", "height", "16", "fill", "inherit"], ["d", "M14.583 15.48 9.104 10a4.591 4.591 0 0 1-1.458.844 5.156 5.156 0 0 1-1.771.302c-1.5 0-2.77-.52-3.813-1.563C1.022 8.542.5 7.285.5 5.813c0-1.473.52-2.73 1.563-3.771C3.103 1 4.367.479 5.854.479 7.326.48 8.58 1 9.614 2.042c1.035 1.041 1.553 2.298 1.553 3.77 0 .598-.098 1.174-.292 1.73A5.287 5.287 0 0 1 10 9.104l5.5 5.459-.917.916ZM5.854 9.895c1.125 0 2.083-.4 2.875-1.198a3.95 3.95 0 0 0 1.188-2.885 3.95 3.95 0 0 0-1.188-2.886C7.938 2.13 6.98 1.73 5.854 1.73c-1.139 0-2.107.4-2.906 1.198-.799.799-1.198 1.76-1.198 2.886 0 1.125.4 2.086 1.198 2.885.799.799 1.767 1.198 2.906 1.198Z"], [1, "adev-nav-item__label", "adev-search-desktop"], [3, "routerLink"], ["aria-hidden", "true", "xmlns", "http://www.w3.org/2000/svg", "width", "14", "height", "18", "fill", "inherit"], ["d", "M3.645 13.792h6.708v-1.25H3.645v1.25Zm0-3.542h6.708V9H3.645v1.25Zm-2.063 7.083a1.2 1.2 0 0 1-.875-.375 1.2 1.2 0 0 1-.375-.875V1.917a1.2 1.2 0 0 1 .375-.875 1.2 1.2 0 0 1 .875-.375h7.52l4.563 4.562v10.854a1.2 1.2 0 0 1-.375.875 1.2 1.2 0 0 1-.875.375H1.582ZM8.478 5.792V1.917H1.582v14.166h10.833V5.792H8.478Z"], [1, "adev-nav-item__label"], ["aria-hidden", "true", "xmlns", "http://www.w3.org/2000/svg", "width", "18", "height", "10", "fill", "inherit"], ["d", "m5.668 10-5-5 5-5 1.187 1.188L3.022 5.02l3.813 3.812L5.668 10Zm6.667 0-1.188-1.188L14.98 4.98l-3.812-3.812L12.335 0l5 5-5 5Z"], ["xmlns", "http://www.w3.org/2000/svg", "height", "24", "viewBox", "0 -960 960 960", "width", "24"], ["d", "M450.001-611.691v-32.386q-39.385-9.923-64.692-41.897-25.308-31.975-25.308-74.025 0-49.922 35.038-84.96 35.039-35.038 84.961-35.038t84.961 35.038q35.038 35.038 35.038 84.96 0 42.05-25.308 74.025-25.307 31.974-64.692 41.897v32.386l273.846 157.538q17.173 9.912 26.663 26.582 9.491 16.671 9.491 36.495v62.152q0 19.824-9.491 36.495-9.49 16.67-26.663 26.582L516.154-111.771q-17.203 9.846-36.217 9.846t-36.091-9.846L176.155-265.847q-17.173-9.912-26.663-26.582-9.491-16.671-9.491-36.495v-62.152q0-19.824 9.491-36.495 9.49-16.67 26.663-26.582l273.846-157.538Zm-6.155 364.537L200-387.461v58.537q0 3.078 1.539 5.962 1.538 2.885 4.615 4.808l267.692 154.692q3.077 1.923 6.154 1.923t6.154-1.923l267.692-154.692q3.077-1.923 4.615-4.808 1.539-2.884 1.539-5.962v-58.537L516.154-247.154q-17.203 9.847-36.217 9.847t-36.091-9.847Zm6.155-162.847V-542.77L250.46-427.691l223.386 128.846q3.077 1.924 6.154 1.924t6.154-1.924l223.001-128.846L509.999-542.77v132.769h-59.998ZM480-699.999q25 0 42.5-17.5t17.5-42.5q0-25-17.5-42.5t-42.5-17.5q-25 0-42.5 17.5t-17.5 42.5q0 25 17.5 42.5t42.5 17.5Zm-2.308 538.46Z"], [1, "adev-nav__bottom"], ["type", "button", "aria-label", "\u6253\u5F00\u793E\u4EA4\u5A92\u4F53\u94FE\u63A5", "aria-controls", "social-mini-menu", 3, "cdkMenuClosed", "cdkMenuOpened", "cdkMenuTriggerFor", "cdkMenuPosition"], ["type", "button", "aria-controls", "theme-mini-menu", "aria-haspopup", "menu", 3, "cdkMenuClosed", "cdkMenuOpened", "cdkMenuTriggerFor", "cdkMenuPosition", "aria-label", "aria-expanded"], ["role", "presentation", 1, "adev-theme-icon"], [1, "adev-secondary-tablet-bar"], ["clip-path", "url(#a)"], ["fill", "url(#b)", "d", "m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"], ["fill", "url(#c)", "d", "m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"], ["id", "b", "x1", "49.009", "x2", "225.829", "y1", "213.75", "y2", "129.722", "gradientUnits", "userSpaceOnUse"], ["id", "c", "x1", "41.025", "x2", "156.741", "y1", "28.344", "y2", "160.344", "gradientUnits", "userSpaceOnUse"], ["id", "a"], ["cdkMenu", "", 1, "adev-mini-menu", "adev-mini-menu--version", "adev-version-picker"], ["type", "button", "cdkMenuItem", "", 3, "href", "aria-label"], ["cdkMenu", "", "id", "social-mini-menu", 1, "adev-mini-menu", "adev-mini-menu--social"], ["cdkMenuItem", "", "title", "Angular YouTube \u9891\u9053", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 20 15", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M18.7556 2.94783C18.5803 1.98018 17.745 1.27549 16.7756 1.05549C15.325 0.747832 12.6403 0.527832 9.73563 0.527832C6.83266 0.527832 4.105 0.747832 2.65266 1.05549C1.685 1.27549 0.847969 1.93549 0.672656 2.94783C0.495625 4.04783 0.320312 5.58783 0.320312 7.56783C0.320312 9.54783 0.495625 11.0878 0.715625 12.1878C0.892656 13.1555 1.72797 13.8602 2.69563 14.0802C4.23563 14.3878 6.87563 14.6078 9.78031 14.6078C12.685 14.6078 15.325 14.3878 16.865 14.0802C17.8327 13.8602 18.668 13.2002 18.845 12.1878C19.0203 11.0878 19.2403 9.50314 19.285 7.56783C19.1956 5.58783 18.9756 4.04783 18.7556 2.94783ZM7.36031 10.6478V4.48783L12.728 7.56783L7.36031 10.6478Z"], ["cdkMenuItem", "", "title", "Angular \u7684 X\uFF08\u539F Twitter\uFF09\u8D26\u53F7", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 17 16", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M0.04145 0.04432l6.56351 8.77603L0 15.95564h1.48651l5.78263-6.24705 4.6722 6.24705h5.05865l-6.9328-9.26967L16.21504.04432h-1.48651l-5.32552 5.75341L5.1001.04432H.04145Zm2.18602 1.09497h2.32396l10.26221 13.72122h-2.32396L2.22747 1.13928Z"], ["cdkMenuItem", "", "title", "Angular \u7684 Bluesky \u8D26\u53F7", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 16 16", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.697-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948Z"], ["cdkMenuItem", "", "title", "Angular Medium \u535A\u5BA2", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 24 24", "xmlns", "http://www.w3.org/2000/svg"], ["d", "M7 6A7 7 0 107 20 7 7 0 107 6zM18 6.5A3 6.5 0 1018 19.5 3 6.5 0 1018 6.5zM23 8A1 5 0 1023 18 1 5 0 1023 8z"], ["cdkMenuItem", "", "title", "Angular \u7684 GitHub", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 20 20", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["fill-rule", "evenodd", "clip-rule", "evenodd", "d", "M7.59948 19.0428C7.59948 18.8069 7.59118 18.182 7.58656 17.3526C4.89071 17.9526 4.32164 16.0201 4.32164 16.0201C3.88087 14.8718 3.24533 14.5663 3.24533 14.5663C2.36518 13.9492 3.31179 13.9621 3.31179 13.9621C4.28471 14.0323 4.79656 14.9868 4.79656 14.9868C5.66102 16.5052 7.06456 16.0672 7.61748 15.8125C7.70564 15.17 7.95579 14.732 8.23271 14.4837C6.08056 14.2331 3.81764 13.3801 3.81764 9.57199C3.81764 8.48737 4.19564 7.6003 4.81548 6.90522C4.71625 6.65414 4.38302 5.64384 4.91056 4.27537C4.91056 4.27537 5.72471 4.00814 7.57594 5.29399C8.34856 5.07384 9.17795 4.96307 10.0027 4.95937C10.8256 4.96307 11.6546 5.07384 12.429 5.29399C14.2793 4.00814 15.0921 4.27537 15.0921 4.27537C15.621 5.64337 15.2883 6.65368 15.1881 6.90522C15.8093 7.6003 16.1841 8.48737 16.1841 9.57199C16.1841 13.3898 13.9179 14.2298 11.7589 14.4758C12.1073 14.7828 12.4166 15.3892 12.4166 16.3165C12.4166 17.6452 12.4041 18.7174 12.4041 19.0428C12.4041 19.3091 12.579 19.6178 13.071 19.5205C16.9193 18.2041 19.6936 14.4814 19.6936 10.0926C19.6936 4.60353 15.3538 0.154297 10.0009 0.154297C4.64887 0.154297 0.309021 4.60353 0.309021 10.0926C0.309483 14.4828 3.08656 18.2078 6.9381 19.5218C7.42225 19.6128 7.59948 19.3058 7.59948 19.0428Z"], ["cdkMenuItem", "", "title", "Angular \u7684 Discord", "target", "_blank", "rel", "noopener", 3, "href"], ["xmlns", "http://www.w3.org/2000/svg", "viewBox", "0 0 127.14 96.36", "width", "20", "height", "20", "fill", "none"], ["fill-rule", "evenodd", "clip-rule", "evenodd", "d", "M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,110.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"], ["cdkMenuItem", "", "title", "Angular \u7684 Stack Overflow", "target", "_blank", "rel", "noopener", 3, "href"], ["width", "20", "height", "20", "viewBox", "0 0 26 31", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["d", "m22.18 16.32.05.02-.02.01za19 19 0 0 0-2.45 4.14l-.03.07q-.94 2.19-1.29 4.6v.03a18 18 0 0 0-.05 4.85H.01v-4.88h15.94l.1-.6L.69 20.48l1.28-4.7 15.55 4.1.22-.46-13.96-7.96 2.47-4.22 14.16 8.07.34-.4L9.15 3.47 12.65 0l11.78 11.64 1.25 1.23q-1.97 1.5-3.5 3.44"], ["cdkMenu", "", "id", "theme-mini-menu", "role", "menu", "aria-label", "\u4E3B\u9898\u9009\u9879", 1, "adev-mini-menu", "adev-mini-menu--theme"], ["role", "none"], ["type", "button", "cdkMenuItem", "", "role", "menuitemradio", "aria-label", "\u8BBE\u7F6E\u9ED8\u8BA4\u8DDF\u968F\u7CFB\u7EDF\u4E3B\u9898", 3, "click", "aria-checked"], ["aria-hidden", "true", 1, "docs-icon_high-contrast"], ["type", "button", "cdkMenuItem", "", "role", "menuitemradio", "aria-label", "\u8BBE\u7F6E\u6DF1\u8272\u4E3B\u9898", 3, "click", "aria-checked"], ["type", "button", "cdkMenuItem", "", "role", "menuitemradio", "aria-label", "\u8BBE\u7F6E\u6D45\u8272\u4E3B\u9898", 3, "click", "aria-checked"], ["type", "button", 3, "click"], [1, "docs-icon_high-contrast"]], template: function Navigation_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 3);
       \u0275\u0275listener("docsClickOutside", function Navigation_Template_div_docsClickOutside_0_listener() {
@@ -4195,7 +4195,7 @@ var Navigation = class _Navigation {
     <button
       type="button"
       class="adev-mobile-nav-button"
-      aria-label="Toggle mobile navigation"
+      aria-label="\u5207\u6362\u79FB\u52A8\u7AEF\u5BFC\u822A"
       (click)="openMobileNav($event)"
     >
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 223 236" width="32">
@@ -4254,7 +4254,7 @@ var Navigation = class _Navigation {
       type="button"
       class="adev-close-nav"
       (click)="closeMobileNav()"
-      aria-label="Close navigation"
+      aria-label="\u5173\u95ED\u5BFC\u822A"
     >
       <docs-icon role="presentation">close</docs-icon>
     </button>
@@ -4265,7 +4265,7 @@ var Navigation = class _Navigation {
         class="adev-nav-item adev-nav-item--logo"
         [class.adev-nav-item--active]="activeRouteItem() === PAGE_PREFIX.HOME"
       >
-        <a aria-label="Angular homepage" routerLink="/">
+        <a aria-label="Angular \u4E3B\u9875" routerLink="/">
           <!-- Logo Symbol -->
           @if (!isUwu) {
             <svg
@@ -4322,7 +4322,7 @@ var Navigation = class _Navigation {
               src="assets/images/uwu.png"
               style="width: auto; margin: 0"
               class="uwu-logo"
-              alt="Angular logo"
+              alt="Angular \u5FBD\u6807"
               height="34"
             />
           }
@@ -4332,7 +4332,7 @@ var Navigation = class _Navigation {
         <div class="adev-nav-item">
           <button
             type="button"
-            aria-label="Select Angular version"
+            aria-label="\u9009\u62E9 Angular \u7248\u672C"
             role="menu"
             class="adev-version-button"
             [class.adev-mini-menu-open]="openedMenu() === 'version-picker'"
@@ -4373,7 +4373,7 @@ var Navigation = class _Navigation {
           class="adev-nav-button"
           type="button"
           (click)="toggleSearchDialog($event)"
-          title="Search docs"
+          title="\u641C\u7D22\u6587\u6863"
           [aria-label]="'Open search dialog with ' + searchTitle"
         >
           <svg
@@ -4481,7 +4481,7 @@ var Navigation = class _Navigation {
           type="button"
           [cdkMenuTriggerFor]="socialMiniMenu"
           [cdkMenuPosition]="bottomMiniMenuPositions"
-          aria-label="Open social media links"
+          aria-label="\u6253\u5F00\u793E\u4EA4\u5A92\u4F53\u94FE\u63A5"
           (cdkMenuClosed)="closeMenu()"
           (cdkMenuOpened)="openMenu('social')"
           aria-controls="social-mini-menu"
@@ -4495,7 +4495,7 @@ var Navigation = class _Navigation {
               <a
                 [href]="ngLinks.YOUTUBE"
                 cdkMenuItem
-                title="Angular YouTube channel"
+                title="Angular YouTube \u9891\u9053"
                 target="_blank"
                 rel="noopener"
               >
@@ -4517,7 +4517,7 @@ var Navigation = class _Navigation {
               <a
                 [href]="ngLinks.X"
                 cdkMenuItem
-                title="Angular X (formerly Twitter) profile"
+                title="Angular \u7684 X\uFF08\u539F Twitter\uFF09\u8D26\u53F7"
                 target="_blank"
                 rel="noopener"
               >
@@ -4539,7 +4539,7 @@ var Navigation = class _Navigation {
               <a
                 [href]="ngLinks.BLUESKY"
                 cdkMenuItem
-                title="Angular Bluesky profile"
+                title="Angular \u7684 Bluesky \u8D26\u53F7"
                 target="_blank"
                 rel="noopener"
               >
@@ -4561,7 +4561,7 @@ var Navigation = class _Navigation {
               <a
                 [href]="ngLinks.MEDIUM"
                 cdkMenuItem
-                title="Angular Medium blog"
+                title="Angular Medium \u535A\u5BA2"
                 target="_blank"
                 rel="noopener"
               >
@@ -4577,7 +4577,7 @@ var Navigation = class _Navigation {
               <a
                 [href]="ngLinks.GITHUB"
                 cdkMenuItem
-                title="Angular GitHub"
+                title="Angular \u7684 GitHub"
                 target="_blank"
                 rel="noopener"
               >
@@ -4601,7 +4601,7 @@ var Navigation = class _Navigation {
               <a
                 [href]="ngLinks.DISCORD"
                 cdkMenuItem
-                title="Angular Discord"
+                title="Angular \u7684 Discord"
                 target="_blank"
                 rel="noopener"
               >
@@ -4625,7 +4625,7 @@ var Navigation = class _Navigation {
               <a
                 [href]="ngLinks.STACKOVERFLOW"
                 cdkMenuItem
-                title="Angular Stack Overflow"
+                title="Angular \u7684 Stack Overflow"
                 target="_blank"
                 rel="noopener"
               >
@@ -4680,7 +4680,7 @@ var Navigation = class _Navigation {
             cdkMenu
             id="theme-mini-menu"
             role="menu"
-            aria-label="Theme options"
+            aria-label="\u4E3B\u9898\u9009\u9879"
           >
             <li role="none">
               <button
@@ -4689,7 +4689,7 @@ var Navigation = class _Navigation {
                 role="menuitemradio"
                 [aria-checked]="theme() === 'auto'"
                 (click)="setTheme('auto')"
-                aria-label="Set default system theme"
+                aria-label="\u8BBE\u7F6E\u9ED8\u8BA4\u8DDF\u968F\u7CFB\u7EDF\u4E3B\u9898"
               >
                 <docs-icon class="docs-icon_high-contrast" aria-hidden="true">routine</docs-icon>
                 <span>\u8DDF\u968F\u7CFB\u7EDF</span>
@@ -4702,7 +4702,7 @@ var Navigation = class _Navigation {
                 role="menuitemradio"
                 [aria-checked]="theme() === 'dark'"
                 (click)="setTheme('dark')"
-                aria-label="Set dark theme"
+                aria-label="\u8BBE\u7F6E\u6DF1\u8272\u4E3B\u9898"
               >
                 <docs-icon class="docs-icon_high-contrast" aria-hidden="true">dark_mode</docs-icon>
                 <span>\u6DF1\u8272</span>
@@ -4715,7 +4715,7 @@ var Navigation = class _Navigation {
                 role="menuitemradio"
                 [aria-checked]="theme() === 'light'"
                 (click)="setTheme('light')"
-                aria-label="Set light theme"
+                aria-label="\u8BBE\u7F6E\u6D45\u8272\u4E3B\u9898"
               >
                 <docs-icon class="docs-icon_high-contrast" aria-hidden="true">light_mode</docs-icon>
                 <span>\u6D45\u8272</span>
@@ -5113,7 +5113,7 @@ var AppComponent = class _AppComponent {
       \u0275\u0275listener("click", function AppComponent_Template_button_click_0_listener() {
         return ctx.focusFirstHeading();
       });
-      \u0275\u0275text(1, "Skip to main content");
+      \u0275\u0275text(1, "\u8DF3\u5230\u4E3B\u8981\u5185\u5BB9");
       \u0275\u0275elementEnd();
       \u0275\u0275domTemplate(2, AppComponent_Defer_2_Template, 2, 0);
       \u0275\u0275defer(3, 2, AppComponent_Defer_3_DepsFn);
@@ -5161,7 +5161,7 @@ var AppComponent = class _AppComponent {
         TopLevelBannerComponent
       ], host: {
         "(window:keydown)": "setSearchDialogVisibilityOnKeyPress($event)"
-      }, template: '<button type="button" (click)="focusFirstHeading()" class="adev-skip">Skip to main content</button>\n\n@defer (when isBrowser) {\n  <adev-progress-bar />\n  <docs-top-level-banner\n    expiry="2025-10-20"\n    id="state-of-js-2025"\n    link="https://survey.devographics.com/en-US/survey/state-of-js/2025?source=angular_homepage"\n    text="Share your experience with Angular in The State of JavaScript 2025 survey"\n  />\n}\n\n<div class="adev-nav"></div>\n@if (displaySecondaryNav()) {\n  <adev-secondary-navigation />\n}\n<div class="docs-app-main-content">\n  <!--\n    Avoid rendering cookies popup on the server,\n    since there is no benefit of doing this and\n    it requires additional state management.\n  -->\n  @defer (when isBrowser) {\n    <docs-cookie-popup />\n\n    @defer (when displaySearchDialog(); prefetch on idle) {\n      @if (displaySearchDialog()) {\n        <docs-search-dialog (onClose)="displaySearchDialog.set(false)" />\n      }\n    }\n  }\n  <router-outlet />\n\n  @if (displayFooter()) {\n    <footer adev-footer></footer>\n  }\n</div>\n', styles: ['/* src/app/app.component.scss */\n:host {\n  margin-inline: auto;\n  display: flex;\n  flex-direction: row;\n  align-items: flex-start;\n  min-height: 100vh;\n}\n@media (min-width: 701px) and (max-width: 900px) {\n  :host:has(adev-secondary-navigation) docs-top-level-banner {\n    top: 8.125rem;\n  }\n}\n@media (max-width: 700px) {\n  :host:has(.adev-nav-primary--open) docs-top-level-banner {\n    transform: translateY(-3.75rem);\n    transition: transform 0.3s ease-in;\n  }\n}\n@media (max-width: 900px) {\n  :host {\n    flex-direction: column;\n  }\n}\n:host:has(.docs-nav-secondary--open) .docs-app-main-content::after,\n:host:has(.adev-nav-primary--open) .docs-app-main-content::after {\n  visibility: visible;\n  opacity: 1;\n}\n@media (max-width: 700px) {\n  :host:has(.adev-nav-primary--open) {\n    overflow: clip;\n  }\n}\n:host:has(.adev-home) .adev-nav {\n  width: 0;\n  height: 0;\n}\n@media (max-width: 900px) {\n  :host:has(.adev-home) .adev-nav {\n    width: 100%;\n  }\n}\n@media (min-width: 901px) {\n  :host:has(.adev-home) footer {\n    margin-left: var(--primary-nav-width);\n  }\n}\n.adev-skip {\n  position: absolute;\n  top: 0.5rem;\n  left: 0.5rem;\n  z-index: 1000;\n  background: var(--primary-contrast);\n  color: var(--page-background);\n  border: 1px solid var(--vivid-pink);\n  border-radius: 0.25rem;\n  padding: 0.5rem;\n  font-size: 0.875rem;\n  transform: translateY(-150%);\n  transition: transform 0.3s ease-out;\n}\n.adev-skip:focus-visible {\n  transform: translateY(0);\n}\n.docs-app-main-content {\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n  width: 100%;\n}\n.docs-app-main-content ::after {\n  content: "";\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100vw;\n  height: 100vh;\n  -webkit-backdrop-filter: blur(2px);\n  backdrop-filter: blur(2px);\n  background-color: color-mix(in srgb, var(--page-background) 5%, transparent);\n  z-index: 50;\n  visibility: hidden;\n  opacity: 0;\n  transition: opacity 0.3s ease;\n}\n@media (min-width: 701px) and (max-width: 900px) {\n  .docs-app-main-content {\n    width: 100%;\n  }\n}\nfooter {\n  margin-top: auto;\n}\n/*# sourceMappingURL=app.component.css.map */\n'] }]
+      }, template: '<button type="button" (click)="focusFirstHeading()" class="adev-skip">\u8DF3\u5230\u4E3B\u8981\u5185\u5BB9</button>\n\n@defer (when isBrowser) {\n  <adev-progress-bar />\n  <docs-top-level-banner\n    expiry="2025-10-20"\n    id="state-of-js-2025"\n    link="https://survey.devographics.com/en-US/survey/state-of-js/2025?source=angular_homepage"\n    text="Share your experience with Angular in The State of JavaScript 2025 survey"\n  />\n}\n\n<div class="adev-nav"></div>\n@if (displaySecondaryNav()) {\n  <adev-secondary-navigation />\n}\n<div class="docs-app-main-content">\n  <!--\n    Avoid rendering cookies popup on the server,\n    since there is no benefit of doing this and\n    it requires additional state management.\n  -->\n  @defer (when isBrowser) {\n    <docs-cookie-popup />\n\n    @defer (when displaySearchDialog(); prefetch on idle) {\n      @if (displaySearchDialog()) {\n        <docs-search-dialog (onClose)="displaySearchDialog.set(false)" />\n      }\n    }\n  }\n  <router-outlet />\n\n  @if (displayFooter()) {\n    <footer adev-footer></footer>\n  }\n</div>\n', styles: ['/* src/app/app.component.scss */\n:host {\n  margin-inline: auto;\n  display: flex;\n  flex-direction: row;\n  align-items: flex-start;\n  min-height: 100vh;\n}\n@media (min-width: 701px) and (max-width: 900px) {\n  :host:has(adev-secondary-navigation) docs-top-level-banner {\n    top: 8.125rem;\n  }\n}\n@media (max-width: 700px) {\n  :host:has(.adev-nav-primary--open) docs-top-level-banner {\n    transform: translateY(-3.75rem);\n    transition: transform 0.3s ease-in;\n  }\n}\n@media (max-width: 900px) {\n  :host {\n    flex-direction: column;\n  }\n}\n:host:has(.docs-nav-secondary--open) .docs-app-main-content::after,\n:host:has(.adev-nav-primary--open) .docs-app-main-content::after {\n  visibility: visible;\n  opacity: 1;\n}\n@media (max-width: 700px) {\n  :host:has(.adev-nav-primary--open) {\n    overflow: clip;\n  }\n}\n:host:has(.adev-home) .adev-nav {\n  width: 0;\n  height: 0;\n}\n@media (max-width: 900px) {\n  :host:has(.adev-home) .adev-nav {\n    width: 100%;\n  }\n}\n@media (min-width: 901px) {\n  :host:has(.adev-home) footer {\n    margin-left: var(--primary-nav-width);\n  }\n}\n.adev-skip {\n  position: absolute;\n  top: 0.5rem;\n  left: 0.5rem;\n  z-index: 1000;\n  background: var(--primary-contrast);\n  color: var(--page-background);\n  border: 1px solid var(--vivid-pink);\n  border-radius: 0.25rem;\n  padding: 0.5rem;\n  font-size: 0.875rem;\n  transform: translateY(-150%);\n  transition: transform 0.3s ease-out;\n}\n.adev-skip:focus-visible {\n  transform: translateY(0);\n}\n.docs-app-main-content {\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n  width: 100%;\n}\n.docs-app-main-content ::after {\n  content: "";\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100vw;\n  height: 100vh;\n  -webkit-backdrop-filter: blur(2px);\n  backdrop-filter: blur(2px);\n  background-color: color-mix(in srgb, var(--page-background) 5%, transparent);\n  z-index: 50;\n  visibility: hidden;\n  opacity: 0;\n  transition: opacity 0.3s ease;\n}\n@media (min-width: 701px) and (max-width: 900px) {\n  .docs-app-main-content {\n    width: 100%;\n  }\n}\nfooter {\n  margin-top: auto;\n}\n/*# sourceMappingURL=app.component.css.map */\n'] }]
     }], () => [], null);
   });
 })();
@@ -5178,5 +5178,5 @@ var AppComponent = class _AppComponent {
  * found in the LICENSE file at https://angular.dev/license
  */
 bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
-//# debugId=51cdd026-0358-54c1-99d3-9f179f53745d
+//# debugId=ae50a6d8-4d8d-5bb9-a1fb-1c855e57bcd6
 //# sourceMappingURL=main.js.map
