@@ -12,7 +12,7 @@
   </div>
     </header>
     <p>Angular 检测到组件、指令或管道之间存在循环依赖。当组件 A 导入组件 B，而组件 B（直接或间接）导入组件 A 从而形成循环时，会发生此错误。</p>
-<p>This circular reference prevents Angular from properly initializing the components, resulting in an error like:</p>
+<p>这种循环引用使 Angular 无法正确初始化组件，导致如下错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>NG0919: Cannot read @</span><a href="/api/core/Component">Component</a><span> </span><a href="/api/forms/signals/metadata">metadata</a><span>. This can indicate a runtime circular dependency in your app that needs to be resolved.</span></span></code></pre>
@@ -84,7 +84,7 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {Parent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './parent'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>Type-only imports are erased at compile time and don't contribute to runtime circular dependencies.</p>
+  </div><p>仅类型导入在编译时被擦除，不会导致运行时循环依赖。</p>
 
   <h3 id="restructure-component-hierarchy">
     <a href="#restructure-component-hierarchy" class="docs-anchor" tabindex="-1" aria-label="Link to Restructure component hierarchy">重构组件层次结构</a>
@@ -105,4 +105,4 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Generate a visual graph</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">madge</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --circular</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --extensions</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ts</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --image</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> graph.svg</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ./src</span></span></code></pre>
-  </div><p>These tools can help identify circular dependency chains across your entire project and generate visual dependency graphs.</p>
+  </div><p>这些工具有助于在整个项目中识别循环依赖链并生成可视化依赖图。</p>

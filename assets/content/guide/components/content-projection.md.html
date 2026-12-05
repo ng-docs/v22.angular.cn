@@ -239,7 +239,7 @@ Dynamic bindings such as <code>[class.within]=&quot;isWithin()&quot;</code> will
     <a href="#projected-content-lives-in-the-parents-view" class="docs-anchor" tabindex="-1" aria-label="Link to Projected content lives in the parent's view">投影内容存在于父视图中</a>
   </h3>
   <p>Even though projected content is <em>rendered</em> inside the receiving component, it is still owned by the component that declared it. Angular tracks it as part of the parent's view, which has a couple of side effects worth knowing about.</p>
-<p><strong>Change detection:</strong> Projected content is checked when the <em>parent</em> runs change detection. If the receiving component uses <code>OnPush</code>, Angular can skip checking that component's own template — but it won't skip the projected content, because that belongs to the parent.</p>
+<p><strong>变更检测：</strong> Projected content is checked when the <em>parent</em> runs change detection. If the receiving component uses <code>OnPush</code>, Angular can skip checking that component's own template — but it won't skip the projected content, because that belongs to the parent.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Parent template (default change detection) --&gt;</span></span>
@@ -247,7 +247,7 @@ Dynamic bindings such as <code>[class.within]=&quot;isWithin()&quot;</code> will
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  &lt;!-- Still checked on every parent cycle, OnPush doesn't help here --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">expensive-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">onpush-wrapper</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p><strong>Dependency injection:</strong> Projected content gets its dependencies from the parent's injector, not from the receiving component's <code>viewProviders</code>. See <a href="guide/di/hierarchical-dependency-injection">Providers and viewProviders</a> for details.</p>
+  </div><p><strong>依赖注入：</strong> Projected content gets its dependencies from the parent's injector, not from the receiving component's <code>viewProviders</code>. See <a href="guide/di/hierarchical-dependency-injection">Providers and viewProviders</a> for details.</p>
 
   <h3 id="some-library-components-dont-support-projected-children">
     <a href="#some-library-components-dont-support-projected-children" class="docs-anchor" tabindex="-1" aria-label="Link to Some library components don't support projected children">某些库组件不支持投影的子项</a>

@@ -17,7 +17,7 @@
   <h2 id="when-to-add-form-logic">
     <a href="#when-to-add-form-logic" class="docs-anchor" tabindex="-1" aria-label="Link to When to add form logic">When to add form logic</a>
   </h2>
-  <p>Use rules when field behavior depends on other field values or needs to update reactively. For example:</p>
+  <p>当字段行为依赖其他字段值或需要响应式更新时，使用规则。例如：</p>
 
   <ul class="docs-list">
     <li>当订单总额过低时禁用的优惠码字段</li>
@@ -364,7 +364,7 @@
   <h2 id="choose-between-hidden-disabled-and-readonly">
     <a href="#choose-between-hidden-disabled-and-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Choose between hidden, disabled, and readonly">在隐藏、禁用和只读之间选择</a>
   </h2>
-  <p>These three configuration functions control field availability in different ways:</p>
+  <p>这三个配置函数以不同方式控制字段可用性：</p>
 <p>Choose <a href="/api/forms/signals/hidden"><code>hidden()</code></a> when the field:</p>
 
   <ul class="docs-list">
@@ -436,7 +436,7 @@
   <h3 id="what-debouncing-does">
     <a href="#what-debouncing-does" class="docs-anchor" tabindex="-1" aria-label="Link to What debouncing does">What debouncing does</a>
   </h3>
-  <p>Without debouncing, every keystroke immediately updates the form model. This can trigger:</p>
+  <p>不使用防抖时，每次击键都会立即更新表单模型。这可能触发：</p>
 
   <ul class="docs-list">
     <li>每次变化都重新计算的开销大的计算信号</li>
@@ -449,7 +449,7 @@
   <h3 id="basic-debouncing">
     <a href="#basic-debouncing" class="docs-anchor" tabindex="-1" aria-label="Link to Basic debouncing">基本防抖</a>
   </h3>
-  <p>You can debounce a field by specifying a delay in milliseconds:</p>
+  <p>你可以通过指定以毫秒为单位的延迟来对字段进行防抖：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -476,7 +476,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/debounce">debounce</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.query, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">300</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>With a 300ms debounce:</p>
+  </div><p>使用 300ms 防抖时：</p>
 
   <ul class="docs-list">
     <li>User types in the input field</li>
@@ -492,11 +492,11 @@
   <p>The <a href="/api/forms/signals/debounce"><code>debounce()</code></a> function ensures users don't lose data through these mechanisms:</p>
 
   <ul class="docs-list">
-    <li><strong>When marked as touched:</strong> The value syncs immediately, aborting any pending debounce delay. This happens when the field loses focus (blur) or when explicitly marked as touched.</li>
-<li><strong>On form submission:</strong> All fields are marked as touched before validation, which ensures all debounced values sync immediately.</li>
+    <li><strong>当被标记为已触碰时：</strong> The value syncs immediately, aborting any pending debounce delay. This happens when the field loses focus (blur) or when explicitly marked as touched.</li>
+<li><strong>在表单提交时：</strong> All fields are marked as touched before validation, which ensures all debounced values sync immediately.</li>
 
   </ul>
-  <p>This means users can type quickly, tab away, or submit the form without waiting for debounce delays to expire.</p>
+  <p>这意味着用户可以快速输入、切换到别处或提交表单，而无需等待防抖延迟结束。</p>
 
   <h3 id="custom-debounce-logic">
     <a href="#custom-debounce-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Custom debounce logic">Custom debounce logic</a>
@@ -546,7 +546,7 @@
 <li>A <code>Promise&lt;void&gt;</code> that prevents synchronization until it resolves</li>
 
   </ul>
-  <p>Use cases for custom debounce logic:</p>
+  <p>自定义防抖逻辑的用例：</p>
 
   <ul class="docs-list">
     <li>实现超越简单延迟的自定义计时逻辑</li>
@@ -580,7 +580,7 @@
     <a href="#associate-data-with-a-field-using-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to Associate data with a field using metadata()">Associate data with a field using <code>metadata()</code></a>
   </h2>
   <p>元数据将响应式数据附加到字段。验证规则在内部使用该系统，你可以发布自己的键，用于存储帮助文本、配置或计算显示值等应用特定信息。</p>
-<p>Signal Forms provides pre-defined metadata keys that built-in validators populate automatically:</p>
+<p>Signal 表单提供由内置验证器自动填充的预定义元数据键：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -660,7 +660,7 @@
   <h3 id="reactive-metadata">
     <a href="#reactive-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive metadata">响应式元数据</a>
   </h3>
-  <p>Validation rules can derive their constraints from other fields, making the published metadata reactive:</p>
+  <p>验证规则可以从其他字段派生约束，使发布的元数据具有响应性：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -703,7 +703,7 @@
   <h2 id="combining-rules">
     <a href="#combining-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Combining rules">组合规则</a>
   </h2>
-  <p>You can apply multiple rules to the same field, and you can use conditional logic to apply entire groups of rules based on form state.</p>
+  <p>你可以将多条规则应用于同一字段，并可以使用条件逻辑基于表单状态应用整组规则。</p>
 
   <h3 id="multiple-rules-on-one-field">
     <a href="#multiple-rules-on-one-field" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple rules on one field">一个字段上的多个规则</a>
@@ -745,7 +745,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.promoCode, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">PLACEHOLDER</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Enter promo code'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>These rules work together:</p>
+  </div><p>这些规则协同工作：</p>
 
   <ul class="docs-list">
     <li>隐藏优先——如果字段被隐藏，则禁用状态无关紧要</li>
@@ -808,7 +808,7 @@
 <li>定义条件规则的模式函数</li>
 
     </ol>
-    <p>The conditional rules only run when the condition is true. This is useful for complex forms where validation rules or behavior changes based on user choices.</p>
+    <p>条件规则仅在条件为真时运行。这对于验证规则或行为会随用户选择而变化的复杂表单很有用。</p>
 
   <h3 id="reusable-schema-functions">
     <a href="#reusable-schema-functions" class="docs-anchor" tabindex="-1" aria-label="Link to Reusable schema functions">可复用模式函数</a>
@@ -834,7 +834,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> registrationForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  emailFieldConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>This pattern is useful when you have standard field configurations that you use across multiple forms in your application.</p>
+  </div><p>当你拥有跨应用中的多个表单使用的标准字段配置时，此模式很有用。</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>

@@ -99,7 +99,7 @@ A "Root Effect" is created in the context of a root provided service instantiati
   <h2 id="destroying-effects">
     <a href="#destroying-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Destroying effects">销毁副作用</a>
   </h2>
-  <p>When a component or directive is destroyed, Angular automatically cleans up any associated effects.</p>
+  <p>当组件或指令被销毁时，Angular 会自动清理任何关联的 effect。</p>
 <p>An <a href="/api/core/effect"><code>effect</code></a> can be created in two different contexts that will affect when it's destroyed:</p>
 
   <ul class="docs-list">
@@ -180,7 +180,7 @@ Effects might start long-running operations, which you should cancel if the effe
       <tbody>
         <tr>
 <td><code>earlyRead</code></td>
-<td>Use this phase to read from the DOM before a subsequent write callback, for example to perform custom layout that the browser doesn't natively support. Prefer the read phase if reading can wait.</td>
+<td>使用此阶段在后续写回调之前从 DOM 读取，例如执行浏览器无法原生支持的某些自定义布局。如果读取可以等待，优先使用读取阶段。</td>
 </tr>
 <tr>
 <td><code>write</code></td>
@@ -188,7 +188,7 @@ Effects might start long-running operations, which you should cancel if the effe
 </tr>
 <tr>
 <td><code>mixedReadWrite</code></td>
-<td>Use this phase to read from and write to the DOM simultaneously. Never use this phase if it is possible to divide the work among the other phases instead.</td>
+<td>使用此阶段同时读写 DOM。如果可以改为在其他阶段之间分配工作，就绝不使用此阶段。</td>
 </tr>
 <tr>
 <td><code>read</code></td>
@@ -198,7 +198,7 @@ Effects might start long-running operations, which you should cancel if the effe
       </tbody>
     </table>
   </div>
-  <p>Using these phases helps prevent layout thrashing and ensures that your DOM operations are performed in a safe and efficient manner.</p>
+  <p>使用这些阶段有助于防止布局抖动，并确保你的 DOM 操作以安全高效的方式执行。</p>
 <p>You can specify the phases by passing an object with a callback for each phase to <a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a>:</p>
 <div class="docs-code">
     

@@ -97,7 +97,7 @@ Only then does the <code>&lt;h1&gt;</code> have the expected title.</p>
   <h3 id="binding-signals-to-inputs">
     <a href="#binding-signals-to-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Binding signals to inputs">将信号绑定到输入</a>
   </h3>
-  <p>To reflect changes to inputs and listen to outputs you can dynamically bind signals to inputs and functions to outputs.</p>
+  <p>要反映输入的变化并侦听输出，你可以将信号动态绑定到输入，将函数动态绑定到输出。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/inputBinding">inputBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/outputBinding">outputBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -296,16 +296,14 @@ The component starts the returned <code>Observable</code> with a placeholder val
   <h3 id="testing-by-mocking-http-requests-with-the-httptestingcontroller">
     <a href="#testing-by-mocking-http-requests-with-the-httptestingcontroller" class="docs-anchor" tabindex="-1" aria-label="Link to Testing by mocking http requests with the HttpTestingController.">Testing by mocking http requests with the <code>HttpTestingController</code>.</a>
   </h3>
-  <p>When testing a component, only the service's public API should matter.
-In general, tests themselves should not make calls to remote servers.
-They should emulate such calls.</p>
+  <p>测试组件时，只有服务的公共 API 应重要。一般来说，测试本身不应调用远程服务器，而应模拟此类调用。</p>
 <p>In the case your async service relies on the <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> to load remote data, it is recommended to return mock responses at the HTTP level with the <a href="/api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a>.</p>
 <p>For more details on mocking the <a href="/api/common/http/HttpBackend"><code>HttpBackend</code></a>, refer to the <a href="guide/http/testing">dedicated guide</a>.</p>
 
   <h3 id="testing-by-providing-a-stubbed-implementation-of-a-service">
     <a href="#testing-by-providing-a-stubbed-implementation-of-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Testing by providing a stubbed implementation of a service.">通过提供服务桩实现进行测试。</a>
   </h3>
-  <p>When mocking async request at the http level isn't possible, an alternative is to leverage spies.</p>
+  <p>当无法在 http 级别模拟异步请求时，一种替代方法是利用 spy。</p>
 <p>The setup in this <code>app/twain/twain-quotes.spec.ts</code> shows one way to do that:</p>
 <div class="docs-code" header="twain.spec.ts">
     <div class="docs-code-header"><h3>twain.spec.ts</h3></div>
@@ -377,7 +375,7 @@ It means that any call to <code>getQuote</code> receives an observable with a te
   <h3 id="more-async-tests">
     <a href="#more-async-tests" class="docs-anchor" tabindex="-1" aria-label="Link to More async tests">更多异步测试</a>
   </h3>
-  <p>With the stubbed service returning async observables, most of your tests will have to be async as well.</p>
+  <p>由于桩服务返回异步可观察对象，你的大多数测试也必须异步。</p>
 <p>以下是一个展示现实世界中预期数据流的测试。</p>
 <div class="docs-code">
     

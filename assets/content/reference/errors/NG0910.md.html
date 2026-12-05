@@ -12,7 +12,7 @@
   </div>
     </header>
     <p>当 Angular 检测到对安全敏感属性的属性绑定或特性绑定时，你会看到此错误。Angular 要求这些特性作为静态特性设置，因此其值在元素创建时设置并在其生命周期内保持不变。错误消息会指出该特性和元素。</p>
-<p>This applies to:</p>
+<p>这适用于：</p>
 
   <ul class="docs-list">
     <li><code>&lt;iframe&gt;</code> attributes that set up its security model: <code>sandbox</code>, <code>allow</code>, <code>allowFullscreen</code>, <code>referrerPolicy</code>, <code>csp</code>,
@@ -20,7 +20,7 @@
 <li>SVG animation attributes that could change the <code>href</code> of another element, such as <code>attributeName</code> on <code>&lt;animate&gt;</code> and <code>&lt;set&gt;</code>.</li>
 
   </ul>
-  <p>For example, the error is thrown when a property binding is used:</p>
+  <p>例如，当使用属性绑定时会抛出此错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">iframe</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [sandbox]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"'allow-scripts'"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> src</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"..."</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">iframe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
@@ -43,8 +43,7 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>The error message includes the name of the component with the template where
-an element with unsafe bindings is located.</p>
+  <p>错误消息包含具有不安全绑定的元素所在模板的组件名称。</p>
 <p>推荐的解决方案是将提及的 Attribute 用作静态 Attribute，例如：</p>
 <div class="docs-code">
     

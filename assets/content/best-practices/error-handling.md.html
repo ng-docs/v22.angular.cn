@@ -59,7 +59,7 @@
   </h3>
   <p>There's a brief moment when Angular can't send errors to your <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> yet: while it is still creating your app's root module or root component. Angular needs that root instance to exist before it can look up the <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> you provided, so an error thrown before then has nowhere to go. It behaves like a normal uncaught error instead of being reported through <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>.</p>
 <p>You're most likely to run into this with <a href="guide/elements">Angular elements</a>. If you define a custom element while its tag is already present on the page, the browser upgrades it right away, running the component's constructor and <code>ngOnInit</code> as part of that early startup work. Any error thrown there can get lost.</p>
-<p>If this happens to you, move the code that throws so it runs after your app has finished starting up, for example:</p>
+<p>如果你遇到这种情况，请将抛出异常的代码移动到应用完成启动后运行，例如：</p>
 
   <ul class="docs-list">
     <li>Wrap it in <code>setTimeout(() =&gt; /* your code */)</code> so it runs on its own turn instead of during startup.</li>

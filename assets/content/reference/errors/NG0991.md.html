@@ -54,12 +54,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>Another common way this happens: combining several Observables (with <code>merge</code>, <code>race</code>, and similar) where one of them can complete on its own before ever emitting, without a <code>startWith(...)</code> to guarantee an initial value. If none of the combined sources ever emits before they've all completed, the combined stream completes empty too.</p>
-<p>Pick whichever fix makes sense for your case:</p>
-<p><strong>Let the error through.</strong> If you don't need to handle the error yourself, just remove the <code>catchError</code> — the resource will end up in its <code>error</code> state, which you can already check with <code>userResource.error()</code>.</p>
+<p>选择适合你情况的修复方式：</p>
+<p><strong>让错误通过。</strong> If you don't need to handle the error yourself, just remove the <code>catchError</code> — the resource will end up in its <code>error</code> state, which you can already check with <code>userResource.error()</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">stream</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`/users/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">params</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span></code></pre>
-  </div><p><strong>Recover with a fallback value.</strong> If you'd rather show something instead of an error, use <code>catchError</code> to return an Observable that emits a value, such as <code>of(...)</code>:</p>
+  </div><p><strong>使用回退值恢复。</strong> If you'd rather show something instead of an error, use <code>catchError</code> to return an Observable that emits a value, such as <code>of(...)</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {of, catchError} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'rxjs'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -75,7 +75,7 @@
   </h2>
   <p>The error isn't thrown when the resource is created, and not necessarily where the request completes either. It's thrown the next time something reads the resource's value — for example <code>userResource.value()</code> in a template binding. That can make it look like the bug is somewhere else in your app, when the real cause is upstream (the <code>stream</code> completing empty, or an interceptor swallowing the response).</p>
 <p>If nothing in your code checks the resource's status before reading <code>.value()</code>, this error can bubble all the way up to Angular's global <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>, the same as any other uncaught error thrown while rendering a template.</p>
-<p>Two ways to reduce the impact of this, from most to least preferred:</p>
+<p>减少此问题的两种方法，按从最推荐到最不推荐排列：</p>
 
     <ol class="docs-ordered-list">
       <li><strong>Fix it at the root</strong>, using one of the approaches above, so the resource never ends up in this state.</li>

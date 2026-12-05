@@ -126,12 +126,12 @@
       </tbody>
     </table>
   </div>
-  <p>These signals enable you to build responsive form user experiences that react to user behavior. The sections below explore each category in detail.</p>
+  <p>这些信号使你能够构建响应用户行为的响应式表单用户体验。以下各节详细探讨每一类别。</p>
 
   <h2 id="validation-state">
     <a href="#validation-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validation state">验证状态</a>
   </h2>
-  <p>Validation state signals tell you whether a field is valid and what errors it contains.</p>
+  <p>验证状态信号告诉你字段是否有效以及它包含哪些错误。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> This guide focuses on <strong>using</strong> validation state in your templates and logic (such as reading <code>valid()</code>, <code>invalid()</code>, <code>errors()</code> to display feedback). For information on <strong>defining</strong> validation rules and creating custom validators, see the <a href="guide/forms/signals/validation">Validation guide</a>.</p>
@@ -219,7 +219,7 @@
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> The <code>message</code> property is optional. Validators can provide custom error messages, but if not specified, you may need to map error <code>kind</code> values to your own messages.</p>
       </div>
-      <p>Here's an example of how to display errors in your template by an array of validation errors:</p>
+      <p>以下示例展示如何通过验证错误数组在模板中显示错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -235,7 +235,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
-  </div><p>This approach loops through all errors for a field, displaying each error message to the user.</p>
+  </div><p>此方法遍历字段的所有错误，向用户显示每条错误消息。</p>
 <p>Here's an example of how to display an error in your template with <code>getError()</code>:</p>
 <div class="docs-code">
     
@@ -271,7 +271,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
-  </div><p>This signal enables you to show loading states while async validation executes.</p>
+  </div><p>此信号使你能够在异步验证执行时显示加载状态。</p>
 
   <h2 id="interaction-state">
     <a href="#interaction-state" class="docs-anchor" tabindex="-1" aria-label="Link to Interaction state">交互状态</a>
@@ -283,7 +283,7 @@
   </h3>
   <p>The <code>touched()</code> signal tracks whether a user has focused and then blurred a field, or whether the field has been marked as touched programmatically. Only interactive fields can become touched; hidden, disabled, and readonly fields don't become touched from user interactions or <code>markAsTouched()</code>.</p>
 <p>When you need a section-level action to reveal validation errors within that section, call <code>markAsTouched()</code> on the section field. The default value of <code>skipDescendants</code> is <code>false</code>, so the call marks the section field and each descendant field as touched.</p>
-<p>For example, a checkout flow can validate the shipping section before allowing the user to continue to the next step:</p>
+<p>例如，结账流程可以在允许用户继续下一步之前验证配送部分：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -375,7 +375,7 @@
   <h3 id="touched-vs-dirty">
     <a href="#touched-vs-dirty" class="docs-anchor" tabindex="-1" aria-label="Link to Touched vs dirty">Touched vs dirty</a>
   </h3>
-  <p>These signals track different kinds of interaction state:</p>
+  <p>这些信号跟踪不同类型的交互状态：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -676,7 +676,7 @@
   <h3 id="when-to-use-form-level-vs-field-level">
     <a href="#when-to-use-form-level-vs-field-level" class="docs-anchor" tabindex="-1" aria-label="Link to When to use form-level vs field-level">When to use form-level vs field-level</a>
   </h3>
-  <p><strong>Use form-level state for:</strong></p>
+  <p><strong>将表单级状态用于：</strong></p>
 
   <ul class="docs-list">
     <li>提交按钮启用/禁用状态</li>
@@ -685,7 +685,7 @@
 <li>Unsaved changes warnings</li>
 
   </ul>
-  <p><strong>Use field-level state for:</strong></p>
+  <p><strong>将字段级状态用于：</strong></p>
 
   <ul class="docs-list">
     <li>单个字段的错误消息</li>
@@ -740,7 +740,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  hidden</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.shippingAddress, {</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">when</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.requiresShipping)});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>In this example, when <code>shippingAddress</code> is hidden, it doesn't affect form validity. As a result, even if <code>shippingAddress</code> is empty and required, the form can be valid.</p>
-<p>This behavior prevents hidden, disabled, or readonly fields from blocking form submission or affecting validation, touched, and dirty state.</p>
+<p>此行为防止隐藏、禁用或只读字段阻止表单提交或影响验证、touched 和 dirty 状态。</p>
 
   <h2 id="using-state-in-templates">
     <a href="#using-state-in-templates" class="docs-anchor" tabindex="-1" aria-label="Link to Using state in templates">Using state in templates</a>
@@ -777,7 +777,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>This pattern prevents showing errors before users have had a chance to interact with the field. Errors appear only after the user has focused and then left the field.</p>
+  </div><p>此模式防止在用户有机会与字段交互之前显示错误。错误仅在用户聚焦然后离开字段后出现。</p>
 
   <h3 id="conditional-field-availability">
     <a href="#conditional-field-availability" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional field availability">条件字段可用性</a>
@@ -837,7 +837,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  formModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({emails: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'john.doe@mail.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'max.musterman@mail.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]});</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  form</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formModel);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The forms system is already tracking the model values within the array and maintaining a stable identity of the fields it creates automatically.</p>
+  </div><p>表单系统已在跟踪数组中的模型值，并维护其自动创建的字段的稳定标识。</p>
 <p>当项发生变化时，即使某些属性看起来相同，它也可能代表新的逻辑实体。按标识跟踪确保框架将其视为不同的项，而非复用现有的 UI 元素。这防止有状态元素（如表单输入）被错误共享，并使绑定与模型的正确部分保持一致。</p>
 
   <h2 id="using-field-state-in-component-logic">
@@ -877,7 +877,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    await</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.api.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">register</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(data);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>This ensures only valid, fully-validated data reaches your API.</p>
+  </div><p>这确保只有有效、经过完整验证的数据才到达你的 API。</p>
 
   <h3 id="derived-state-with-computed">
     <a href="#derived-state-with-computed" class="docs-anchor" tabindex="-1" aria-label="Link to Derived state with computed">Derived state with computed</a>
@@ -909,7 +909,7 @@
   <h3 id="programmatic-state-changes">
     <a href="#programmatic-state-changes" class="docs-anchor" tabindex="-1" aria-label="Link to Programmatic state changes">程序化状态更改</a>
   </h3>
-  <p>While field state typically updates through user interactions (typing, focusing, blurring), you sometimes need to control it programmatically. Common scenarios include form submission and resetting forms.</p>
+  <p>虽然字段状态通常通过用户交互（输入、聚焦、失焦）更新，但有时需要以编程方式控制它。常见场景包括表单提交和重置表单。</p>
 
   <h4 id="form-submission">
     <a href="#form-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Form submission">表单提交</a>
@@ -975,12 +975,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>This ensures the form is ready for new input without showing stale error messages or dirty state indicators.</p>
+  </div><p>这确保表单为新输入做好准备，而不会显示过期的错误消息或脏状态指示器。</p>
 
   <h2 id="styling-based-on-validation-state">
     <a href="#styling-based-on-validation-state" class="docs-anchor" tabindex="-1" aria-label="Link to Styling based on validation state">基于验证状态的样式</a>
   </h2>
-  <p>You can apply custom styles to your form by binding CSS classes based on the validation state:</p>
+  <p>你可以通过基于验证状态绑定 CSS 类来为表单应用自定义样式：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -1025,7 +1025,7 @@
   <h3 id="basic-usage">
     <a href="#basic-usage" class="docs-anchor" tabindex="-1" aria-label="Link to Basic usage">基本用法</a>
   </h3>
-  <p>Given a registration form:</p>
+  <p>给定一个注册表单：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -1093,7 +1093,7 @@
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>
   </h2>
-  <p>This guide covered validation and availability status handling, interaction tracking and field state propagation. Related guides explore other aspects of Signal Forms:</p>
+  <p>本指南涵盖了验证和可用性状态处理、交互跟踪和字段状态传播。相关指南探讨 Signal 表单的其他方面：</p>
 
     <nav class="docs-pill-row">
       

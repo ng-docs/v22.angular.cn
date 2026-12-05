@@ -16,7 +16,7 @@
   <h2 id="description">
     <a href="#description" class="docs-anchor" tabindex="-1" aria-label="Link to Description">描述</a>
   </h2>
-  <p>To perform HTTP requests and process route states during SSR, Angular must resolve relative URLs to absolute URLs.</p>
+  <p>要在 SSR 期间执行 HTTP 请求并处理路由状态，Angular 必须将相对 URL 解析为绝对 URL。</p>
 <p>During this resolution process, Angular validates that the resolved URL does not unexpectedly point to an external or untrusted origin. If a URL behaves like a relative path but resolves to a different origin, Angular throws <code>NG05703</code> and blocks the request/navigation.</p>
 
   <h3 id="common-causes">
@@ -24,10 +24,10 @@
   </h3>
   
   <ul class="docs-list">
-    <li><strong>Backslash-prefixed hijack attempts (open redirects / SSRF bypass):</strong> Relative paths beginning with slashes and backslashes (such as <code>/\\attacker.com/path</code> or <code>\\\\attacker.com/path</code>) can be interpreted differently by browsers and server-side URL parsers. In some parser implementations, these resolve to an absolute URL pointing to <code>attacker.com</code>. Angular detects this mismatch and blocks the resolution.</li>
-<li><strong>Disallowed state changes to different origins:</strong> Navigation or URL updates (e.g. using <code>location.replaceState</code> or <code>location.pushState</code>) that change the origin of the application when the environment is configured to restrict URL changes to the current origin only.</li>
-<li><strong>SSR bootstrap URL mismatch:</strong> In server-side rendering, if the <code>url</code> passed to the renderer does not align with the base origin configured for the application (such as <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>), the router might attempt to synchronize the location on startup, causing a disallowed origin change.</li>
-<li><strong>Obfuscated protocol schemes:</strong> Absolute URLs with obfuscated or malformed protocols (e.g. <code>ht\ntp://evil.com/path</code>) that attempt to bypass origin checks.</li>
+    <li><strong>反斜杠前缀的劫持尝试（开放重定向 / SSRF 绕过）：</strong> Relative paths beginning with slashes and backslashes (such as <code>/\\attacker.com/path</code> or <code>\\\\attacker.com/path</code>) can be interpreted differently by browsers and server-side URL parsers. In some parser implementations, these resolve to an absolute URL pointing to <code>attacker.com</code>. Angular detects this mismatch and blocks the resolution.</li>
+<li><strong>不允许向不同来源进行状态更改：</strong> Navigation or URL updates (e.g. using <code>location.replaceState</code> or <code>location.pushState</code>) that change the origin of the application when the environment is configured to restrict URL changes to the current origin only.</li>
+<li><strong>SSR 引导 URL 不匹配：</strong> In server-side rendering, if the <code>url</code> passed to the renderer does not align with the base origin configured for the application (such as <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>), the router might attempt to synchronize the location on startup, causing a disallowed origin change.</li>
+<li><strong>混淆的协议方案：</strong> 具有混淆或格式错误协议的绝对 URL（例如 <code>ht\ntp://evil.com/path</code>) that attempt to bypass origin checks.</li>
 
   </ul>
   
@@ -38,8 +38,8 @@
 
   <ul class="docs-list">
     <li>Avoid using backslashes (<code>\</code>) in relative URLs or routing paths.</li>
-<li>Make sure any user-supplied URLs or query parameters are properly validated and sanitized before being processed in SSR.</li>
-<li><strong>Align SSR bootstrap URL with configured base URL:</strong> If the error occurs on startup in an SSR environment, ensure that the <code>url</code> passed to the renderer matches the expected base origin/host (e.g. <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>). Avoid using dynamic URLs from raw request headers (like <code>X-Forwarded-Host</code>) if they do not match the trusted application origin.</li>
+<li>确保在 SSR 中处理任何用户提供的 URL 或查询参数之前对其进行正确验证和清理。</li>
+<li><strong>使 SSR 引导 URL 与配置的基础 URL 对齐：</strong> If the error occurs on startup in an SSR environment, ensure that the <code>url</code> passed to the renderer matches the expected base origin/host (e.g. <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>). Avoid using dynamic URLs from raw request headers (like <code>X-Forwarded-Host</code>) if they do not match the trusted application origin.</li>
 <li>If you intentionally want to make requests to a different domain via a protocol-relative URL (<code>//other-domain.com/path</code>), ensure it is allowed by the configuration or use an explicit scheme (<code>http://</code> or <code>https://</code>).</li>
 
   </ul>

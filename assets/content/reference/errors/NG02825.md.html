@@ -43,7 +43,7 @@
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
   <p>The error message includes the configured <code>maxResponseBodySize</code> limit in bytes. To identify which HTTP request is returning a large response, check your network logs or the SSR server console for the failing request URL.</p>
-<p>If the large response is only needed on the client and not required for server-side rendering, you can disable the transfer cache for that specific request:</p>
+<p>如果大响应仅在客户端需要而服务器端渲染不需要，你可以为该特定请求禁用传输缓存：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">httpClient.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/large-data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {transferCache: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>

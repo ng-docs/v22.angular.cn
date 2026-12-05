@@ -12,7 +12,7 @@
   </div>
     </header>
     <p>表单对应用往往至关重要，而测试让你确信它们在代码库变化时仍能正确运行。Signal 表单将大部分逻辑保留在模式中而非模板中，这意味着你无需渲染组件即可测试大部分表单行为。</p>
-<p>This guide walks through how to set up those tests, starting with isolated logic tests and then covering component-bound tests for cases where DOM interaction matters.</p>
+<p>本指南逐步介绍如何设置这些测试，从隔离逻辑测试开始，然后涵盖 DOM 交互重要的场景下的组件绑定测试。</p>
 
   <h2 id="testing-form-logic-in-isolation">
     <a href="#testing-form-logic-in-isolation" class="docs-anchor" tabindex="-1" aria-label="Link to Testing form logic in isolation">Testing form logic in isolation</a>
@@ -48,7 +48,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">errors</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toEqual</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>This pattern works well for most isolated tests because the injector requirement stays visible at the call site. It also mirrors how Signal Forms unit tests in Angular's source create forms.</p>
+  </div><p>此模式非常适合大多数隔离测试，因为注入器要求保持在调用点可见。它也镜像了 Angular 源码中 Signal 表单单元测试创建表单的方式。</p>
 <p>When the code under test calls <a href="/api/forms/signals/form"><code>form()</code></a> internally, you may not be able to pass the injector directly. In that case, wrap the call in an ambient injection context:</p>
 <div class="docs-code" header="profile-form.spec.ts">
     <div class="docs-code-header"><h3>profile-form.spec.ts</h3></div>
@@ -77,7 +77,7 @@
     <a href="#testing-a-form-with-multiple-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Testing a form with multiple rules">Testing a form with multiple rules</a>
   </h2>
   <p>注入器设置完成后，良好的下一步是编写一个完整的测试，将多个表单逻辑片段一起演练。这种测试仍然是隔离的，但看起来更接近真实的表单应用。</p>
-<p>For example, this test verifies both a basic required rule and a conditional required rule that depends on another field:</p>
+<p>例如，此测试同时验证基本必填规则和依赖另一字段的条件必填规则：</p>
 <div class="docs-code" header="profile-form.spec.ts">
     <div class="docs-code-header"><h3>profile-form.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -122,10 +122,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>此示例展示了一个重要的测试模式：更新一个字段，然后针对另一个字段的状态进行断言。由于 Signal 表单规则是响应式的，字段的验证可能依赖于同级值、父值或其他派生条件。测试应直接验证这些关系，而非仅检查发生变化的字段。</p>
 <p>For validation-focused tests, <code>errors()</code> is usually the most useful assertion. <code>valid()</code> and <code>invalid()</code> tell you whether the field currently passes validation, but <code>errors()</code> shows which rule produced the failure. That becomes especially useful once a field has multiple validators or conditional rules.</p>
-<p>The same structure works for most everyday form tests:</p>
+<p>相同的结构适用于大多数日常表单测试：</p>
 
     <ol class="docs-ordered-list">
-      <li>Create a model signal with the smallest shape that reproduces the behavior.</li>
+      <li>创建一个形状最小、能重现该行为的模型信号。</li>
 <li>使用显式注入器构建表单。</li>
 <li>断言初始字段状态。</li>
 <li>Change a field with <code>.value.set(...)</code>, including sibling fields when testing cross-field rules.</li>
@@ -242,7 +242,7 @@
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>
   </h2>
-  <p>This guide covered testing Signal Forms in isolation and with component templates. Here are related guides that explore other aspects of Signal Forms:</p>
+  <p>本指南涵盖了在隔离和组件模板中测试 Signal 表单。以下是探讨 Signal 表单其他方面的相关指南：</p>
 
     <nav class="docs-pill-row">
       

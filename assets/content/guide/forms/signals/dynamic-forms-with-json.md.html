@@ -12,12 +12,12 @@
   </div>
     </header>
     <p>某些表单无法在编译时定义其结构。服务器驱动的表单、管理面板、多租户应用以及 CMS 管理的内容，都需要从运行时交付的配置（通常是来自后端、管理工具或按租户设置的 JSON）渲染字段。</p>
-<p>This guide shows how to build forms whose model, schema, validation, and rendering are all derived from a single runtime configuration.</p>
+<p>本指南展示如何构建其模型、模式、验证和渲染全部派生自单个运行时配置的表单。</p>
 
   <h2 id="when-to-use-json-driven-forms">
     <a href="#when-to-use-json-driven-forms" class="docs-anchor" tabindex="-1" aria-label="Link to When to use JSON-driven forms">When to use JSON-driven forms</a>
   </h2>
-  <p>This pattern is a good choice when:</p>
+  <p>此模式在以下情况下是不错的选择：</p>
 
   <ul class="docs-list">
     <li>后端根据用户角色、功能标志或业务规则定义显示哪些字段</li>
@@ -50,7 +50,7 @@
   <h2 id="building-the-model-from-config">
     <a href="#building-the-model-from-config" class="docs-anchor" tabindex="-1" aria-label="Link to Building the model from config">Building the model from config</a>
   </h2>
-  <p>The form's model needs one entry per field with a default value matching the field's kind. A small helper handles this:</p>
+  <p>表单模型需要为每个字段提供一个条目，其默认值与该字段的类型匹配。一个小辅助函数可处理此事：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> buildModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">configs</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[])</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Record</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
@@ -66,7 +66,7 @@
   <h2 id="building-the-schema-from-config">
     <a href="#building-the-schema-from-config" class="docs-anchor" tabindex="-1" aria-label="Link to Building the schema from config">Building the schema from config</a>
   </h2>
-  <p>The schema is also derived from the config. You can loop through each entry and apply the validators that match its kind:</p>
+  <p>模式也派生自配置。你可以遍历每个条目并应用与其类型匹配的验证器：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {required, min, max, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/SchemaFn">SchemaFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/SchemaPath">SchemaPath</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -264,7 +264,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p><code>FieldTree&lt;string[]&gt;</code> is iterable, so <code>@for</code> can walk it; each item is a <code>FieldTree&lt;string&gt;</code> that satisfies <code>[formField]</code> directly. Leaf fields can use <code>Field&lt;T&gt;</code> accessors instead, since <code>Field&lt;T&gt;</code> is the callable signature without iteration.</p>
-<p>In the template, render an array case like this:</p>
+<p>在模板中，像这样渲染数组情况：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'array'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
@@ -445,7 +445,7 @@
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>
   </h2>
   <p>JSON-driven forms keep their model and schema aligned by deriving both from the same <code>FieldConfig[]</code>. Each extension in this guide (conditional rules, repeating fields) widens the type and adds a translation step inside <code>buildSchema()</code> while preserving that alignment. The model and schema stay locked together, regardless of where the config comes from or how it grows.</p>
-<p>For related guides cover other aspects of Signal Forms, check out:</p>
+<p>相关指南涵盖了 Signal 表单的其他方面，请查看：</p>
 
     <nav class="docs-pill-row">
       

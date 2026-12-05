@@ -13,7 +13,7 @@
     </header>
     <p>Angular 抛出此错误是因为它试图将一个 DOM 节点插入它正在跟踪的另一个节点旁边，而该节点已不在 Angular 预期的位置。</p>
 <p>Angular keeps track of the DOM nodes it renders so it knows where to insert, move, or remove things later, for example when a <code>@for</code> block re-renders. If something outside Angular changes that part of the DOM (removes a node, moves it somewhere else), Angular's internal record goes stale. The next time it tries to insert next to that node, you get this error instead of a confusing native <code>NotFoundError</code>.</p>
-<p>This can happen because of:</p>
+<p>这可能由以下原因导致：</p>
 
   <ul class="docs-list">
     <li>App code touching the DOM directly (<a href="/api/core/ElementRef#nativeElement"><code>ElementRef.nativeElement</code></a>, <code>document.querySelector</code>, <code>innerHTML</code>, etc.) instead of going through Angular.</li>
@@ -21,7 +21,7 @@
 <li>An edge case in Angular itself, in code that reorders or conditionally renders views (<code>@for</code>, <code>@if</code>, dynamically created views).</li>
 
   </ul>
-  <p>The following example triggers the error:</p>
+  <p>以下示例会触发该错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -44,13 +44,13 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>The error message tells you which node Angular expected to find, so start there.</p>
+  <p>错误消息会告诉 Angular 期望找到哪个节点，因此从那里开始。</p>
 
   <ul class="docs-list">
-    <li>Look for code in this component (or a parent) that touches the DOM directly instead of using Angular APIs, and switch it to use those instead.</li>
-<li>If the error only shows up for some users, or you can reproduce it locally with an extension installed, try an incognito window with extensions turned off.</li>
+    <li>查找此组件（或其父组件）中直接操作 DOM 而非使用 Angular API 的代码，并将其改为使用这些 API。</li>
+<li>如果错误仅对某些用户出现，或者你能在本地安装扩展后重现它，请尝试关闭扩展后的无痕窗口。</li>
 <li>If it happens consistently on the same route for many different users, it's probably not an extension (those vary per user) — look for something deterministic in that page instead, like a <code>@for</code>/<code>@if</code> that reorders or removes content in an unusual way, or a third-party widget embedded on that page.</li>
-<li>If none of the above explains it, please file an issue with a reproduction.</li>
+<li>如果以上都无法解释，请提交带有重现步骤的 issue。</li>
 
   </ul>
   

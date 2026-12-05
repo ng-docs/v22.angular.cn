@@ -83,7 +83,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Shopping cart</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  cartItems: [],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Separate models for different concerns makes forms easier to understand and reuse. Create multiple forms if you're managing distinct sets of data.</p>
+  </div><p>为不同关注点使用独立模型可使表单更易于理解和复用。如果你管理的是一组组不同的数据，请创建多个表单。</p>
 
   <h3 id="consider-validation-requirements">
     <a href="#consider-validation-requirements" class="docs-anchor" tabindex="-1" aria-label="Link to Consider validation requirements">Consider validation requirements</a>
@@ -135,7 +135,7 @@
   <h4 id="empty-value-for-a-complex-object">
     <a href="#empty-value-for-a-complex-object" class="docs-anchor" tabindex="-1" aria-label="Link to Empty value for a complex object">复杂对象的空值</a>
   </h4>
-  <p>We often use forms to ask users to enter brand new data, rather than edit existing data in a system. A good example of this is an account creation form. We might model that using the following form model.</p>
+  <p>我们常用表单要求用户输入全新的数据，而非编辑系统中的现有数据。一个很好的例子是账户创建表单。我们可以用以下表单模型对其进行建模。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CreateAccountFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -236,10 +236,10 @@
 
     <ol class="docs-ordered-list">
       <li>User fills out their name and credit card information</li>
-<li>They're about to submit, but at the last moment they notice the convenience fee.</li>
-<li>They toggle to the bank account option instead, figuring they might as well avoid the fee.</li>
+<li>他们正要提交，但最后一刻他们注意到了便利费。</li>
+<li>他们转而切换到银行账户选项，心想不如索性避开手续费。</li>
 <li>当他们即将输入银行账户信息时，产生了顾虑，不希望信息最终被泄露。</li>
-<li>They toggle back to credit card option, but they notice all the info they just entered is gone!</li>
+<li>他们切换回信用卡选项，却发现刚输入的所有信息都不见了！</li>
 
     </ol>
     <p>这说明了具有动态结构的表单模型的另一个问题：它们可能导致数据丢失。这样的模型假设一旦字段被隐藏，其中的信息就永远不再需要。它用银行信息替换信用卡信息，却无法再将信用卡信息取回。</p>
@@ -247,7 +247,7 @@
   <h4 id="exceptions">
     <a href="#exceptions" class="docs-anchor" tabindex="-1" aria-label="Link to Exceptions">例外情况</a>
   </h4>
-  <p>While static structure is generally preferred, there are specific scenarios where dynamic structure is necessary and supported.</p>
+  <p>虽然通常首选静态结构，但在特定场景下动态结构是必要且受支持的。</p>
 
   <h5 id="arrays">
     <a href="#arrays" class="docs-anchor" tabindex="-1" aria-label="Link to Arrays">以下示例说明了 <code>&lt;app-root&gt;</code> 和 <code>&lt;app-child&gt;</code> 视图树如何组合成单个逻辑树：</a>
@@ -370,8 +370,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Alternatively, you could also send the form model directly to the server and do the conversion from
-form model to domain model on the server.</p>
+  </div><p>或者，你也可以将表单模型直接发送到服务器，并在服务器上完成从表单模型到领域模型的转换。</p>
 <p>For continuous saving, update the domain model in an <a href="/api/core/effect"><code>effect</code></a>.</p>
 <div class="docs-code docs-code-prefer" header="Convert form model to domain model in an effect for auto-saving">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Convert form model to domain model in an effect for auto-saving</h3></div>

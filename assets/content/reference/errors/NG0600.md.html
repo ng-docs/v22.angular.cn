@@ -12,7 +12,7 @@
   </div>
     </header>
     <p>Angular throws this error when a signal is written to (with <code>set</code> or <code>update</code>) while a <a href="/api/core/computed"><code>computed</code></a> or a template is being evaluated. Both are expected to only read signals, so writing to one there would change state in the middle of computing it.</p>
-<p>The error message says which of the two cases it is.</p>
+<p>错误消息会说明属于这两种情况中的哪一种。</p>
 
   <h2 id="writing-to-signals-is-not-allowed-in-a-computed">
     <a href="#writing-to-signals-is-not-allowed-in-a-computed" class="docs-anchor" tabindex="-1" aria-label="Link to Writing to signals is not allowed in a computed">Writing to signals is not allowed in a <code>computed</code></a>
@@ -38,7 +38,7 @@
   <h2 id="writing-to-signals-is-not-allowed-while-angular-renders-the-template">
     <a href="#writing-to-signals-is-not-allowed-while-angular-renders-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Writing to signals is not allowed while Angular renders the template">Writing to signals is not allowed while Angular renders the template</a>
   </h2>
-  <p>Template expressions run during rendering, so a method called from the template must not write to a signal either:</p>
+  <p>模板表达式在渲染期间运行，因此从模板调用的方法也不得写入信号：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -53,7 +53,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `Viewed ${</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">views</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">()</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">} times`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Move the write to where the change actually happens. Writing to signals is allowed in event listeners, lifecycle hooks, output handlers and effects.</p>
+  </div><p>将写入移动到实际发生变化的位置。允许在事件侦听器、生命周期钩子、输出处理程序和 effect 中写入信号。</p>
 
   <h2 id="using-untracked">
     <a href="#using-untracked" class="docs-anchor" tabindex="-1" aria-label="Link to Using untracked">Using <code>untracked</code></a>

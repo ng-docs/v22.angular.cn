@@ -13,7 +13,7 @@
     </header>
     <p>A template binds, or sets as a static attribute, a property that Signal Forms already controls on an element using the <code>[formField]</code> directive.
 The field state is the single source of truth for properties such as <code>min</code>, <code>max</code>, <code>required</code>, <code>disabled</code>, and <code>readonly</code>. Specifying them in the template conflicts with the field's schema logic.</p>
-<p>The error message names the binding. It reads either "Binding to '[min]' is not allowed..." or "Setting the 'required' attribute is not allowed...".</p>
+<p>错误消息会指出绑定。其内容为"不允许绑定到 '[min]'……"或"不允许设置 'required' 特性……"。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -38,12 +38,12 @@ The field state is the single source of truth for properties such as <code>min</
 
   <ul class="docs-list">
     <li><strong>Values:</strong> <code>value</code>, <code>checked</code> (managed directly by the underlying model signal)</li>
-<li><strong>Validation rules:</strong> <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>pattern</code> (as well as native HTML <a href="/api/forms/MinLengthValidator"><code>minlength</code></a> and <a href="/api/forms/MaxLengthValidator"><code>maxlength</code></a>)</li>
-<li><strong>Interactive state:</strong> <code>disabled</code>, <code>readonly</code>, <code>hidden</code></li>
-<li><strong>Field status and metadata:</strong> <code>name</code>, <code>dirty</code>, <code>touched</code>, <code>invalid</code>, <code>errors</code>, <code>pending</code>, <code>disabledReasons</code> (on custom controls, <a href="/api/forms/signals/FormField"><code>FormField</code></a> automatically passes these states to the control, so manually binding them conflicts with the framework's automatic wiring)</li>
+<li><strong>验证规则：</strong> <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>pattern</code> (as well as native HTML <a href="/api/forms/MinLengthValidator"><code>minlength</code></a> and <a href="/api/forms/MaxLengthValidator"><code>maxlength</code></a>)</li>
+<li><strong>交互状态：</strong> <code>disabled</code>, <code>readonly</code>, <code>hidden</code></li>
+<li><strong>字段状态与元数据：</strong> <code>name</code>, <code>dirty</code>, <code>touched</code>, <code>invalid</code>, <code>errors</code>, <code>pending</code>, <code>disabledReasons</code> (on custom controls, <a href="/api/forms/signals/FormField"><code>FormField</code></a> automatically passes these states to the control, so manually binding them conflicts with the framework's automatic wiring)</li>
 
   </ul>
-  <p>There are a few exceptions on native elements:</p>
+  <p>原生元素上有一些例外：</p>
 
   <ul class="docs-list">
     <li><code>min</code> and <code>max</code> are allowed on <code>&lt;input&gt;</code> elements of type <code>date</code>, <code>time</code>, <code>month</code>, <code>week</code>, and <code>datetime-local</code>. On these types the limits are date or time strings like <code>2026-01-01</code>, which the numeric <a href="/api/forms/signals/min"><code>min()</code></a> and <a href="/api/forms/signals/max"><code>max()</code></a> rules can't express.</li>
@@ -55,7 +55,7 @@ The field state is the single source of truth for properties such as <code>min</
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>Remove the binding from the template, then handle the property according to its category:</p>
+  <p>从模板中移除该绑定，然后根据其类别处理该属性：</p>
 
   <ul class="docs-list">
     <li><strong>Values (<code>value</code>, <code>checked</code>):</strong> <code>[formField]</code> automatically binds and two-way synchronizes the element with the underlying model signal. To initialize or change values, update the model signal passed to <a href="/api/forms/signals/form"><code>form()</code></a>.</li>
@@ -64,7 +64,7 @@ The field state is the single source of truth for properties such as <code>min</
 <li><strong>Field status and metadata (<code>dirty</code>, <code>touched</code>, <code>errors</code>, etc.):</strong> No replacement is needed. <code>[formField]</code> applies them from the field state, and you can read them from the field, for example <code>f.age().dirty()</code>.</li>
 
   </ul>
-  <p>The example above then becomes:</p>
+  <p>上述示例于是变成：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

@@ -522,7 +522,7 @@
   <h3 id="configuring-a-custom-url-handling-strategy">
     <a href="#configuring-a-custom-url-handling-strategy" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring a custom URL handling strategy">虽然自定义匹配器可以优雅地解决复杂的路由需求，但过度使用会使路由配置更难理解和维护。将自定义匹配器保留给标准路径匹配确实不足的场景。</a>
   </h3>
-  <p>You can register a custom strategy through Angular's dependency injection system:</p>
+  <p>你可以通过 Angular 的依赖注入系统注册自定义策略：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -570,7 +570,7 @@
   <h3 id="implementing-version-based-routing">
     <a href="#implementing-version-based-routing" class="docs-anchor" tabindex="-1" aria-label="Link to Implementing version-based routing">实现基于版本的路由</a>
   </h3>
-  <p>Consider an API documentation site that needs to route based on version numbers in the URL. Different versions might have different component structures or feature sets:</p>
+  <p>考虑一个需要根据 URL 中的版本号进行路由的 API 文档站点。不同版本可能有不同的组件结构或功能集：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/UrlSegment">UrlSegment</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/UrlMatchResult">UrlMatchResult</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -678,7 +678,7 @@
   <h3 id="complex-business-logic-matching">
     <a href="#complex-business-logic-matching" class="docs-anchor" tabindex="-1" aria-label="Link to Complex business logic matching">复杂业务逻辑匹配</a>
   </h3>
-  <p>Custom matchers excel at implementing business rules that would be awkward to express in path patterns. Consider an e-commerce site where product URLs follow different patterns based on product type:</p>
+  <p>自定义匹配器非常擅长实现难以用路径模式表达的业务规则。考虑一个电商站点，其产品 URL 根据产品类型遵循不同的模式：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> productMatcher</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">segments</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/UrlSegment">UrlSegment</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[])</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/UrlMatchResult">UrlMatchResult</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>

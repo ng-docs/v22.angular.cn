@@ -294,7 +294,7 @@
   <h2 id="understanding-the-differences">
     <a href="#understanding-the-differences" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding the differences">Understanding the differences</a>
   </h2>
-  <p>The three approaches make different design choices that affect how you write and maintain your forms. These differences stem from where each approach stores form state and how it manages validation.</p>
+  <p>三种方法做出不同的设计选择，影响你编写和维护表单的方式。这些差异源于每种方法存储表单状态的位置以及管理验证的方式。</p>
 
   <h3 id="where-your-form-data-lives">
     <a href="#where-your-form-data-lives" class="docs-anchor" tabindex="-1" aria-label="Link to Where your form data lives">Where your form data lives</a>
@@ -304,17 +304,17 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> credentials</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">loginModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// { email: '...', password: '...' }</span></span></code></pre>
-  </div><p>This keeps your form data in a single reactive container that automatically notifies Angular when values change. The form structure mirrors your data model exactly.</p>
+  </div><p>这将表单数据保持在单个响应式容器中，在值变化时自动通知 Angular。表单结构完全镜像你的数据模型。</p>
 <p>响应式表单将数据存储在 FormControl 和 FormGroup 实例中。你通过表单层次结构访问值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> credentials</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginForm.value; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// { email: '...', password: '...' }</span></span></code></pre>
-  </div><p>This separates form state management from your component's data model. The form structure is explicit but requires more setup code.</p>
+  </div><p>这将表单状态管理与组件的数据模型分离。表单结构是显式的，但需要更多设置代码。</p>
 <p>模板驱动表单将数据存储在组件属性中。你直接访问值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> credentials</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {email: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.email, password: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.password};</span></span></code></pre>
-  </div><p>This is the most direct approach but requires manually assembling values when you need them. Angular manages form state through directives in the template.</p>
+  </div><p>这是最直接的方法，但需要在需要值时手动组装值。Angular 通过模板中的指令管理表单状态。</p>
 
   <h3 id="how-validation-works">
     <a href="#how-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How validation works">验证如何工作</a>
@@ -334,17 +334,17 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  email: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.email]),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Validators are tied to individual controls in the form structure. This distributes validation across your form definition. Error messages typically live in your template.</p>
+  </div><p>验证器绑定到表单结构中的各个控件。这将验证分布到表单定义中。错误消息通常位于模板中。</p>
 <p>模板驱动表单在模板中使用指令特性：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> required</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>Validation rules live in your template alongside the HTML. This keeps validation close to the UI but spreads logic across template and component.</p>
+  </div><p>验证规则与 HTML 一起位于模板中。这使验证靠近 UI，但将逻辑分散到模板和组件中。</p>
 
   <h3 id="type-safety-and-autocomplete">
     <a href="#type-safety-and-autocomplete" class="docs-anchor" tabindex="-1" aria-label="Link to Type safety and autocomplete">Type safety and autocomplete</a>
   </h3>
-  <p>TypeScript integration differs significantly between approaches, affecting how much the compiler helps you avoid errors.</p>
+  <p>不同方法之间的 TypeScript 集成差异很大，影响编译器在多大程度上帮助你避免错误。</p>
 <p>Signal 表单从模型结构推断类型：</p>
 <div class="docs-code">
     
@@ -360,21 +360,21 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  password: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// TypeScript knows: loginForm.controls.email is FormControl&lt;string&gt;</span></span></code></pre>
-  </div><p>You specify types for each control individually. TypeScript validates your form structure, but you maintain type information separately from your data model.</p>
+  </div><p>你为每个控件单独指定类型。TypeScript 验证你的表单结构，但你要独立于数据模型维护类型信息。</p>
 <p>模板驱动表单提供最低限度的类型安全：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">email </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">password </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// TypeScript only knows these are strings, no form-level typing</span></span></code></pre>
-  </div><p>TypeScript understands your component properties but has no knowledge of form structure or validation. You lose compile-time checking for form operations.</p>
+  </div><p>TypeScript 了解你的组件属性，但不了解表单结构或验证。你会失去表单操作的编译时检查。</p>
 
   <h2 id="choose-your-approach">
     <a href="#choose-your-approach" class="docs-anchor" tabindex="-1" aria-label="Link to Choose your approach">选择你的方法</a>
   </h2>
   
   <h3 id="use-signal-forms-if">
-    <a href="#use-signal-forms-if" class="docs-anchor" tabindex="-1" aria-label="Link to Use Signal Forms if:">Use Signal Forms if:</a>
+    <a href="#use-signal-forms-if" class="docs-anchor" tabindex="-1" aria-label="Link to Use Signal Forms if:">在以下情况下使用 Signal 表单：</a>
   </h3>
   
   <ul class="docs-list">
@@ -386,7 +386,7 @@
   </ul>
   
   <h3 id="use-reactive-forms-if">
-    <a href="#use-reactive-forms-if" class="docs-anchor" tabindex="-1" aria-label="Link to Use Reactive Forms if:">Use Reactive Forms if:</a>
+    <a href="#use-reactive-forms-if" class="docs-anchor" tabindex="-1" aria-label="Link to Use Reactive Forms if:">在以下情况下使用响应式表单：</a>
   </h3>
   
   <ul class="docs-list">
@@ -399,7 +399,7 @@
   </ul>
   
   <h3 id="use-template-driven-forms-if">
-    <a href="#use-template-driven-forms-if" class="docs-anchor" tabindex="-1" aria-label="Link to Use Template-driven Forms if:">Use Template-driven Forms if:</a>
+    <a href="#use-template-driven-forms-if" class="docs-anchor" tabindex="-1" aria-label="Link to Use Template-driven Forms if:">在以下情况下使用模板驱动表单：</a>
   </h3>
   
   <ul class="docs-list">
@@ -414,7 +414,7 @@
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>
   </h2>
-  <p>To learn more about each approach:</p>
+  <p>要了解每种方法的更多信息：</p>
 
   <ul class="docs-list">
     <li><strong>Signal Forms</strong>: See the <a href="guide/forms/signals/overview">Overview guide</a> to get started, or dive into <a href="guide/forms/signals/models">Form Models</a>, <a href="guide/forms/signals/validation">Validation</a>, and <a href="guide/forms/signals/field-state-management">字段状态管理</a></li>

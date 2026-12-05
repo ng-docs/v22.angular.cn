@@ -142,7 +142,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> flags;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>This approach offers several advantages:</p>
+  </div><p>此方法具有以下若干优点：</p>
 
   <ul class="docs-list">
     <li><strong>No manual provider configuration needed</strong> - Works just like <code>providedIn: &#39;root&#39;</code> for services</li>
@@ -221,7 +221,7 @@
     <a href="#injector-hierarchy-in-angular" class="docs-anchor" tabindex="-1" aria-label="Link to Injector hierarchy in Angular">Angular 中的注入器层次结构</a>
   </h2>
   <p>Angular 的依赖注入系统是分层的。当组件请求依赖项时，Angular 从该组件的注入器开始，沿树向上查找，直到找到该依赖项的提供者。应用树中的每个组件都可以有自己的注入器，这些注入器形成与组件树相对应的层次结构。</p>
-<p>This hierarchy enables:</p>
+<p>此层次结构支持：</p>
 
   <ul class="docs-list">
     <li><strong>Scoped instances</strong>: Different parts of your app can have different instances of the same service</li>
@@ -249,14 +249,14 @@ graph TD
   <h2 id="declaring-a-provider">
     <a href="#declaring-a-provider" class="docs-anchor" tabindex="-1" aria-label="Link to Declaring a provider">Declaring a provider</a>
   </h2>
-  <p>Think of Angular's dependency injection system as a hash map or dictionary. Each provider configuration object defines a key-value pair:</p>
+  <p>将 Angular 的依赖注入系统视为哈希映射或字典。每个提供者配置对象定义一个键值对：</p>
 
   <ul class="docs-list">
     <li><strong>Key (Provider identifier)</strong>: The unique identifier you use to request a dependency</li>
 <li><strong>值</strong>: What Angular should return when that token is requested</li>
 
   </ul>
-  <p>When manually providing dependencies, you typically see this shorthand syntax:</p>
+  <p>手动提供依赖项时，你通常会看到这种简写语法：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -267,7 +267,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [LocalService], </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// <a href="/api/core/Service">Service</a> without providedIn</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Example</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>This is actually a shorthand for a more detailed provider configuration:</p>
+  </div><p>这实际上是更详细的提供者配置的简写：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -302,7 +302,7 @@ graph TD
   <h3 id="provider-identifiers">
     <a href="#provider-identifiers" class="docs-anchor" tabindex="-1" aria-label="Link to Provider identifiers">提供者标识符</a>
   </h3>
-  <p>Provider identifiers allow Angular's dependency injection (DI) system to retrieve a dependency through a unique ID. You can generate provider identifiers in two ways:</p>
+  <p>提供者标识符允许 Angular 的依赖注入（DI）系统通过唯一 ID 检索依赖项。你可以通过两种方式生成提供者标识符：</p>
 
     <ol class="docs-ordered-list">
       <li><a href="#class-names">类名</a></li>
@@ -313,7 +313,7 @@ graph TD
   <h4 id="class-names">
     <a href="#class-names" class="docs-anchor" tabindex="-1" aria-label="Link to Class names">类名</a>
   </h4>
-  <p>Class names use the imported class directly as the identifier:</p>
+  <p>类名直接使用导入的类作为标识符：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -342,7 +342,7 @@ graph TD
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> The string <code>&#39;DataService&#39;</code> is a description used purely for debugging purposes. Angular identifies the token by its object reference, not this string.</p>
       </div>
-      <p>Use the token in your provider configuration:</p>
+      <p>在提供者配置中使用该令牌：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -360,7 +360,7 @@ graph TD
   <h4 id="can-typescript-interfaces-be-identifiers-for-injection">
     <a href="#can-typescript-interfaces-be-identifiers-for-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Can TypeScript interfaces be identifiers for injection?">TypeScript 接口可以用作注入标识符吗？</a>
   </h4>
-  <p>TypeScript interfaces cannot be used for injection because they don't exist at runtime:</p>
+  <p>TypeScript 接口不能用于注入，因为它们在运行时不存在：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ❌ This won't work!</span></span>
@@ -387,7 +387,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Example</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> dataService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">DATA_SERVICE_TOKEN</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Works!</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The InjectionToken provides a runtime value that Angular's DI system can use, while still maintaining type safety through TypeScript's generic type parameter.</p>
+  </div><p>InjectionToken 提供 Angular DI 系统可使用的运行时值，同时通过 TypeScript 的泛型类型参数保持类型安全。</p>
 
   <h3 id="provider-value-types">
     <a href="#provider-value-types" class="docs-anchor" tabindex="-1" aria-label="Link to Provider value types">提供者值类型</a>
@@ -419,7 +419,7 @@ graph TD
   <h4 id="practical-example-logger-substitution">
     <a href="#practical-example-logger-substitution" class="docs-anchor" tabindex="-1" aria-label="Link to Practical example: Logger substitution">实际示例：日志记录器替换</a>
   </h4>
-  <p>You can substitute implementations to extend functionality:</p>
+  <p>你可以替换实现来扩展功能：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -540,7 +540,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    deps: [</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">APP_CONFIG</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Dependencies for the factory function</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>You can mark factory dependencies as optional:</p>
+  </div><p>你可以将工厂依赖项标记为可选：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Optional">Optional</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -694,7 +694,7 @@ graph TD
   <h4 id="why-provide-during-bootstrap-instead-of-using-providedin-root">
     <a href="#why-provide-during-bootstrap-instead-of-using-providedin-root" class="docs-anchor" tabindex="-1" aria-label="Link to Why provide during bootstrap instead of using providedIn: &#39;root&#39;?">Why provide during bootstrap instead of using <code>providedIn: &#39;root&#39;</code>?</a>
   </h4>
-  <p>You might want a provider during bootstrap when:</p>
+  <p>在引导期间，你可能需要提供者，当：</p>
 
   <ul class="docs-list">
     <li>提供者有副作用（例如安装客户端路由器）</li>
@@ -706,7 +706,7 @@ graph TD
   <h3 id="component-or-directive-providers">
     <a href="#component-or-directive-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Component or directive providers">组件或指令提供者</a>
   </h3>
-  <p>Use component or directive providers when:</p>
+  <p>在以下情况下使用组件或指令提供者：</p>
 
   <ul class="docs-list">
     <li><strong>The service has component-specific state</strong> - Form validators, component-specific caches, or UI state managers</li>
@@ -760,7 +760,7 @@ graph TD
   <h3 id="route-providers">
     <a href="#route-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Route providers">路由提供者</a>
   </h3>
-  <p>Use route-level providers for:</p>
+  <p>将路由级提供者用于：</p>
 
   <ul class="docs-list">
     <li><strong>Feature-specific services</strong> - Services only needed for particular routes or feature modules</li>
@@ -788,8 +788,8 @@ graph TD
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loadChildren</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./shop/shop.routes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>Services provided at the route level are available to all components and directives within that route, as well as to its guards and resolvers.</p>
-<p>Since these services are instantiated independently of the route’s components, they do not have direct access to route-specific information.</p>
+  </div><p>在路由级别提供的服务对该路由内的所有组件和指令，以及其守卫和解析器都可用。</p>
+<p>由于这些服务的实例化独立于路由的组件，它们无法直接访问路由特定信息。</p>
 
   <h2 id="library-author-patterns">
     <a href="#library-author-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Library author patterns">库作者模式</a>
@@ -964,4 +964,4 @@ graph TD
 <li><strong>Consistency</strong> - Aligns with Angular's own patterns (<a href="/api/router/provideRouter"><code>provideRouter</code></a>, <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a>, etc.)</li>
 
     </ol>
-    <p>This pattern is extensively used in Angular's own libraries and is considered a best practice for library authors who need to provide configurable services.</p>
+    <p>此模式在 Angular 自己的库中被广泛使用，被视为需要提供可配置服务的库作者的最佳实践。</p>

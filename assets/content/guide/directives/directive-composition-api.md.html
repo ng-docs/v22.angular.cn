@@ -28,7 +28,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AdminMenu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><p>当框架渲染组件时，Angular 还会创建每个宿主指令的实例。这些指令的宿主绑定会应用到组件的宿主元素。默认情况下，宿主指令的输入和输出不会作为组件公共 API 的一部分公开。有关更多信息，请参见下文<a href="#including-inputs-and-outputs">包含输入和输出</a>。</p>
-<p>Host directives come with the following constraints:</p>
+<p>宿主指令带有以下约束：</p>
 
   <ul class="docs-list">
     <li><strong>Angular 在编译时静态地应用宿主指令。</strong> 你无法在运行时动态添加指令。</li>
@@ -59,7 +59,7 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> menuId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"top-menu"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (menuClosed)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"logMenuClosed()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Furthermore, you can alias inputs and outputs from a host directive to customize the API of your component:</p>
+  </div><p>此外，你可以为宿主指令的输入和输出设置别名，以自定义组件的 API：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -241,7 +241,7 @@
   <h4 id="conflicting-aliases">
     <a href="#conflicting-aliases" class="docs-anchor" tabindex="-1" aria-label="Link to Conflicting aliases">Conflicting aliases</a>
   </h4>
-  <p>When Angular merges duplicate host directive matches it also merges their input and output mappings.</p>
+  <p>当 Angular 合并重复的宿主指令匹配时，也会合并它们的输入和输出映射。</p>
 <p>If two instances of the same host directive expose the <strong>same input or output under different aliases</strong>, Angular throws an error at compile time (<a href="errors/NG8024">NG8024</a>).</p>
 <div class="docs-code">
     
@@ -262,7 +262,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Error: triggerId is exposed as both "popoverTriggerId" and "dropdownTriggerId". --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> popoverTrigger</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> dropdownTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>To resolve this, ensure that both paths expose the shared input or output under the same alias, or do not expose it at all.</p>
+  </div><p>要解决此问题，请确保两条路径都以相同的别名公开共享的输入或输出，或者完全不公开它。</p>
 
   <h2 id="whats-next">
     <a href="#whats-next" class="docs-anchor" tabindex="-1" aria-label="Link to What's next">接下来</a>

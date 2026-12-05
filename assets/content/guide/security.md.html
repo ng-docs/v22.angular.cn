@@ -247,7 +247,7 @@ You can set the nonce for Angular in one of the following ways:</p>
 如果攻击者可以预测未来的 nonce，他们就可以绕过 CSP 提供的保护。</h3>
       <p>如果你的项目中无法生成 nonce，你可以通过将 <code>'unsafe-inline'</code> 添加到 CSP 标头的 <code>style-src</code> 部分来允许内联样式。</p>
 <p>使用 CDN 时通常不建议在源服务器生成 nonce，因为响应经常被缓存。如果服务器生成 nonce 而 CDN 缓存了该 HTML 响应，则每个后续访问者都会收到相同的"唯一"值，使攻击者能够发现该静态值并绕过 CSP 保护。</p>
-<p>To maintain the "one-time-use" integrity of a nonce, it should ideally be generated at the Edge layer (e.g., CDN) just before the content is delivered to the user.</p>
+<p>为保持 nonce 的"一次性使用"完整性，理想情况下它应在内容交付给用户之前于边缘层（如 CDN）生成。</p>
 
     </div>
     
@@ -334,7 +334,7 @@ For example, if your build avoids inline scripts, configure your host to send th
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>default-src 'self'; style-src 'self' 'unsafe-inline';</span></span></code></pre>
   </div><p>If you use <code>autoCsp</code>, send <code>style-src &#39;self&#39; &#39;unsafe-inline&#39;</code> in the HTTP header without <code>default-src</code> or <code>script-src</code>.</p>
-<p>Your application code and third-party libraries might require additional directives in both cases.</p>
+<p>在两种情况下，你的应用代码和第三方库都可能需要额外的指令。</p>
 
   <h3 id="enforcing-trusted-types">
     <a href="#enforcing-trusted-types" class="docs-anchor" tabindex="-1" aria-label="Link to Enforcing Trusted Types">受信任类型</a>
@@ -524,7 +524,7 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
     <a href="#preventing-server-side-request-forgery-ssrf" class="docs-anchor" tabindex="-1" aria-label="Link to Preventing Server-Side Request Forgery (SSRF)">防止服务器端请求伪造（SSRF）</a>
   </h2>
   <p>Angular includes strict validation for <code>宿主</code>, <code>Forwarded</code>, <code>X-Forwarded-Host</code>, <code>X-Forwarded-Proto</code>, <code>X-Forwarded-Prefix</code>, and <code>X-Forwarded-Port</code> headers in the request handling pipeline to prevent header-based <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">Server-Side Request Forgery (SSRF)</a>.</p>
-<p>The validation rules are:</p>
+<p>验证规则是：</p>
 
   <ul class="docs-list">
     <li><code>宿主</code>, <code>X-Forwarded-Host</code>, and the <code>host</code> parameter of the <code>Forwarded</code> header are validated against a strict allowlist and cannot contain path separators.</li>

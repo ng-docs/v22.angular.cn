@@ -20,7 +20,7 @@
   <h3 id="accessing-services-in-callbacks-after-destruction">
     <a href="#accessing-services-in-callbacks-after-destruction" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing services in callbacks after destruction">销毁后回调中访问服务</a>
   </h3>
-  <p>When a component is destroyed, its injector is also destroyed. If an async callback later tries to access services, this error occurs:</p>
+  <p>当组件被销毁时，其注入器也会被销毁。如果异步回调之后尝试访问服务，会发生此错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -56,7 +56,7 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>To fix this error:</p>
+  <p>要修复此错误：</p>
 
     <ol class="docs-ordered-list">
       <li><p><strong>Check async operations</strong> — Ensure callbacks, promises, and subscriptions are cancelled when the component is destroyed. Use <a href="/api/core/rxjs-interop/takeUntilDestroyed"><code>takeUntilDestroyed()</code></a> or <a href="/api/core/DestroyRef"><code>DestroyRef</code></a> for cleanup.</p>
@@ -83,4 +83,4 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The stack trace indicates where the destroyed injector was accessed. Work backwards to identify the async operation that outlived its component.</p>
+  </div><p>堆栈跟踪指示访问已销毁注入器的位置。逆向追踪以识别比其组件存活更久的异步操作。</p>

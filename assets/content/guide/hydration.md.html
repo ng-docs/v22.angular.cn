@@ -114,7 +114,7 @@
 
   </ul>
   <p>事件重放支持<em>原生浏览器事件</em>，例如 <code>click</code>、<code>mouseover</code> 和 <code>focusin</code>。 如果你想了解更多关于 JSAction（为事件重放提供支持的库）的信息，你可以<a href="https://github.com/angular/angular/tree/main/packages/core/primitives/event-dispatch#readme" target="_blank">在 readme 上</a>阅读更多内容。</p>
-<p>This feature ensures a consistent user experience, preventing user actions performed before hydration from being ignored.</p>
+<p>此功能确保一致的用户体验，防止在水合之前执行的用户操作被忽略。</p>
 
   <h2 id="constraints">
     <a href="#constraints" class="docs-anchor" tabindex="-1" aria-label="Link to Constraints">约束</a>
@@ -260,9 +260,9 @@
     <a href="#cdns-and-browser-extensions" class="docs-anchor" tabindex="-1" aria-label="Link to CDNs and browser extensions">CDNs and browser extensions</a>
   </h3>
   <p>应用外部的代码可能在水合开始之前更改服务器返回的 HTML。你通常无法在自己的计算机上看到这些错误，因为它们不会发生在本地服务器上。</p>
-<p><strong>CDNs that change HTML.</strong> Some CDN features change HTML on its way to the browser. For example, some features remove comment nodes and whitespace, but hydration needs them. Another example is Email Address Obfuscation from Cloudflare, which is on by default. This feature changes email addresses to elements like <code>&lt;span class=&quot;__cf_email__&quot; data-cfemail=&quot;...&quot;&gt;</code>. It also changes <code>mailto:</code> links and adds a script that changes the content back. If this script doesn't run before hydration starts, Angular finds an element where it expects text. Your local server doesn't use the CDN, so your application works on your computer and fails only in production.</p>
-<p><strong>Browser extensions.</strong> Some browser extensions change the page before hydration starts. Examples are click-to-call tools, translators, and password managers. You can't control these extensions. Only users who install them have the problem, so you may see errors from only some users.</p>
-<p>To fix these errors:</p>
+<p><strong>会更改 HTML 的 CDN。</strong> Some CDN features change HTML on its way to the browser. For example, some features remove comment nodes and whitespace, but hydration needs them. Another example is Email Address Obfuscation from Cloudflare, which is on by default. This feature changes email addresses to elements like <code>&lt;span class=&quot;__cf_email__&quot; data-cfemail=&quot;...&quot;&gt;</code>. It also changes <code>mailto:</code> links and adds a script that changes the content back. If this script doesn't run before hydration starts, Angular finds an element where it expects text. Your local server doesn't use the CDN, so your application works on your computer and fails only in production.</p>
+<p><strong>浏览器扩展。</strong> Some browser extensions change the page before hydration starts. Examples are click-to-call tools, translators, and password managers. You can't control these extensions. Only users who install them have the problem, so you may see errors from only some users.</p>
+<p>要修复这些错误：</p>
 
   <ul class="docs-list">
     <li>Add <code>ngSkipHydration</code> to the component host around the changed content. Add it in the template where you write that content, like this: <code>&lt;app-contact ngSkipHydration&gt;&lt;a href=&quot;tel:...&quot;&gt;...&lt;/a&gt;&lt;/app-contact&gt;</code>. Angular then renders this content again in the browser, and this removes the changes. You can use this attribute only on component host elements, so you can't add it to the <code>&lt;a&gt;</code> element. Read more in <a href="#how-to-skip-hydration-for-particular-components">how to skip hydration</a>.</li>

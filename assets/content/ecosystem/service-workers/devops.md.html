@@ -134,7 +134,7 @@ Service Worker 会不时地通过缺陷修复和特性改进进行更新。</p>
   <p>Browsers only install a new service worker when the service worker script is byte-different from the installed one.
 Because <code>ngsw-worker.js</code> is usually identical across builds, changing only the response headers that the server sends with it, such as a <code>Content-Security-Policy</code>, does not update the installed service worker.
 The service worker keeps running with the headers it was installed with.</p>
-<p>To make browsers install the service worker again, register it with a versioned script URL, and change the version whenever those headers change:</p>
+<p>要让浏览器重新安装 Service Worker，请使用带版本的脚本 URL 注册它，并在这些头变化时更改版本：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/service-worker/provideServiceWorker">provideServiceWorker</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'ngsw-worker.js?v=2'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>

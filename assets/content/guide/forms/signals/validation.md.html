@@ -239,7 +239,7 @@
   <h3 id="how-validation-works">
     <a href="#how-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How validation works">验证如何工作</a>
   </h3>
-  <p>Validation in Signal Forms follows this pattern:</p>
+  <p>Signal 表单中的验证遵循此模式：</p>
 
     <ol class="docs-ordered-list">
       <li><strong>Define validation rules in schema</strong> - Bind validation rules to fields in the schema function</li>
@@ -248,12 +248,12 @@
 <li><strong>Reactive updates</strong> - UI automatically updates when validation state changes</li>
 
     </ol>
-    <p>Validation runs on every value change for interactive fields. Hidden, disabled, and readonly fields don't run validation - their validation rules are skipped until the field becomes interactive again.</p>
+    <p>验证在交互字段的每次值变化时运行。隐藏、禁用和只读字段不运行验证——它们的验证规则会被跳过，直到字段再次变为可交互。</p>
 
   <h3 id="validation-timing">
     <a href="#validation-timing" class="docs-anchor" tabindex="-1" aria-label="Link to Validation timing">Validation timing</a>
   </h3>
-  <p>Validation rules execute in this order:</p>
+  <p>验证规则按以下顺序执行：</p>
 
     <ol class="docs-ordered-list">
       <li><strong>Synchronous validation</strong> - All synchronous validation rules run when value changes</li>
@@ -283,7 +283,7 @@
   <h2 id="built-in-validation-rules">
     <a href="#built-in-validation-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in validation rules">内置验证规则</a>
   </h2>
-  <p>Signal Forms provides validation rules for common validation scenarios. All built-in validation rules accept an options object for custom error messages and conditional logic.</p>
+  <p>Signal 表单为常见验证场景提供验证规则。所有内置验证规则都接受一个选项对象，用于自定义错误消息和条件逻辑。</p>
 
   <h3 id="required">
     <a href="#required" class="docs-anchor" tabindex="-1" aria-label="Link to required()">required()</a>
@@ -361,7 +361,7 @@ value — including <code>0</code> and the empty array <code>[]</code>:</p>
       </tbody>
     </table>
   </div>
-  <p>The last two are worth calling out:</p>
+  <p>最后两项值得特别说明：</p>
 
   <ul class="docs-list">
     <li><code>false</code> is empty to follow the native semantics of <code>required</code> on <code>&lt;input type=&quot;checkbox&quot;&gt;</code>, where
@@ -455,7 +455,7 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    max</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.rating, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Rating cannot exceed 5'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>You can use computed values for dynamic constraints:</p>
+  </div><p>你可以使用计算值来实现动态约束：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ageForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.ageModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -497,7 +497,7 @@ in form controls and clear native numeric controls.</li>
       <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> An <code>&lt;input type=&quot;date&quot;&gt;</code> reads and writes <code>日期</code> values at midnight UTC, whatever the user's time zone, because that is how the browser's <code>valueAsDate</code> works. Build the limits the same way, for example with <code>new Date(&#39;2026-06-01&#39;)</code> or <code>new Date(Date.UTC(2026, 5, 1))</code>. A <code>日期</code> created from local time, such as <code>new Date(2026, 5, 1)</code> or <code>new Date()</code>, is shifted by the user's UTC offset. Depending on the time zone, the <code>min</code> or <code>max</code> attribute can then be off by a day, and the limit date itself can be rejected.</p>
       </div>
-      <p>To require a date that is not before today, use today's calendar date in the user's time zone, expressed at midnight UTC:</p>
+      <p>要要求日期不早于今天，请使用用户时区中今天的日历日期，以 UTC 午夜表示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> now</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
@@ -668,7 +668,7 @@ in form controls and clear native numeric controls.</li>
   <h2 id="validation-errors">
     <a href="#validation-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Validation errors">验证错误</a>
   </h2>
-  <p>When validation rules fail, they produce error objects that describe what went wrong. Understanding error structure helps you provide clear feedback to users.</p>
+  <p>当验证规则失败时，它们产生描述出错原因的错误对象。理解错误结构有助于你向用户提供清晰的反馈。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> This section covers the errors that validation rules produce. For displaying and using validation errors in your UI, see the <a href="guide/forms/signals/field-state-management">Field State Management guide</a>.</p>
@@ -753,7 +753,7 @@ in form controls and clear native numeric controls.</li>
   <h3 id="multiple-errors-per-field">
     <a href="#multiple-errors-per-field" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple errors per field">每个字段多个错误</a>
   </h3>
-  <p>When a field has multiple validation rules, each validation rule runs independently and can produce an error:</p>
+  <p>当字段有多条验证规则时，每条验证规则独立运行并可产生一个错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">signupForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.signupModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -770,7 +770,7 @@ in form controls and clear native numeric controls.</li>
   <h2 id="custom-validation-rules">
     <a href="#custom-validation-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Custom validation rules">自定义验证规则</a>
   </h2>
-  <p>While built-in validation rules handle common cases, you'll often need custom validation logic for business rules, complex formats, or domain-specific constraints.</p>
+  <p>虽然内置验证规则处理常见情况，但你常常需要为业务规则、复杂格式或领域特定约束编写自定义验证逻辑。</p>
 
   <h3 id="using-validate">
     <a href="#using-validate" class="docs-anchor" tabindex="-1" aria-label="Link to Using validate()">Using validate()</a>
@@ -961,7 +961,7 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>You can use custom validation rules just like built-in validation rules:</p>
+  </div><p>你可以像使用内置验证规则一样使用自定义验证规则：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">urlForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.urlModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -1140,7 +1140,7 @@ in form controls and clear native numeric controls.</li>
   <h3 id="dynamic-schemas">
     <a href="#dynamic-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Dynamic schemas">动态模式</a>
   </h3>
-  <p>Instead of a static schema, you can pass a function that returns the schema. The validation then updates automatically when the signals read by the function change.</p>
+  <p>你可以传递返回模式的函数，而非静态模式。当函数读取的信号变化时，验证会自动更新。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -1167,7 +1167,7 @@ in form controls and clear native numeric controls.</li>
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>
   </h2>
-  <p>This guide covered creating and applying validation rules. Related guides explore other aspects of Signal Forms:</p>
+  <p>本指南涵盖了创建和应用验证规则。相关指南探讨 Signal 表单的其他方面：</p>
 
     <nav class="docs-pill-row">
       
