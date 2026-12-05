@@ -204,7 +204,7 @@
   </div><p>可写 Signals 的类型为 <a href="/api/core/WritableSignal"><code>WritableSignal</code></a>。</p>
 
   <h4 id="converting-writable-signals-to-readonly">
-    <a href="#converting-writable-signals-to-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Converting writable signals to readonly">Converting writable signals to readonly</a>
+    <a href="#converting-writable-signals-to-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Converting writable signals to readonly">将可写 signal 转换为只读</a>
   </h4>
   <p><a href="/api/core/WritableSignal"><code>WritableSignal</code></a> 提供了 <code>asReadonly()</code> 方法，它返回信号的只读版本。当你希望向消费者暴露信号的值而不允许他们直接修改它时，这很有用：</p>
 <div class="docs-code">
@@ -240,7 +240,7 @@
   <h3 id="computed-signals">
     <a href="#computed-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Computed signals">API</a>
   </h3>
-  <p><strong>API</strong> are read-only signals that derive their value from other signals. You define computed signals using the <a href="/api/core/computed"><code>computed</code></a> function and specifying a derivation:</p>
+  <p><strong>API</strong> 是只读 signal，其值派生自其他 signal。你可以使用 定义 computed signal <a href="/api/core/computed"><code>computed</code></a> 函数并指定一个派生：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> count</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/WritableSignal">WritableSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -289,10 +289,10 @@
 <p>Angular 在以下情况下会自动进入响应式上下文：</p>
 
   <ul class="docs-list">
-    <li>Executing an <a href="/api/core/effect"><code>effect</code></a>, <a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a> callback.</li>
+    <li>执行 <a href="/api/core/effect"><code>effect</code></a>, <a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a> callback.</li>
 <li>Evaluating a <a href="/api/core/computed"><code>computed</code></a> signal.</li>
 <li>Evaluating a <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>.</li>
-<li>Evaluating a <a href="/api/core/resource"><code>resource</code></a>'s params function.</li>
+<li>Evaluating a <a href="/api/core/resource"><code>resource</code></a>的 params 函数。</li>
 <li>渲染组件模板（包括<a href="guide/components/host-elements#binding-to-the-host-element">宿主属性</a>中的绑定）。</li>
 
   </ul>
@@ -370,7 +370,7 @@
     <a href="#advanced-derivations" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced derivations">高级派生</a>
   </h2>
   <p>虽然 <a href="/api/core/computed"><code>computed</code></a> 处理简单的只读派生，但你可能会发现自己需要一个依赖于其他信号的可写状态。有关更多信息，请参阅<a href="/guide/signals/linked-signal">使用 linkedSignal 的依赖状态</a>指南。</p>
-<p>All signal APIs are synchronous— <a href="/api/core/signal"><code>signal</code></a>, <a href="/api/core/computed"><code>computed</code></a>, <code>input</code>, etc. However, applications often need to deal with data that is available asynchronously. A <a href="/api/core/Resource"><code>Resource</code></a> gives you a way to incorporate async data into your application's signal-based code and still allow you to access its data synchronously. For more information see the <a href="/guide/signals/resource">使用资源实现异步响应性</a> guide.</p>
+<p>所有 signal API 都是同步的—— <a href="/api/core/signal"><code>signal</code></a>, <a href="/api/core/computed"><code>computed</code></a>, 等。然而，应用通常需要处理以异步方式提供的数据。 <a href="/api/core/Resource"><code>Resource</code></a> 为你提供了一种将异步数据整合到应用的基于 signal 的代码中，同时仍允许你同步访问其数据的方法。更多信息请参阅 <a href="/guide/signals/resource">使用资源实现异步响应性</a> guide.</p>
 
   <h2 id="executing-side-effects-on-non-reactive-apis">
     <a href="#executing-side-effects-on-non-reactive-apis" class="docs-anchor" tabindex="-1" aria-label="Link to Executing side effects on non-reactive APIs">在非响应式 API 上执行副作用</a>
@@ -380,7 +380,7 @@
   <h2 id="reading-signals-in-onpush-components">
     <a href="#reading-signals-in-onpush-components" class="docs-anchor" tabindex="-1" aria-label="Link to Reading signals in OnPush components">在 <code>OnPush</code> 组件中读取 signal</a>
   </h2>
-  <p>When you read a signal within an <code>OnPush</code> component's template, Angular tracks the signal as a dependency of that component. When the value of that signal changes, Angular automatically <a href="api/core/ChangeDetectorRef#markForCheck">marks</a> the component to ensure it gets updated the next time change detection runs. Refer to the <a href="best-practices/skipping-subtrees">跳过组件子树</a> guide for more information about <code>OnPush</code> components.</p>
+  <p>当你在组件模板中读取一个 signal 时，Angular 会将该 signal 跟踪为该组件的依赖项。当该 signal 的值发生变化时，Angular 会自动 <a href="api/core/ChangeDetectorRef#markForCheck">marks</a> 该组件，以确保它在下一次变更检测运行时得到更新。请参阅 <a href="best-practices/skipping-subtrees">跳过组件子树</a> 指南，以了解更多组件相关信息。</p>
 
   <h2 id="advanced-topics">
     <a href="#advanced-topics" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced topics">高级主题</a>
@@ -434,6 +434,6 @@
   <p>有关 signal 和 RxJS 之间互操作性的详细信息，请参阅 <a href="ecosystem/rxjs-interop">RxJS 与 Angular signal 的互操作性</a>。</p>
 
   <h2 id="debugging-signals">
-    <a href="#debugging-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging signals">Debugging signals</a>
+    <a href="#debugging-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging signals">调试 Signal</a>
   </h2>
   <p>Angular DevTools 可以可视化组件或指令的信号图，展示其信号、computed、effect 和其他响应式节点之间的依赖关系。请参阅<a href="tools/devtools/signals">调试信号图</a>，了解如何打开、阅读和检查该图。</p>

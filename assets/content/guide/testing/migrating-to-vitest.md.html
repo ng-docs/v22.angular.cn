@@ -77,7 +77,7 @@
   <p>其他设置请查阅官方 <a href="https://vitest.dev/config/" target="_blank">Vitest 文档</a>。</p>
 
   <h3 id="4-remove-karma-and-testts-files">
-    <a href="#4-remove-karma-and-testts-files" class="docs-anchor" tabindex="-1" aria-label="Link to 4. Remove Karma and test.ts files">4. Remove Karma and <code>test.ts</code> files</a>
+    <a href="#4-remove-karma-and-testts-files" class="docs-anchor" tabindex="-1" aria-label="Link to 4. Remove Karma and test.ts files">4. 移除 Karma 及文件</a>
   </h3>
   <p>现在你可以从项目中删除 <code>karma.conf.js</code> 和 <code>src/test.ts</code>，并卸载与 Karma 相关的包。以下命令基于新 Angular CLI 项目中安装的包；你的项目可能还有其他需要移除的 Karma 相关包。</p>
 <div class="docs-code-multifile" style="display: none">
@@ -122,7 +122,7 @@
     <div class="docs-code-header"><h3>bun</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bun</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @vitest/browser-playwright</span></span></code></pre>
   </div>
-    </div><p><strong>Update <code>angular.json</code> for browser mode:</strong></p>
+    </div><p><strong>更新为浏览器模式：</strong></p>
 <p>将 <code>browsers</code> 选项添加到 <code>test</code> 目标的选项中。浏览器名称取决于你所安装的提供者（例如 Playwright 用 <code>chromium</code>，WebdriverIO 用 <code>chrome</code>）。</p>
 <div class="docs-code">
     
@@ -161,8 +161,8 @@
 <li>将 <code>xit</code> 和 <code>xdescribe</code> 转换为 <code>it.skip</code> 和 <code>describe.skip</code>。</li>
 <li>将 <code>spyOn</code> 调用转换为等效的 <code>vi.spyOn</code>。</li>
 <li>用 <code>expect.objectContaining</code> 替换 <code>jasmine.objectContaining</code>。</li>
-<li>Replaces <code>jasmine.any</code> with <code>expect.any</code>.</li>
-<li>Replaces <code>jasmine.createSpy</code> with <code>vi.fn</code>.</li>
+<li>替换为。</li>
+<li>替换为。</li>
 <li>将 <code>beforeAll</code>、<code>beforeEach</code>、<code>afterAll</code> 和 <code>afterEach</code> 更新为对应的 Vitest 等价物。</li>
 <li>将 <code>fail()</code> 转换为 Vitest 的 <code>expect.fail()</code>。</li>
 <li>调整断言以匹配 Vitest API</li>
@@ -205,15 +205,15 @@
       <tbody>
         <tr>
 <td align="left"><code>--project &lt;name&gt;</code></td>
-<td align="left">Specify the project to refactor in a multi-project workspace. <br> 范例： <code>--project=my-lib</code></td>
+<td align="left">指定在多项目工作区中要重构的项目。 <br> 范例： <code>--project=my-lib</code></td>
 </tr>
 <tr>
 <td align="left"><code>--include &lt;path&gt;</code></td>
-<td align="left">Refactor only a specific file or directory. <br> 范例： <code>--include=src/app/app.component.spec.ts</code></td>
+<td align="left">只重构指定的文件或目录。 <br> 范例： <code>--include=src/app/app.component.spec.ts</code></td>
 </tr>
 <tr>
 <td align="left"><code>--file-suffix &lt;suffix&gt;</code></td>
-<td align="left">Specify a different file suffix for test files. <br> 范例： <code>--file-suffix=.test.ts</code></td>
+<td align="left">为测试文件指定不同的文件后缀。 <br> 范例： <code>--file-suffix=.test.ts</code></td>
 </tr>
 <tr>
 <td align="left"><code>--add-imports</code></td>
@@ -250,7 +250,7 @@
   <p>Angular CLI 会为你处理 Vitest 配置，根据 <code>angular.json</code> 中的选项在内存中构建完整配置。</p>
 
   <h3 id="custom-vitest-configuration">
-    <a href="#custom-vitest-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Custom Vitest configuration">Custom Vitest configuration</a>
+    <a href="#custom-vitest-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Custom Vitest configuration">自定义 Vitest 配置</a>
   </h3>
   
       <div class="docs-alert docs-alert-important">
@@ -258,7 +258,7 @@
       </div>
       <p>你可以提供自定义的 Vitest 配置文件来覆盖默认设置。有关可用选项的完整列表，请参阅官方的 <a href="https://vitest.dev/config/" target="_blank">Vitest 文档</a>。</p>
 <p><strong>1. 直接路径：</strong>
-Provide a direct path to a Vitest configuration file in your <code>angular.json</code>:</p>
+在你的 中提供指向 Vitest 配置文件的直接路径：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -274,10 +274,10 @@ Provide a direct path to a Vitest configuration file in your <code>angular.json<
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p><strong>2. 自动搜索基础配置：</strong>
-If you set <code>runnerConfig</code> to <code>true</code>, the builder will automatically search for a shared <code>vitest-base.config.*</code> file in your project and workspace roots.</p>
+如果你将 设为 ，构建器会自动在你的项目根目录和工作区根目录中搜索共享文件。</p>
 
   <h2 id="zonejs-vitest-patch">
-    <a href="#zonejs-vitest-patch" class="docs-anchor" tabindex="-1" aria-label="Link to zone.js Vitest patch"><code>zone.js</code> Vitest patch</a>
+    <a href="#zonejs-vitest-patch" class="docs-anchor" tabindex="-1" aria-label="Link to zone.js Vitest patch">                     Vitest 补丁</a>
   </h2>
   <p>为了使用 <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a>、<a href="/api/core/testing/flush"><code>flush</code></a> 或 <a href="/api/core/testing/waitForAsync"><code>waitForAsync</code></a> 等函数，或使现有测试能够与它们配合工作，你可以将 <code>zone.js/plugins/vitest-patch</code> 添加到 <code>angular.json</code> 中测试 target 的 polyfills 中。</p>
 <p>无论如何，我们强烈建议你开始计划将现有测试套件转换为原生 <code>async</code> 和 Vitest 假定时器，因为这是既定的做法。</p>

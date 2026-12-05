@@ -663,10 +663,10 @@
     U-->|Types in the input box|I
     I-->|Fires the 'input' event|CVA
     CVA-->|"Calls setValue() on the FormControl"|FC
-    FC-.->|Fires a 'valueChanges' event to observers|O<p>Types in the input box</p>
+    FC-.->|向观察者触发 'valueChanges' 事件|O<p>在输入框中键入内容</p>
 
     <ol class="docs-ordered-list">
-      <li>Fires the 'input' event</li>
+      <li>触发 'input' 事件</li>
 <li><a href="/api/forms/FormControl"><code>FormControl</code></a> 实例通过 <code>valueChanges</code> 可观察者发出新值。</li>
 <li><code>valueChanges</code> 可观察者的任何订阅者都会收到新值。</li>
 <li>User</li>
@@ -681,7 +681,7 @@
     U-->|"Calls setValue() on the FormControl"|FC
     FC-->|Notifies the ControlValueAccessor|CVA
     FC-.->|Fires a 'valueChanges' event to observers|O
-    CVA-->|"Updates the value of the &lt;input&gt;"|I
+    CVA-->|"更新 &lt;input&gt; 的值"|I
   <h3 id="data-flow-in-template-driven-forms">
     <a href="#data-flow-in-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Data flow in template-driven forms">&lt;input&gt;</a>
   </h3>
@@ -695,7 +695,7 @@
 <li><a href="/api/forms/FormControl"><code>FormControl</code></a> 实例通过 <code>valueChanges</code> 可观察者发出新值。</li>
 <li><code>valueChanges</code> 可观察者的任何订阅者都会收到新值。</li>
 <li>表单输入元素上的控件值访问器使用新值更新该元素。</li>
-<li>Calls setValue() on the FormControl</li>
+<li>在 FormControl 上调用 setValue()</li>
 
     </ol>
     flowchart TB
@@ -713,11 +713,11 @@
     FC-.->|Fires a 'valueChanges' event to observers|O
     CVA-->|"Calls viewToModelUpdate()"|M
     M-->|Emits an ngModelChange event|C
-    C-->|Updates the value of the two-way bound property|P<p>Notifies the ControlValueAccessor</p>
+    C-->|更新双向绑定属性的值|P<p>通知 ControlValueAccessor</p>
 
     <ol class="docs-ordered-list">
-      <li>Fires a 'valueChanges' event to observers</li>
-<li>Updates the value of the &lt;input&gt;</li>
+      <li>向观察者触发 'valueChanges' 事件</li>
+<li>更新 &lt;input&gt; 的值</li>
 <li>User</li>
 <li>&lt;input&gt;</li>
 <li>ControlValueAccessor</li>
@@ -751,8 +751,7 @@
         I("&lt;input&gt;")
         FC2-.->|Fires a 'valueChanges' event to observers|O
         O-->|ControlValueAccessor receives valueChanges event|CVA
-        CVA-->|Sets the value in the control|I
-    end
+        CVA-->在控件中设置值|我结束
       <div class="docs-alert docs-alert-note">
         <p>“视图到模型”图演示了当输入字段的值从视图更改时，数据如何通过以下步骤流动。</p>
       </div>
@@ -778,24 +777,24 @@
 </tr>
 <tr>
 <td align="left">模板驱动表单</td>
-<td align="left">Types in the input box</td>
+<td align="left">在输入框中键入内容</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>Fires the 'input' event</p>
+  <p>触发 'input' 事件</p>
 
   <ul class="docs-list">
-    <li>Calls setValue() on the FormControl</li>
-<li>Fires a 'valueChanges' event to observers</li>
+    <li>在 FormControl 上调用 setValue()</li>
+<li>向观察者触发 'valueChanges' 事件</li>
 
   </ul>
   
   <h2 id="form-validation">
     <a href="#form-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Form validation">表单验证</a>
   </h2>
-  <p>Emits an ngModelChange event</p>
+  <p>触发 ngModelChange 事件</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -824,7 +823,7 @@
   <h2 id="testing">
     <a href="#testing" class="docs-anchor" tabindex="-1" aria-label="Link to Testing">如果您想在浏览器测试（例如端到端测试）中测试动画是否正在进行动画，可以通过在测试配置中指定 <code>animationsEnabled: true</code> 来配置 TestBed 以启用动画。</a>
   </h2>
-  <p>Two-way binding</p>
+  <p>双向绑定</p>
 
   <h3 id="testing-reactive-forms">
     <a href="#testing-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Testing reactive forms">“模型到视图”图演示了当 <code>favoriteColor</code> 从 <em>Blue</em> 更改为 <em>Red</em> 时，数据如何通过以下步骤从模型流向视图</a>
@@ -844,7 +843,7 @@
 
     </ol>
     <div class="docs-code" path="adev/src/content/examples/forms-overview/src/app/reactive/favorite-color/favorite-color.component.spec.ts" header="Favorite color test - view to model">
-    <div class="docs-code-header"><h3>Favorite color test - view to model</h3></div>
+    <div class="docs-code-header"><h3>喜爱的颜色测试 - 从视图到模型</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should update the value of the input field'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> input</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.nativeElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'input'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> event</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> createNewEvent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'input'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -857,13 +856,13 @@
   </div><p>控件值访问器使用最新的 <code>favoriteColor</code> 值更新视图中的表单输入元素。</p>
 
     <ol class="docs-ordered-list">
-      <li>Updates the property value</li>
-<li>Triggers CD</li>
-<li>Async actions trigger a second round of Change Detection</li>
+      <li>更新属性值</li>
+<li>触发变更检测</li>
+<li>异步操作会触发第二轮变更检测</li>
 
     </ol>
     <div class="docs-code" path="adev/src/content/examples/forms-overview/src/app/reactive/favorite-color/favorite-color.component.spec.ts" header="Favorite color test - model to view">
-    <div class="docs-code-header"><h3>Favorite color test - model to view</h3></div>
+    <div class="docs-code-header"><h3>喜爱的颜色测试 - 从模型到视图</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should update the value in the control'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  component.favoriteColorControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"></span>
@@ -873,13 +872,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="testing-template-driven-forms">
-    <a href="#testing-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Testing template-driven forms">Fires a 'valueChanges' event to observers</a>
+    <a href="#testing-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Testing template-driven forms">向观察者触发 'valueChanges' 事件</a>
   </h3>
-  <p>ControlValueAccessor receives valueChanges event</p>
-<p>Sets the value in the control</p>
+  <p>ControlValueAccessor 接收 valueChanges 事件</p>
+<p>在控件中设置值</p>
 <p>FormControl</p>
 <div class="docs-code" path="adev/src/content/examples/forms-overview/src/app/template/favorite-color/favorite-color.component.spec.ts" header="Favorite color test - view to model">
-    <div class="docs-code-header"><h3>Favorite color test - view to model</h3></div>
+    <div class="docs-code-header"><h3>喜爱的颜色测试 - 从视图到模型</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should update the favorite color in the component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> input</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.nativeElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'input'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> event</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> createNewEvent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'input'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -902,7 +901,7 @@
     </ol>
     <p>FormControl</p>
 <div class="docs-code" path="adev/src/content/examples/forms-overview/src/app/template/favorite-color/favorite-color.component.spec.ts" header="Favorite color test - model to view">
-    <div class="docs-code-header"><h3>Favorite color test - model to view</h3></div>
+    <div class="docs-code-header"><h3>喜爱的颜色测试 - 从模型到视图</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should update the favorite color on the input field'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  component.favoriteColor.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"></span>
@@ -911,12 +910,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> input</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.nativeElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'input'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(input.value).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Property bound to NgModel</p>
+  </div><p>绑定到 NgModel 的属性</p>
 
     <ol class="docs-ordered-list">
       <li><strong>注意：</strong> <a href="/api/forms/NgModel"><code>NgModel</code></a> 会触发第二次变更检测，以避免 <code>ExpressionChangedAfterItHasBeenChecked</code> 错误，因为值更改源自输入绑定。</li>
 <li>使用 <code>await fixture.whenStable()</code> 等待下一次渲染。</li>
-<li>Triggers CD</li>
+<li>触发变更检测</li>
 <li>详情</li>
 
     </ol>

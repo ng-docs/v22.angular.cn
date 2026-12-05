@@ -17,7 +17,7 @@
     <a href="#form-model-vs-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Form model vs domain model">表单模型与领域模型</a>
   </h2>
   <p>表单用于收集用户输入。您的应用可能有一个领域模型，用于以针对业务逻辑或存储优化的方式表示此输入。然而，这通常<em>不同于</em>我们希望在表单中为数据建模的方式。</p>
-<p>The form model represents the raw user input as it appears in the UI. For instance, in a form you might ask a user to pick a date and a time slot for an appointment as separate input fields, even if your domain model represents it as a single JavaScript <code>日期</code> object.</p>
+<p>表单模型表示 UI 中呈现的原始用户输入。例如，在表单中你可能要求用户将预约的日期和时间段作为单独的输入字段来选择，即使你的领域模型将其表示为单个 JavaScript 对象。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppointmentFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -37,7 +37,7 @@
   </h2>
   
   <h3 id="use-specific-types">
-    <a href="#use-specific-types" class="docs-anchor" tabindex="-1" aria-label="Link to Use specific types">Use specific types</a>
+    <a href="#use-specific-types" class="docs-anchor" tabindex="-1" aria-label="Link to Use specific types">使用具体类型</a>
   </h3>
   <p>始终为你的模型定义接口或类型，如<a href="/guide/forms/signals/models#using-typescript-types">使用 TypeScript 类型</a>所示。显式类型可提供更好的 IntelliSense、在编译时捕获错误，并作为表单包含哪些数据的文档。</p>
 
@@ -46,7 +46,7 @@
   </h3>
   <p>为模型中的每个字段提供初始值：</p>
 <div class="docs-code docs-code-prefer" header="All fields initialized">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>All fields initialized</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>所有字段已初始化</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  title: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  description: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -54,7 +54,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  completed: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><div class="docs-code docs-code-avoid" header="Partial initialization">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>Partial initialization</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>部分初始化</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  title: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Missing description, priority, completed</span></span>
@@ -66,13 +66,13 @@
   </h3>
   <p>每个模型应表示单个表单或一组内聚的相关数据：</p>
 <div class="docs-code docs-code-prefer" header="Focused on a single purpose">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Focused on a single purpose</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>专注于单一目的</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> loginModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  email: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  password: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><div class="docs-code docs-code-avoid" header="Mixing unrelated concerns">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>Mixing unrelated concerns</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>混合不相关的关注点</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Login data</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  email: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -86,11 +86,11 @@
   </div><p>为不同关注点使用独立模型可使表单更易于理解和复用。如果你管理的是一组组不同的数据，请创建多个表单。</p>
 
   <h3 id="consider-validation-requirements">
-    <a href="#consider-validation-requirements" class="docs-anchor" tabindex="-1" aria-label="Link to Consider validation requirements">Consider validation requirements</a>
+    <a href="#consider-validation-requirements" class="docs-anchor" tabindex="-1" aria-label="Link to Consider validation requirements">考虑校验需求</a>
   </h3>
   <p>设计模型时考虑验证。将一起验证的字段分组：</p>
 <div class="docs-code docs-code-prefer" header="Related fields grouped for comparison">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Related fields grouped for comparison</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>为比较而分组的关联字段</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Password fields grouped for comparison</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> PasswordChangeData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  currentPassword</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -106,7 +106,7 @@
 <p>例如，考虑一个饮料订单表单，其中包含一个 <code>size</code> 字段（6、12 或 24 包装）和一个 <code>quantity</code> 字段。UI 对 size 使用下拉框（<code>&lt;select&gt;</code>），对 quantity 使用数字输入框（<code>&lt;input type=&quot;number&quot;&gt;</code>）。</p>
 <p>虽然这些尺寸选项看起来是数值，但 <code>&lt;select&gt;</code> 元素处理的是字符串值，因此 <code>size</code> 应建模为字符串。另一方面，<code>&lt;input type=&quot;number&quot;&gt;</code> 确实处理数字，因此 <code>quantity</code> 可以建模为数字。</p>
 <div class="docs-code docs-code-prefer" header="Appropriate data types for the bound UI controls">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Appropriate data types for the bound UI controls</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>为绑定的 UI 控件选择合适的数据类型</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BeverageOrderFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  size</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Bound to: &lt;select&gt; (option values: "6", "12", "24")</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  quantity</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Bound to: &lt;input type="number"&gt;</span></span>
@@ -118,7 +118,7 @@
   <p>表单模型不得包含 <code>undefined</code> 值或属性。在 Signal Forms 中，表单的结构由模型的结构派生而来，<code>undefined</code> 表示<em>字段不存在</em>，而不是字段具有空值。这意味着你还必须避免可选字段（例如 <code>{property?: string}</code>），因为它们隐式允许 <code>undefined</code>。</p>
 <p>要在表单模型中表示一个值为空的属性，请使用 UI 控件理解为「空」的值（例如对于 <code>&lt;input type=&quot;text&quot;&gt;</code> 使用 <code>&quot;&quot;</code>）。如果你正在设计自定义 UI 控件，<code>null</code> 通常很适合用来表示「空」。</p>
 <div class="docs-code docs-code-prefer" header="Appropriate empty values">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Appropriate empty values</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>合适的空值</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Bound to &lt;input type="text"&gt;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  birthday</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Bound to &lt;input type="date"&gt;</span></span>
@@ -147,11 +147,11 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>创建表单时我们遇到一个两难问题：模型中的初始值应该是什么？由于我们还没有来自用户的任何输入，可能会想创建 <code>form&lt;CreateAccountFormModel | null&gt;()</code>。</p>
 <div class="docs-code docs-code-avoid" header="Using null as empty value for complex object">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>Using null as empty value for complex object</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>对复杂对象使用 null 作为空值</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">createAccountForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">CreateAccountFormModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* what goes here, null? */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span></code></pre>
   </div><p>然而，重要的是要记住 Signal Forms 是<em>模型驱动</em>的。如果我们的模型是 <code>null</code>，而 <code>null</code> 没有 <code>name</code> 或 <code>username</code> 属性，那就意味着我们的表单也不会有这些子字段。相反，我们真正想要的是一个 <code>CreateAccountFormModel</code> 实例，其所有叶字段都设置为空值。</p>
 <div class="docs-code docs-code-prefer" header="Same shape value with empty values for properties">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Same shape value with empty values for properties</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>形状相同但属性值为空的值</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">createAccountForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">CreateAccountFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    name: {</span></span>
@@ -190,7 +190,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">section</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>处理此问题的最佳方法是使用具有静态结构的表单模型，其中包含<em>所有</em>潜在支付方式的字段。在我们的 schema 中，我们可以隐藏或禁用当前不可用的字段。</p>
 <div class="docs-code docs-code-prefer" header="Static structure model">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Static structure model</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>静态结构模型</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BillPayFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  method</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -216,7 +216,7 @@
   </div><p>使用该模型时，<code>card</code> 和 <code>bank</code> 对象始终存在于表单状态中。当用户切换支付方式时，我们只更新 <code>type</code> 属性。他们输入到卡片字段的数据仍安全地保存在 <code>card</code> 对象中，一旦切换回来即可重新显示。</p>
 <p>相比之下，动态表单模型最初看起来可能很适合此用例。毕竟，如果用户选择了"信用卡"，我们就不需要账号和路由号码字段。我们可能倾向于将其建模为可辨识联合：</p>
 <div class="docs-code docs-code-avoid" header="Dynamic structure model">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>Dynamic structure model</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>动态结构模型</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BillPayFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  method</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span></span>
@@ -267,7 +267,7 @@
   <p>另一种可以接受动态结构的情况是，复杂对象被 UI 控件视为单个原子值。也就是说，控件不会尝试单独绑定或访问它的任何子字段。在这种情况下，控件通过一次性替换整个对象来更新值，而不是修改其内部属性。由于表单结构在这种情况下无关紧要，因此该结构是动态的也是可以接受的。</p>
 <p>例如，考虑一个包含 <code>location</code> 字段的用户资料表单。位置通过一个复杂的「位置选择器」组件（可能是地图或搜索下拉框）选择，该组件返回一个坐标对象。在尚未选择位置，或用户选择不共享其位置的情况下，选择器会将位置指示为 <code>null</code>。</p>
 <div class="docs-code docs-code-prefer" header="Dynamic structure is ok when field is treated as atomic">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Dynamic structure is ok when field is treated as atomic</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>字段被视为原子时，动态结构是可以的</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/Location">Location</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  lat</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  lng</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -305,12 +305,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> formModelToDomainModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">formModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyDomainModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span></code></pre>
   </div>
   <h3 id="domain-model-to-form-model">
-    <a href="#domain-model-to-form-model" class="docs-anchor" tabindex="-1" aria-label="Link to Domain model to form model">Domain model to form model</a>
+    <a href="#domain-model-to-form-model" class="docs-anchor" tabindex="-1" aria-label="Link to Domain model to form model">从领域模型到表单模型</a>
   </h3>
   <p>当我们要创建表单来编辑系统中已有的领域模型时，通常会以两种方式获得该领域模型：作为表单组件的 <a href="/api/core/input"><code>input()</code></a>，或来自后端（例如通过 resource）。无论哪种情况，<a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 都是应用转换的绝佳方式。</p>
 <p>在我们将领域模型作为 <a href="/api/core/input"><code>input()</code></a> 接收的情况下，我们可以使用 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 从输入信号创建可写表单模型。</p>
 <div class="docs-code docs-code-prefer" header="Use linkedSignal to convert domain model to form model">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Use linkedSignal to convert domain model to form model</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>使用 linkedSignal 将领域模型转换为表单模型</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // The domain model to initialize the form with, if not given we start with an empty form.</span></span>
@@ -329,7 +329,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>同样地，当我们通过资源从后端接收到领域模型时，可以基于它的值创建一个 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 来构成我们的 <code>formModel</code>。在这种情况下，获取领域模型可能需要一些时间，我们应在数据加载完成之前禁用表单。</p>
 <div class="docs-code docs-code-prefer" header="Disable or hide the form when data is unavailable">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Disable or hide the form when data is unavailable</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>数据不可用时禁用或隐藏表单</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Fetch the domain model from the backend.</span></span>
@@ -357,7 +357,7 @@
   <p>当我们准备将用户的输入保存回系统时，需要将其转换为领域模型表示。这通常发生在用户提交表单时，或对于自动保存的表单在用户编辑时持续进行。</p>
 <p>要在提交时保存，我们可以在 <a href="/api/forms/signals/submit"><code>submit</code></a> 函数中处理转换。</p>
 <div class="docs-code docs-code-prefer" header="Convert form model to domain model on submit">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Convert form model to domain model on submit</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>提交时将表单模型转换为领域模型</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> myDataService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyDataService);</span></span>
@@ -373,7 +373,7 @@
   </div><p>或者，你也可以将表单模型直接发送到服务器，并在服务器上完成从表单模型到领域模型的转换。</p>
 <p>要持续保存，请在 <a href="/api/core/effect"><code>effect</code></a> 中更新领域模型。</p>
 <div class="docs-code docs-code-prefer" header="Convert form model to domain model in an effect for auto-saving">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Convert form model to domain model in an effect for auto-saving</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>在 effect 中把表单模型转换为领域模型以实现自动保存</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> domainModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">MyDomainModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;()</span></span>

@@ -4,7 +4,7 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">Debouncing signals with <code>debounced</code></h1>
+    <h1 tabindex="-1">使用以下内容对 signal 进行防抖                       </h1>
     <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/signals/debounced.md" title="Edit this page" aria-label="Edit this page">
       <!-- Pencil -->
       <docs-icon role="presentation">edit</docs-icon>
@@ -45,14 +45,14 @@
   </div><p><a href="/api/core/debounced"><code>debounced</code></a> 接收源信号和以毫秒为单位的等待时长。返回的资源的 <code>value()</code> 包含最后稳定下来的值，而 <code>status()</code> 告诉你新值是否仍在等待中。</p>
 
   <h2 id="status-during-debounce">
-    <a href="#status-during-debounce" class="docs-anchor" tabindex="-1" aria-label="Link to Status during debounce">Status during debounce</a>
+    <a href="#status-during-debounce" class="docs-anchor" tabindex="-1" aria-label="Link to Status during debounce">防抖期间的状态</a>
   </h2>
-  <p>While the debounce timer is counting down after a resolved value, <code>status()</code> is <code>'loading'</code> and <code>value()</code> returns the previously resolved value. When the timer expires, the resource settles to <code>'resolved'</code>.</p>
-<p>If the source signal throws, the resource enters <code>'error'</code> immediately, <code>value()</code> throws, and no timer runs. After the source signal stops throwing, the resource stays in <code>'error'</code> until the new wait settles, then becomes <code>'resolved'</code>.</p>
-<p>See <a href="/guide/signals/resource#resource-status">资源状态</a> for the full list of statuses and their <code>value()</code> behavior.</p>
+  <p>在已解析值之后防抖计时器倒计时期间，处于状态并返回先前解析的值。当计时器到期时，资源稳定为。</p>
+<p>如果源 signal 抛出异常，资源会立即进入、抛出异常，并且不运行计时器。源 signal 停止抛出异常后，资源会停留在，直到新的等待稳定，然后变为。</p>
+<p>See <a href="/guide/signals/resource#resource-status">资源状态</a> 以查看完整的状态列表及其行为。</p>
 
   <h2 id="custom-wait-function">
-    <a href="#custom-wait-function" class="docs-anchor" tabindex="-1" aria-label="Link to Custom wait function">Custom wait function</a>
+    <a href="#custom-wait-function" class="docs-anchor" tabindex="-1" aria-label="Link to Custom wait function">自定义等待函数</a>
   </h2>
   <p>除了使用毫秒时长，你还可以传入一个返回 <code>Promise&lt;void&gt;</code> 的函数。当 promise 兑现时资源即完成解析。如果源 signal 在 promise 敲定前发生变化，Angular 会丢弃先前的 promise 并启动一个新的。</p>
 <div class="docs-code">

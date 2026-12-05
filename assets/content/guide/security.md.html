@@ -157,7 +157,7 @@
   <p>请记住，值是否安全取决于上下文，因此请为你的预期值用途选择正确的上下文。
 假设以下模板需要将 URL 绑定到 <code>javascript:alert(...)</code> 调用：</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/bypass-security.component.html" header="bypass-security.component.html (URL)">
-    <div class="docs-code-header"><h3>bypass-security.component.html (URL)</h3></div>
+    <div class="docs-code-header"><h3>bypass-security.component.html（URL）</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;An untrusted URL:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"e2e-dangerous-url"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [href]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"dangerousUrl"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Click me&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;A trusted URL:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -286,13 +286,13 @@
 受信任类型还可以帮助简化应用代码的审计。</p>
 
   <h4 id="static-hosting-without-per-response-nonces">
-    <a href="#static-hosting-without-per-response-nonces" class="docs-anchor" tabindex="-1" aria-label="Link to Static hosting without per-response nonces">Static hosting without per-response nonces</a>
+    <a href="#static-hosting-without-per-response-nonces" class="docs-anchor" tabindex="-1" aria-label="Link to Static hosting without per-response nonces">无需为每次响应生成 nonce 的静态托管</a>
   </h4>
   <p>如果你的托管环境或 CDN 能够在边缘替换缓存 HTML 中的占位符令牌（例如使用 SSI、ESI 或边缘函数），你可以构建 <code>index.html</code> 并在 <code>ngCspNonce</code> 中使用占位符（如 <code>&lt;app ngCspNonce=&quot;__CSP_NONCE__&quot;&gt;&lt;/app&gt;</code>），然后在每次响应时将其替换为唯一的 nonce。</p>
 <p>如果你将应用部署到静态主机，且该主机会原样提供 <code>index.html</code> 而不进行边缘转换，请不要硬编码静态 nonce。而应使用以下方法之一：</p>
 
   <h5 id="hash-inline-scripts-with-autocsp">
-    <a href="#hash-inline-scripts-with-autocsp" class="docs-anchor" tabindex="-1" aria-label="Link to Hash inline scripts with autoCsp">Hash inline scripts with <code>autoCsp</code></a>
+    <a href="#hash-inline-scripts-with-autocsp" class="docs-anchor" tabindex="-1" aria-label="Link to Hash inline scripts with autoCsp">使用以下方式为内联脚本生成哈希                     </a>
   </h5>
   <p>将 <code>security.autoCsp</code> 选项设置为 <code>true</code>，具体在 <a href="reference/configs/workspace-config#extra-build-and-test-options">工作区配置</a> 中。 构建时，Angular CLI 会计算 <code>index.html</code> 中每个内联脚本的哈希，包括由关键 CSS 内联和子资源完整性添加的脚本。 CLI 会把 <code>&lt;script src&gt;</code> 元素替换为带哈希的加载脚本，并在 <code>&lt;head&gt;</code> 开头添加一个 <code>&lt;meta&gt;</code> 标签：</p>
 <div class="docs-code">
@@ -310,7 +310,7 @@
   </ul>
   
   <h5 id="avoid-inline-scripts">
-    <a href="#avoid-inline-scripts" class="docs-anchor" tabindex="-1" aria-label="Link to Avoid inline scripts">Avoid inline scripts</a>
+    <a href="#avoid-inline-scripts" class="docs-anchor" tabindex="-1" aria-label="Link to Avoid inline scripts">避免内联脚本</a>
   </h5>
   <p>Angular CLI 只会为了关键 CSS 内联和子资源完整性（会发出一个 import map，为动态模块导入携带完整性元数据）而向 <code>index.html</code> 添加内联脚本。如果将 <code>optimization.styles.inlineCritical</code> 设为 <code>false</code> 并保持 <code>subresourceIntegrity</code> 处于禁用状态，<code>index.html</code> 就不会包含内联脚本。此时你可以配置一个 <code>Content-Security-Policy</code> 响应头，并使用 <code>script-src &#39;self&#39;</code>。</p>
 
@@ -319,7 +319,7 @@
       </div>
       
   <h5 id="configure-styles-for-static-hosting">
-    <a href="#configure-styles-for-static-hosting" class="docs-anchor" tabindex="-1" aria-label="Link to Configure styles for static hosting">Configure styles for static hosting</a>
+    <a href="#configure-styles-for-static-hosting" class="docs-anchor" tabindex="-1" aria-label="Link to Configure styles for static hosting">为静态托管配置样式</a>
   </h5>
   <p>Angular 会在运行时为组件样式插入 <code>&lt;style&gt;</code> 元素，而关键 CSS 内联会向 <code>index.html</code> 添加一个 <code>&lt;style&gt;</code> 元素。 <code>autoCsp</code> 和禁用内联脚本都无法覆盖这些样式。如果没有按响应生成的 nonce，请通过向 <code>style-src</code> 添加 <code>&#39;unsafe-inline&#39;</code> 来允许它们。 例如，如果你的构建避免了内联脚本，请配置你的主机发送以下响应头：</p>
 <div class="docs-code">
@@ -515,12 +515,12 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
   <h2 id="preventing-server-side-request-forgery-ssrf">
     <a href="#preventing-server-side-request-forgery-ssrf" class="docs-anchor" tabindex="-1" aria-label="Link to Preventing Server-Side Request Forgery (SSRF)">防止服务器端请求伪造（SSRF）</a>
   </h2>
-  <p>Angular includes strict validation for <code>宿主</code>, <code>Forwarded</code>, <code>X-Forwarded-Host</code>, <code>X-Forwarded-Proto</code>, <code>X-Forwarded-Prefix</code>, and <code>X-Forwarded-Port</code> headers in the request handling pipeline to prevent header-based <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">Server-Side Request Forgery (SSRF)</a>.</p>
+  <p>Angular 在请求处理管线中对、、、、和请求头进行严格验证，以防止基于请求头的 <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">服务端请求伪造（SSRF）</a>.</p>
 <p>验证规则是：</p>
 
   <ul class="docs-list">
-    <li><code>宿主</code>, <code>X-Forwarded-Host</code>, and the <code>host</code> parameter of the <code>Forwarded</code> header are validated against a strict allowlist and cannot contain path separators.</li>
-<li><code>X-Forwarded-Port</code> header must be numeric.</li>
+    <li>               、以及该请求头的参数都会按照严格的允许列表进行验证，且不能包含路径分隔符。</li>
+<li>                              header 必须为数字。</li>
 <li><code>X-Forwarded-Proto</code> 头和 <code>Forwarded</code> 头的 <code>proto</code> 参数必须是 <code>http</code> 或 <code>https</code>。</li>
 <li><code>X-Forwarded-Prefix</code> 头必须以 <code>/</code> 开头，且只能包含字母数字字符、连字符和下划线，并以单个斜杠分隔。</li>
 <li>默认情况下，<code>Forwarded</code> 头和所有 <code>X-Forwarded-*</code> 头都被视为不受信任，并会从请求中移除。要保留它们，必须通过配置 <code>trustProxyHeaders</code> 显式允许。</li>
@@ -577,7 +577,7 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> NG_ALLOWED_HOSTS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"example.com,*.trusted-example.com"</span></span></code></pre>
   </div>
   <h4 id="restricting-ports">
-    <a href="#restricting-ports" class="docs-anchor" tabindex="-1" aria-label="Link to Restricting ports">Restricting ports</a>
+    <a href="#restricting-ports" class="docs-anchor" tabindex="-1" aria-label="Link to Restricting ports">限制端口</a>
   </h4>
   <p>在 <code>allowedHosts</code> 条目中省略端口，允许对该主机的任意端口发起请求。要将请求限制到特定端口，请在条目后附加 <code>:port</code>：</p>
 
@@ -586,12 +586,12 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
 <li><code>*.example.com:8443</code>：仅允许 <code>example.com</code> 的任意子域使用端口 <code>8443</code>。</li>
 <li><code>[::1]:4200</code>：仅允许在端口 <code>4200</code> 上使用 IPv6 回环地址。</li>
 <li><code>localhost:*</code>：允许任意端口上的 <code>localhost</code>。</li>
-<li><code>*:8443</code>: Allows any host on port <code>8443</code>.</li>
+<li>                   ：允许端口 上的任意主机。</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> You can use <code>*</code> as a value in <code>allowedHosts</code> to allow all hostnames, though this is generally discouraged and presents a security risk. Accepting any host header can expose your application to host header injection and <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">Server-Side Request Forgery (SSRF)</a> attacks. This configuration should only be used when validation for <code>宿主</code> and <code>X-Forwarded-Host</code> headers is performed in another layer, such as a load balancer or reverse proxy. For better security, we recommend using an explicit list of allowed hosts whenever possible. See <a href="https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx" target="_blank">GHSA-x288-3778-4hhx</a> for more details.</p>
+        <p><strong>IMPORTANT:</strong> 你可以在 中将 用作值以允许所有主机名，但通常不鼓励这样做，且存在安全风险。接受任何主机头可能会使你的应用遭受主机头注入和 <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">服务端请求伪造（SSRF）</a> 攻击。仅当对 和 头部的验证在另一层（如负载均衡器或反向代理）中执行时，才应使用此配置。为了更好的安全性，我们建议尽可能使用允许主机的显式列表。请参阅 <a href="https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx" target="_blank">GHSA-x288-3778-4hhx</a> 了解更多详情。</p>
       </div>
       
   <h3 id="configuring-trusted-proxy-headers">

@@ -170,7 +170,7 @@
   <h2 id="errors">
     <a href="#errors" class="docs-anchor" tabindex="-1" aria-label="Link to Errors">错误</a>
   </h2>
-  <p>There are several hydration related errors you may encounter ranging from node mismatches to cases when the <code>ngSkipHydration</code> was used on an invalid host node. The most common error case that may occur is due to direct DOM manipulation using native APIs that results in hydration being unable to find or match the expected DOM tree structure on the client that was rendered by the server. The other case where you may encounter this type of error was mentioned in the <a href="#valid-html-structure">有效的 HTML 结构</a> section earlier. So, make sure the HTML in your templates is using valid structure, and you'll avoid that error case.</p>
+  <p>你可能会遇到几种与水合相关的错误，从节点不匹配到在无效宿主节点上使用的情况。最常见的错误情况是由于使用原生 API 直接操作 DOM，导致水合无法在客户端找到或匹配服务端渲染的预期 DOM 树结构。你可能遇到此类错误的另一种情况已在 <a href="#valid-html-structure">有效的 HTML 结构</a> 前面的小节。因此，请确保模板中的 HTML 使用有效的结构，这样就能避免该错误情况。</p>
 <p>有关水合相关错误的完整参考，请访问<a href="/errors">错误参考指南</a>。</p>
 
   <h2 id="how-to-skip-hydration-for-particular-components">
@@ -202,7 +202,7 @@
   <p>应用稳定性是水合过程的重要组成部分。水合和任何水合后处理仅在应用报告稳定性后才会发生。有许多方法可以延迟稳定性。示例包括设置超时和间隔、未求解的 Promise 和待处理的微任务。在这些情况下，你可能会遇到<a href="errors/NG0506">应用保持不稳定</a>错误，这表明你的应用在 10 秒后仍未达到稳定状态。如果你发现你的应用没有立即水合，请查看是什么影响了应用稳定性，并进行重构以避免造成这些延迟。</p>
 
   <h3 id="debugging-application-stability">
-    <a href="#debugging-application-stability" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging Application Stability">Debugging Application Stability</a>
+    <a href="#debugging-application-stability" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging Application Stability">调试应用稳定性</a>
   </h3>
   <p><a href="/api/core/provideStabilityDebugging"><code>provideStabilityDebugging</code></a> 实用工具可帮助查明应用为何无法稳定下来。当使用 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> 时，此工具在开发模式下默认提供。你也可以手动将其添加到应用提供者中，以便用于生产构建或在不使用 hydration 的 SSR 场景中。如果应用稳定所需时间超过预期，该特性会向控制台记录信息。</p>
 <div class="docs-code">
@@ -257,11 +257,11 @@
   <p>许多第三方脚本，例如广告跟踪器和分析工具，会在水合发生之前修改 DOM。这些脚本可能会导致水合错误，因为页面不再匹配 Angular 预期的结构。尽可能将此类脚本推迟到水合之后。可以考虑使用 <a href="api/core/afterNextRender"><code>AfterNextRender</code></a> 将脚本推迟到水合后处理完成。</p>
 
   <h3 id="cdns-and-browser-extensions">
-    <a href="#cdns-and-browser-extensions" class="docs-anchor" tabindex="-1" aria-label="Link to CDNs and browser extensions">CDNs and browser extensions</a>
+    <a href="#cdns-and-browser-extensions" class="docs-anchor" tabindex="-1" aria-label="Link to CDNs and browser extensions">CDN 与浏览器扩展</a>
   </h3>
   <p>应用外部的代码可能在水合开始之前更改服务器返回的 HTML。你通常无法在自己的计算机上看到这些错误，因为它们不会发生在本地服务器上。</p>
-<p><strong>会更改 HTML 的 CDN。</strong> Some CDN features change HTML on its way to the browser. For example, some features remove comment nodes and whitespace, but hydration needs them. Another example is Email Address Obfuscation from Cloudflare, which is on by default. This feature changes email addresses to elements like <code>&lt;span class=&quot;__cf_email__&quot; data-cfemail=&quot;...&quot;&gt;</code>. It also changes <code>mailto:</code> links and adds a script that changes the content back. If this script doesn't run before hydration starts, Angular finds an element where it expects text. Your local server doesn't use the CDN, so your application works on your computer and fails only in production.</p>
-<p><strong>浏览器扩展。</strong> Some browser extensions change the page before hydration starts. Examples are click-to-call tools, translators, and password managers. You can't control these extensions. Only users who install them have the problem, so you may see errors from only some users.</p>
+<p><strong>会更改 HTML 的 CDN。</strong> 某些 CDN 特性会在 HTML 传输到浏览器的过程中修改它。例如，有些特性会移除注释节点和空白，而水合需要它们。另一个例子是 Cloudflare 的电子邮件地址混淆功能，它默认开启。该特性会将电子邮件地址改为类似的元素。它还会更改链接，并添加一个把内容改回的脚本。如果该脚本在水合开始前没有运行，Angular 会在期望文本的位置找到一个元素。你的本地服务器不使用 CDN，因此应用在你的电脑上工作正常，只在生产环境中失败。</p>
+<p><strong>浏览器扩展。</strong> 一些浏览器扩展会在水合开始前修改页面，例如点击拨号工具、翻译器和密码管理器。你无法控制这些扩展。只有安装了它们的用户才会遇到问题，因此你可能只会收到部分用户的错误报告。</p>
 <p>要修复这些错误：</p>
 
   <ul class="docs-list">

@@ -143,7 +143,7 @@ CLI 允许你在配置中设置尺寸阈值，以确保应用的各个部分保�
       <tbody>
         <tr>
 <td align="left">type</td>
-<td align="left">The type of budget. One of: <table> <thead> <tr> <th>值</th> <th>详情</th> </tr> </thead> <tbody> <tr> <td> <code>bundle</code> </td> <td>特定 bundle 的大小。将此类型与 <code>name</code> 一起使用，可为特定 bundle（包括懒加载 bundle）设定预算。</td> </tr> <tr> <td> <code>initial</code> </td> <td>引导应用所需的 JavaScript 和 CSS 的大小。它对应于构建输出摘要中显示的 <code>Initial Total</code> 值。默认在 500kb 时发出警告，在 1mb 时报错。</td> </tr> <tr> <td> <code>allScript</code> </td> <td>所有脚本的大小。</td> </tr> <tr> <td> <code>all</code> </td> <td>整个应用的大小。</td> </tr> <tr> <td> <code>anyComponentStyle</code> </td> <td>任一组件样式表的大小。默认为 4kb 时警告、8kb 时报错。</td> </tr> <tr> <td> <code>anyScript</code> </td> <td>任何一个脚本的大小。</td> </tr> <tr> <td> <code>any</code> </td> <td>任何文件的大小。</td> </tr> </tbody> </table></td>
+<td align="left">预算的类型。取值为： <table> <thead> <tr> <th>值</th> <th>详情</th> </tr> </thead> <tbody> <tr> <td> <code>bundle</code> </td> <td>特定 bundle 的大小。将此类型与 <code>name</code> 一起使用，可为特定 bundle（包括懒加载 bundle）设定预算。</td> </tr> <tr> <td> <code>initial</code> </td> <td>引导应用所需的 JavaScript 和 CSS 的大小。它对应于构建输出摘要中显示的 <code>Initial Total</code> 值。默认在 500kb 时发出警告，在 1mb 时报错。</td> </tr> <tr> <td> <code>allScript</code> </td> <td>所有脚本的大小。</td> </tr> <tr> <td> <code>all</code> </td> <td>整个应用的大小。</td> </tr> <tr> <td> <code>anyComponentStyle</code> </td> <td>任一组件样式表的大小。默认为 4kb 时警告、8kb 时报错。</td> </tr> <tr> <td> <code>anyScript</code> </td> <td>任何一个脚本的大小。</td> </tr> <tr> <td> <code>any</code> </td> <td>任何文件的大小。</td> </tr> </tbody> </table></td>
 </tr>
 <tr>
 <td align="left">name</td>
@@ -253,7 +253,7 @@ ESM 是一个完全指定的 Web 标准和 JavaScript 语言特性，具有强�
 <p>要将 Tailwind CSS 与 Angular CLI 集成，请参阅 <a href="guide/tailwind">将 Tailwind CSS 与 Angular 结合使用</a></p>
 
   <h2 id="critical-css-inlining">
-    <a href="#critical-css-inlining" class="docs-anchor" tabindex="-1" aria-label="Link to Critical CSS inlining">Critical CSS inlining</a>
+    <a href="#critical-css-inlining" class="docs-anchor" tabindex="-1" aria-label="Link to Critical CSS inlining">关键 CSS 内联</a>
   </h2>
-  <p>Angular 可以内联应用的关键 CSS 定义，以改善 <a href="https://web.dev/first-contentful-paint" target="_blank">First Contentful Paint (FCP)</a>。此选项默认启用。你可以在 <a href="reference/configs/workspace-config#styles-optimization-options"><code>styles</code> 自定义选项</a>中禁用此内联。</p>
+  <p>Angular 可以内联应用的关键 CSS 定义，以改善 <a href="https://web.dev/first-contentful-paint" target="_blank">首次内容绘制（FCP）</a>。此选项默认启用。你可以在 <a href="reference/configs/workspace-config#styles-optimization-options"><code>styles</code> 自定义选项</a>中禁用此内联。</p>
 <p>此优化会提取渲染初始视口所需的 CSS，并将其直接内联到生成的 HTML 中，使浏览器无需等待完整样式表加载即可更快地显示内容。其余 CSS 随后在后台异步加载。Angular CLI 使用 <a href="https://github.com/danielroe/beasties" target="_blank">Beasties</a> 来分析应用的 HTML 和样式。</p>

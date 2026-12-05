@@ -251,34 +251,34 @@
     <p>验证在交互字段的每次值变化时运行。隐藏、禁用和只读字段不运行验证——它们的验证规则会被跳过，直到字段再次变为可交互。</p>
 
   <h3 id="validation-timing">
-    <a href="#validation-timing" class="docs-anchor" tabindex="-1" aria-label="Link to Validation timing">Validation timing</a>
+    <a href="#validation-timing" class="docs-anchor" tabindex="-1" aria-label="Link to Validation timing">验证时机</a>
   </h3>
   <p>验证规则按以下顺序执行：</p>
 
     <ol class="docs-ordered-list">
       <li><strong>同步验证</strong> - 值变化时运行所有同步验证规则</li>
 <li><strong>异步校验</strong> - 异步校验规则仅在所有同步校验规则通过后才运行</li>
-<li><strong>字段状态更新</strong> - The <code>valid()</code>, <code>invalid()</code>, <code>errors()</code>, and <code>pending()</code> signals update</li>
+<li><strong>字段状态更新</strong> - 、 、 、和 信号会更新</li>
 
     </ol>
     <p>同步校验规则（如 <a href="/api/forms/signals/required"><code>required()</code></a>、<a href="/api/forms/signals/email"><code>email()</code></a>）会立即完成。异步校验规则（如 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a>）可能需要一些时间，并在执行期间将 <code>pending()</code> 信号设置为 <code>true</code>。</p>
 <p>所有校验规则在每次变化时都会运行——校验不会在第一个错误后短路。如果字段同时具有 <a href="/api/forms/signals/required"><code>required()</code></a> 和 <a href="/api/forms/signals/email"><code>email()</code></a> 校验规则，则两者都会运行，且两者可以同时产生错误。</p>
 
   <h3 id="native-html-validation">
-    <a href="#native-html-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Native HTML validation">Native HTML validation</a>
+    <a href="#native-html-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Native HTML validation">原生 HTML 校验</a>
   </h3>
-  <p>Signal Forms <strong>不会</strong>使用浏览器内置的<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank">约束校验</a>来运行校验规则。这是有意为之：Signal Forms 允许任何组件充当表单控件，而不仅仅是原生表单元素。</p>
+  <p>Signal 表单 <strong>不会</strong>使用浏览器内置的<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank">约束校验</a>来运行校验规则。这是有意为之：Signal Forms 允许任何组件充当表单控件，而不仅仅是原生表单元素。</p>
 <p>相反，你的校验规则完全在 Angular 中运行，校验状态通过 <code>valid()</code>、<code>invalid()</code> 和 <code>errors()</code> 等字段状态信号暴露，而不是通过元素的原生有效性状态。<a href="guide/forms/signals/form-submission"><code>FormRoot</code> 指令</a>还会在表单元素上设置 <code>novalidate</code> 属性，以便浏览器不会阻止提交。</p>
 <p>当字段绑定到原生表单元素时，一些内置验证规则会将其约束镜像到相应的原生属性：<a href="/api/forms/signals/required"><code>required()</code></a>、<a href="/api/forms/signals/min"><code>min()</code></a>、<a href="/api/forms/signals/max"><code>max()</code></a>、<a href="/api/forms/signals/minLength"><code>minLength()</code></a> 和 <a href="/api/forms/signals/maxLength"><code>maxLength()</code></a> 会在元素支持时设置 <code>required</code>、<code>min</code>、<code>max</code>、<a href="/api/forms/MinLengthValidator"><code>minlength</code></a> 和 <a href="/api/forms/MaxLengthValidator"><code>maxlength</code></a> 属性。一个例外是 <a href="/api/forms/signals/pattern"><code>pattern()</code></a>，它不会设置原生 <code>pattern</code> 属性。Signal Forms 设置这些属性是为了控制输入行为并改善无障碍性，<strong>而不是为了触发原生验证</strong>。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> There is one case where Signal Forms reads native validity state: when the browser cannot parse a native input's value (for example, a partially typed date), Signal Forms reports it as a parse error. Even then, the error surfaces through the field's <code>errors()</code> signal like any other validation error. See <a href="guide/forms/signals/custom-controls#value-transformation">值转换</a> for details.</p>
+        <p><strong>NOTE:</strong> 有一种情况 Signal Forms 会读取原生有效性状态：当浏览器无法解析原生输入框的值时（例如只输入了一部分日期），Signal Forms 会将其报告为解析错误。即便如此，该错误也会像其他验证错误一样通过字段的 signal 暴露出来。参见 <a href="guide/forms/signals/custom-controls#value-transformation">值转换</a> 了解详情。</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
         <p><strong>重要：</strong> 不要依赖原生有效性特性，例如 <code>:valid</code> 和 <code>:invalid</code> CSS 伪类、元素的 <code>validity</code> 属性或 <code>validationMessage</code>。浏览器可能会因镜像属性而将某些输入报告为无效（例如，值低于 <code>min</code>），但这种行为因验证规则和输入类型而异，并不是观察验证状态的受支持方式。</p>
       </div>
-      <p>To style controls based on validation state, bind classes to field state signals (see <a href="guide/forms/signals/field-state-management#conditional-error-display">字段状态管理</a>) or configure automatic status classes (see <a href="guide/forms/signals/migration#automatic-status-classes">自动状态类</a>).</p>
+      <p>要根据验证状态为控件设置样式，请将类绑定到字段状态 signal（参见 <a href="guide/forms/signals/field-state-management#conditional-error-display">字段状态管理</a>），或配置自动状态类（参见 <a href="guide/forms/signals/migration#automatic-status-classes">自动状态类</a>).</p>
 
   <h2 id="built-in-validation-rules">
     <a href="#built-in-validation-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in validation rules">内置验证规则</a>
@@ -337,23 +337,23 @@
       </thead>
       <tbody>
         <tr>
-<td>Value is <code>null</code></td>
+<td>值为                  </td>
 <td><code>null</code></td>
 </tr>
 <tr>
-<td>Value is <code>undefined</code></td>
+<td>值为                       </td>
 <td><code>undefined</code></td>
 </tr>
 <tr>
-<td>Value is an empty string</td>
+<td>值为空字符串</td>
 <td><code>&#39;&#39;</code></td>
 </tr>
 <tr>
-<td>Value is <code>false</code></td>
+<td>值为                   </td>
 <td><code>false</code></td>
 </tr>
 <tr>
-<td>Value is non-finite</td>
+<td>值非有限</td>
 <td><code>NaN</code>, <code>无穷大</code>, <code>-Infinity</code></td>
 </tr>
 
@@ -364,8 +364,7 @@
 
   <ul class="docs-list">
     <li><code>false</code> 视为空，以遵循 <code>&lt;input type=&quot;checkbox&quot;&gt;</code> 上 <code>required</code> 的原生语义，即未勾选的复选框无法通过校验。</li>
-<li>Non-finite numbers (<code>NaN</code>, <code>无穷大</code>, <code>-Infinity</code>) are empty because they are not valid numbers
-in form controls and clear native numeric controls.</li>
+<li>非有限数值（、、）会被视为空，因为它们在表单控件中不是有效数值，并且会清空原生数字控件。</li>
 
   </ul>
   <p>对于条件性必填，请使用 <code>when</code> 选项：</p>
@@ -465,7 +464,7 @@ in form controls and clear native numeric controls.</li>
   <h3 id="mindate-and-maxdate">
     <a href="#mindate-and-maxdate" class="docs-anchor" tabindex="-1" aria-label="Link to minDate() and maxDate()">minDate() and maxDate()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/minDate"><code>minDate()</code></a> and <a href="/api/forms/signals/maxDate"><code>maxDate()</code></a> validation rules work with <code>日期</code> values, such as a field bound to <code>&lt;input type=&quot;date&quot;&gt;</code>. They also set the <code>min</code> and <code>max</code> attributes of that input.</p>
+  <p>The <a href="/api/forms/signals/minDate"><code>minDate()</code></a> and <a href="/api/forms/signals/maxDate"><code>maxDate()</code></a> 验证规则可处理值，例如绑定到某个字段。它们还会设置该输入框的和特性。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -493,7 +492,7 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> An <code>&lt;input type=&quot;date&quot;&gt;</code> reads and writes <code>日期</code> values at midnight UTC, whatever the user's time zone, because that is how the browser's <code>valueAsDate</code> works. Build the limits the same way, for example with <code>new Date(&#39;2026-06-01&#39;)</code> or <code>new Date(Date.UTC(2026, 5, 1))</code>. A <code>日期</code> created from local time, such as <code>new Date(2026, 5, 1)</code> or <code>new Date()</code>, is shifted by the user's UTC offset. Depending on the time zone, the <code>min</code> or <code>max</code> attribute can then be off by a day, and the limit date itself can be rejected.</p>
+        <p><strong>IMPORTANT:</strong> 在 UTC 午夜读写值，无论用户处于哪个时区，因为浏览器的就是这样工作的。请以相同方式构建限制值，例如使用或。由本地时间创建的（例如或）会按用户的 UTC 偏移发生偏移。取决于时区，或特性可能会相差一天，限制日期本身也可能被拒绝。</p>
       </div>
       <p>要要求日期不早于今天，请使用用户时区中今天的日历日期，以 UTC 午夜表示：</p>
 <div class="docs-code">
@@ -626,7 +625,7 @@ in form controls and clear native numeric controls.</li>
   </div>
   
   <h2 id="validation-of-array-items">
-    <a href="#validation-of-array-items" class="docs-anchor" tabindex="-1" aria-label="Link to Validation of array items">Validation of array items</a>
+    <a href="#validation-of-array-items" class="docs-anchor" tabindex="-1" aria-label="Link to Validation of array items">数组项的校验</a>
   </h2>
   <p>表单可以包含嵌套对象数组（例如订单项列表）。要对数组中的每一项应用校验规则，请在 schema 函数内使用 <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a>。<a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> 会遍历数组路径，并为每一项提供一个路径，你可以在该路径上像顶层字段一样应用校验器。</p>
 <div class="docs-code">
@@ -702,7 +701,7 @@ in form controls and clear native numeric controls.</li>
   <p>内置校验规则会自动设置 <code>kind</code> 属性。<code>message</code> 属性是可选的——你可以通过校验规则选项提供自定义消息。</p>
 
   <h3 id="custom-error-messages">
-    <a href="#custom-error-messages" class="docs-anchor" tabindex="-1" aria-label="Link to Custom error messages">Custom error messages</a>
+    <a href="#custom-error-messages" class="docs-anchor" tabindex="-1" aria-label="Link to Custom error messages">自定义错误消息</a>
   </h3>
   <p>所有内置校验规则都接受 <code>message</code> 选项以自定义错误文本：</p>
 <div class="docs-code">
@@ -771,7 +770,7 @@ in form controls and clear native numeric controls.</li>
   <p>虽然内置验证规则处理常见情况，但你常常需要为业务规则、复杂格式或领域特定约束编写自定义验证逻辑。</p>
 
   <h3 id="using-validate">
-    <a href="#using-validate" class="docs-anchor" tabindex="-1" aria-label="Link to Using validate()">Using validate()</a>
+    <a href="#using-validate" class="docs-anchor" tabindex="-1" aria-label="Link to Using validate()">使用 validate()</a>
   </h3>
   <p><a href="/api/forms/signals/validate"><code>validate()</code></a> 函数用于创建自定义校验规则。它接收一个可访问字段上下文的校验函数，并返回：</p>
 
@@ -787,11 +786,11 @@ in form controls and clear native numeric controls.</li>
       <tbody>
         <tr>
 <td>错误对象</td>
-<td>Value is invalid</td>
+<td>值无效</td>
 </tr>
 <tr>
 <td><code>null</code> or <code>undefined</code></td>
-<td>Value is valid</td>
+<td>值有效</td>
 </tr>
 
       </tbody>
@@ -889,7 +888,7 @@ in form controls and clear native numeric controls.</li>
       <p>校验失败时返回带有 <code>kind</code> 和 <code>message</code> 的错误对象。校验通过时返回 <code>null</code> 或 <code>undefined</code>。</p>
 
   <h3 id="using-validatetree">
-    <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree()">Using validateTree()</a>
+    <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree()">使用 validateTree()</a>
   </h3>
   <p><a href="/api/forms/signals/validateTree"><code>validateTree()</code></a> 函数创建自定义验证规则，可针对多个字段，或为整个子树提供复杂的验证逻辑。</p>
 <div class="docs-code">
@@ -1026,7 +1025,7 @@ in form controls and clear native numeric controls.</li>
   </div><p>确认验证规则使用 <code>valueOf(schemaPath.password)</code> 访问密码字段值，并将其与确认值进行比较。此验证规则以响应式方式运行——如果任一密码发生变化，验证会自动重新运行。</p>
 
   <h2 id="conditional-validation">
-    <a href="#conditional-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional validation">Conditional validation</a>
+    <a href="#conditional-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional validation">条件校验</a>
   </h2>
   <p>有时验证规则只应在特定条件下应用，例如仅在订单国际配送时验证配送地址，或对联合类型字段的每个变体应用不同的规则集。</p>
 <p>由于验证规则位于模式函数中，你可以使用与组合模式相同的结构函数按条件应用它们：</p>
@@ -1044,7 +1043,7 @@ in form controls and clear native numeric controls.</li>
   <p>异步验证处理需要外部数据源的验证，例如在服务器上检查用户名是否可用或针对 API 进行验证。</p>
 
   <h3 id="using-validatehttp">
-    <a href="#using-validatehttp" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateHttp()">Using validateHttp()</a>
+    <a href="#using-validatehttp" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateHttp()">使用 validateHttp()</a>
   </h3>
   <p><a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 函数执行基于 HTTP 的验证：</p>
 <div class="docs-code">
@@ -1092,7 +1091,7 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> validation rule:</p>
+  </div><p>The <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 验证规则：</p>
 
     <ol class="docs-ordered-list">
       <li>调用由 <code>request</code> 函数返回的 URL 或请求</li>

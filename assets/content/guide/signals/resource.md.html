@@ -82,7 +82,7 @@
   <p>如果<code>params</code>计算返回<code>undefined</code>，则加载器函数不会运行，资源状态将变为<code>'idle'</code>。</p>
 
   <h3 id="streaming-resources">
-    <a href="#streaming-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Streaming resources">Streaming resources</a>
+    <a href="#streaming-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Streaming resources">流式资源</a>
   </h3>
   <p>某些异步数据源会随时间产生多个值，而不是返回单个结果。示例包括 WebSocket、Server-Sent Events (SSE) 和 Firestore <code>onSnapshot</code> 监听器。</p>
 <p>对于这些持续更新的数据源，请使用 <code>stream</code>。与每次请求只解析一次的 <code>loader</code> 不同，<code>stream</code> 返回一个信号，其值可以随着新数据可用而继续更新。</p>
@@ -152,7 +152,7 @@
       <tbody>
         <tr>
 <td><code>value</code></td>
-<td>The most recent value of the resource, or the default value (<code>undefined</code> unless <code>defaultValue</code> is set) if no value has been received. Reading <code>value()</code> throws when the status is <code>'error'</code>.</td>
+<td>资源的最新值；如果尚未收到值，则为默认值（除非设置了）。当状态为时读取会抛出异常。</td>
 </tr>
 <tr>
 <td><code>hasValue</code></td>
@@ -194,7 +194,7 @@
 </tr>
 <tr>
 <td><code>'error'</code></td>
-<td align="left">Throws an error</td>
+<td align="left">抛出错误</td>
 <td>加载器遇到错误。</td>
 </tr>
 <tr>
@@ -224,10 +224,10 @@
   <p>你可以使用此状态信息有条件地显示用户界面元素，如加载指示器和错误消息。</p>
 
   <h2 id="caching-resource-data-with-ssr">
-    <a href="#caching-resource-data-with-ssr" class="docs-anchor" tabindex="-1" aria-label="Link to Caching resource data with SSR">Caching <code>resource</code> data with SSR</a>
+    <a href="#caching-resource-data-with-ssr" class="docs-anchor" tabindex="-1" aria-label="Link to Caching resource data with SSR">使用 SSR 缓存数据</a>
   </h2>
   <p>当应用在服务器上渲染时，资源加载器运行一次以生成初始 HTML。在水合期间，浏览器通常会再次运行相同的加载器。</p>
-<p>To reuse the server result, provide an <code>id</code> for the resource. Angular stores the resolved value in <a href="/api/core/TransferState"><code>TransferState</code></a> on the server and uses it on the client to initialize the resource in a <code>'resolved'</code> state.</p>
+<p>要复用服务端结果，请为资源提供一个。Angular 会将解析后的值存储在 <a href="/api/core/TransferState"><code>TransferState</code></a> 在服务端，并在客户端使用它来将资源初始化为状态。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> userId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> getUserId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
@@ -276,11 +276,11 @@
       </div>
       
   <h3 id="chaining-vs-reading-resource-values-directly">
-    <a href="#chaining-vs-reading-resource-values-directly" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining vs. reading resource values directly">Chaining vs. reading resource values directly</a>
+    <a href="#chaining-vs-reading-resource-values-directly" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining vs. reading resource values directly">链接资源与直接读取资源值的对比</a>
   </h3>
   <p>你可能会想在 <code>params</code> 中直接读取资源的值：</p>
 <div class="docs-code docs-code-avoid" header="reads value() directly without status propagation">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>reads value() directly without status propagation</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>直接读取 value()，不进行状态传播</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> companyResource</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> user</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> userResource.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// may be undefined</span></span>

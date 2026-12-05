@@ -171,12 +171,12 @@
 <p>如果带有 <code>hostDirectives</code> 的组件或指令以及这些宿主指令都提供相同的注入令牌，则带有 <code>hostDirectives</code> 的类定义的提供者优先于宿主指令定义的提供者。</p>
 
   <h3 id="host-directive-de-duplication">
-    <a href="#host-directive-de-duplication" class="docs-anchor" tabindex="-1" aria-label="Link to Host directive de-duplication">Host directive de-duplication</a>
+    <a href="#host-directive-de-duplication" class="docs-anchor" tabindex="-1" aria-label="Link to Host directive de-duplication">宿主指令去重</a>
   </h3>
   <p>当同一条指令在解析后的宿主指令树中出现多次时，会自动去重而非抛出错误。使用两条确定性规则来决定哪个匹配保留。</p>
 
   <h4 id="template-match-takes-precedence">
-    <a href="#template-match-takes-precedence" class="docs-anchor" tabindex="-1" aria-label="Link to Template match takes precedence">Template match takes precedence</a>
+    <a href="#template-match-takes-precedence" class="docs-anchor" tabindex="-1" aria-label="Link to Template match takes precedence">模板匹配优先</a>
   </h4>
   <p>如果一个指令通过<strong>模板选择器</strong>匹配某个元素一次，同时又作为<strong>宿主指令</strong>出现，Angular 只保留模板匹配，丢弃所有宿主指令匹配。</p>
 <p>可以这样理解：宿主指令匹配代表 <code>Partial&lt;YourDirective&gt;</code>，即一个部分应用，只暴露 <code>hostDirectives</code> 中显式列出的输入和输出；而模板匹配则代表拥有完整公开 API 的完整指令。</p>
@@ -239,7 +239,7 @@
       </div>
       
   <h4 id="conflicting-aliases">
-    <a href="#conflicting-aliases" class="docs-anchor" tabindex="-1" aria-label="Link to Conflicting aliases">Conflicting aliases</a>
+    <a href="#conflicting-aliases" class="docs-anchor" tabindex="-1" aria-label="Link to Conflicting aliases">别名冲突</a>
   </h4>
   <p>当 Angular 合并重复的宿主指令匹配时，也会合并它们的输入和输出映射。</p>
 <p>如果同一个宿主指令的两个实例以不同的别名暴露<strong>相同的输入或输出</strong>，Angular 会在编译时抛出错误（<a href="errors/NG8024">NG8024</a>）。</p>

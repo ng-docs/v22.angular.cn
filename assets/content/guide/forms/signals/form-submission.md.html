@@ -15,7 +15,7 @@
 <p>Signal Forms 提供了 <a href="/api/forms/signals/submit"><code>submit()</code></a> 函数，帮助你管理表单提交生命周期。本指南将逐步介绍如何使用它。</p>
 
   <h2 id="what-does-submit-do">
-    <a href="#what-does-submit-do" class="docs-anchor" tabindex="-1" aria-label="Link to What does submit() do?">What does <code>submit()</code> do?</a>
+    <a href="#what-does-submit-do" class="docs-anchor" tabindex="-1" aria-label="Link to What does submit() do?">有什么作用？</a>
   </h2>
   <p><a href="/api/forms/signals/submit"><code>submit()</code></a> 函数会按特定顺序运行：</p>
 
@@ -37,7 +37,7 @@
     <ol class="docs-ordered-list">
       <li><strong>设置 <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form#novalidate" target="_blank"><code>novalidate</code></a></strong> — 禁用浏览器内置校验，改由 Signal Forms 管理校验</li>
 <li><strong>阻止默认行为</strong> — 阻止浏览器在表单提交时导航</li>
-<li><strong>调用 <a href="/api/forms/signals/submit"><code>submit()</code></a></strong> — Triggers the submission flow when the user submits the form, if the form was created with a <code>submission</code> option</li>
+<li><strong>调用 <a href="/api/forms/signals/submit"><code>submit()</code></a></strong> ——当用户提交表单时触发提交流程，前提是表单创建时使用了选项</li>
 
     </ol>
     
@@ -104,7 +104,7 @@
 <p>校验通过后，操作本身仍可能因网络错误或重复条目等场景而失败。在这些情况下，你可以通过返回错误来暴露失败。另一方面，要表示成功，你只需返回 <code>null</code> 或 <code>undefined</code>，或调用空的 <code>return</code>。</p>
 
   <h2 id="showing-submission-state-with-submitting">
-    <a href="#showing-submission-state-with-submitting" class="docs-anchor" tabindex="-1" aria-label="Link to Showing submission state with submitting()">Showing submission state with <code>submitting()</code></a>
+    <a href="#showing-submission-state-with-submitting" class="docs-anchor" tabindex="-1" aria-label="Link to Showing submission state with submitting()">使用……显示提交状态                          </a>
   </h2>
   <p>当你需要跟踪表单是否正在提交时，Signal Forms 提供了 <code>submitting()</code> 信号，它在 <code>action</code> 函数运行期间返回 <code>true</code>。可以用它显示加载指示器，或禁用提交按钮以防止重复提交。</p>
 <div class="docs-code">
@@ -181,7 +181,7 @@
       </div>
       
   <h2 id="handling-invalid-submissions-with-oninvalid">
-    <a href="#handling-invalid-submissions-with-oninvalid" class="docs-anchor" tabindex="-1" aria-label="Link to Handling invalid submissions with onInvalid">Handling invalid submissions with <code>onInvalid</code></a>
+    <a href="#handling-invalid-submissions-with-oninvalid" class="docs-anchor" tabindex="-1" aria-label="Link to Handling invalid submissions with onInvalid">使用 处理无效提交                       </a>
   </h2>
   <p>校验失败时，<code>action</code> 函数不会运行。如果你需要响应提交失败 —— 例如滚动到第一个错误、显示提示浮层或聚焦到无效字段 —— 请使用 <code>onInvalid</code> 回调。</p>
 <div class="docs-code">
@@ -207,7 +207,7 @@
   </div><p><code>onInvalid</code> 回调接收与 <code>action</code> 相同的 <code>(field, detail)</code> 参数。它在所有交互式字段都被标记为已触碰之后运行，因此执行时校验错误已经在 UI 中可见。</p>
 
   <h2 id="controlling-validation-gating-with-ignorevalidators">
-    <a href="#controlling-validation-gating-with-ignorevalidators" class="docs-anchor" tabindex="-1" aria-label="Link to Controlling validation gating with ignoreValidators">Controlling validation gating with <code>ignoreValidators</code></a>
+    <a href="#controlling-validation-gating-with-ignorevalidators" class="docs-anchor" tabindex="-1" aria-label="Link to Controlling validation gating with ignoreValidators">使用 控制验证的门控                              </a>
   </h2>
   <p>默认情况下，<a href="/api/forms/signals/submit"><code>submit()</code></a> 会忽略待处理的校验器。如果没有校验器失败，即使某些异步校验器仍在进行中，action 也会运行。<code>ignoreValidators</code> 选项让你可以控制此行为。</p>
 
@@ -257,7 +257,7 @@
   </div><p>当表单具有异步验证器（例如检查用户名是否可用）并且需要所有验证完成后再提交时，请使用 <code>&#39;none&#39;</code>。对于无论验证状态如何都要保存数据的草稿保存场景，请使用 <code>&#39;all&#39;</code>。</p>
 
   <h2 id="manual-submission-with-submit">
-    <a href="#manual-submission-with-submit" class="docs-anchor" tabindex="-1" aria-label="Link to Manual submission with submit()">Manual submission with <code>submit()</code></a>
+    <a href="#manual-submission-with-submit" class="docs-anchor" tabindex="-1" aria-label="Link to Manual submission with submit()">使用……手动提交                      </a>
   </h2>
   <p><a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 指令是触发提交最常见的方式，但你也可以直接调用 <a href="/api/forms/signals/submit"><code>submit()</code></a>。这对于多步骤向导、自动保存或从表单元素外部触发提交很有用。</p>
 <div class="docs-code">

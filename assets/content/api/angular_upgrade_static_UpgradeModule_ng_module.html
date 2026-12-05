@@ -15,8 +15,7 @@
 可以在 Angular 模板中使用它。请参阅 <a href="/api/upgrade/static/UpgradeComponent"><code>UpgradeComponent</code></a>。</li>
 <li>创建包装并公开 Angular 组件的 AngularJS 指令，以便
 可以在 AngularJS 模板中使用它。请参阅 <a href="/api/upgrade/static/downgradeComponent"><code>downgradeComponent</code></a>。</li>
-<li>Creation of an Angular root injector provider that wraps and exposes an AngularJS
-service so that it can be injected into an Angular context. See
+<li>创建 Angular 根注入器提供者，它包装并公开一个 AngularJS 服务，使其能被注入 Angular 上下文。参见
 <a href="/api/upgrade/static/UpgradeModule#upgrading-an-angularjs-service"><code>升级 AngularJS 服务</code></a> below.</li>
 <li>创建包装并公开 Angular 可注入项的 AngularJS 服务，以便
 可以将其注入到 AngularJS 上下文中。请参阅 <a href="/api/upgrade/static/downgradeInjectable"><code>downgradeInjectable</code></a>。</li>
@@ -39,9 +38,7 @@ service so that it can be injected into an Angular context. See
 <li>无论 Angular 组件在何处实例化，它们始终在 Angular 框架代码库内部执行。</li>
 <li>AngularJS 组件可以被“升级”为 Angular 组件。这是通过定义一个 Angular 指令来实现的，该指令在 DOM 中的位置引导 AngularJS 组件。请参阅 <a href="/api/upgrade/static/UpgradeComponent"><code>UpgradeComponent</code></a>。</li>
 <li>Angular 组件可以被“降级”为 AngularJS 组件。这是通过定义一个 AngularJS 指令来实现的，该指令在 DOM 中的位置引导 Angular 组件。请参阅 <a href="/api/upgrade/static/downgradeComponent"><code>downgradeComponent</code></a>。</li>
-<li>Whenever an "upgraded"/"downgraded" component is instantiated the host element is owned by
-the framework doing the instantiation. The other framework then instantiates and owns the
-view for that component.
+<li>每当实例化一个"升级"/"降级"的组件时，宿主元素由执行实例化的框架拥有。然后另一个框架实例化并拥有该组件的视图。
     <ol class="docs-ordered-list">
       <li>这意味着组件绑定将始终遵循实例化框架的语义。</li>
 <li>DOM Attribute 由拥有当前模板的框架解析。因此，AngularJS 模板中的 Attribute 必须使用 kebab-case，而 AngularJS 模板必须使用 camelCase。</li>
@@ -55,7 +52,7 @@ view for that component.
     </ol>
     
   <h3 id="the-upgrademodule-class">
-    <a href="#the-upgrademodule-class" class="docs-anchor" tabindex="-1" aria-label="Link to The UpgradeModule class">The <code><a href="/api/upgrade/static/UpgradeModule">UpgradeModule</a></code> class</a>
+    <a href="#the-upgrademodule-class" class="docs-anchor" tabindex="-1" aria-label="Link to The UpgradeModule class">该类</a>
   </h3>
   <p>此类是一个 <a href="/api/core/NgModule"><code>NgModule</code></a>，您导入它以提供 AngularJS 核心服务，并具有一个用于引导混合升级应用程序的实例方法。</p>
 

@@ -134,12 +134,10 @@
   <h2 id="prerendering">
     <a href="#prerendering" class="docs-anchor" tabindex="-1" aria-label="Link to Prerendering">Prerendering</a>
   </h2>
-  <p>If you set <code>outputMode</code> to <code>static</code>, the CLI prerenders the routes that your server routes configure with <a href="/api/ssr/RenderMode#Prerender"><code>RenderMode.Prerender</code></a> for each locale at build time, and it produces no server.
-For more information, see <a href="guide/ssr#generate-a-fully-static-application">默认情况下，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 会缓存所有不包含 <code>Authorization</code> 或 <code>Proxy-Authorization</code> 标头的 <code>HEAD</code> 和 <code>GET</code> 请求。您可以在提供水合作用时使用 <a href="api/platform-browser/withHttpTransferCacheOptions"></a><a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> 来重写这些设置。</a>.
-Because no server chooses a language, your hosting setup handles redirects and not-found pages.</p>
+  <p>如果将其设置为，CLI 会预渲染你的服务端路由所配置的 <a href="/api/ssr/RenderMode#Prerender"><code>RenderMode.Prerender</code></a> 在构建时为每个区域设置生成，并且不产生服务端。更多信息，参见 <a href="guide/ssr#generate-a-fully-static-application">默认情况下，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 会缓存所有不包含 <code>Authorization</code> 或 <code>Proxy-Authorization</code> 标头的 <code>HEAD</code> 和 <code>GET</code> 请求。您可以在提供水合作用时使用 <a href="api/platform-browser/withHttpTransferCacheOptions"></a><a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> 来重写这些设置。</a>。由于没有服务端来选择语言，重定向和未找到页面由你的托管配置处理。</p>
 
   <h3 id="output-layout">
-    <a href="#output-layout" class="docs-anchor" tabindex="-1" aria-label="Link to Output layout">Output layout</a>
+    <a href="#output-layout" class="docs-anchor" tabindex="-1" aria-label="Link to Output layout">输出布局</a>
   </h3>
   <p>CLI 会将每个 locale 写入 <code>browser/</code> 下各自的目录。每个目录包含预渲染的 HTML、打包产物，以及该 locale 对应的 <code>public/</code> 文件副本。预渲染页面的 <code>lang</code> 属性和 <code>&lt;base href&gt;</code> 与该 locale 相匹配。</p>
 <p>以下布局假设源语言环境从根路径提供，如下一节所述。</p>
@@ -157,7 +155,7 @@ Because no server chooses a language, your hosting setup handles redirects and n
   </div><p>根页面使用 <code>lang=&quot;en&quot;</code> 和 <code>&lt;base href=&quot;/&quot;&gt;</code>。<code>tr/</code> 页面使用 <code>lang=&quot;tr&quot;</code> 和 <code>&lt;base href=&quot;/tr/&quot;&gt;</code>，<code>es/</code> 页面使用 <code>lang=&quot;es&quot;</code> 和 <code>&lt;base href=&quot;/es/&quot;&gt;</code>。</p>
 
   <h3 id="serve-the-source-locale-from-the-root">
-    <a href="#serve-the-source-locale-from-the-root" class="docs-anchor" tabindex="-1" aria-label="Link to Serve the source locale from the root">Serve the source locale from the root</a>
+    <a href="#serve-the-source-locale-from-the-root" class="docs-anchor" tabindex="-1" aria-label="Link to Serve the source locale from the root">从根路径提供源语言区域</a>
   </h3>
   <p>要从 <code>/</code> 提供源区域设置并将其他区域设置嵌套在其下，请使用 <code>sourceLocale</code> 的对象形式，并将 <code>&quot;subPath&quot;</code> 设置为空字符串。</p>
 <div class="docs-code">
@@ -177,11 +175,11 @@ Because no server chooses a language, your hosting setup handles redirects and n
   </div><p>如果没有空的 <code>&quot;subPath&quot;</code>，CLI 会将源语言区域放在以其语言代码命名的独立目录中，例如 <code>/en/</code>。</p>
 
   <h3 id="redirect-users-to-their-language">
-    <a href="#redirect-users-to-their-language" class="docs-anchor" tabindex="-1" aria-label="Link to Redirect users to their language">Redirect users to their language</a>
+    <a href="#redirect-users-to-their-language" class="docs-anchor" tabindex="-1" aria-label="Link to Redirect users to their language">将用户重定向到其语言</a>
   </h3>
   <p>静态输出不会根据 <code>Accept-Language</code> HTTP 头进行重定向。请配置你的主机以根据该头进行重定向。<a href="#nginx-example">Nginx</a> 和 <a href="#apache-example">Apache</a> 示例假定每个语言区域（包括默认区域）都位于各自的子目录中。如果你从根路径提供源语言区域，请调整它们，使其仅对其他语言区域重定向 <code>/</code>。</p>
 
   <h3 id="not-found-pages">
-    <a href="#not-found-pages" class="docs-anchor" tabindex="-1" aria-label="Link to Not-found pages">Not-found pages</a>
+    <a href="#not-found-pages" class="docs-anchor" tabindex="-1" aria-label="Link to Not-found pages">未找到页面</a>
   </h3>
   <p>CLI 不会为 <code>**</code> 通配路由预渲染页面。要获得未找到页面，请声明一个具体的路由，例如 <code>404</code>，并确保服务器路由会预渲染它。这样每个区域设置都会有自己的页面，例如 <code>/404/index.html</code> 和 <code>/tr/404/index.html</code>。配置主机以提供与缺失 URL 的区域路径相匹配的页面，例如使用 Nginx 中的 <code>error_page</code> 或 Apache 中的 <code>ErrorDocument</code>。</p>

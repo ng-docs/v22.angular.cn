@@ -214,7 +214,7 @@
   <h3 id="change-detection-with-pipes">
     <a href="#change-detection-with-pipes" class="docs-anchor" tabindex="-1" aria-label="Link to Change detection with pipes">使用管道进行变更检测</a>
   </h3>
-  <p>By default, all pipes are considered <code>pure</code>, which means that they only execute when a primitive input value (such as a <code>字符串</code>, <code>数字</code>, <code>布尔值</code>, or <code>符号</code>) or an object reference (such as <code>数组</code>, <code>对象</code>, <code>函数</code>, or <code>日期</code>) is changed. Pure pipes offer a performance advantage because Angular can avoid calling the transformation function if the passed value has not changed.</p>
+  <p>默认情况下，所有管道都被视为 ，这意味着它们仅在原始输入值（如 、 、 、或 ）或对象引用（如 、 、 、或 ）发生变化时执行。纯管道具有性能优势，因为如果传入的值未发生变化，Angular 可以避免调用转换函数。</p>
 <p>因此，这意味着除非整个对象或数组引用被替换为不同的实例，否则不会检测到对对象属性或数组条目的修改。如果你想要这种级别的变更检测，请参阅 <a href="#detecting-change-within-arrays-or-objects">检测数组或对象内部的更改</a>。</p>
 
   <h2 id="creating-custom-pipes">
@@ -345,12 +345,12 @@
   </div><p>Angular 开发人员通常采用在管道 <code>name</code> 和类名中包含 <code>Impure</code> 的约定，以向其他开发人员表明潜在的性能陷阱。</p>
 
   <h2 id="using-pipe-logic-outside-templates">
-    <a href="#using-pipe-logic-outside-templates" class="docs-anchor" tabindex="-1" aria-label="Link to Using pipe logic outside templates">Using pipe logic outside templates</a>
+    <a href="#using-pipe-logic-outside-templates" class="docs-anchor" tabindex="-1" aria-label="Link to Using pipe logic outside templates">在模板之外使用管道逻辑</a>
   </h2>
   <p>管道是模板操作符，旨在以声明式方式在模板中转换数据。当你需要在服务、工具类或任何其他非模板上下文中使用相同的转换逻辑时，<strong>应避免注入管道类</strong>。管道并非设计为可注入服务。</p>
 
   <h3 id="extract-the-logic-from-custom-pipes">
-    <a href="#extract-the-logic-from-custom-pipes" class="docs-anchor" tabindex="-1" aria-label="Link to Extract the logic from custom pipes">Extract the logic from custom pipes</a>
+    <a href="#extract-the-logic-from-custom-pipes" class="docs-anchor" tabindex="-1" aria-label="Link to Extract the logic from custom pipes">从自定义管道中提取逻辑</a>
   </h3>
   <p>创建自定义管道时，将转换逻辑提取到一个独立函数中。让管道的 <code>transform()</code> 方法委托给该函数，并在其他任何需要的地方直接导入该函数。</p>
 <div class="docs-code" header="kebab-case.ts">
@@ -405,7 +405,7 @@
       <thead>
         <tr>
 <th>管道</th>
-<th>Standalone function</th>
+<th>独立函数</th>
 </tr>
 
       </thead>

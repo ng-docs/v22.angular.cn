@@ -4,7 +4,7 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">Resource completed before producing a value</h1>
+    <h1 tabindex="-1">resource 在产生值之前已完成</h1>
     <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0991.md" title="Edit this page" aria-label="Edit this page">
       <!-- Pencil -->
       <docs-icon role="presentation">edit</docs-icon>
@@ -55,11 +55,11 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>另一种常见情形是：组合多个 Observable（使用 <code>merge</code>、<code>race</code> 等），其中某个 Observable 可能在从未发出值之前就自行完成，且没有 <code>startWith(...)</code> 来保证初始值。如果组合源中没有任何一个在全部完成之前发出过值，那么组合流也会以空值完成。</p>
 <p>选择适合你情况的修复方式：</p>
-<p><strong>让错误通过。</strong> If you don't need to handle the error yourself, just remove the <code>catchError</code> — the resource will end up in its <code>error</code> state, which you can already check with <code>userResource.error()</code>.</p>
+<p><strong>让错误通过。</strong> 如果你不需要自行处理错误，只需移除——资源最终会进入其状态，而你已可以用检查该状态。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">stream</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`/users/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">params</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span></code></pre>
-  </div><p><strong>使用回退值恢复。</strong> If you'd rather show something instead of an error, use <code>catchError</code> to return an Observable that emits a value, such as <code>of(...)</code>:</p>
+  </div><p><strong>使用回退值恢复。</strong> 如果你更希望显示其他内容而不是错误，请使用来返回一个会发出值的 Observable，例如：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {of, catchError} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'rxjs'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -71,7 +71,7 @@
   </div><p>无论哪种方式，都要确保从 <code>stream</code> 返回的 Observable 在完成之前至少发出一个值或一个错误。</p>
 
   <h2 id="where-youll-actually-see-this-error">
-    <a href="#where-youll-actually-see-this-error" class="docs-anchor" tabindex="-1" aria-label="Link to Where you'll actually see this error">Where you'll actually see this error</a>
+    <a href="#where-youll-actually-see-this-error" class="docs-anchor" tabindex="-1" aria-label="Link to Where you'll actually see this error">你实际会在哪里看到此错误</a>
   </h2>
   <p>错误不会在创建资源时抛出，也未必在请求完成处抛出。它会在下一次有代码读取资源的值时抛出——例如在模板绑定中的 <code>userResource.value()</code>。这可能让你以为 bug 在应用的其他位置，而真正的原因在上游（<code>stream</code> 完成为空，或拦截器吞掉了响应）。</p>
 <p>如果代码中在读取 <code>.value()</code> 之前没有任何地方检查资源的状态，此错误会一路冒泡到 Angular 全局的 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>，与渲染模板时抛出的其他任何未捕获错误一样。</p>

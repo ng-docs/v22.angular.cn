@@ -31,7 +31,7 @@
   </ul>
   
   <h2 id="enabling-route-resources">
-    <a href="#enabling-route-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling route resources">Enabling route resources</a>
+    <a href="#enabling-route-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling route resources">启用路由资源</a>
   </h2>
   <p>要启用路由资源，请向路由配置提供 <a href="/api/router/withRouterResources"><code>withRouterResources()</code></a>：</p>
 <div class="docs-code">
@@ -48,7 +48,7 @@
       </div>
       
   <h2 id="defining-route-resources">
-    <a href="#defining-route-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Defining route resources">Defining route resources</a>
+    <a href="#defining-route-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Defining route resources">定义路由资源</a>
   </h2>
   <p>你使用 <code>resources</code> 函数在路由上定义资源。该函数在注入上下文中运行，因此你可以使用 <code>inject()</code> 直接在路由定义中访问服务、API 客户端或 store。</p>
 <div class="docs-code">
@@ -82,7 +82,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="the-resourcecontext-object">
-    <a href="#the-resourcecontext-object" class="docs-anchor" tabindex="-1" aria-label="Link to The ResourceContext object">The <code>ResourceContext</code> object</a>
+    <a href="#the-resourcecontext-object" class="docs-anchor" tabindex="-1" aria-label="Link to The ResourceContext object">该对象</a>
   </h3>
   <p><code>resources</code> 函数接收一个 <a href="/api/router/ResourceContext"><code>ResourceContext</code></a>，它提供：</p>
 
@@ -93,7 +93,7 @@
   </ul>
   
   <h3 id="supported-resource-implementations">
-    <a href="#supported-resource-implementations" class="docs-anchor" tabindex="-1" aria-label="Link to Supported resource implementations">Supported resource implementations</a>
+    <a href="#supported-resource-implementations" class="docs-anchor" tabindex="-1" aria-label="Link to Supported resource implementations">受支持的资源实现</a>
   </h3>
   <p><code>resources</code> 函数可以返回任何 Angular <a href="/api/core/Resource"><code>Resource</code></a> 实现，例如 <a href="/api/core/resource"><code>resource()</code></a>、<a href="/api/core/rxjs-interop/rxResource"><code>rxResource()</code></a> 或自定义资源。</p>
 <div class="docs-code">
@@ -133,7 +133,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span></code></pre>
   </div>
   <h2 id="fine-grained-change-tracking-with-signals">
-    <a href="#fine-grained-change-tracking-with-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Fine-grained change tracking with signals">Fine-grained change tracking with signals</a>
+    <a href="#fine-grained-change-tracking-with-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Fine-grained change tracking with signals">使用 signal 进行细粒度变更追踪</a>
   </h2>
   <p>资源会跟踪其 <code>params</code> 函数读取的信号。只读取你需要的精确值，以便资源仅在该值变化时才重新获取：</p>
 <div class="docs-code">
@@ -152,7 +152,7 @@
       </div>
       
   <h2 id="parallel-execution">
-    <a href="#parallel-execution" class="docs-anchor" tabindex="-1" aria-label="Link to Parallel execution">Parallel execution</a>
+    <a href="#parallel-execution" class="docs-anchor" tabindex="-1" aria-label="Link to Parallel execution">并行执行</a>
   </h2>
   <p>数据解析器按从父路由到子路由的顺序依次执行。如果父路由解析器耗时 200ms、子路由解析器耗时 300ms、孙路由解析器耗时 200ms，则导航会被阻塞 700ms。</p>
 <p>匹配的路由层级中的路由资源会并发运行，因此同一次导航在 300ms 内完成，即最慢资源的耗时。依赖祖先路由数据的资源也会立即建立而无需等待；参见<a href="#chaining-a-resource-off-an-ancestor-resource">将资源链接到祖先资源</a>。</p>
@@ -184,7 +184,7 @@ gantt
     Grandchild (200ms) : done, 0, 200
     Route activates    : milestone, 300, 300
   <h2 id="resource-inheritance">
-    <a href="#resource-inheritance" class="docs-anchor" tabindex="-1" aria-label="Link to Resource inheritance">Resource inheritance</a>
+    <a href="#resource-inheritance" class="docs-anchor" tabindex="-1" aria-label="Link to Resource inheritance">资源继承</a>
   </h2>
   <p>每个路由都继承其祖先路由的资源。Angular 以两种形式公开这些继承的资源：</p>
 
@@ -201,7 +201,7 @@ gantt
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>ctx.resources()</code> inside a <code>resources</code> function</td>
+<td align="left">                             在函数内部</td>
 <td align="left">仅祖先资源</td>
 <td align="left">由祖先 <code>resources</code> 函数返回的原始资源。其状态始终是实时的。</td>
 <td align="left">从祖先资源链接资源</td>
@@ -219,7 +219,7 @@ gantt
   <p>如果路由定义的资源与祖先资源同名，该路由自己的资源会遮蔽继承的资源。</p>
 
   <h3 id="binding-inherited-resources-to-component-inputs">
-    <a href="#binding-inherited-resources-to-component-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Binding inherited resources to component inputs">Binding inherited resources to component inputs</a>
+    <a href="#binding-inherited-resources-to-component-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Binding inherited resources to component inputs">将继承的资源绑定到组件输入</a>
   </h3>
   <p>使用 <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a> 时，路由器会将继承的资源以及路由自身的资源都绑定到匹配的组件输入：</p>
 <div class="docs-code">
@@ -280,7 +280,7 @@ gantt
       </div>
       
   <h3 id="chaining-a-resource-off-an-ancestor-resource">
-    <a href="#chaining-a-resource-off-an-ancestor-resource" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining a resource off an ancestor resource">Chaining a resource off an ancestor resource</a>
+    <a href="#chaining-a-resource-off-an-ancestor-resource" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining a resource off an ancestor resource">将资源链接到祖先资源</a>
   </h3>
   <p>子路由在加载自身数据之前，经常需要祖先路由的数据。与其等待祖先路由完成加载，不如使用 <a href="/guide/signals/resource#chaining-resources"><code>chain()</code></a> 将子路由的 <code>params</code> 函数链接到祖先资源上。Angular 会向每个 <code>params</code> 函数传递一个包含 <code>chain</code> 的上下文对象：</p>
 <div class="docs-code">
@@ -328,7 +328,7 @@ gantt
       <p><code>chain()</code> 也会传播祖先资源的状态。如果祖先出错，链式资源会以 <a href="/api/core/ResourceDependencyError"><code>ResourceDependencyError</code></a> 出错；当该链式资源处于阻塞状态时，路由器会取消导航。如果祖先处于 <code>idle</code>，链式资源也会变为 <code>idle</code>。</p>
 
   <h2 id="blocking-and-non-blocking-resources">
-    <a href="#blocking-and-non-blocking-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Blocking and non-blocking resources">Blocking and non-blocking resources</a>
+    <a href="#blocking-and-non-blocking-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Blocking and non-blocking resources">阻塞与非阻塞资源</a>
   </h2>
   <p>默认情况下，从 <code>resources</code> 返回的每个资源都是阻塞的：路由器会等到数据完全加载后才激活路由和组件。</p>
 <p>对于阻塞式资源，路由器会把解析后的值绑定到组件输入，因此输入类型是 <code>T</code> 而非 <code>Resource&lt;T&gt;</code>。组件永远不会观察到 <code>loading</code> 状态，因为路由器会阻塞导航直到资源加载完成；它也永远不会观察到 <code>error</code> 状态，因为资源出错时路由器会取消导航。</p>
@@ -372,7 +372,7 @@ gantt
       </div>
       
   <h3 id="redirecting-from-a-resource">
-    <a href="#redirecting-from-a-resource" class="docs-anchor" tabindex="-1" aria-label="Link to Redirecting from a resource">Redirecting from a resource</a>
+    <a href="#redirecting-from-a-resource" class="docs-anchor" tabindex="-1" aria-label="Link to Redirecting from a resource">从资源重定向</a>
   </h3>
   <p>如果阻塞型资源需要重定向用户（例如，如果未找到某项），请在资源加载器中抛出 <a href="/api/router/RedirectCommand"><code>RedirectCommand</code></a>。路由器会取消当前导航并重定向到指定的 URL：</p>
 <div class="docs-code">
@@ -404,7 +404,7 @@ gantt
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h2 id="reloading-resources-without-renavigation">
-    <a href="#reloading-resources-without-renavigation" class="docs-anchor" tabindex="-1" aria-label="Link to Reloading resources without renavigation">Reloading resources without renavigation</a>
+    <a href="#reloading-resources-without-renavigation" class="docs-anchor" tabindex="-1" aria-label="Link to Reloading resources without renavigation">无需重新导航即可重新加载资源</a>
   </h2>
   <p>使用数据解析器时，重新获取数据需要一次路由导航（例如，使用 <code>onSameUrlNavigation: &#39;reload&#39;</code> 导航），这会重新匹配路由并重新运行守卫和解析器。</p>
 <p>路由资源支持两种就地刷新数据的方式：</p>
@@ -437,7 +437,7 @@ gantt
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="transitional-states-during-pending-navigations">
-    <a href="#transitional-states-during-pending-navigations" class="docs-anchor" tabindex="-1" aria-label="Link to Transitional states during pending navigations">Transitional states during pending navigations</a>
+    <a href="#transitional-states-during-pending-navigations" class="docs-anchor" tabindex="-1" aria-label="Link to Transitional states during pending navigations">导航挂起期间的过渡状态</a>
   </h2>
   <p>当导航正在进行时，路由器会冻结它在 <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> 上公开的资源，从而隐藏中间的 <code>loading</code> 和 <code>reloading</code> 状态。</p>
 <p>如果你从 <code>/user/1</code> 导航到 <code>/user/2</code>，而路由器复用了 <code>UserProfile</code> 组件，那么该组件会继续渲染来自 <code>/user/1</code> 的数据，直到 <code>/user/2</code> 解析完成。随后路由器会解冻资源，UI 直接过渡到新数据，不会出现加载闪烁。</p>
@@ -448,7 +448,7 @@ gantt
       </div>
       
   <h3 id="rollback-recovery-on-cancellation">
-    <a href="#rollback-recovery-on-cancellation" class="docs-anchor" tabindex="-1" aria-label="Link to Rollback recovery on cancellation">Rollback recovery on cancellation</a>
+    <a href="#rollback-recovery-on-cancellation" class="docs-anchor" tabindex="-1" aria-label="Link to Rollback recovery on cancellation">取消时的回滚恢复</a>
   </h3>
   <p>如果导航被取消（例如被守卫取消），路由器会将状态树恢复到之前的状态。这种恢复可能导致资源的信号依赖（如路由参数）回退到之前的值。</p>
 <p>由于参数变回原值，资源可能会自动触发新的加载以获取旧参数的数据。为防止已可见的数据闪现加载状态，路由器会在 UI 中保留先前的资源快照，直到资源在恢复的状态下稳定。</p>

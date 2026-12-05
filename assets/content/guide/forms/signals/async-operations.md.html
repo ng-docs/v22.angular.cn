@@ -14,7 +14,7 @@
     <p>有些校验需要来自外部源（如后端 API 或第三方服务）的数据。Signal Forms 提供两个用于异步校验的函数：用于基于 HTTP 校验的 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a>，以及用于自定义基于资源校验的 <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a>。</p>
 
   <h2 id="when-to-use-async-validation">
-    <a href="#when-to-use-async-validation" class="docs-anchor" tabindex="-1" aria-label="Link to When to use async validation">When to use async validation</a>
+    <a href="#when-to-use-async-validation" class="docs-anchor" tabindex="-1" aria-label="Link to When to use async validation">何时使用异步校验</a>
   </h2>
   <p>当验证逻辑需要外部数据时，使用异步验证。一些常见示例包括：</p>
 
@@ -88,7 +88,7 @@
   </div><p>验证流程如下工作：</p>
 
     <ol class="docs-ordered-list">
-      <li>User types a value</li>
+      <li>用户输入一个值</li>
 <li>同步验证规则先运行</li>
 <li>如果同步验证失败，则不运行异步验证</li>
 <li>如果同步验证通过，异步验证将启动，<code>pending()</code> 变为 <code>true</code></li>
@@ -252,7 +252,7 @@
       </div>
       
   <h2 id="custom-async-validation-with-validateasync">
-    <a href="#custom-async-validation-with-validateasync" class="docs-anchor" tabindex="-1" aria-label="Link to Custom async validation with validateAsync()">Custom async validation with validateAsync()</a>
+    <a href="#custom-async-validation-with-validateasync" class="docs-anchor" tabindex="-1" aria-label="Link to Custom async validation with validateAsync()">使用 validateAsync() 进行自定义异步校验</a>
   </h2>
   <p>大多数应用程序应使用 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 进行异步验证。它以最少的配置处理 HTTP 请求，并覆盖大多数用例。</p>
 <p><a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> 是一个较低层的 API，它直接暴露 Angular 的资源原语。它提供了完全的控制，但需要更多代码，并且需要熟悉 Angular 的资源 API。</p>
@@ -267,7 +267,7 @@
   </ul>
   
   <h3 id="creating-a-custom-validation-rule">
-    <a href="#creating-a-custom-validation-rule" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a custom validation rule">Creating a custom validation rule</a>
+    <a href="#creating-a-custom-validation-rule" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a custom validation rule">创建自定义验证规则</a>
   </h3>
   <p><a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> 函数需要四个属性：<code>params</code>、<code>factory</code>、<code>onSuccess</code> 和 <code>onError</code>。<code>params</code> 函数返回资源的参数，而 <code>factory</code> 创建资源：</p>
 <div class="docs-code">
@@ -336,7 +336,7 @@
   </div><p><code>params</code> 函数在每次值变化时运行。返回 <code>undefined</code> 可跳过校验。<code>factory</code> 函数在设置期间运行一次，并以信号的形式接收 params。当 params 变化时，资源会自动更新。</p>
 
   <h3 id="using-observable-based-services">
-    <a href="#using-observable-based-services" class="docs-anchor" tabindex="-1" aria-label="Link to Using Observable-based services">Using Observable-based services</a>
+    <a href="#using-observable-based-services" class="docs-anchor" tabindex="-1" aria-label="Link to Using Observable-based services">使用基于 Observable 的服务</a>
   </h3>
   <p>如果你的应用已有返回 Observable 的服务，请使用 <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a>（来自 <code>@angular/core/rxjs-interop</code>）：</p>
 <div class="docs-code">
@@ -429,7 +429,7 @@
   </div><p>使用 300ms 防抖时，模型仅在用户停止输入超过配置时长后才更新和验证。例如，快速连续输入 "signal forms" 只会触发一次验证请求而非十二次。</p>
 
   <h3 id="touch-flushes-the-model">
-    <a href="#touch-flushes-the-model" class="docs-anchor" tabindex="-1" aria-label="Link to Touch flushes the model">Touch flushes the model</a>
+    <a href="#touch-flushes-the-model" class="docs-anchor" tabindex="-1" aria-label="Link to Touch flushes the model">touch 会刷新模型</a>
   </h3>
   <p>无论防抖时长如何，字段一旦变为 touched，框架就会立即将字段的 <code>controlValue()</code> 写入模型。原生输入在失焦时变为 touched，因此用户输入完并切换离开时，无需等待防抖计时器到期。自定义控件可以响应其选择的任何事件，将字段标记为 touched。</p>
 <p>在典型情况下，这对表单提交很重要。当用户单击提交按钮时，聚焦的输入框会失焦，这会在提交处理程序运行之前触碰该字段并刷新其待定的防抖。</p>
@@ -447,7 +447,7 @@
   </div><p>使用 <code>&#39;blur&#39;</code> 时，用户在输入过程中模型会保留其先前的值。同步和异步校验、派生信号以及任何读取该字段的响应式规则，在字段变为已触碰之前看到的都是先前的值。这通常发生在用户使原生输入失焦时，或自定义控件自行发出触碰信号时。</p>
 
   <h3 id="custom-timing-logic">
-    <a href="#custom-timing-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Custom timing logic">Custom timing logic</a>
+    <a href="#custom-timing-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Custom timing logic">自定义计时逻辑</a>
   </h3>
   <p>对于持续时间或 <code>&#39;blur&#39;</code> 无法表达的计时逻辑，请传入 <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a> 函数。该函数接收字段上下文和一个 <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal" target="_blank"><code>AbortSignal</code></a>，并返回一个在模型应更新时解析的 <code>Promise&lt;void&gt;</code>：</p>
 <div class="docs-code">
@@ -474,10 +474,10 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> registrationForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/debounce">debounce</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.username, shorterWhenLonger);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The <code>abortSignal</code> fires when the field is touched, or when its value changes before the debounce resolves. Resolve the promise on abort so your debouncer releases any pending timers. The framework writes the pending value to the model on touch, and discards it when a newer value arrives. See the <a href="api/forms/signals/debounce"><code>debounce</code> API 参考</a> for the full <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a> signature.</p>
+  </div><p>在字段被触碰时触发，或在其值在防抖解析前发生变化时触发。在中止时解析 promise，以便你的防抖器释放任何待处理的定时器。框架在触碰时将待处理值写入模型，并在更新的值到达时将其丢弃。请参阅 <a href="api/forms/signals/debounce"><code>debounce</code> API 参考</a> 完整 <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a> signature.</p>
 
   <h3 id="debouncing-a-single-async-validator">
-    <a href="#debouncing-a-single-async-validator" class="docs-anchor" tabindex="-1" aria-label="Link to Debouncing a single async validator">Debouncing a single async validator</a>
+    <a href="#debouncing-a-single-async-validator" class="docs-anchor" tabindex="-1" aria-label="Link to Debouncing a single async validator">对单个异步验证器进行防抖</a>
   </h3>
   <p><a href="/api/forms/signals/debounce"><code>debounce</code></a> 规则会抑制对该字段的所有反应，从同步验证到派生 signal 再到异步验证。但有时你想要相反的效果：像 <code>required</code> 或 <code>email</code> 这样开销很小的同步验证器立即运行以提供即时反馈，而只有开销较大的异步调用等待用户停止输入。<a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 和 <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> 都接受各自的 <a href="api/forms/signals/validateAsync"><code>debounce</code> 选项</a>，仅对该验证器进行节流：</p>
 <div class="docs-code">
@@ -507,7 +507,7 @@
       <thead>
         <tr>
 <th>类型</th>
-<th>When to use</th>
+<th>何时使用</th>
 </tr>
 
       </thead>
@@ -608,14 +608,14 @@
   </div><p><code>cache</code> 存在于工厂函数的闭包中，因此其生命周期与字段相同。一旦用户输入了服务器已校验过的用户名，加载器就会从缓存读取，而不再发起新的网络请求。</p>
 
   <h2 id="understanding-pending-state">
-    <a href="#understanding-pending-state" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding pending state">Understanding pending state</a>
+    <a href="#understanding-pending-state" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding pending state">理解待处理状态</a>
   </h2>
   <p>当异步验证运行时，字段的 <code>pending()</code> 信号返回 <code>true</code>。在此期间：</p>
 
   <ul class="docs-list">
     <li><code>valid()</code> returns <code>false</code></li>
 <li><code>invalid()</code> returns <code>false</code></li>
-<li><code>errors()</code> returns an empty array</li>
+<li>                      返回空数组</li>
 <li><a href="/api/forms/signals/submit"><code>submit()</code></a> 不会等待它；默认情况下 <code>action</code> 仍会运行（请参阅 <a href="guide/forms/signals/form-submission#controlling-validation-gating-with-ignorevalidators"><code>ignoreValidators</code></a>）</li>
 
   </ul>
@@ -649,7 +649,7 @@
       </div>
       
   <h3 id="validation-execution-order">
-    <a href="#validation-execution-order" class="docs-anchor" tabindex="-1" aria-label="Link to Validation execution order">Validation execution order</a>
+    <a href="#validation-execution-order" class="docs-anchor" tabindex="-1" aria-label="Link to Validation execution order">校验执行顺序</a>
   </h3>
   <p>异步验证仅在同步验证通过后运行。这可以避免对无效输入发出不必要的服务器请求：</p>
 <div class="docs-code">
@@ -816,10 +816,10 @@
     <p>有关详细的 API 文档，请参阅：</p>
 
   <ul class="docs-list">
-    <li><a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> - HTTP-based async validation</li>
-<li><a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> - Custom resource-based async validation</li>
-<li><a href="api/common/http/httpResource"><code>httpResource()</code></a> - Angular's HTTP resource API</li>
-<li><a href="api/core/resource"><code>resource()</code></a> - Angular's resource primitive</li>
+    <li><a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> - 基于 HTTP 的异步校验</li>
+<li><a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> - 基于 resource 的自定义异步校验</li>
+<li><a href="api/common/http/httpResource"><code>httpResource()</code></a> - Angular 的 HTTP resource API</li>
+<li><a href="api/core/resource"><code>resource()</code></a> - Angular 的 resource 原语</li>
 
   </ul>
   

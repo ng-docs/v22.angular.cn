@@ -4,7 +4,7 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">Dynamic Forms with JSON</h1>
+    <h1 tabindex="-1">使用 JSON 的动态表单</h1>
     <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/forms/signals/dynamic-forms-with-json.md" title="Edit this page" aria-label="Edit this page">
       <!-- Pencil -->
       <docs-icon role="presentation">edit</docs-icon>
@@ -15,7 +15,7 @@
 <p>本指南展示如何构建其模型、模式、验证和渲染全部派生自单个运行时配置的表单。</p>
 
   <h2 id="when-to-use-json-driven-forms">
-    <a href="#when-to-use-json-driven-forms" class="docs-anchor" tabindex="-1" aria-label="Link to When to use JSON-driven forms">When to use JSON-driven forms</a>
+    <a href="#when-to-use-json-driven-forms" class="docs-anchor" tabindex="-1" aria-label="Link to When to use JSON-driven forms">何时使用 JSON 驱动的表单</a>
   </h2>
   <p>此模式在以下情况下是不错的选择：</p>
 
@@ -29,7 +29,7 @@
   <p>当结构在构建时已知时，使用静态表单（字段直接在组件中定义）。静态表单对每个字段都获得完整的 TypeScript 检查，以及直接的测试和工具支持。</p>
 
   <h2 id="defining-a-typed-field-config">
-    <a href="#defining-a-typed-field-config" class="docs-anchor" tabindex="-1" aria-label="Link to Defining a typed field config">Defining a typed field config</a>
+    <a href="#defining-a-typed-field-config" class="docs-anchor" tabindex="-1" aria-label="Link to Defining a typed field config">定义带类型的字段配置</a>
   </h2>
   <p>当你希望从运行时配置渲染字段时，首先定义一个 TypeScript 类型，用于描述每个字段的形状。按 <code>kind</code> 区分的可辨识联合让每个变体可以声明自己的校验选项：</p>
 <div class="docs-code">
@@ -48,7 +48,7 @@
   </div><p>在实践中，这个 <code>FieldConfig[]</code> 通常来自后端、管理面板或 CMS。为简洁起见，下面的示例使用组件内字面量。</p>
 
   <h2 id="building-the-model-from-config">
-    <a href="#building-the-model-from-config" class="docs-anchor" tabindex="-1" aria-label="Link to Building the model from config">Building the model from config</a>
+    <a href="#building-the-model-from-config" class="docs-anchor" tabindex="-1" aria-label="Link to Building the model from config">从配置构建模型</a>
   </h2>
   <p>表单模型需要为每个字段提供一个条目，其默认值与该字段的类型匹配。一个小辅助函数可处理此事：</p>
 <div class="docs-code">
@@ -64,7 +64,7 @@
 <p>此外，数值字段初始化为 <code>null</code> 而非 <code>0</code>，因此空字段读出来就是空。若使用 <code>0</code>，<a href="api/forms/signals/required"><code>required()</code></a> 会把该字段视为已填写，而任何大于零的 <a href="api/forms/signals/min"><code>min()</code></a> 约束都会在用户输入任何内容之前就判定该字段无效。</p>
 
   <h2 id="building-the-schema-from-config">
-    <a href="#building-the-schema-from-config" class="docs-anchor" tabindex="-1" aria-label="Link to Building the schema from config">Building the schema from config</a>
+    <a href="#building-the-schema-from-config" class="docs-anchor" tabindex="-1" aria-label="Link to Building the schema from config">根据配置构建 schema</a>
   </h2>
   <p>模式也派生自配置。你可以遍历每个条目并应用与其类型匹配的验证器：</p>
 <div class="docs-code">
@@ -91,7 +91,7 @@
   </div><p>可辨识联合在每个分支内收窄 <code>config</code>，因此当 <code>config.kind === &#39;number&#39;</code> 时，<code>config.min</code> 和 <code>config.max</code> 的类型正确。</p>
 
   <h2 id="expressing-conditional-rules-in-config">
-    <a href="#expressing-conditional-rules-in-config" class="docs-anchor" tabindex="-1" aria-label="Link to Expressing conditional rules in config">Expressing conditional rules in config</a>
+    <a href="#expressing-conditional-rules-in-config" class="docs-anchor" tabindex="-1" aria-label="Link to Expressing conditional rules in config">在配置中表达条件规则</a>
   </h2>
   <p>有些校验规则只在特定条件下才有意义。例如，只有国家为美国时才需要校验美国州代码。在配置中添加 <code>when</code> 判别式，指定另一个字段以及它必须等于的值，即可表达这类依赖关系：</p>
 <div class="docs-code">
@@ -155,7 +155,7 @@
 <p>要以可见性而非验证作为条件，请在字段路径上使用 <a href="api/forms/signals/hidden"><code>hidden()</code></a> 遵循同样的模式。详情请参阅<a href="guide/forms/signals/form-logic#configuring-hidden-state-on-fields">在字段上配置 <code>hidden()</code> 状态</a>。</p>
 
   <h2 id="expressing-repeating-fields-in-config">
-    <a href="#expressing-repeating-fields-in-config" class="docs-anchor" tabindex="-1" aria-label="Link to Expressing repeating fields in config">Expressing repeating fields in config</a>
+    <a href="#expressing-repeating-fields-in-config" class="docs-anchor" tabindex="-1" aria-label="Link to Expressing repeating fields in config">在配置中表达重复字段</a>
   </h2>
   <p>某些配置需要运行时可增长和收缩的字段，例如电话号码、标签或发票行项目列表。在配置中添加 <code>array</code> 类型，并将其转换为 <a href="api/forms/signals/applyEach"><code>applyEach()</code></a>，以便逐项规则在项目增减时统一应用。</p>
 <p>用一个 <code>array</code> 变体扩展 <code>FieldConfig</code>。此示例使用字符串数组；通过将条目形状替换为记录，同样的方法可扩展到对象数组：</p>
@@ -280,7 +280,7 @@
   </div><p><code>addItem()</code> 方法会扩展模型；表单会自动重新派生数组的字段。新条目会以全新的验证状态开始。<code>removeItem()</code> 方法会过滤模型。由于基本类型数组是 <a href="#tracking-item-identity">按位置跟踪的</a>，字段状态与索引而不是值绑定：当移除一个条目时，后续值会前移到更早的位置并继承其现有的字段状态，而末尾的字段会被丢弃。</p>
 
   <h3 id="tracking-item-identity">
-    <a href="#tracking-item-identity" class="docs-anchor" tabindex="-1" aria-label="Link to Tracking item identity">Tracking item identity</a>
+    <a href="#tracking-item-identity" class="docs-anchor" tabindex="-1" aria-label="Link to Tracking item identity">跟踪项标识</a>
   </h3>
   <p>Signal 表单按其标识跟踪对象数组中的每个项。当你存储对特定位置字段的引用时，该引用跟随底层数据而非位置。通过持有的引用读取状态，即使数据已移动也会返回该数据：</p>
 <div class="docs-code">
@@ -306,7 +306,7 @@
 <p>此处的标识依据是 JavaScript 对象引用，而不是像数据库键那样的逻辑 id。如果你用重新反序列化的对象替换数组（例如服务端重新加载之后），即使每个条目的 <code>id</code> 未变，字段状态也不会跟随逻辑条目。该保证涵盖排序、重新排序和过滤等内存内操作，而不涵盖数据刷新。</p>
 
   <h2 id="validating-the-config">
-    <a href="#validating-the-config" class="docs-anchor" tabindex="-1" aria-label="Link to Validating the config">Validating the config</a>
+    <a href="#validating-the-config" class="docs-anchor" tabindex="-1" aria-label="Link to Validating the config">校验配置</a>
   </h2>
   <p>来自外部来源的配置在构建表单前需要验证。不可信 JSON 中可能隐藏多种失败模式：</p>
 
@@ -356,7 +356,7 @@
   </div><p>第一遍强制执行唯一性；第二遍遍历每个 <code>when</code> 子句，以确认所引用的字段存在、不是数组，并且正与类型正确的值进行比较。成功时该函数会原样返回配置，因此它可以与组件中持有这些配置的字段初始化器干净地组合。失败会在应用与上游源之间的边界处显现，而不是在之后表现为难以理解的表单异常行为。</p>
 
   <h2 id="rendering-the-form-dynamically">
-    <a href="#rendering-the-form-dynamically" class="docs-anchor" tabindex="-1" aria-label="Link to Rendering the form dynamically">Rendering the form dynamically</a>
+    <a href="#rendering-the-form-dynamically" class="docs-anchor" tabindex="-1" aria-label="Link to Rendering the form dynamically">动态渲染表单</a>
   </h2>
   <p>在组件中，使用 <code>@for</code> 遍历这些配置，并对 <code>kind</code> 使用 <code>@switch</code> 来选择正确的输入控件：</p>
 <div class="docs-code">

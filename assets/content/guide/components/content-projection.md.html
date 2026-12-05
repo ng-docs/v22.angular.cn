@@ -74,7 +74,7 @@
 <p><strong><code>&lt;ng-content&gt;</code> 元素既不是组件也不是 DOM 元素</strong>。相反，它是一个特殊的占位符，告诉 Angular 在哪里渲染内容。Angular 的编译器在构建时处理所有 <code>&lt;ng-content&gt;</code> 元素。你不能在运行时插入、删除或修改 <code>&lt;ng-content&gt;</code>。你不能向 <code>&lt;ng-content&gt;</code> 添加指令、样式或任意属性。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>重要提示：</strong>您不应使用 <code>@if</code>、<code>@for</code> 或 <code>@switch</code> 来有条件地包含 <code>&lt;ng-content&gt;</code>。Angular 始终为渲染到 <code>&lt;ng-content&gt;</code> 占位符的内容实例化并创建 DOM 节点，即使该 <code>&lt;ng-content&gt;</code> 占位符被隐藏了。有关组件内容的条件渲染，请参阅 <a href="api/core/ng-template">Template fragments</a>。</p>
+        <p><strong>重要提示：</strong>您不应使用 <code>@if</code>、<code>@for</code> 或 <code>@switch</code> 来有条件地包含 <code>&lt;ng-content&gt;</code>。Angular 始终为渲染到 <code>&lt;ng-content&gt;</code> 占位符的内容实例化并创建 DOM 节点，即使该 <code>&lt;ng-content&gt;</code> 占位符被隐藏了。有关组件内容的条件渲染，请参阅 <a href="api/core/ng-template">模板片段</a>。</p>
       </div>
       
   <h2 id="multiple-content-placeholders">
@@ -238,7 +238,7 @@
     <a href="#projected-content-lives-in-the-parents-view" class="docs-anchor" tabindex="-1" aria-label="Link to Projected content lives in the parent's view">投影内容存在于父视图中</a>
   </h3>
   <p>尽管被投影的内容<em>渲染</em>在接收组件内部，它仍然归属于声明它的组件。Angular 将其作为父组件视图的一部分来跟踪，这带来几个值得了解的副作用。</p>
-<p><strong>变更检测：</strong> Projected content is checked when the <em>parent</em> runs change detection. If the receiving component uses <code>OnPush</code>, Angular can skip checking that component's own template — but it won't skip the projected content, because that belongs to the parent.</p>
+<p><strong>变更检测：</strong> 当 时，投影内容会被检查 <em>parent</em> 运行变更检测。如果接收组件使用 ，Angular 可以跳过检查该组件自身的模板——但不会跳过投影内容，因为那属于父级。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Parent template (default change detection) --&gt;</span></span>
@@ -246,7 +246,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  &lt;!-- Still checked on every parent cycle, OnPush doesn't help here --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">expensive-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">onpush-wrapper</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p><strong>依赖注入：</strong> Projected content gets its dependencies from the parent's injector, not from the receiving component's <code>viewProviders</code>. See <a href="guide/di/hierarchical-dependency-injection">Providers and viewProviders</a> for details.</p>
+  </div><p><strong>依赖注入：</strong> 投影内容从父级的注入器获取依赖，而不是从接收组件的 获取。请参阅 <a href="guide/di/hierarchical-dependency-injection">Providers 与 viewProviders</a> 了解详情。</p>
 
   <h3 id="some-library-components-dont-support-projected-children">
     <a href="#some-library-components-dont-support-projected-children" class="docs-anchor" tabindex="-1" aria-label="Link to Some library components don't support projected children">某些库组件不支持投影的子项</a>

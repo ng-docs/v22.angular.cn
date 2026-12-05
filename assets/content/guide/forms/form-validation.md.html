@@ -123,11 +123,10 @@ Angular 使用指令将这些 Attribute 与框架中的验证器函数进行匹�
     <a href="#built-in-validator-functions" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in validator functions">内置验证器函数</a>
   </h3>
   <p>你可以选择<a href="#defining-custom-validators">编写自己的验证器函数</a>，也可以使用 Angular 的一些内置验证器。</p>
-<p>The same built-in validators that are available as attributes in template-driven forms, such as <code>required</code> and <a href="/api/forms/MinLengthValidator"><code>minlength</code></a>, are all available to use as functions from the <a href="/api/forms/Validators"><code>验证器</code></a> class.
-For a full list of built-in validators, see the <a href="api/forms/Validators">验证器</a> API reference.</p>
+<p>与模板驱动表单中作为属性提供的相同内置验证器，例如 和 <a href="/api/forms/MinLengthValidator"><code>minlength</code></a>，都可以作为函数从…中使用 <a href="/api/forms/Validators"><code>验证器</code></a> 类。有关内置校验器的完整列表，请参阅 <a href="api/forms/Validators">验证器</a> API 参考。</p>
 <p>要将演员表单更新为响应式表单，请使用一些相同的内置验证器——这次是以函数形式，如下例所示。</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.1.ts" header="actor-form-reactive.component.ts (validator functions)">
-    <div class="docs-code-header"><h3>actor-form-reactive.component.ts (validator functions)</h3></div>
+    <div class="docs-code-header"><h3>actor-form-reactive.component.ts（验证器函数）</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">actorForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  name: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actor.name, [</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required,</span></span>
@@ -152,7 +151,7 @@ For a full list of built-in validators, see the <a href="api/forms/Validators">�
 在响应式表单中，你始终可以通过父组上的 <code>get</code> 方法访问任何表单控件，但有时定义 getter 作为模板的简写很有用。</p>
 <p>如果再次查看 <code>name</code> 输入的模板，它与模板驱动的范例非常相似。</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.html" header="actor-form-reactive.component.html (name with error msg)">
-    <div class="docs-code-header"><h3>actor-form-reactive.component.html (name with error msg)</h3></div>
+    <div class="docs-code-header"><h3>actor-form-reactive.component.html（带错误消息的姓名）</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.invalid </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.dirty </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> name.touched)) {</span></span>
@@ -200,7 +199,7 @@ For a full list of built-in validators, see the <a href="api/forms/Validators">�
   </h3>
   <p>在响应式表单中，通过将函数直接传递给 <a href="/api/forms/FormControl"><code>FormControl</code></a> 来添加自定义验证器。</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.1.ts" header="actor-form-reactive.component.ts (validator functions)">
-    <div class="docs-code-header"><h3>actor-form-reactive.component.ts (validator functions)</h3></div>
+    <div class="docs-code-header"><h3>actor-form-reactive.component.ts（验证器函数）</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">actorForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  name: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actor.name, [</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required,</span></span>
@@ -237,8 +236,7 @@ For a full list of built-in validators, see the <a href="api/forms/Validators">�
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      :</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The directive class then implements the <code>验证器</code> interface, so that it can easily integrate with Angular forms.
-Here is the rest of the directive to help you get an idea of how it all comes together.</p>
+  </div><p>然后该指令类实现此接口，以便轻松与 Angular 表单集成。下面是指令的其余部分，帮助你了解它们是如何组合在一起的。</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/forbidden-name.directive.ts" header="forbidden-name.directive.ts (directive)">
     <div class="docs-code-header"><h3>forbidden-name.directive.ts (directive)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -302,7 +300,7 @@ Here is the rest of the directive to help you get an idea of how it all comes to
   </ul>
   <p>在以下范例中，演员表单使用 <code>.ng-valid</code> 和 <code>.ng-invalid</code> 类来设置每个表单控件的边框颜色。</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/assets/forms.css" header="forms.css (status classes)">
-    <div class="docs-code-header"><h3>forms.css (status classes)</h3></div>
+    <div class="docs-code-header"><h3>forms.css（状态类）</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-valid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-valid.required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  border-left</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> solid</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> #42A948</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* green */</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
@@ -621,7 +619,7 @@ Here is the rest of the directive to help you get an idea of how it all comes to
   </div><p>同样的模式也适用于使用 <a href="api/forms/AbstractControl#addAsyncValidators"><code>addAsyncValidators</code></a>、<a href="api/forms/AbstractControl#removeAsyncValidators"><code>removeAsyncValidators</code></a>、<a href="api/forms/AbstractControl#setAsyncValidators"><code>setAsyncValidators</code></a> 和 <a href="api/forms/AbstractControl#clearAsyncValidators"><code>clearAsyncValidators</code></a> 的异步验证器。</p>
 
   <h3 id="triggering-validation-updates">
-    <a href="#triggering-validation-updates" class="docs-anchor" tabindex="-1" aria-label="Link to Triggering validation updates">Triggering validation updates</a>
+    <a href="#triggering-validation-updates" class="docs-anchor" tabindex="-1" aria-label="Link to Triggering validation updates">触发校验更新</a>
   </h3>
   <p>修改校验器后，请调用 <a href="api/forms/AbstractControl#updateValueAndValidity"><code>updateValueAndValidity</code></a> 重新计算控件的校验状态。该方法接受用于控制更新行为的选项。</p>
 <div class="docs-code">

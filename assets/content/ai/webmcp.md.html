@@ -20,7 +20,7 @@
       </div>
       
   <h2 id="provide-tools-for-the-application">
-    <a href="#provide-tools-for-the-application" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools for the application">Provide tools for the application</a>
+    <a href="#provide-tools-for-the-application" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools for the application">为应用提供工具</a>
   </h2>
   <p>在应用配置中使用 <a href="api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a>，即可在整个应用生命周期内注册工具。以这种方式提供的工具会在应用初始化时自动注册，并在应用销毁时自动注销。</p>
 <p><code>execute</code> 回调会在关联的 <a href="/api/core/Injector"><code>Injector</code></a> 的注入上下文中被调用，这意味着你可以直接 <a href="api/core/inject"><code>inject</code></a> 服务。</p>
@@ -54,7 +54,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="define-tool-parameters">
-    <a href="#define-tool-parameters" class="docs-anchor" tabindex="-1" aria-label="Link to Define tool parameters">Define tool parameters</a>
+    <a href="#define-tool-parameters" class="docs-anchor" tabindex="-1" aria-label="Link to Define tool parameters">定义工具参数</a>
   </h3>
   <p>当工具需要 AI 助手的输入时，请在 <code>inputSchema</code> 中使用 <a href="https://json-schema.org/" target="_blank">JSON Schema</a> 语法定义预期的参数。Angular 会根据 schema 定义自动推断传入 <code>execute</code> 回调的参数类型。</p>
 <div class="docs-code" header="main.ts">
@@ -124,7 +124,7 @@
       </div>
       
   <h2 id="provide-tools-for-a-route">
-    <a href="#provide-tools-for-a-route" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools for a route">Provide tools for a route</a>
+    <a href="#provide-tools-for-a-route" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools for a route">为路由提供工具</a>
   </h2>
   <p>构建复杂应用时，你可能只希望在用户查看特定路由时才提供某些工具。你可以通过在路由定义中直接提供工具来实现。</p>
 <div class="docs-code" header="routes.ts">
@@ -164,7 +164,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h2 id="provide-tools-within-services">
-    <a href="#provide-tools-within-services" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools within services">Provide tools within services</a>
+    <a href="#provide-tools-within-services" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools within services">在服务中提供工具</a>
   </h2>
   <p>对于动态用例，<a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> 函数会在注入上下文中直接注册一个工具，并在该上下文被销毁时自动注销它。</p>
 <div class="docs-code" header="counter.ts">
@@ -188,12 +188,12 @@
   </div><p>虽然 <a href="/api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> 可在任何注入上下文中工作，但要注意<a href="#name-collisions">名称冲突</a>，并优先在根服务中使用它。</p>
 
   <h2 id="implicit-tools-in-signal-forms">
-    <a href="#implicit-tools-in-signal-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Implicit tools in Signal Forms">Implicit tools in Signal Forms</a>
+    <a href="#implicit-tools-in-signal-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Implicit tools in Signal Forms">Signal Forms 中的隐式工具</a>
   </h2>
   <p>只需极少配置，你就可以从现有的 Angular <a href="essentials/signal-forms">Signal Form</a> 隐式创建 WebMCP 工具。Angular 会把你的表单模型转换为功能丰富的 WebMCP 工具，从而有效支持高度动态的表单，而无需你手动编写 JSON schema 或事件处理器。</p>
 
   <h3 id="enable-the-webmcp-forms-feature">
-    <a href="#enable-the-webmcp-forms-feature" class="docs-anchor" tabindex="-1" aria-label="Link to Enable the WebMCP forms feature">Enable the WebMCP forms feature</a>
+    <a href="#enable-the-webmcp-forms-feature" class="docs-anchor" tabindex="-1" aria-label="Link to Enable the WebMCP forms feature">启用 WebMCP 表单功能</a>
   </h3>
   <p>首先，将 <a href="api/forms/signals/provideExperimentalWebMcpForms"><code>provideExperimentalWebMcpForms</code></a> 添加到根应用提供者中：</p>
 <div class="docs-code" header="main.ts">
@@ -207,7 +207,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="opt-in-a-signal-form">
-    <a href="#opt-in-a-signal-form" class="docs-anchor" tabindex="-1" aria-label="Link to Opt in a Signal Form">Opt in a Signal Form</a>
+    <a href="#opt-in-a-signal-form" class="docs-anchor" tabindex="-1" aria-label="Link to Opt in a Signal Form">启用 Signal Form</a>
   </h3>
   <p>其次，在使用 <a href="api/forms/signals/form"><code>form</code></a> 定义 Signal Form 时，传入 <code>experimentalWebMcpTool</code> 配置选项即可选择启用隐式 WebMCP 工具。Angular 会检查你的表单数据模型，并为接入的 AI 代理自动生成 JSON schema。</p>
 <div class="docs-code" header="user-registration.ts">
@@ -279,18 +279,18 @@
   <p>请记住以下最佳实践：</p>
 
   <h3 id="name-collisions">
-    <a href="#name-collisions" class="docs-anchor" tabindex="-1" aria-label="Link to Name collisions">Name collisions</a>
+    <a href="#name-collisions" class="docs-anchor" tabindex="-1" aria-label="Link to Name collisions">名称冲突</a>
   </h3>
   <p>WebMCP 要求每个工具具有唯一的名称，如果同一工具名被多次注册，就会抛出错误。这意味着在可能被多次注册的上下文中（例如组件构造函数）调用 <a href="/api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> 或 <a href="/api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> 可能会导致运行时错误。</p>
 <p>尽可能优先把工具放在应用级 provider、路由 provider 或根服务上。当把工具放在组件上时（包括 <a href="#implicit-tools-in-signal-forms">Signal Forms 中的隐式工具</a>），请确保该组件在任一时刻最多只会在页面上渲染 <em>一次</em>。</p>
 
   <h3 id="validate-tool-inputs">
-    <a href="#validate-tool-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Validate tool inputs">Validate tool inputs</a>
+    <a href="#validate-tool-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Validate tool inputs">校验工具输入</a>
   </h3>
   <p>Angular 不提供任何隐式校验来确保由代理提供的输入确实符合所定义的 JSON schema。为了保证可靠性，请考虑在将参数用于 <code>execute</code> 函数之前对其进行显式校验。</p>
 
   <h3 id="define-explicit-output-schemas">
-    <a href="#define-explicit-output-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Define explicit output schemas">Define explicit output schemas</a>
+    <a href="#define-explicit-output-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Define explicit output schemas">定义显式输出模式</a>
   </h3>
   <p>为了让 AI 智能体的工具执行尽可能可预测，请显式定义 <code>outputSchema</code>，并确保你的 <code>execute</code> 函数返回严格匹配它的对象。Angular 不会自动验证返回的内容是否匹配所定义的 <code>outputSchema</code>。请确保你的数据匹配 <code>outputSchema</code>，或考虑在运行时进行验证，以免用不一致的信息让智能体困惑。</p>
 

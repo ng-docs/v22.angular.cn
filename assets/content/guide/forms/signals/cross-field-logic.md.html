@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p><strong>跨字段逻辑</strong> is necessary when any rule, validation, or behavior of one field depends on another field's value or state.</p>
+    <p><strong>跨字段逻辑</strong> 当某个字段的任何规则、验证或行为依赖于另一个字段的值或状态时，就需要</p>
 <p>信号表单会为每个规则函数提供一个<strong>字段上下文</strong>。字段上下文提供对当前字段的值和状态的访问，并让你使用 <code>valueOf()</code>、<code>stateOf()</code> 和 <code>fieldTreeOf()</code> 读取表单中的其他字段。</p>
 <p>本指南深入介绍字段上下文 API，并展示常见的跨字段模式。关于单字段验证，请参阅<a href="/guide/forms/signals/validation">验证指南</a>。</p>
 
@@ -115,7 +115,7 @@
       </div>
       
   <h2 id="cross-field-validation-patterns">
-    <a href="#cross-field-validation-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Cross-field validation patterns">Cross-field validation patterns</a>
+    <a href="#cross-field-validation-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Cross-field validation patterns">跨字段校验模式</a>
   </h2>
   <p>上一节的日期范围示例会依据开始日期校验结束日期。由于该规则读取 <code>valueOf(schemaPath.startDate)</code>，因此只要任一日期发生变化，它就会自动重新求值。换句话说，单个校验器就足以保持错误状态正确。</p>
 <p>但是，该单个验证器只会将错误放在结束日期字段上。如果希望范围无效时两个字段都显示错误，请为每个字段添加匹配的验证规则：</p>
@@ -186,7 +186,7 @@
 <p>将 <a href="/api/forms/signals/required"><code>required()</code></a> 与 <code>when</code> 一起使用，而不是手动进行 <a href="/api/forms/signals/validate"><code>validate()</code></a> 检查，还会向字段添加正确的必填元数据，从而启用诸如为屏幕阅读器将字段标记为必填的无障碍功能。</p>
 
   <h3 id="validating-based-on-another-fields-state">
-    <a href="#validating-based-on-another-fields-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validating based on another field's state">Validating based on another field's state</a>
+    <a href="#validating-based-on-another-fields-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validating based on another field's state">基于另一字段的状态进行校验</a>
   </h3>
   <p>到目前为止的示例使用 <code>valueOf()</code> 读取另一个字段的值。有时你的逻辑依赖于另一个字段的<em>状态</em>——它是否有效、是否被触碰或是否脏。此时请使用 <code>stateOf()</code>。</p>
 <p>例如，确认密码字段只应在用户与密码字段交互后才检查匹配。如果用户尚未触碰密码，就在确认字段标记不匹配为时过早：</p>
@@ -224,7 +224,7 @@
       </div>
       
   <h2 id="using-validatetree">
-    <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree">Using validateTree</a>
+    <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree">使用 validateTree</a>
   </h2>
   <p>到目前为止的示例都使用 <a href="/api/forms/signals/validate"><code>validate()</code></a> 来检查单个字段。有时你需要校验一组字段，其逻辑本质上涉及组中的多个字段，并将错误指向组内的特定子字段。<a href="/api/forms/signals/validateTree"><code>validateTree</code></a> 非常适合处理这类场景。</p>
 <p>例如，在数独谜题中，每一行都必须包含不重复的数字。这是一条组级规则：你检查整行，然后标记出违反该规则的具体单元格。这种校验无法用作用于单个字段的 <a href="/api/forms/signals/validate"><code>validate</code></a> 清晰地表达，因为每个单元格都需要了解其他所有单元格。</p>
@@ -275,7 +275,7 @@
 <p>由于 <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> 可以返回错误数组，单个校验器可以同时标记多个单元格。每个错误都包含一个指向其目标的 <code>fieldTree</code>，因此 Angular 会将错误路由到正确的字段。</p>
 
   <h3 id="when-to-use-validatetree-vs-validate">
-    <a href="#when-to-use-validatetree-vs-validate" class="docs-anchor" tabindex="-1" aria-label="Link to When to use validateTree vs validate">When to use validateTree vs validate</a>
+    <a href="#when-to-use-validatetree-vs-validate" class="docs-anchor" tabindex="-1" aria-label="Link to When to use validateTree vs validate">何时使用 validateTree 还是 validate</a>
   </h3>
   <p>当错误属于正在验证的字段时（即使该规则读取其他字段），优先使用带 <code>valueOf()</code> 的 <a href="/api/forms/signals/validate"><code>validate()</code></a>。在以下情况使用 <a href="/api/forms/signals/validateTree"><code>validateTree</code></a>：</p>
 

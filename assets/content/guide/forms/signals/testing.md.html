@@ -4,7 +4,7 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">Testing Signal Forms</h1>
+    <h1 tabindex="-1">测试 Signal Forms</h1>
     <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/forms/signals/testing.md" title="Edit this page" aria-label="Edit this page">
       <!-- Pencil -->
       <docs-icon role="presentation">edit</docs-icon>
@@ -15,7 +15,7 @@
 <p>本指南逐步介绍如何设置这些测试，从隔离逻辑测试开始，然后涵盖 DOM 交互重要的场景下的组件绑定测试。</p>
 
   <h2 id="testing-form-logic-in-isolation">
-    <a href="#testing-form-logic-in-isolation" class="docs-anchor" tabindex="-1" aria-label="Link to Testing form logic in isolation">Testing form logic in isolation</a>
+    <a href="#testing-form-logic-in-isolation" class="docs-anchor" tabindex="-1" aria-label="Link to Testing form logic in isolation">隔离测试表单逻辑</a>
   </h2>
   <p>当你只需验证验证状态、禁用状态、必填状态或错误输出时，直接测试表单而非渲染组件。隔离测试使设置保持小巧，并让测试专注于表单的行为。</p>
 <p>关键要求是注入器。Signal Forms 在表单创建期间需要注入上下文。如果测试在未提供注入上下文的情况下调用 <a href="/api/forms/signals/form"><code>form()</code></a>，该调用会在测试能够对表单做出任何断言之前抛出异常。</p>
@@ -74,7 +74,7 @@
 <p>表单创建后，可通过字段状态信号对其进行测试。常见的断言包括 <code>valid()</code>、<code>invalid()</code>、<a href="/api/forms/signals/disabled"><code>disabled()</code></a>、<a href="/api/forms/signals/required"><code>required()</code></a> 和 <code>errors()</code>。对于大多数表单逻辑而言，这已足以在不涉及 DOM 的情况下验证行为。</p>
 
   <h2 id="testing-a-form-with-multiple-rules">
-    <a href="#testing-a-form-with-multiple-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Testing a form with multiple rules">Testing a form with multiple rules</a>
+    <a href="#testing-a-form-with-multiple-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Testing a form with multiple rules">测试包含多条规则的表单</a>
   </h2>
   <p>注入器设置完成后，良好的下一步是编写一个完整的测试，将多个表单逻辑片段一起演练。这种测试仍然是隔离的，但看起来更接近真实的表单应用。</p>
 <p>例如，此测试同时验证基本必填规则和依赖另一字段的条件必填规则：</p>
@@ -135,12 +135,12 @@
     <p>当测试关注的是模式行为而非渲染时，默认采用这种隔离风格。它比组件测试更快，并且当行为变化时更容易看出是哪条规则负责。</p>
 
   <h2 id="testing-forms-bound-to-components">
-    <a href="#testing-forms-bound-to-components" class="docs-anchor" tabindex="-1" aria-label="Link to Testing forms bound to components">Testing forms bound to components</a>
+    <a href="#testing-forms-bound-to-components" class="docs-anchor" tabindex="-1" aria-label="Link to Testing forms bound to components">测试绑定到组件的表单</a>
   </h2>
   <p>当你需要验证依赖模板绑定、通过 <code>dispatchEvent</code> 进行的用户交互，或管理自身渲染的自定义表单控件的行为时，仅靠隔离测试是不够的。你需要组件绑定的测试来渲染模板，以便与真实的 DOM 元素交互。</p>
 
   <h3 id="setting-up-a-component-test">
-    <a href="#setting-up-a-component-test" class="docs-anchor" tabindex="-1" aria-label="Link to Setting up a component test">Setting up a component test</a>
+    <a href="#setting-up-a-component-test" class="docs-anchor" tabindex="-1" aria-label="Link to Setting up a component test">设置组件测试</a>
   </h3>
   <p>组件绑定的测试会渲染组件，以便你可以与真实的 DOM 元素交互。使用 <a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent()</code></a> 创建组件，并在断言前等待渲染完成：</p>
 <div class="docs-code" header="profile-form.ts">
@@ -188,41 +188,41 @@
 <p>同样的模式适用于异步操作，例如异步验证器或服务器调用。在异步工作完成后调用 <code>await fixture.whenStable()</code>。</p>
 
   <h2 id="when-to-use-each-approach">
-    <a href="#when-to-use-each-approach" class="docs-anchor" tabindex="-1" aria-label="Link to When to use each approach">When to use each approach</a>
+    <a href="#when-to-use-each-approach" class="docs-anchor" tabindex="-1" aria-label="Link to When to use each approach">何时使用各种方法</a>
   </h2>
   
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th>What you need to verify</th>
+<th>需要验证的内容</th>
 <th>Approach</th>
 </tr>
 
       </thead>
       <tbody>
         <tr>
-<td>Validation rules, <code>errors()</code>, <code>valid()</code>, <code>invalid()</code></td>
+<td>校验规则，, ,                       </td>
 <td>Isolated</td>
 </tr>
 <tr>
-<td>Disabled, required, or readonly state</td>
+<td>禁用、必填或只读状态</td>
 <td>Isolated</td>
 </tr>
 <tr>
-<td>Cross-field reactive dependencies</td>
+<td>跨字段的响应式依赖</td>
 <td>Isolated</td>
 </tr>
 <tr>
-<td>Conditional schemas (<a href="/api/forms/signals/applyWhen"><code>applyWhen</code></a>, <a href="/api/forms/signals/applyWhenValue"><code>applyWhenValue</code></a>)</td>
+<td>条件 schema（<a href="/api/forms/signals/applyWhen"><code>applyWhen</code></a>, <a href="/api/forms/signals/applyWhenValue"><code>applyWhenValue</code></a>)</td>
 <td>Isolated</td>
 </tr>
 <tr>
-<td>Input values rendering in the DOM</td>
+<td>输入值在 DOM 中的渲染</td>
 <td>Component-bound</td>
 </tr>
 <tr>
-<td>User typing updating the model</td>
+<td>用户输入更新模型</td>
 <td>Component-bound</td>
 </tr>
 <tr>
@@ -230,7 +230,7 @@
 <td>Component-bound</td>
 </tr>
 <tr>
-<td>Focus management or accessibility attributes</td>
+<td>焦点管理或无障碍属性</td>
 <td>Component-bound</td>
 </tr>
 

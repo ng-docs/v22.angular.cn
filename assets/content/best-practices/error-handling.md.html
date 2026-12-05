@@ -77,12 +77,12 @@
   <h3 id="client-side-rendering">
     <a href="#client-side-rendering" class="docs-anchor" tabindex="-1" aria-label="Link to Client-side rendering">客户端渲染</a>
   </h3>
-  <p>Adding <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners()</code></a> to the <a href="guide/di/defining-dependency-providers#application-bootstrap">ApplicationConfig</a> adds the <code>'error'</code> and <code>&#39;unhandledrejection&#39;</code> listeners to the browser window and forwards those errors to <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>. The Angular CLI generates new applications with this provider by default. The Angular team recommends handling these global errors for most applications, either with the framework's built-in listeners or with your own custom listeners. If you provide custom listeners, you can remove <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners</code></a>.</p>
+  <p>Adding <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners()</code></a> to the <a href="guide/di/defining-dependency-providers#application-bootstrap">ApplicationConfig</a> 将 和 监听器添加到浏览器窗口，并将这些错误转发到 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>。Angular CLI 默认使用此提供程序生成新应用。Angular 团队建议为大多数应用处理这些全局错误，可以使用框架内置的监听器，也可以使用你自己的自定义监听器。如果你提供自定义监听器，可以移除 <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners</code></a>.</p>
 
   <h3 id="server-side-and-hybrid-rendering">
     <a href="#server-side-and-hybrid-rendering" class="docs-anchor" tabindex="-1" aria-label="Link to Server-side and hybrid rendering">服务器端渲染和混合渲染</a>
   </h3>
-  <p>在使用 <a href="guide/ssr">Angular with SSR</a> 时，Angular 会自动将 <code>'unhandledRejection'</code> 和 <code>'uncaughtException'</code> 监听器添加到服务器进程。这些处理器可以防止服务器崩溃，而是将捕获的错误记录到控制台。</p>
+  <p>在使用 <a href="guide/ssr">Angular 与 SSR</a> 时，Angular 会自动将 <code>'unhandledRejection'</code> 和 <code>'uncaughtException'</code> 监听器添加到服务器进程。这些处理器可以防止服务器崩溃，而是将捕获的错误记录到控制台。</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>重要提示：</strong>如果应用正在使用 Zone.js，则只添加 <code>'unhandledRejection'</code> 处理器。当存在 Zone.js 时，应用 Zone 内的错误已转发到应用的 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>，并且不会到达服务器进程。</p>

@@ -4,34 +4,31 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">Debug the signal graph</h1>
+    <h1 tabindex="-1">调试 signal 图</h1>
     <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tools/devtools/signals.md" title="Edit this page" aria-label="Edit this page">
       <!-- Pencil -->
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
     </header>
-    <p>The <strong>组件</strong> tab can display a live signal graph for the selected component or directive.
-The graph shows how the signals, computeds, effects, and other reactive nodes in that component depend on each other, which makes it easier to understand and debug reactive data flows.</p>
+    <p>The <strong>组件</strong> 标签页可以显示所选组件或指令的实时 signal 图。该图展示该组件中的 signal、computed、effect 以及其他响应式节点之间的依赖关系，从而更易于理解和调试响应式数据流。</p>
 <img src="assets/images/guide/devtools/signal-graph.png" alt="A screenshot of the 'Components' tab in Angular DevTools with the signal graph open for the selected component. The graph shows a signal node connected by edges to three computed nodes which the component's template reads, and the properties of the component are listed in a sidebar to the right.">
   <h2 id="open-the-signal-graph">
-    <a href="#open-the-signal-graph" class="docs-anchor" tabindex="-1" aria-label="Link to Open the signal graph">Open the signal graph</a>
+    <a href="#open-the-signal-graph" class="docs-anchor" tabindex="-1" aria-label="Link to Open the signal graph">打开信号图</a>
   </h2>
-  <p>In the <strong>组件</strong> tab, select a component or directive.
-In the property pane header, click <strong>Show Signal Graph</strong>.
-The signal graph opens next to the component tree.</p>
+  <p>In the <strong>组件</strong> 标签页中，选择一个组件或指令。在属性面板标题栏中，点击 <strong>显示信号图</strong>。信号图会在组件树旁打开。</p>
 <p>你也可以直接跳转到某个特定的信号：在属性视图中，点击属性旁的信号图按钮；或者，当该属性有多个操作时，打开其操作菜单并选择<strong>在信号图中显示</strong>。</p>
 <p><strong>显示信号图</strong>按钮会在被检查的应用程序支持信号图 API 时自动出现——没有需要启用的设置。</p>
 
   <h2 id="read-the-graph">
-    <a href="#read-the-graph" class="docs-anchor" tabindex="-1" aria-label="Link to Read the graph">Read the graph</a>
+    <a href="#read-the-graph" class="docs-anchor" tabindex="-1" aria-label="Link to Read the graph">阅读依赖图</a>
   </h2>
   <p>图中的节点表示参与所选组件的响应式节点：</p>
 
   <ul class="docs-list">
     <li><strong>Signal</strong>：使用 <a href="/api/core/signal"><code>signal()</code></a> 创建的可写 signal。</li>
 <li><strong>计算值</strong>：使用 <a href="/api/core/computed"><code>computed()</code></a> 创建的派生值。</li>
-<li><strong>效果</strong>: a side effect created with <a href="/api/core/effect"><code>effect()</code></a> or <a href="/api/core/afterRenderEffect"><code>afterRenderEffect()</code></a>.</li>
+<li><strong>效果</strong>：使用以下方式创建的副作用 <a href="/api/core/effect"><code>effect()</code></a> or <a href="/api/core/afterRenderEffect"><code>afterRenderEffect()</code></a>.</li>
 <li><strong>链接 signal</strong>：使用 <a href="/api/core/linkedSignal"><code>linkedSignal()</code></a> 创建的可写 signal。</li>
 <li><strong>模板</strong>：组件的模板，在渲染时读取信号。</li>
 <li><strong>资源</strong>：属于 <a href="/api/core/resource"><code>resource()</code></a> 或 <a href="/api/core/rxjs-interop/rxResource"><code>rxResource()</code></a> 的 signal 会被分组到一个可折叠的簇中。点击簇节点上的<strong>展开</strong>以查看其中的各个节点。</li>
@@ -52,12 +49,12 @@ The signal graph opens next to the component tree.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
   <h2 id="search-the-graph">
-    <a href="#search-the-graph" class="docs-anchor" tabindex="-1" aria-label="Link to Search the graph">Search the graph</a>
+    <a href="#search-the-graph" class="docs-anchor" tabindex="-1" aria-label="Link to Search the graph">搜索依赖图</a>
   </h2>
   <p>单击图表工具栏中的搜索图标以按名称查找节点。Angular DevTools 会高亮显示每个匹配项，并允许你逐个浏览。</p>
 
   <h2 id="inspect-a-node">
-    <a href="#inspect-a-node" class="docs-anchor" tabindex="-1" aria-label="Link to Inspect a node">Inspect a node</a>
+    <a href="#inspect-a-node" class="docs-anchor" tabindex="-1" aria-label="Link to Inspect a node">检查节点</a>
   </h2>
   <p>单击节点可打开其详细信息面板，该面板以可展开的树显示节点当前值并提供以下操作：</p>
 
@@ -71,6 +68,6 @@ The signal graph opens next to the component tree.</p>
   <p>如果组件不使用任何信号，Angular DevTools 会显示"此组件中没有信号"消息而非图表。</p>
 
   <h2 id="version-support">
-    <a href="#version-support" class="docs-anchor" tabindex="-1" aria-label="Link to Version support">Version support</a>
+    <a href="#version-support" class="docs-anchor" tabindex="-1" aria-label="Link to Version support">版本支持</a>
   </h2>
   <p>信号图需要运行在开发模式下、使用 Angular 19 或更高版本构建的应用。</p>

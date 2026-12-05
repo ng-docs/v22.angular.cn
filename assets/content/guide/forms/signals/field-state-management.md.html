@@ -14,7 +14,7 @@
     <p>Signal Forms 的字段状态让你能够对用户交互做出反应，它为校验状态（如 <code>valid</code>、<code>invalid</code>、<code>errors</code>）、交互跟踪（如 <code>touched</code>、<code>dirty</code>）和可用性（如 <code>disabled</code>、<code>hidden</code>）提供响应式 signal。</p>
 
   <h2 id="understanding-field-state">
-    <a href="#understanding-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding field state">Understanding field state</a>
+    <a href="#understanding-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding field state">理解字段状态</a>
   </h2>
   <p>当你使用 <a href="api/forms/signals/form"><code>form()</code></a> 函数创建表单时，它会返回一个<strong>字段树</strong>——一种镜像你的表单模型的对象结构。树中的每个字段都可以通过点号语法访问（例如 <a href="api/forms/signals/FieldTree"><code>form.email</code></a>）。</p>
 
@@ -165,7 +165,7 @@
       <thead>
         <tr>
 <th>Signal</th>
-<th>Returns <code>true</code> when</th>
+<th>返回时机</th>
 </tr>
 
       </thead>
@@ -348,7 +348,7 @@
       </div>
       
   <h3 id="dirty-state">
-    <a href="#dirty-state" class="docs-anchor" tabindex="-1" aria-label="Link to Dirty state">Dirty state</a>
+    <a href="#dirty-state" class="docs-anchor" tabindex="-1" aria-label="Link to Dirty state">脏状态</a>
   </h3>
   <p>表单常常需要检测数据是否确实发生了变化 —— 例如提醒用户有未保存的更改，或仅在必要时启用保存按钮。<code>dirty()</code> 信号会跟踪用户是否修改了该字段。</p>
 <p>当用户修改交互式字段的值时，<code>dirty()</code> signal 会变为 <code>true</code>，并且即使值被改回与初始值一致，它仍保持 <code>true</code>：</p>
@@ -373,7 +373,7 @@
   </div><p>使用 <code>dirty()</code> 实现「未保存更改」警告，或仅在数据发生变化时启用保存按钮。</p>
 
   <h3 id="touched-vs-dirty">
-    <a href="#touched-vs-dirty" class="docs-anchor" tabindex="-1" aria-label="Link to Touched vs dirty">Touched vs dirty</a>
+    <a href="#touched-vs-dirty" class="docs-anchor" tabindex="-1" aria-label="Link to Touched vs dirty">touched 与 dirty 的对比</a>
   </h3>
   <p>这些信号跟踪不同类型的交互状态：</p>
 
@@ -382,7 +382,7 @@
       <thead>
         <tr>
 <th>Signal</th>
-<th>When it becomes true</th>
+<th>当它变为 true 时</th>
 </tr>
 
       </thead>
@@ -412,7 +412,7 @@
       </thead>
       <tbody>
         <tr>
-<td>Touched but not dirty</td>
+<td>touched 但尚未 dirty</td>
 <td>用户聚焦并失焦了该字段但未做更改</td>
 </tr>
 <tr>
@@ -558,7 +558,7 @@
       <p>与禁用和隐藏字段一样，只读字段不可交互，也不会影响父表单状态。<a href="/api/forms/signals/readonly"><code>readonly()</code></a> 状态会影响可编辑性和校验，但不会更改字段的值。</p>
 
   <h3 id="when-to-use-each">
-    <a href="#when-to-use-each" class="docs-anchor" tabindex="-1" aria-label="Link to When to use each">When to use each</a>
+    <a href="#when-to-use-each" class="docs-anchor" tabindex="-1" aria-label="Link to When to use each">各自的适用场景</a>
   </h3>
   
   <div class="docs-table docs-scroll-track-transparent">
@@ -566,9 +566,9 @@
       <thead>
         <tr>
 <th>状态</th>
-<th>Use when</th>
-<th>User can see it</th>
-<th>User can interact</th>
+<th>使用场景</th>
+<th>用户可以看到它</th>
+<th>用户可以交互</th>
 <th>参与验证</th>
 </tr>
 
@@ -584,7 +584,7 @@
 <tr>
 <td><a href="/api/forms/signals/hidden"><code>hidden()</code></a></td>
 <td>字段在当前上下文中不相关</td>
-<td>No (with @if)</td>
+<td>否（使用 @if 时）</td>
 <td>No</td>
 <td>No</td>
 </tr>
@@ -674,7 +674,7 @@
   </div>
   
   <h3 id="when-to-use-form-level-vs-field-level">
-    <a href="#when-to-use-form-level-vs-field-level" class="docs-anchor" tabindex="-1" aria-label="Link to When to use form-level vs field-level">When to use form-level vs field-level</a>
+    <a href="#when-to-use-form-level-vs-field-level" class="docs-anchor" tabindex="-1" aria-label="Link to When to use form-level vs field-level">何时使用表单级与字段级</a>
   </h3>
   <p><strong>将表单级状态用于：</strong></p>
 
@@ -682,7 +682,7 @@
     <li>提交按钮启用/禁用状态</li>
 <li>“保存”按钮状态</li>
 <li>整体表单有效性检查</li>
-<li>Unsaved changes warnings</li>
+<li>未保存更改警告</li>
 
   </ul>
   <p><strong>将字段级状态用于：</strong></p>
@@ -743,7 +743,7 @@
 <p>此行为防止隐藏、禁用或只读字段阻止表单提交或影响验证、touched 和 dirty 状态。</p>
 
   <h2 id="using-state-in-templates">
-    <a href="#using-state-in-templates" class="docs-anchor" tabindex="-1" aria-label="Link to Using state in templates">Using state in templates</a>
+    <a href="#using-state-in-templates" class="docs-anchor" tabindex="-1" aria-label="Link to Using state in templates">在模板中使用状态</a>
   </h2>
   <p>字段状态信号与 Angular 模板无缝集成，无需手动事件处理即可实现响应式表单用户体验。</p>
 
@@ -820,7 +820,7 @@
   </div><p>隐藏字段不参与验证，即使隐藏字段本来无效，表单也可以提交。</p>
 
   <h3 id="tracking-values-for-array-fields">
-    <a href="#tracking-values-for-array-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Tracking values for array fields">Tracking values for array fields</a>
+    <a href="#tracking-values-for-array-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Tracking values for array fields">跟踪数组字段的值</a>
   </h3>
   <p>在信号表单中，对一组字段的 <code>@for</code> 块应按字段标识进行跟踪。</p>
 <div class="docs-code">
@@ -841,12 +841,12 @@
 <p>当项发生变化时，即使某些属性看起来相同，它也可能代表新的逻辑实体。按标识跟踪确保框架将其视为不同的项，而非复用现有的 UI 元素。这防止有状态元素（如表单输入）被错误共享，并使绑定与模型的正确部分保持一致。</p>
 
   <h2 id="using-field-state-in-component-logic">
-    <a href="#using-field-state-in-component-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Using field state in component logic">Using field state in component logic</a>
+    <a href="#using-field-state-in-component-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Using field state in component logic">在组件逻辑中使用字段状态</a>
   </h2>
   <p>字段状态信号可与 Angular 的响应式原语（如 <a href="/api/core/computed"><code>computed()</code></a> 和 <a href="/api/core/effect"><code>effect()</code></a>）配合，实现高级表单逻辑。</p>
 
   <h3 id="validation-checks-before-submission">
-    <a href="#validation-checks-before-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Validation checks before submission">Validation checks before submission</a>
+    <a href="#validation-checks-before-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Validation checks before submission">提交前的验证检查</a>
   </h3>
   <p>在组件方法中检查表单有效性：</p>
 <div class="docs-code">
@@ -880,7 +880,7 @@
   </div><p>这确保只有有效、经过完整验证的数据才到达你的 API。</p>
 
   <h3 id="derived-state-with-computed">
-    <a href="#derived-state-with-computed" class="docs-anchor" tabindex="-1" aria-label="Link to Derived state with computed">Derived state with computed</a>
+    <a href="#derived-state-with-computed" class="docs-anchor" tabindex="-1" aria-label="Link to Derived state with computed">使用 computed 派生状态</a>
   </h3>
   <p>基于字段状态创建计算信号，以便在底层字段状态变化时自动更新：</p>
 <div class="docs-code">
@@ -1043,7 +1043,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">focusBoundControl</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
   </div>
   <h3 id="preventing-scroll">
-    <a href="#preventing-scroll" class="docs-anchor" tabindex="-1" aria-label="Link to Preventing scroll">Preventing scroll</a>
+    <a href="#preventing-scroll" class="docs-anchor" tabindex="-1" aria-label="Link to Preventing scroll">阻止滚动</a>
   </h3>
   <p>如果目标控件位于视口之外，且你希望在不触发滚动的情况下使其获得焦点，可以在调用 <code>focusBoundControl()</code> 方法时将 <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#preventscroll" target="_blank">preventScroll</a> 选项设置为 <code>true</code>。</p>
 <div class="docs-code">

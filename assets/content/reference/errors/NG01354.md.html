@@ -16,7 +16,7 @@
 <p>结果，子级的控件会静默地作为独立控件运行——它们不参与父表单的值、有效性或提交状态。</p>
 
   <h2 id="fixing-the-warning">
-    <a href="#fixing-the-warning" class="docs-anchor" tabindex="-1" aria-label="Link to Fixing the warning">Fixing the warning</a>
+    <a href="#fixing-the-warning" class="docs-anchor" tabindex="-1" aria-label="Link to Fixing the warning">解决该警告</a>
   </h2>
   
   <h3 id="option-1-bridge-the-controlcontainer-with-viewproviders">
@@ -54,7 +54,7 @@
   </div><p>父表单随后会正常看到并验证子级的控件。</p>
 
   <h3 id="option-2-mark-the-control-as-standalone">
-    <a href="#option-2-mark-the-control-as-standalone" class="docs-anchor" tabindex="-1" aria-label="Link to Option 2: Mark the control as standalone">Option 2: Mark the control as standalone</a>
+    <a href="#option-2-mark-the-control-as-standalone" class="docs-anchor" tabindex="-1" aria-label="Link to Option 2: Mark the control as standalone">选项 2：将控件标记为独立</a>
   </h3>
   <p>如果子级的控件确实应独立于父表单，请显式选择退出：</p>
 <div class="docs-code">
@@ -62,6 +62,6 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [ngModelOptions]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{standalone: true}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div>
   <h2 id="debugging-the-warning">
-    <a href="#debugging-the-warning" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the warning">Debugging the warning</a>
+    <a href="#debugging-the-warning" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the warning">调试该警告</a>
   </h2>
   <p>警告信息中包含错误码 <code>NG01354</code>。利用调用栈定位是哪个 <a href="/api/forms/NgModel"><code>ngModel</code></a> 触发了它。检查拥有 <code>&lt;form&gt;</code> 标签的组件与拥有 <a href="/api/forms/NgModel"><code>ngModel</code></a> 输入的组件是否相同——如果不同，请应用上面的某个方案。</p>

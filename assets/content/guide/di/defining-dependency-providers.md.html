@@ -51,7 +51,7 @@
       </div>
       
   <h3 id="injectiontoken-with-providedin-root">
-    <a href="#injectiontoken-with-providedin-root" class="docs-anchor" tabindex="-1" aria-label="Link to InjectionToken with providedIn: &#39;root&#39;">InjectionToken with <code>providedIn: &#39;root&#39;</code></a>
+    <a href="#injectiontoken-with-providedin-root" class="docs-anchor" tabindex="-1" aria-label="Link to InjectionToken with providedIn: &#39;root&#39;">InjectionToken 搭配使用                                        </a>
   </h3>
   <p><a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 若带有 <code>factory</code>，默认会得到 <code>providedIn: &#39;root&#39;</code>（但可通过 <code>providedIn</code> 属性覆盖）。</p>
 <div class="docs-code" header="/app/config.token.ts">
@@ -153,7 +153,7 @@
   </ul>
   
   <h2 id="understanding-manual-provider-configuration">
-    <a href="#understanding-manual-provider-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding manual provider configuration">Understanding manual provider configuration</a>
+    <a href="#understanding-manual-provider-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding manual provider configuration">理解手动配置 provider</a>
   </h2>
   <p>当你需要的控制力超出 <code>providedIn: &#39;root&#39;</code> 所能提供的范围时，可以手动配置提供者。通过 <code>providers</code> 数组进行手动配置在以下情况下很有用：</p>
 
@@ -166,7 +166,7 @@
     </ol>
     
   <h3 id="example-service-without-providedin">
-    <a href="#example-service-without-providedin" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Service without providedIn">Example: Service without <code>providedIn</code></a>
+    <a href="#example-service-without-providedin" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Service without providedIn">示例：不带……的 Service                        </a>
   </h3>
   <div class="docs-code">
     
@@ -247,13 +247,13 @@ graph TD
     </ol>
     
   <h2 id="declaring-a-provider">
-    <a href="#declaring-a-provider" class="docs-anchor" tabindex="-1" aria-label="Link to Declaring a provider">Declaring a provider</a>
+    <a href="#declaring-a-provider" class="docs-anchor" tabindex="-1" aria-label="Link to Declaring a provider">声明提供者</a>
   </h2>
   <p>将 Angular 的依赖注入系统视为哈希映射或字典。每个提供者配置对象定义一个键值对：</p>
 
   <ul class="docs-list">
     <li><strong>Key（提供者标识符）</strong>：用于请求依赖的唯一标识符</li>
-<li><strong>值</strong>: What Angular should return when that token is requested</li>
+<li><strong>值</strong>：当请求该 token 时 Angular 应返回的内容</li>
 
   </ul>
   <p>手动提供依赖项时，你通常会看到这种简写语法：</p>
@@ -287,10 +287,10 @@ graph TD
 
     <ol class="docs-ordered-list">
       <li><strong>提供者标识符</strong>：Angular 用来获取依赖的唯一键（通过 <code>provide</code> 属性设置）</li>
-<li><strong>Value</strong>: The actual dependency that you want Angular to fetch, configured with different keys based on the desired type:
+<li><strong>Value</strong>：你希望 Angular 获取的实际依赖，根据所需类型使用不同的键进行配置：
   <ul class="docs-list">
-    <li><code>useClass</code> - Provides a JavaScript class</li>
-<li><code>useValue</code> - Provides a static value</li>
+    <li>                      - 提供一个 JavaScript 类</li>
+<li>                      - 提供一个静态值</li>
 <li><code>useFactory</code> - 提供返回值的工厂函数</li>
 <li><code>useExisting</code> - 为现有 provider 提供别名</li>
 
@@ -646,9 +646,9 @@ graph TD
   <p>Angular 提供多个可注册提供者的层级，每个层级在作用域、生命周期和性能方面都有不同的影响：</p>
 
   <ul class="docs-list">
-    <li><a href="#application-bootstrap"><strong>应用引导</strong></a> - Global singletons available everywhere</li>
+    <li><a href="#application-bootstrap"><strong>应用引导</strong></a> - 全局单例，随处可用</li>
 <li><a href="#component-or-directive-providers"><strong>在元素上（组件或指令）</strong></a> - 为特定组件树提供隔离实例</li>
-<li><a href="#route-providers"><strong>路由</strong></a> - Feature-specific services for lazy-loaded modules</li>
+<li><a href="#route-providers"><strong>路由</strong></a> - 面向懒加载模块的特性专用服务</li>
 
   </ul>
   
@@ -797,7 +797,7 @@ graph TD
   <p>创建 Angular 库时，你常常需要为消费者提供灵活的配置选项，同时保持简洁的 API。Angular 自己的库展示了实现这一目标的强大模式。</p>
 
   <h3 id="the-provide-pattern">
-    <a href="#the-provide-pattern" class="docs-anchor" tabindex="-1" aria-label="Link to The provide pattern">The <code>provide</code> pattern</a>
+    <a href="#the-provide-pattern" class="docs-anchor" tabindex="-1" aria-label="Link to The provide pattern">该模式</a>
   </h3>
   <p>库作者可以导出返回提供者配置的函数，而不要求用户手动配置复杂的提供者：</p>
 <div class="docs-code" header="/libs/analytics/src/providers.ts">

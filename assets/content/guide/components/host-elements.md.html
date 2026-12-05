@@ -72,10 +72,8 @@
       </div>
       
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Key names like <code>&#39;(keydown.enter)&#39;</code> are matched against <code>KeyboardEvent.key</code>, which depends on
-the user's keyboard layout and input language. To match a physical key regardless of layout, use
-the <code>code</code> modifier instead, e.g. <code>&#39;(keydown.code.Enter)&#39;</code>. See
-<a href="guide/templates/event-listeners#using-key-modifiers">使用按键修饰符</a> for details.</p>
+        <p><strong>NOTE:</strong> 诸如之类的键名会与匹配，而这取决于用户的键盘布局和输入语言。要不受布局影响地匹配物理按键，请改用修饰键，例如。参见
+<a href="guide/templates/event-listeners#using-key-modifiers">使用按键修饰符</a> 了解详情。</p>
       </div>
       
   <h2 id="the-hostbinding-and-hostlistener-decorators">
@@ -120,29 +118,29 @@ the <code>code</code> modifier instead, e.g. <code>&#39;(keydown.code.Enter)&#39
 <p>Angular 如何处理这些冲突取决于绑定的类型：</p>
 
   <h3 id="class-and-style-bindings">
-    <a href="#class-and-style-bindings" class="docs-anchor" tabindex="-1" aria-label="Link to Class and style bindings">Class and style bindings</a>
+    <a href="#class-and-style-bindings" class="docs-anchor" tabindex="-1" aria-label="Link to Class and style bindings">类与样式绑定</a>
   </h3>
   <p>类和样式绑定具有明确的优先级顺序。模板中定义的绑定优先于指令或组件上定义的宿主绑定：</p>
 
     <ol class="docs-ordered-list">
       <li><strong>模板绑定</strong>（例如 <code>[class.active]</code> 或 <code>[style.color]</code>）</li>
 <li><strong>静态模板值</strong>（例如模板中的 <code>class=&quot;...&quot;</code> 或 <code>style=&quot;...&quot;</code>）</li>
-<li><strong>Directive host bindings</strong></li>
-<li><strong>Component host bindings</strong></li>
-<li><strong>Static host values</strong> (e.g., <code>host: {class: &#39;...&#39;}</code>)</li>
+<li><strong>指令宿主绑定</strong></li>
+<li><strong>组件宿主绑定</strong></li>
+<li><strong>静态宿主值</strong> (e.g., <code>host: {class: &#39;...&#39;}</code>)</li>
 
     </ol>
     <p>如果绑定的值为 <code>undefined</code>，Angular 会回退到下一层级。<code>null</code> 值会移除该类或样式，而不进行回退。</p>
 
   <h3 id="property-and-attribute-collisions">
-    <a href="#property-and-attribute-collisions" class="docs-anchor" tabindex="-1" aria-label="Link to Property and attribute collisions">Property and attribute collisions</a>
+    <a href="#property-and-attribute-collisions" class="docs-anchor" tabindex="-1" aria-label="Link to Property and attribute collisions">属性与特性冲突</a>
   </h3>
   <p>对于非样式属性和特性（如 <code>id</code>、<code>role</code> 或 <code>[attr.aria-*]</code>）：</p>
 
   <ul class="docs-list">
-    <li><strong>静态特性：</strong> If both the template and the component declare a static attribute (e.g., <code>&lt;my-cmp id=&quot;parent&quot;&gt;</code> and <code>host: {id: &#39;child&#39;}</code>), the attribute set in the template wins.</li>
-<li><strong>静态与动态：</strong> If one value is static and the other is dynamic, the dynamic value wins.</li>
-<li><strong>动态绑定：</strong> Avoid binding to the same DOM property or attribute both in the template and via host bindings. Angular does not reconcile duplicate property bindings; overlapping dynamic bindings can lead to unexpected overwrites based on change detection execution order.</li>
+    <li><strong>静态特性：</strong> 如果模板和组件都声明了静态特性（例如和），则以模板中设置的特性为准。</li>
+<li><strong>静态与动态：</strong> 如果一个值是静态的，另一个是动态的，则以动态值为准。</li>
+<li><strong>动态绑定：</strong> 避免在模板中和通过宿主绑定同时绑定同一个 DOM 特性。Angular 不会协调重复的特性绑定；重叠的动态绑定可能因变更检测的执行顺序而导致意外覆盖。</li>
 
   </ul>
   

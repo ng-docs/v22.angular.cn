@@ -14,7 +14,7 @@
     <p>服务是可复用的代码片段，可以跨 Angular 应用共享。你常用它们来处理数据获取、业务逻辑或多个组件需要访问的其他功能。</p>
 
   <h2 id="creating-a-service">
-    <a href="#creating-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a service">Creating a service</a>
+    <a href="#creating-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a service">创建服务</a>
   </h2>
   <p>你可以使用 <a href="tools/cli">Angular CLI</a> 通过以下命令创建服务：</p>
 <div class="docs-code shell">
@@ -46,8 +46,8 @@
   <p>服务默认在根级别提供。当服务全局提供时，Angular 保证三大好处：</p>
 
   <ul class="docs-list">
-    <li><strong>单例实例：</strong> Creates a single, shared instance for the entire application.</li>
-<li><strong>全局可用性：</strong> Automatically accessible anywhere without manual provider registration.</li>
+    <li><strong>单例实例：</strong> 为整个应用创建一个单一的共享实例。</li>
+<li><strong>全局可用性：</strong> 无需手动注册提供者即可在任何地方自动访问。</li>
 <li><strong>可摇树优化：</strong>确保如果你的代码从未显式使用该服务，它会被排除在最终的生产 bundle 之外。</li>
 
   </ul>
@@ -62,7 +62,7 @@
     <table>
       <thead>
         <tr>
-<th>Feature / Requirement</th>
+<th>功能 / 需求</th>
 <th><a href="/api/core/Service"><code>@Service</code></a></th>
 <th><a href="/api/core/Injectable"><code>@Injectable</code></a></th>
 </tr>
@@ -70,32 +70,32 @@
       </thead>
       <tbody>
         <tr>
-<td><strong><code>inject()</code> function support</strong></td>
+<td><strong>                      函数支持</strong></td>
 <td>Yes</td>
 <td>Yes</td>
 </tr>
 <tr>
-<td><strong>Constructor-based DI</strong></td>
+<td><strong>基于构造函数的 DI</strong></td>
 <td><span class="docs-emoji">❌ No</span></td>
 <td>Yes</td>
 </tr>
 <tr>
-<td><strong>Implicit root singleton provider</strong></td>
+<td><strong>隐式的根级单例 provider</strong></td>
 <td>Yes</td>
-<td><span class="docs-emoji">❌ No (requires </span><code>{providedIn: &#39;root&#39;}</code>)</td>
+<td><span class="docs-emoji">❌ 否（需要 </span><code>{providedIn: &#39;root&#39;}</code>)</td>
 </tr>
 <tr>
-<td><strong>Advanced provider keys (<code>useClass</code>, etc.)</strong></td>
+<td><strong>高级 provider 键（…等）</strong></td>
 <td><span class="docs-emoji">❌ No</span></td>
 <td>Yes</td>
 </tr>
 <tr>
-<td><strong>Custom initialization factories</strong></td>
+<td><strong>自定义初始化工厂</strong></td>
 <td>Yes</td>
 <td>Yes</td>
 </tr>
 <tr>
-<td><strong>Non-root scopes (<code>platform</code>, etc.)</strong></td>
+<td><strong>非根作用域（ 等）</strong></td>
 <td><span class="docs-emoji">❌ No</span></td>
 <td>Yes</td>
 </tr>
@@ -105,7 +105,7 @@
   </div>
   
   <h3 id="replacing-the-implementation-with-a-factory">
-    <a href="#replacing-the-implementation-with-a-factory" class="docs-anchor" tabindex="-1" aria-label="Link to Replacing the implementation with a factory">Replacing the implementation with a factory</a>
+    <a href="#replacing-the-implementation-with-a-factory" class="docs-anchor" tabindex="-1" aria-label="Link to Replacing the implementation with a factory">用工厂替换实现</a>
   </h3>
   <p>如果你需要控制单例的创建方式，例如根据环境换入不同的实现，请传入一个 <code>factory</code> 函数。</p>
 <p>该工厂会在<a href="guide/di/dependency-injection-context">注入上下文</a>中运行，因此你可以在其中使用 <a href="api/core/inject"><code>inject()</code></a> 读取其他依赖。</p>
@@ -135,7 +135,7 @@
       </div>
       
   <h3 id="opting-out-of-automatic-provisioning">
-    <a href="#opting-out-of-automatic-provisioning" class="docs-anchor" tabindex="-1" aria-label="Link to Opting out of automatic provisioning">Opting out of automatic provisioning</a>
+    <a href="#opting-out-of-automatic-provisioning" class="docs-anchor" tabindex="-1" aria-label="Link to Opting out of automatic provisioning">选择退出自动配置</a>
   </h3>
   <p>默认情况下，<a href="/api/core/Service"><code>@Service</code></a> 在根注入器处提供该类。如果你想手动提供它（例如，将其作用域限定到特定路由或组件），请设置 <code>autoProvided: false</code>：</p>
 <div class="docs-code" header="src/app/analytics-logger.ts">
@@ -151,12 +151,12 @@
   </div><p>然后你需要像普通的 <a href="/api/core/Injectable"><code>@Injectable()</code></a> 一样，将服务添加到 <code>providers</code> 数组中：</p>
 
   <h3 id="when-to-use-service-vs-injectable">
-    <a href="#when-to-use-service-vs-injectable" class="docs-anchor" tabindex="-1" aria-label="Link to When to use @Service vs @Injectable">When to use <code>@Service</code> vs <code>@Injectable</code></a>
+    <a href="#when-to-use-service-vs-injectable" class="docs-anchor" tabindex="-1" aria-label="Link to When to use @Service vs @Injectable">何时使用……与……                         </a>
   </h3>
   <p>当你创建一个使用 <code>inject()</code> 获取依赖的新单例类时，请使用 <a href="/api/core/Service"><code>@Service</code></a>。当你需要以下任一特性时，请继续使用 <a href="/api/core/Injectable"><code>@Injectable</code></a>：</p>
 
   <ul class="docs-list">
-    <li><strong>基于构造函数的依赖注入。</strong> <a href="/api/core/Service"><code>@Service</code></a> only supports the <a href="api/core/inject"><code>inject()</code></a> function.</li>
+    <li><strong>基于构造函数的依赖注入。</strong> <a href="/api/core/Service"><code>@Service</code></a> 仅支持 <a href="api/core/inject"><code>inject()</code></a> function.</li>
 <li><strong>高级提供者配置</strong>，例如 <code>useClass</code>、<code>useValue</code>、<code>useExisting</code> 或 <code>useFactory</code>。<a href="/api/core/Service"><code>@Service</code></a> 则改为公开单个 <code>factory</code> 选项。</li>
 <li><strong>非根作用域</strong>，例如 <code>providedIn: &#39;platform&#39;</code>。</li>
 

@@ -15,7 +15,7 @@
 <p>本指南深入介绍元数据系统：reducer 如何组合来自多个 schema 规则的贡献、如何编写自定义 reducer、读取如何与 <code>hasMetadata()</code> 协同，以及受管元数据如何将生命周期感知对象与各个字段绑定。</p>
 
   <h2 id="you-have-already-been-using-metadata">
-    <a href="#you-have-already-been-using-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to You have already been using metadata">You have already been using metadata</a>
+    <a href="#you-have-already-been-using-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to You have already been using metadata">你已经在使用元数据</a>
   </h2>
   <p>当你在 schema 中调用 <a href="/api/forms/signals/required"><code>required()</code></a>，并在模板中读取结果字段上的 <code>.required()</code> 时，你就是在使用元数据系统。<code>state.required</code> 并不是一个特例属性，它是一个便捷 getter，返回内置 <a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a> 元数据键的当前值。</p>
 <div class="docs-code">
@@ -115,15 +115,15 @@
   <p>像 <a href="/api/forms/signals/email"><code>email()</code></a> 和 <a href="/api/forms/signals/validate"><code>validate()</code></a> 这样的非约束性校验器不会贡献元数据。它们会运行检查并暴露校验错误，但不会发布供模板读取的响应式值。</p>
 
   <h2 id="when-to-use-custom-metadata">
-    <a href="#when-to-use-custom-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to When to use custom metadata">When to use custom metadata</a>
+    <a href="#when-to-use-custom-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to When to use custom metadata">何时使用自定义元数据</a>
   </h2>
   <p>当你需要将响应式数据附加到某个特定字段，而 <code>valid()</code>、<a href="/api/forms/signals/disabled"><code>disabled()</code></a> 和 <code>touched()</code> 等内置状态 signal 无法覆盖时，请使用<strong>自定义元数据</strong>。</p>
 <p>一些示例可能包括：</p>
 
   <ul class="docs-list">
-    <li><strong>附加到可复用字段模式的配置。</strong> A currency symbol on a price field, so any template or custom control rendering the field can display it. Or <a href="/api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> and <a href="/api/forms/signals/MAX_DATE"><code>MAX_DATE</code></a> on a date field, read by a reusable range picker.</li>
-<li><strong>一个字段上规则之间共享的解析值。</strong> A phone number parsed once into E.164 format, so a format validator and a uniqueness check both read the same canonical form without reparsing.</li>
-<li><strong>根据字段状态组装的显示提示。</strong> A severity level (<code>&#39;info&#39; | &#39;warning&#39; | &#39;error&#39;</code>) that the UI maps to badges and icons, or a context-aware help message that changes based on what the user has typed and which other fields are filled in.</li>
+    <li><strong>附加到可复用字段模式的配置。</strong> 价格字段上的货币符号，以便任何渲染该字段的模板或自定义控件都能显示它。或者 <a href="/api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> and <a href="/api/forms/signals/MAX_DATE"><code>MAX_DATE</code></a> 在日期字段上，由可复用的范围选择器读取。</li>
+<li><strong>一个字段上规则之间共享的解析值。</strong> 一个电话号码被解析为 E.164 格式一次，因此格式验证器和唯一性检查都会读取同一个规范形式而无需重新解析。</li>
+<li><strong>根据字段状态组装的显示提示。</strong> 一个严重程度级别（ ），UI 会将其映射为徽章和图标；或者一个上下文感知的帮助消息，它会根据用户输入的内容以及哪些其他字段已填写而变化。</li>
 
   </ul>
   <p>如果你发现自己在表单旁边维护一个并行的 <code>Map&lt;fieldKey, value&gt;</code> 来按字段跟踪某些内容，那就说明元数据才是正确的工具。元数据与 schema 就近存放、保持响应式，并参与字段的生命周期。</p>
@@ -274,13 +274,13 @@
 <tr>
 <td><code>or()</code></td>
 <td><code>boolean</code></td>
-<td><code>true</code> if any contribution is <code>true</code></td>
+<td>                  如果任何贡献是                  </td>
 <td><code>false</code></td>
 </tr>
 <tr>
 <td><code>and()</code></td>
 <td><code>boolean</code></td>
-<td><code>true</code> only if every contribution is <code>true</code></td>
+<td>                  仅当每一项贡献都……时                  </td>
 <td><code>true</code></td>
 </tr>
 <tr>
@@ -378,7 +378,7 @@
 <p>这种“最严格者胜出”的配对方式，正是 <code>min(path.age, 18)</code> 和 <code>min(path.age, 21)</code> 在两个组合 schema 中能正确工作的原因。每次调用都会注册自己的验证器，以强制执行其特定边界（因此低于任一边界的值都无法通过验证）。另外，每次调用都会贡献到 <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a> 键，<code>state.min!()</code> 会报告聚合结果（<code>21</code>），因此 UI 和自定义控件可以读取实际生效的最小值。</p>
 
   <h3 id="writing-a-custom-reducer">
-    <a href="#writing-a-custom-reducer" class="docs-anchor" tabindex="-1" aria-label="Link to Writing a custom reducer">Writing a custom reducer</a>
+    <a href="#writing-a-custom-reducer" class="docs-anchor" tabindex="-1" aria-label="Link to Writing a custom reducer">编写自定义 reducer</a>
   </h3>
   <p>当你想编写自己的 reducer 时，实现一个匹配 <code>MetadataReducer&lt;TAcc, TItem&gt;</code> 接口的对象：</p>
 <div class="docs-code">
@@ -427,7 +427,7 @@
   <p>受管元数据会在字段上存储一个生命周期感知对象，而不是响应式值。它适用于按字段的对象，例如获取外部数据的 <a href="/api/core/resource"><code>resource()</code></a>、与外部系统同步的 <a href="/api/core/effect"><code>effect()</code></a>，或作用域限定为单个字段的服务句柄。</p>
 
   <h3 id="creating-a-managed-key">
-    <a href="#creating-a-managed-key" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a managed key">Creating a managed key</a>
+    <a href="#creating-a-managed-key" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a managed key">创建托管密钥</a>
   </h3>
   <p>当你想要定义托管键时，调用 <code>createManagedMetadataKey&lt;TRead, TWrite&gt;(create)</code>。你传入的 <code>create</code> 函数会生成该键所持有的值。</p>
 <div class="docs-code">
@@ -453,7 +453,7 @@
 <p>由于 <code>create</code> 本身不是响应式的，任何需要响应 signal 变化的行为都必须放在该初始调用期间设置的 <a href="/api/core/effect"><code>effect()</code></a>、<a href="/api/core/resource"><code>resource()</code></a> 或 <a href="/api/common/http/httpResource"><code>httpResource()</code></a> 中。<code>URL_PREVIEW</code> 演示了这一模式：<a href="/api/common/http/httpResource"><code>httpResource()</code></a> 在其请求函数内读取 URL signal，因此每当该 signal 变化时请求都会重新运行。schema 规则（<code>metadata(path.url, URL_PREVIEW, ({value}) =&gt; value())</code>）决定要输入什么数据；托管键决定如何处理它。</p>
 
   <h3 id="using-a-managed-key-in-a-form">
-    <a href="#using-a-managed-key-in-a-form" class="docs-anchor" tabindex="-1" aria-label="Link to Using a managed key in a form">Using a managed key in a form</a>
+    <a href="#using-a-managed-key-in-a-form" class="docs-anchor" tabindex="-1" aria-label="Link to Using a managed key in a form">在表单中使用受管 key</a>
   </h3>
   <p>当你需要在表单中使用托管键时，为该键注册一个 <a href="/api/forms/signals/metadata"><code>metadata()</code></a> 规则，然后从字段状态中读取返回的对象。</p>
 <div class="docs-code">
@@ -521,7 +521,7 @@
 
   <ul class="docs-list">
     <li><a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> - 定义一个带可选 reducer 的元数据键</li>
-<li><a href="api/forms/signals/createManagedMetadataKey"><code>createManagedMetadataKey()</code></a> - Define a lifecycle-aware metadata key</li>
+<li><a href="api/forms/signals/createManagedMetadataKey"><code>createManagedMetadataKey()</code></a> - 定义一个能感知生命周期的元数据键</li>
 <li><a href="api/forms/signals/metadata"><code>metadata()</code></a> - 为 schema 中的元数据键贡献一个值</li>
 <li><a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a> - 用于合并贡献的内置 reducer</li>
 

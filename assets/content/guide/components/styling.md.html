@@ -43,9 +43,7 @@
   <h2 id="style-scoping">
     <a href="#style-scoping" class="docs-anchor" tabindex="-1" aria-label="Link to Style scoping">样式作用域</a>
   </h2>
-  <p>Every component has a <strong>view encapsulation</strong> setting that determines how the framework scopes a
-component's styles. There are four view encapsulation modes: <code>已模拟</code>, <code>ShadowDom</code>, <code>ExperimentalIsolatedShadowDom</code>, and <code>无</code>.
-You can specify the mode in the <a href="/api/core/Component"><code>@Component</code></a> decorator:</p>
+  <p>每个组件都有一个 <strong>视图封装</strong> 用于确定框架如何限定组件样式作用域的 设置。共有四种视图封装模式： 、 、 、和 。你可以在 中指定该模式 <a href="/api/core/Component"><code>@Component</code></a> decorator:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -122,7 +120,7 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
   <p>组件模板可以 使用 <a href="https://developer.mozilla.org/docs/Web/HTML/Element/link" target="_blank"><code>&lt;link&gt;</code> 元素</a> 来引用 CSS 文件。 此外，你的 CSS 可能会使用 <a href="https://developer.mozilla.org/docs/Web/CSS/@import" target="_blank"><code>@import</code> at-rule</a> 来引用 CSS 文件。 Angular 将这些引用视为<em>外部</em>样式。 外部样式不受模拟视图封装的影响。</p>
 
   <h2 id="namespacing-css-custom-properties">
-    <a href="#namespacing-css-custom-properties" class="docs-anchor" tabindex="-1" aria-label="Link to Namespacing CSS custom properties">Namespacing CSS custom properties</a>
+    <a href="#namespacing-css-custom-properties" class="docs-anchor" tabindex="-1" aria-label="Link to Namespacing CSS custom properties">为 CSS 自定义属性添加命名空间</a>
   </h2>
   <p>Angular 可以为组件样式声明和读取的 CSS 自定义属性（也称为 CSS 变量）添加前缀。自定义属性会沿 DOM 树向下继承，因此当应用之外的某个东西在祖先元素上定义了诸如 <code>--primary-color</code> 的自定义属性时，你的组件会读取该值。当你的应用与另一个应用或你无法控制的标记共享页面时，这一点很重要。Angular 不会主动为自定义属性添加命名空间，而拥有自己页面的应用也不需要命名空间。</p>
 <p>要将组件样式中的自定义属性限定到你的应用，请将 <a href="api/platform-browser/provideCssVarNamespacing"><code>provideCssVarNamespacing</code></a> 添加到应用的 providers 中。它会使用应用的 <a href="api/core/APP_ID"><code>APP_ID</code></a> 作为命名空间：</p>
@@ -148,13 +146,13 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
     <li>静态样式属性，例如 <code>style=&quot;--primary-color: red&quot;</code>，包括组件 <code>host</code> 对象中的 <code>style</code> 条目。</li>
 <li>对象和字符串样式绑定，例如 <code>[style]=&quot;{&#39;--primary-color&#39;: color}&quot;</code>、<code>[style]=&quot;&#39;--primary-color: red&#39;&quot;</code> 和 <a href="/api/common/NgStyle"><code>ngStyle</code></a>，包括组件 <code>host</code> 对象的 <code>[style]</code> 条目。</li>
 <li>绑定值内部的自定义属性名，例如 <code>[style.border-color]=&quot;&#39;var(--primary-color)&#39;&quot;</code>。</li>
-<li>Calls to <a href="/api/core/Renderer2#setStyle"><code>Renderer2.setStyle</code></a>.</li>
+<li>调用 <a href="/api/core/Renderer2#setStyle"><code>Renderer2.setStyle</code></a>.</li>
 
   </ul>
   <p>这些中的每一个都会产生一个你的命名空间样式不再读取的属性。请按<a href="#using-namespaced-properties-in-typescript">在 TypeScript 中使用命名空间属性</a>中所述，自行对这些名称进行命名空间化。</p>
 
   <h3 id="opting-out-of-namespacing">
-    <a href="#opting-out-of-namespacing" class="docs-anchor" tabindex="-1" aria-label="Link to Opting out of namespacing">Opting out of namespacing</a>
+    <a href="#opting-out-of-namespacing" class="docs-anchor" tabindex="-1" aria-label="Link to Opting out of namespacing">选择不使用命名空间</a>
   </h3>
   <p>要声明或读取 Angular 不会添加命名空间的自定义属性（例如在全局样式表中定义的属性），请在其名称前加上 <code>--global--</code>。Angular 会移除 <code>--global</code>，并保持剩余的 <code>--</code> 和名称其余部分不变：</p>
 <div class="docs-code">
@@ -167,7 +165,7 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
   </div><p>在 <code>global</code> 之后写两个连字符。单个连字符（如 <code>--global-brand-color</code>）不会选择退出， Angular 会像处理其他任何名称一样为其添加命名空间。避免使用以 <code>--global-</code> 开头且 后面不是第二个连字符的名称；计划在未来的主版本中在构建时拒绝它们。 Angular 会在每个应用中移除 <code>--global</code>，包括从未配置 命名空间的应用。</p>
 
   <h3 id="using-namespaced-properties-in-typescript">
-    <a href="#using-namespaced-properties-in-typescript" class="docs-anchor" tabindex="-1" aria-label="Link to Using namespaced properties in TypeScript">Using namespaced properties in TypeScript</a>
+    <a href="#using-namespaced-properties-in-typescript" class="docs-anchor" tabindex="-1" aria-label="Link to Using namespaced properties in TypeScript">在 TypeScript 中使用命名空间属性</a>
   </h3>
   <p>优先使用诸如 <code>[style.--primary-color]</code> 的样式绑定，Angular 会为你添加命名空间。当你改用 DOM API 时，请将你在样式中写入的名称（包括开头的 <code>--</code>）传递给 <a href="api/platform-browser/CssVarNamespacer"><code>CssVarNamespacer</code></a>：</p>
 <div class="docs-code" header="profile-photo.ts">

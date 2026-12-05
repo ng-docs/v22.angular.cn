@@ -69,11 +69,10 @@
 <p>你的库应提供用于安装和维护的文档（通常是 README 文件）。</p>
 
   <h2 id="entry-points">
-    <a href="#entry-points" class="docs-anchor" tabindex="-1" aria-label="Link to Entry points">Entry points</a>
+    <a href="#entry-points" class="docs-anchor" tabindex="-1" aria-label="Link to Entry points">入口点</a>
   </h2>
   <p><em>入口点</em>是一个模块说明符，消费者从中导入，以及该说明符暴露的公共 API。每个库都有一个<em>主入口点</em>，你可以添加任意数量的<em>次级入口点</em>。</p>
-<p>You configure entry points in the library's <code>package.json</code> file using the <code>"exports"</code> field.
-The <code>&quot;.&quot;</code> key defines the primary entry point and points to the TypeScript file that exports its public API:</p>
+<p>你可以在库的文件中使用字段配置入口点。键定义主入口点，并指向导出其公共 API 的 TypeScript 文件：</p>
 <div class="docs-code" header="projects/my-lib/package.json">
     <div class="docs-code-header"><h3>projects/my-lib/package.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -88,19 +87,18 @@ The <code>&quot;.&quot;</code> key defines the primary entry point and points to
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {ThemeService} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'my-lib'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>A secondary entry point is an additional subpath key in <code>"exports"</code> that points to its own public API file.
-For example, a <code>&quot;./button&quot;</code> export makes <code>my-lib/button</code> available to consumers:</p>
+  </div><p>次级入口点是其中的一个额外子路径键，指向它自己的公共 API 文件。例如，一个导出会向使用者提供：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {ButtonComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'my-lib/button'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
   </div><p>Angular 包使用相同的结构。例如，<code>@angular/core</code> 是主入口点，而 <code>@angular/core/testing</code> 是同一个包的次入口点。</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> For an architectural overview of how entry points enable code splitting and define chunk boundaries in the Angular Package Format, see <a href="tools/libraries/angular-package-format#entrypoints-and-code-splitting">入口点和代码拆分</a>.</p>
+        <p><strong>HELPFUL:</strong> 关于入口点如何在 Angular 包格式中实现代码分割并定义分块边界的架构概览，参见 <a href="tools/libraries/angular-package-format#entrypoints-and-code-splitting">入口点和代码拆分</a>.</p>
       </div>
       
   <h3 id="adding-a-secondary-entry-point">
-    <a href="#adding-a-secondary-entry-point" class="docs-anchor" tabindex="-1" aria-label="Link to Adding a secondary entry point">Adding a secondary entry point</a>
+    <a href="#adding-a-secondary-entry-point" class="docs-anchor" tabindex="-1" aria-label="Link to Adding a secondary entry point">添加次要入口点</a>
   </h3>
   <p>使用 <a href="cli/generate/entry-point"><code>entry-point</code> 原理图</a>在库中生成新的次级入口点：</p>
 <div class="docs-code shell">
@@ -157,7 +155,7 @@ For example, a <code>&quot;./button&quot;</code> export makes <code>my-lib/butto
 </li>
 
     </ol>
-    <p>During the build, <code>@angular/build:library</code> discovers all entry points from the <code>"exports"</code> field in <code>projects/my-lib/package.json</code>, compiles and bundles each entry point, and writes the corresponding <code>types</code> and <code>default</code> export conditions into <code>dist/my-lib/package.json</code>.</p>
+    <p>在构建期间，会从中的字段发现所有入口点，编译并打包每个入口点，并将相应的和导出条件写入。</p>
 
   <h2 id="refactoring-parts-of-an-application-into-a-library">
     <a href="#refactoring-parts-of-an-application-into-a-library" class="docs-anchor" tabindex="-1" aria-label="Link to Refactoring parts of an application into a library">将应用的某些部分重构为库</a>
@@ -230,8 +228,7 @@ For example, a <code>&quot;./button&quot;</code> export makes <code>my-lib/butto
     <a href="#publishing-your-library" class="docs-anchor" tabindex="-1" aria-label="Link to Publishing your library">发布你的库</a>
   </h2>
   <p>使用 Angular CLI 和 npm 包管理器来构建和发布你的库作为 npm 包。</p>
-<p>The Angular CLI uses the <code>@angular/build:library</code> builder to compile your code into packages in the <a href="tools/libraries/angular-package-format">Angular Package Format</a> that you can publish to npm.
-See <a href="tools/libraries/creating-libraries#publishing-libraries">确保库版本兼容性</a> for information on the supported distribution formats and guidance on how to choose the right format for your library.</p>
+<p>Angular CLI 使用该构建器将你的代码编译为包，输出到 <a href="tools/libraries/angular-package-format">Angular Package Format</a> 即可发布到 npm。参见 <a href="tools/libraries/creating-libraries#publishing-libraries">确保库版本兼容性</a> ，以了解受支持的发布格式以及如何为你的库选择合适格式的指引。</p>
 <p>您应始终使用 <code>production</code> 配置（<code>ng build</code> 的默认配置）构建用于分发的库。这可确保生成的输出使用适当的优化以及适用于 npm 的正确包格式。</p>
 <div class="docs-code shell">
     
@@ -271,9 +268,9 @@ See <a href="tools/libraries/creating-libraries#publishing-libraries">确保库�
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> When including additional assets like Sass mixins or pre-compiled CSS, expose them in the <a href="tools/libraries/angular-package-format#exports"><code>"exports"</code></a> field of your library's <code>package.json</code>.</p>
+        <p><strong>IMPORTANT:</strong> 当包含 Sass mixin 或预编译 CSS 等额外资源时，请将它们公开在 <a href="tools/libraries/angular-package-format#exports"><code>"exports"</code></a> 位于你所在库的 中的字段。</p>
       </div>
-      <p>The library builder merges custom <code>"exports"</code> subpaths and conditions with the generated entry point exports, allowing you to expose stylesheets or custom conditions alongside TypeScript entry points:</p>
+      <p>库构建器会将自定义子路径和条件与生成的入口点导出合并，使你能够在 TypeScript 入口点之外公开样式表或自定义条件：</p>
 <div class="docs-code" header="projects/my-lib/package.json">
     <div class="docs-code-header"><h3>projects/my-lib/package.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>

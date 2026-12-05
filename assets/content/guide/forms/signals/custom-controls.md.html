@@ -23,7 +23,7 @@
       </div>
       
   <h2 id="creating-a-basic-custom-control">
-    <a href="#creating-a-basic-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a basic custom control">Creating a basic custom control</a>
+    <a href="#creating-a-basic-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a basic custom control">创建基本的自定义控件</a>
   </h2>
   <p>我们从最小实现开始，按需添加功能。</p>
 
@@ -61,7 +61,7 @@
 
     <ol class="docs-ordered-list">
       <li>实现 <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> 接口，使 <a href="/api/forms/signals/FormField"><code>FormField</code></a> 指令能将其识别为表单控件</li>
-<li>Provide a <code>checked</code> model signal</li>
+<li>提供 model signal</li>
 
     </ol>
     <div class="docs-code">
@@ -87,7 +87,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="using-your-custom-control">
-    <a href="#using-your-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Using your custom control">Using your custom control</a>
+    <a href="#using-your-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Using your custom control">使用自定义控件</a>
   </h3>
   <p>创建控件后，只要为它添加 <a href="/api/forms/signals/FormField"><code>FormField</code></a> 指令，就可以在任何原本使用内置输入控件的地方使用它：</p>
 <div class="docs-code">
@@ -133,12 +133,12 @@
       <p><code>[formField]</code> 指令对自定义控件和内置输入的工作方式完全相同。Signal Forms 对它们一视同仁——校验会运行、状态会更新，数据绑定会自动生效。</p>
 
   <h2 id="understanding-control-interfaces">
-    <a href="#understanding-control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding control interfaces">Understanding control interfaces</a>
+    <a href="#understanding-control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding control interfaces">理解控件接口</a>
   </h2>
   <p>既然你已经了解了自定义控件的实际应用，让我们探索它们如何与 Signal 表单集成。</p>
 
   <h3 id="control-interfaces">
-    <a href="#control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Control interfaces">Control interfaces</a>
+    <a href="#control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Control interfaces">控件接口</a>
   </h3>
   <p>你创建的 <code>BasicInput</code> 和 <code>BasicToggle</code> 组件实现了特定的控件接口，这些接口告诉 Signal Forms 如何与它们交互。</p>
 
@@ -227,11 +227,11 @@
 </tr>
 <tr>
 <td><code>invalid</code></td>
-<td>Whether the field has validation errors</td>
+<td>字段是否存在校验错误</td>
 </tr>
 <tr>
 <td><code>pending</code></td>
-<td>Whether async validation is in progress</td>
+<td>异步校验是否正在进行</td>
 </tr>
 
       </tbody>
@@ -255,7 +255,7 @@
       <tbody>
         <tr>
 <td><code>disabled</code></td>
-<td>Whether the field is disabled</td>
+<td>字段是否被禁用</td>
 </tr>
 <tr>
 <td><code>disabledReasons</code></td>
@@ -267,7 +267,7 @@
 </tr>
 <tr>
 <td><code>hidden</code></td>
-<td>Whether the field is hidden from view</td>
+<td>字段是否从视图中隐藏</td>
 </tr>
 
       </tbody>
@@ -295,7 +295,7 @@
       <tbody>
         <tr>
 <td><code>required</code></td>
-<td>Whether the field is required</td>
+<td>字段是否必填</td>
 </tr>
 <tr>
 <td><code>min</code></td>
@@ -344,7 +344,7 @@
       </tbody>
     </table>
   </div>
-  <p>The "<a href="#adding-state-signals">添加状态信号</a>" section below shows how to implement these properties in your controls.</p>
+  <p>The "<a href="#adding-state-signals">添加状态信号</a>" 小节展示了如何在你的控件中实现这些属性。</p>
 
   <h3 id="how-the-formfield-directive-works">
     <a href="#how-the-formfield-directive-works" class="docs-anchor" tabindex="-1" aria-label="Link to How the FormField directive works">FormField 指令如何工作</a>
@@ -384,7 +384,7 @@
       <p>当你绑定 <code>[formField]=&quot;userForm.username&quot;</code> 时，FormField 指令会：</p>
 
     <ol class="docs-ordered-list">
-      <li>Detects your control implements <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a></li>
+      <li>检测你的控件是否实现了 <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a></li>
 <li>在内部访问 <code>userForm.username().value()</code> 并将其绑定到你的控件的 <code>value</code> 模型信号</li>
 <li>将表单状态信号（<a href="/api/forms/signals/disabled"><code>disabled()</code></a>、<code>errors()</code> 等）绑定到你的控件的可选输入信号</li>
 <li>更新通过信号响应式自动发生</li>
@@ -486,7 +486,7 @@
   </div><p>当用户输入无效的电子邮件时，FormField 指令会自动更新 <code>invalid()</code> 和 <code>errors()</code>。你的控件可以显示验证反馈。</p>
 
   <h3 id="working-with-debounceblur">
-    <a href="#working-with-debounceblur" class="docs-anchor" tabindex="-1" aria-label="Link to Working with debounce(&#39;blur&#39;)">Working with <code>debounce(&#39;blur&#39;)</code></a>
+    <a href="#working-with-debounceblur" class="docs-anchor" tabindex="-1" aria-label="Link to Working with debounce(&#39;blur&#39;)">使用                                      </a>
   </h3>
   <p><a href="api/forms/signals/debounce"><code>debounce(&#39;blur&#39;)</code></a> 规则会推迟从 UI 到表单模型的更新，直到字段失去焦点时才应用，而不是在每次按键时都应用。内置控件会自动向表单上报失焦。自定义控件只有在其响应原生 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event" target="_blank"><code>blur</code> 事件</a>并发出 <code>touch</code> 输出时才会参与：</p>
 <div class="docs-code">
@@ -566,10 +566,10 @@
   </div><p>向返回的 signal 写入（<code>rawValue.set(...)</code>）会运行 <code>parse</code> 并将结果写入 <code>value</code>。每当模型从其他地方发生变化——例如 <code>reset()</code>、schema 规则或应用的其他部分——<code>format</code> 会再次运行，原始值也随之更新以保持一致。</p>
 
   <h3 id="reporting-parse-errors">
-    <a href="#reporting-parse-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Reporting parse errors">Reporting parse errors</a>
+    <a href="#reporting-parse-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Reporting parse errors">报告解析错误</a>
   </h3>
   <p>有时原始值没有有效的模型表示——例如输入了一半的日期，或数字字段中的字母。上面的 <code>NumberInput</code> 就有这个问题：<code>Number(&#39;abc&#39;)</code> 是 <code>NaN</code>，而 <code>parse</code> 会愉快地将其写入模型。</p>
-<p>Return <code>{error}</code> instead:</p>
+<p>改为返回：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> NumberInput</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormValueControl">FormValueControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
@@ -620,7 +620,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">orderForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">amount</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
   </div>
   <h2 id="validation-integration">
-    <a href="#validation-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Validation integration">Validation integration</a>
+    <a href="#validation-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Validation integration">验证集成</a>
   </h2>
   <p>控件只显示校验状态，不执行校验。校验发生在表单 schema 中——你的控件会从 FormField 指令接收 <code>invalid()</code> 和 <code>errors()</code> signal 并显示它们（如上面的 StatefulInput 示例所示）。</p>
 <p>FormField 指令还会传递诸如 <code>required</code>、<code>min</code>、<code>max</code>、<code>minLength</code>、<code>maxLength</code> 和 <code>pattern</code> 等校验约束值。你的控件可以使用这些来增强 UI：</p>
@@ -656,7 +656,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h2 id="making-controls-reusable">
-    <a href="#making-controls-reusable" class="docs-anchor" tabindex="-1" aria-label="Link to Making controls reusable">Making controls reusable</a>
+    <a href="#making-controls-reusable" class="docs-anchor" tabindex="-1" aria-label="Link to Making controls reusable">让控件可复用</a>
   </h2>
   <p>自定义控件往往隐含对校验的期望。邮箱输入在每一个使用它的表单中都需要 <code>required</code> 和 <code>email</code> 规则。与其依赖每个使用方重新声明这些规则，不如在控件旁边打包一个配套 schema，并从同一模块中同时导出两者：</p>
 <div class="docs-code" header="email-input.ts">
@@ -679,10 +679,10 @@
   </div><p><a href="/api/forms/signals/apply"><code>apply()</code></a> 会将伴随 schema 的规则合并到指定路径处的父表单中。使用方仍然可以向同一字段添加更多规则，因为 <a href="/api/forms/signals/apply"><code>apply()</code></a> 是与其他规则组合而非替换它们。有关 <a href="/api/forms/signals/schema"><code>schema()</code></a>、<a href="/api/forms/signals/apply"><code>apply()</code></a> 以及与 <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> 进行条件组合的完整介绍，请参见 <a href="guide/forms/signals/schemas">Schemas 指南</a>。</p>
 
   <h3 id="design-considerations">
-    <a href="#design-considerations" class="docs-anchor" tabindex="-1" aria-label="Link to Design considerations">Design considerations</a>
+    <a href="#design-considerations" class="docs-anchor" tabindex="-1" aria-label="Link to Design considerations">设计考量</a>
   </h3>
   <p>使用方的模型必须为每个字段初始化为已定义的值。在 Signal Forms 中，<code>undefined</code> 表示字段不存在，而不是空值。对于可复用的邮箱控件，这意味着使用方应使用 <code>&#39;&#39;</code> 作为初始值，而不要让该属性保持 undefined。参见 <a href="guide/forms/signals/models">表单模型指南</a> 了解选择初始值的详细信息。</p>
-<p>In addition, controls should not register their own effects for state management. The form system manages field state through internal effects. This means that your control receives state updates through input signals. If a control needs to transform values, use <a href="/api/forms/signals/transformedValue"><code>transformedValue()</code></a> as shown in the "<a href="#value-transformation">值转换</a>" section rather than an <a href="/api/core/effect"><code>effect()</code></a>.</p>
+<p>此外，控件不应为状态管理注册自己的 effect。表单系统通过内部 effect 管理字段状态。这意味着你的控件通过输入 signal 接收状态更新。如果控件需要转换值，请使用 <a href="/api/forms/signals/transformedValue"><code>transformedValue()</code></a> 如“<a href="#value-transformation">值转换</a>”部分，而不是 <a href="/api/core/effect"><code>effect()</code></a>.</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>

@@ -4,7 +4,7 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">Suspicious URL Origin Change</h1>
+    <h1 tabindex="-1">可疑的 URL 源变更</h1>
     <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG05703.md" title="Edit this page" aria-label="Edit this page">
       <!-- Pencil -->
       <docs-icon role="presentation">edit</docs-icon>
@@ -24,9 +24,9 @@
   </h3>
   
   <ul class="docs-list">
-    <li><strong>反斜杠前缀的劫持尝试（开放重定向 / SSRF 绕过）：</strong> Relative paths beginning with slashes and backslashes (such as <code>/\\attacker.com/path</code> or <code>\\\\attacker.com/path</code>) can be interpreted differently by browsers and server-side URL parsers. In some parser implementations, these resolve to an absolute URL pointing to <code>attacker.com</code>. Angular detects this mismatch and blocks the resolution.</li>
-<li><strong>不允许向不同来源进行状态更改：</strong> Navigation or URL updates (e.g. using <code>location.replaceState</code> or <code>location.pushState</code>) that change the origin of the application when the environment is configured to restrict URL changes to the current origin only.</li>
-<li><strong>SSR 引导 URL 不匹配：</strong> In server-side rendering, if the <code>url</code> passed to the renderer does not align with the base origin configured for the application (such as <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>), the router might attempt to synchronize the location on startup, causing a disallowed origin change.</li>
+    <li><strong>反斜杠前缀的劫持尝试（开放重定向 / SSRF 绕过）：</strong> 以斜杠和反斜杠开头的相对路径（例如或）可能被浏览器和服务端 URL 解析器以不同方式解释。在某些解析器实现中，这些路径会被解析为指向的绝对 URL。Angular 会检测到这种不一致并阻止该解析。</li>
+<li><strong>不允许向不同来源进行状态更改：</strong> 当环境被配置为仅允许 URL 变更为当前源时，会更改应用源的导航或 URL 更新（例如使用或）。</li>
+<li><strong>SSR 引导 URL 不匹配：</strong> 在服务端渲染中，如果传递给渲染器的与应用配置的基础源不一致（例如 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>），路由器可能会在启动时尝试同步位置，从而导致不被允许的源变更。</li>
 <li><strong>混淆的协议方案：</strong> 具有混淆或格式错误协议的绝对 URL（例如 <code>ht\ntp://evil.com/path</code>) that attempt to bypass origin checks.</li>
 
   </ul>
@@ -39,7 +39,7 @@
   <ul class="docs-list">
     <li>避免在相对 URL 或路由路径中使用反斜杠（<code>\</code>）。</li>
 <li>确保在 SSR 中处理任何用户提供的 URL 或查询参数之前对其进行正确验证和清理。</li>
-<li><strong>使 SSR 引导 URL 与配置的基础 URL 对齐：</strong> If the error occurs on startup in an SSR environment, ensure that the <code>url</code> passed to the renderer matches the expected base origin/host (e.g. <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>). Avoid using dynamic URLs from raw request headers (like <code>X-Forwarded-Host</code>) if they do not match the trusted application origin.</li>
+<li><strong>使 SSR 引导 URL 与配置的基础 URL 对齐：</strong> 如果错误在 SSR 环境的启动阶段出现，请确保传递给渲染器的与预期的基础源/主机匹配（例如 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>）。如果来自原始请求头的动态 URL（如）与受信任的应用源不匹配，请避免使用它们。</li>
 <li>如果你有意想通过协议相对 URL（<code>//other-domain.com/path</code>）向其他域发出请求，请确保配置允许它，或使用显式方案（<code>http://</code> 或 <code>https://</code>）。</li>
 
   </ul>

@@ -38,15 +38,15 @@
   </ul>
   
   <h2 id="diagnostic-warning-cases">
-    <a href="#diagnostic-warning-cases" class="docs-anchor" tabindex="-1" aria-label="Link to Diagnostic warning cases">Diagnostic warning cases</a>
+    <a href="#diagnostic-warning-cases" class="docs-anchor" tabindex="-1" aria-label="Link to Diagnostic warning cases">诊断警告案例</a>
   </h2>
   <p>此诊断会标记以下问题模式：</p>
 
   <h3 id="immediate-with-prefetch-triggers">
-    <a href="#immediate-with-prefetch-triggers" class="docs-anchor" tabindex="-1" aria-label="Link to immediate with prefetch triggers"><code>immediate</code> with prefetch triggers</a>
+    <a href="#immediate-with-prefetch-triggers" class="docs-anchor" tabindex="-1" aria-label="Link to immediate with prefetch triggers">                       配合预取触发器</a>
   </h3>
   <div class="docs-code docs-code-avoid" header="prefetch never runs">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>prefetch never runs</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>预取从不执行</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on immediate; prefetch on idle) {</span></span>
@@ -56,7 +56,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><div class="docs-code docs-code-prefer" header="remove redundant prefetch">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>remove redundant prefetch</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>移除冗余的预取</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on immediate) {</span></span>
@@ -70,7 +70,7 @@
     <a href="#prefetch-timer-not-earlier-than-main-timer" class="docs-anchor" tabindex="-1" aria-label="Link to Prefetch timer not earlier than main timer">预取计时器不早于主计时器</a>
   </h3>
   <div class="docs-code docs-code-avoid" header="prefetch is later than main">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>prefetch is later than main</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>预取晚于主</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(100ms); prefetch on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(3000ms)) {</span></span>
@@ -80,7 +80,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><div class="docs-code docs-code-avoid" header="equal timing provides no benefit">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>equal timing provides no benefit</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>相同的时间设置毫无益处</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(500ms); prefetch on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(500ms)) {</span></span>
@@ -90,7 +90,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><div class="docs-code docs-code-prefer" header="prefetch fires earlier">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>prefetch fires earlier</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>预取触发更早</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(1000ms); prefetch on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(500ms)) {</span></span>
@@ -101,10 +101,10 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
   <h3 id="prefetch-without-main-triggers">
-    <a href="#prefetch-without-main-triggers" class="docs-anchor" tabindex="-1" aria-label="Link to Prefetch without main triggers">Prefetch without main triggers</a>
+    <a href="#prefetch-without-main-triggers" class="docs-anchor" tabindex="-1" aria-label="Link to Prefetch without main triggers">在没有主触发器的情况下预取</a>
   </h3>
   <div class="docs-code docs-code-avoid" header="unexpected early fetch">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>unexpected early fetch</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>意外的提前获取</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (prefetch when </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">someFlag</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
@@ -117,7 +117,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>这一配置可能让人以为预取只会在 <code>someFlag</code> 变为 true 时才运行。然而，由于主触发器仍然默认为 <code>on idle</code>，延迟内容可能会在浏览器空闲期间被更早地获取，实际上绕过了原本设定的条件。</p>
 <div class="docs-code docs-code-prefer" header="explicitly define main trigger">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>explicitly define main trigger</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>显式定义主触发器</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on interaction; prefetch when </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">someFlag</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
@@ -133,7 +133,7 @@
     <a href="#identical-prefetch-and-main-triggers" class="docs-anchor" tabindex="-1" aria-label="Link to Identical prefetch and main triggers">相同的预取与主触发器</a>
   </h3>
   <div class="docs-code docs-code-avoid" header="identical viewport trigger">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>identical viewport trigger</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>相同的视口触发器</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on viewport; prefetch on viewport) {</span></span>
@@ -143,7 +143,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><div class="docs-code docs-code-avoid" header="identical interaction target">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>identical interaction target</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>相同的交互目标</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #loadBtn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Load&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -154,7 +154,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><div class="docs-code docs-code-prefer" header="remove redundant prefetch">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>remove redundant prefetch</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>移除冗余的预取</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #loadBtn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Load&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -165,7 +165,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><div class="docs-code docs-code-prefer" header="use different targets for prefetch and main">
-    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>use different targets for prefetch and main</h3></div>
+    <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>为预取和主资源使用不同的目标</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #hoverArea</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hover to prefetch&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>

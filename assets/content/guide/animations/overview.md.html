@@ -13,7 +13,7 @@
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The <code>@angular/animations</code> package is now deprecated. The Angular team recommends using native CSS with <code>animate.enter</code> and <code>animate.leave</code> for animations for all new code. Learn more at the new enter and leave <a href="guide/animations">animation guide</a>. Also see <a href="guide/animations/migration">从 Angular 的 Animations 包迁移</a> to learn how you can start migrating to pure CSS animations in your apps.</p>
+        <p><strong>IMPORTANT:</strong> 该包现已废弃。Angular 团队建议所有新代码使用原生 CSS 与 来实现动画。更多信息请参阅新的 enter 和 leave <a href="guide/animations">动画指南</a>。另请参阅 <a href="guide/animations/migration">从 Angular 的 Animations 包迁移</a> 了解如何在应用中开始迁移到纯 CSS 动画。</p>
       </div>
       <p>动画提供运动的错觉：HTML 元素随时间改变样式。设计良好的动画可以让应用更直观、更有吸引力，但它们不仅仅是装饰。动画可以在多个方面改善你的应用和用户体验：</p>
 
@@ -52,7 +52,7 @@ W3C 在其 <a href="https://www.w3.org/TR/css-transitions-1" target="_blank">CSS
   
       <p>从 <code>@angular/platform-browser/animations/async</code> 导入 <a href="/api/platform-browser/animations/async/provideAnimationsAsync"><code>provideAnimationsAsync</code></a> 并将其添加到 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> 函数调用的 providers 列表中。</p>
 <div class="docs-code" header="Enabling Animations">
-    <div class="docs-code-header"><h3>Enabling Animations</h3></div>
+    <div class="docs-code-header"><h3>启用动画</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span role="presentation" class="shiki-ln-number">1</span><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AppComponent, {</span></span>
 <span role="presentation" class="shiki-ln-number">2</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/animations/async/provideAnimationsAsync">provideAnimationsAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
 <span role="presentation" class="shiki-ln-number">3</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
@@ -149,14 +149,10 @@ W3C 在其 <a href="https://www.w3.org/TR/css-transitions-1" target="_blank">CSS
   <h3 id="animation-state-and-styles">
     <a href="#animation-state-and-styles" class="docs-anchor" tabindex="-1" aria-label="Link to Animation state and styles">动画状态和样式</a>
   </h3>
-  <p>Use Angular's <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> function to define different states to call at the end of each transition.
-This function takes two arguments:
-A unique name like <code>open</code> or <code>closed</code> and a <a href="/api/animations/style"><code>style()</code></a> function.</p>
+  <p>使用 Angular 的 <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> 函数来定义在每个过渡结束时调用的不同状态。该函数接受两个参数：一个唯一名称，如或，以及一个 <a href="/api/animations/style"><code>style()</code></a> function.</p>
 <p>使用 <a href="/api/animations/style"><code>style()</code></a> 函数定义一组要与给定状态名称关联的样式。
 对于包含连字符的样式属性，您必须使用<em>驼峰式命名</em>，例如 <code>backgroundColor</code>，或者将它们括在引号中，例如 <code>'background-color'</code>。</p>
-<p>Let's see how Angular's <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> function works with the <code>style⁣­(⁠)</code> function to set CSS style attributes.
-In this code snippet, multiple style attributes are set at the same time for the state.
-In the <code>open</code> state, the button has a height of 200 pixels, an opacity of 1, and a yellow background color.</p>
+<p>让我们看看 Angular 的 <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> 函数与函数配合使用来设置 CSS 样式特性。在此代码片段中，同时为状态设置了多个样式特性。在该状态下，按钮的高度为 200 像素、不透明度为 1，背景色为黄色。</p>
 <div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
     <div class="docs-code-header"><h3>open-close.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ...</span></span>
@@ -266,9 +262,9 @@ duration 可以用毫秒表示为一个不带引号的数字，或者用秒表�
       </div>
       
   <ul class="docs-list">
-    <li>Use <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> to define styles that are applied at the end of each transition, they persist after the animation completes</li>
+    <li>Use <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> 来定义在每个过渡结束时应用的样式，这些样式会在动画完成后保留</li>
 <li>使用 <a href="/api/animations/transition"><code>transition()</code></a> 定义中间样式，这些样式在动画期间产生运动的错觉</li>
-<li>When animations are disabled, <a href="/api/animations/transition"><code>transition()</code></a> styles can be skipped, but <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> styles can't</li>
+<li>当动画被禁用时， <a href="/api/animations/transition"><code>transition()</code></a> 样式可以跳过，但 <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> 样式无法</li>
 <li>在同一个 <a href="/api/animations/transition"><code>transition()</code></a> 参数中包含多个状态对：<div class="docs-code"> <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'on =&gt; off, off =&gt; void'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre> </div></li>
 
   </ul>
@@ -430,7 +426,7 @@ duration 可以用毫秒表示为一个不带引号的数字，或者用秒表�
   <h3 id="summary">
     <a href="#summary" class="docs-anchor" tabindex="-1" aria-label="Link to Summary">总结</a>
   </h3>
-  <p>You learned to add animation to a transition between two states, using <a href="/api/animations/style"><code>style()</code></a> and <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> along with <a href="/api/animations/animate"><code>animate()</code></a> for the timing.</p>
+  <p>你学习了为两个状态之间的过渡添加动画，使用 <a href="/api/animations/style"><code>style()</code></a> and <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> 以及 <a href="/api/animations/animate"><code>animate()</code></a> 关于时机。</p>
 <p>在动画部分了解 Angular 动画的更多高级功能，从 <a href="guide/legacy-animations/transition-and-triggers">过渡和触发器</a> 中的高级技术开始。</p>
 
   <h2 id="animations-api-summary">

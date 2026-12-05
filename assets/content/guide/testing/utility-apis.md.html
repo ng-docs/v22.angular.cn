@@ -112,11 +112,11 @@
 </tr>
 <tr>
 <td align="left"><code>inject</code></td>
-<td align="left">Retrieve a service from the current <a href="/api/core/testing/TestBed"><code>TestBed</code></a> injector. The <code>inject</code> function is often adequate for this purpose. But <code>inject</code> throws an error if it can't provide the service. <br /> 如果服务是可选的怎么办？ <br /> The <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject()</code></a> method takes an optional second parameter, the object to return if Angular can't find the provider (<code>null</code> in this example): <code>expect(TestBed.inject(NotProvided, null)).toBeNull();</code> After calling <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject</code></a>, the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration is frozen for the duration of the current spec.</td>
+<td align="left">从当前 中获取服务 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 注入器。 函数通常足以满足此目的。但如果无法提供该服务， 会抛出错误。 <br /> 如果服务是可选的怎么办？ <br /> The <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject()</code></a> 方法接受一个可选的第二个参数，即 Angular 找不到提供程序时要返回的对象（在此示例中为 ）：调用 后 <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject</code></a>, the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 配置在当前 spec 的持续期间内被冻结。</td>
 </tr>
 <tr>
 <td align="left"><code>initTestEnvironment</code></td>
-<td align="left">Initialize the testing environment for the entire test run. <br /> 测试 shim 会为你调用它，因此你很少需要自己调用。 <br /> Call this method <em>exactly once</em>. To change this default in the middle of a test run, call <code>resetTestEnvironment</code> first. <br /> Specify a default Angular testing module and a <a href="/api/core/PlatformRef"><code>PlatformRef</code></a>. Alternatives for non-browser platforms are available in the general form <code>@angular/platform-&lt;platform_name&gt;/testing</code>.</td>
+<td align="left">为整个测试运行初始化测试环境。 <br /> 测试 shim 会为你调用它，因此你很少需要自己调用。 <br /> 调用此方法 <em>恰好一次</em>。要在测试运行中途更改此默认值，请先调用 。 <br /> 指定默认的 Angular 测试模块以及一个 <a href="/api/core/PlatformRef"><code>PlatformRef</code></a>。非浏览器平台的替代方案以通用形式提供。</td>
 </tr>
 <tr>
 <td align="left"><code>resetTestEnvironment</code></td>
