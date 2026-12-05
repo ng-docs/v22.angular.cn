@@ -28,9 +28,9 @@
   <ul class="docs-list">
     <li><code>Lightswitch.clicked()</code> 是否绑定到任何东西，以便用户可以调用它？</li>
 <li><code>Lightswitch.message</code> 是否显示？</li>
-<li>Can the user actually select the hero displayed by the <code>DashboardHero</code> component?</li>
+<li>用户是否真的能选中 <code>DashboardHero</code> 组件显示的英雄？</li>
 <li>英雄的名字是否按预期显示（例如大写）？</li>
-<li>Is the welcome message displayed by the template of the <code>Welcome</code> component?</li>
+<li><code>Welcome</code> 组件的模板是否显示欢迎消息？</li>
 
   </ul>
   <p>对于前面阐明的简单组件来说，这些可能不是令人困扰的问题。
@@ -42,11 +42,11 @@
     <a href="#cli-generated-tests" class="docs-anchor" tabindex="-1" aria-label="Link to CLI-generated tests">CLI 生成的测试</a>
   </h3>
   <p>默认情况下，当你要求 CLI 生成新组件时，它会为你创建一个初始测试文件。</p>
-<p>For example, the following CLI command generates a <code>Banner</code> component in the <code>app/banner</code> folder (with inline template and styles):</p>
+<p>例如，以下 CLI 命令会在 <code>app/banner</code> 文件夹中生成 <code>Banner</code> 组件（带内联模板和样式）：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> component</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> banner</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --inline-template</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --inline-style</span></span></code></pre>
-  </div><p>It also generates an initial test file for the component, <code>banner.spec.ts</code>, that looks like this:</p>
+  </div><p>它还会为该组件生成一个初始测试文件 <code>banner.spec.ts</code>，内容如下：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/ComponentFixture">ComponentFixture</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/testing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -89,7 +89,7 @@
 可选的 <code>override</code> 方法可以进一步微调配置的各个方面。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> <a href="/api/core/testing/TestBed#compileComponents"><code>TestBed.compileComponents</code></a> is only required when <code>@defer</code> blocks are used in the tested components.</p>
+        <p><strong>注意：</strong>只有当被测组件中使用了 <code>@defer</code> 块时，才需要 <a href="/api/core/testing/TestBed#compileComponents"><code>TestBed.compileComponents</code></a>。</p>
       </div>
       
   <h3 id="createcomponent">
@@ -99,14 +99,13 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Banner);</span></span></code></pre>
-  </div><p><a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent()</code></a> creates an instance of the <code>Banner</code> component, adds a corresponding element to the test-runner DOM, and returns a <a href="#componentfixture"><code>ComponentFixture</code></a>.</p>
+  </div><p><a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent()</code></a> 创建 <code>Banner</code> 组件的实例，向测试运行器 DOM 添加对应元素，并返回一个 <a href="#componentfixture"><code>ComponentFixture</code></a>。</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>重要：</strong>调用 <a href="/api/core/createComponent"><code>createComponent</code></a> 后，请勿重新配置 <a href="/api/core/testing/TestBed"><code>TestBed</code></a>。</p>
       </div>
       <p><a href="/api/core/createComponent"><code>createComponent</code></a> 方法会冻结当前的 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 定义，使其无法进行进一步配置。</p>
-<p>You cannot call any more <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration methods, not <code>configureTestingModule()</code>, nor any of the <code>override...</code> methods.
-If you try, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> throws an error.</p>
+<p>你不能再调用任何 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 配置方法，既不能调用 <code>configureTestingModule()</code>，也不能调用任何 <code>override...</code> 方法。如果尝试这样做，<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 会抛出错误。</p>
 
   <h3 id="componentfixture">
     <a href="#componentfixture" class="docs-anchor" tabindex="-1" aria-label="Link to ComponentFixture"><code>ComponentFixture</code></a>
@@ -121,8 +120,7 @@ If you try, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> throws 
   <h3 id="beforeeach">
     <a href="#beforeeach" class="docs-anchor" tabindex="-1" aria-label="Link to beforeEach()"><code>beforeEach()</code></a>
   </h3>
-  <p>You will add more tests as this component evolves.
-Rather than duplicate the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration for each test, you refactor to pull the setup into a <code>beforeEach()</code> and some supporting variables:</p>
+  <p>随着此组件的演进，你将添加更多测试。与其为每个测试重复 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 配置，不如重构为将设置提取到 <code>beforeEach()</code> 和一些支持变量中：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">describe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Banner (with beforeEach)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -142,7 +140,7 @@ Rather than duplicate the <a href="/api/core/testing/TestBed"><code>TestBed</cod
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> By awaiting the initial rendering in the <code>beforeEach</code> with <code>await fixture.whenStable</code> the single tests synchronous.</p>
+        <p><strong>提示：</strong>在 <code>beforeEach</code> 中用 <code>await fixture.whenStable</code> 等待初始渲染，可使单个测试保持同步。</p>
       </div>
       <p>现在添加一个测试，该测试从 <code>fixture.nativeElement</code> 获取组件的元素，并查找预期的文本。</p>
 <div class="docs-code">
@@ -155,8 +153,7 @@ Rather than duplicate the <a href="/api/core/testing/TestBed"><code>TestBed</cod
   <h3 id="create-a-setup-function">
     <a href="#create-a-setup-function" class="docs-anchor" tabindex="-1" aria-label="Link to create a setup function">create a <code>setup</code> function</a>
   </h3>
-  <p>As an alternative to <code>beforeEach</code>, you can also create a setup function that you will call in every test.
-A setup function has the advantage of being customizable via parameters.</p>
+  <p>作为 <code>beforeEach</code> 的替代方案，你还可以创建一个会在每个测试中调用的 setup 函数。setup 函数的优点是可以通过参数进行自定义。</p>
 <p>以下是设置函数的示例：</p>
 <div class="docs-code">
     

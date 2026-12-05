@@ -59,7 +59,7 @@
   <h3 id="passing-inputs-to-dynamically-rendered-components">
     <a href="#passing-inputs-to-dynamically-rendered-components" class="docs-anchor" tabindex="-1" aria-label="Link to Passing inputs to dynamically rendered components">向动态渲染的组件传递输入</a>
   </h3>
-  <p>You can pass inputs to the dynamically rendered component using the <code>ngComponentOutletInputs</code> property. This property accepts an object where keys are input names and values are the input values.</p>
+  <p>你可以使用 <code>ngComponentOutletInputs</code> 属性向动态渲染的组件传递输入。此属性接受一个对象，其中键是输入名称，值是输入值。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -85,12 +85,12 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  greetingComponent</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> UserGreeting;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  greetingInputs</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({username: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'ngAwesome'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, role: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The inputs are updated whenever the <code>greetingInputs</code> signal changes, keeping the dynamic component in sync with the parent's state.</p>
+  </div><p>每当 <code>greetingInputs</code> 信号变化时，输入都会更新，从而使动态组件与父组件的状态保持同步。</p>
 
   <h3 id="providing-content-projection">
     <a href="#providing-content-projection" class="docs-anchor" tabindex="-1" aria-label="Link to Providing content projection">提供内容投影</a>
   </h3>
-  <p>Use <code>ngComponentOutletContent</code> to pass projected content to the dynamically rendered component. This is useful when the dynamic component uses <code>&lt;ng-content&gt;</code> to display content.</p>
+  <p>使用 <code>ngComponentOutletContent</code> 将投影内容传递给动态渲染的组件。当动态组件使用 <code>&lt;ng-content&gt;</code> 显示内容时，这很有用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -130,13 +130,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Hydration does not support projecting DOM nodes created with native DOM APIs. This causes an <a href="/errors/NG0503">NG0503 error</a>. Use Angular APIs to create projected content or add <code>ngSkipHydration</code> to the component.</p>
+        <p><strong>注意：</strong>水合不支持投影使用原生 DOM API 创建的 DOM 节点。这会导致 <a href="/errors/NG0503">NG0503 错误</a>。请使用 Angular API 创建投影内容，或向组件添加 <code>ngSkipHydration</code>。</p>
       </div>
       
   <h3 id="providing-injectors">
     <a href="#providing-injectors" class="docs-anchor" tabindex="-1" aria-label="Link to Providing injectors">提供注入器</a>
   </h3>
-  <p>You can provide a custom injector to the dynamically created component using <code>ngComponentOutletInjector</code>. This is useful for providing component-specific services or configuration.</p>
+  <p>你可以使用 <code>ngComponentOutletInjector</code> 为动态创建的组件提供自定义注入器。这对于提供组件特定的服务或配置很有用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> THEME_DATA</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'THEME_DATA'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
@@ -167,7 +167,7 @@
   <h3 id="accessing-the-component-instance">
     <a href="#accessing-the-component-instance" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing the component instance">访问组件实例</a>
   </h3>
-  <p>You can access the dynamically created component's instance using the directive's <code>exportAs</code> feature:</p>
+  <p>你可以使用指令的 <code>exportAs</code> 特性来访问动态创建的组件实例：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -194,7 +194,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <code>componentInstance</code> property is <code>null</code> before the component is rendered.</p>
+        <p><strong>注意：</strong> 在组件渲染之前，<code>componentInstance</code> 属性为 <code>null</code>。</p>
       </div>
       <p>有关该指令功能的更多信息，请参阅 <a href="api/common/NgComponentOutlet">NgComponentOutlet API 参考</a>。</p>
 
@@ -354,7 +354,7 @@
   </div><p>In the example above, the dynamic <strong>AppWarning</strong> is created with its <code>canClose</code> input bound to a reactive signal, a two-way binding on its <code>isExpanded</code> state, and an output listener for <code>close</code>. The <code>FocusTrap</code> and <code>ThemeDirective</code> are attached to the host element via <code>directives</code>.</p>
 
   <h3 id="popup-attached-to-documentbody-with-createcomponent--hostelement">
-    <a href="#popup-attached-to-documentbody-with-createcomponent--hostelement" class="docs-anchor" tabindex="-1" aria-label="Link to Popup attached to document.body with createComponent + hostElement">Popup attached to <code>document.body</code> with <code>createComponent</code> + <code>hostElement</code></a>
+    <a href="#popup-attached-to-documentbody-with-createcomponent--hostelement" class="docs-anchor" tabindex="-1" aria-label="Link to Popup attached to document.body with createComponent + hostElement">使用 <code>createComponent</code> + <code>hostElement</code> 将弹出层附加到 <code>document.body</code></a>
   </h3>
   <p>Use this when rendering outside the current view hierarchy (e.g., overlays). The provided <code>hostElement</code> becomes the component’s host in the DOM, so Angular doesn’t create a new element matching the selector. Lets you configure <strong>bindings</strong> directly.</p>
 <div class="docs-code">
@@ -407,7 +407,7 @@
   </h2>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The <code>onError</code> option and its <a href="/api/core/ErrorDetails"><code>ErrorDetails</code></a> parameter are in <a href="reference/releases#developer-preview">developer preview</a>.</p>
+        <p><strong>重要提示：</strong><code>onError</code> 选项及其 <a href="/api/core/ErrorDetails"><code>ErrorDetails</code></a> 参数处于<a href="reference/releases#developer-preview">开发者预览</a>阶段。</p>
       </div>
       <p>When dynamically creating components using <a href="/api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a> or the standalone <a href="/api/core/createComponent"><code>createComponent</code></a> function, you can provide an <code>onError</code> callback in the options object to handle errors that occur during the rendering or change detection phases. This is the programmatic equivalent of using an <code>@error</code> block in templates.</p>
 <div class="docs-code">

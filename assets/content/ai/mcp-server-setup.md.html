@@ -22,10 +22,10 @@
   <h2 id="get-started">
     <a href="#get-started" class="docs-anchor" tabindex="-1" aria-label="Link to Get Started">开始使用</a>
   </h2>
-  <p>To use the MCP server, you configure your host environment (IDE or CLI) to run <code>npx @angular/cli mcp</code>.</p>
+  <p>要使用 MCP 服务器，你需要配置宿主环境（IDE 或 CLI）来运行 <code>npx @angular/cli mcp</code>。</p>
 <div class="docs-tab-group" style="display: none;">
       <div class="docs-tab" label="Antigravity IDE">
-      <p>Create a file named <code>.antigravity/mcp.json</code> in your project's root:</p>
+      <p>在项目根目录创建一个名为 <code>.antigravity/mcp.json</code> 的文件：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -38,7 +38,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
     </div><div class="docs-tab" label="Cursor">
-      <p>Create <code>.cursor/mcp.json</code> in the project root (or globally at <code>~/.cursor/mcp.json</code>):</p>
+      <p>在项目根目录创建 <code>.cursor/mcp.json</code>（或在全局位置 <code>~/.cursor/mcp.json</code>）：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -86,7 +86,7 @@
 </tr>
 <tr>
 <td align="left"><code>devserver_start</code></td>
-<td align="left">Asynchronously starts a dev server (<code>ng serve</code>). Returns immediately.</td>
+<td align="left">异步启动开发服务器（<code>ng serve</code>）。立即返回。</td>
 </tr>
 <tr>
 <td align="left"><code>devserver_stop</code></td>
@@ -102,11 +102,11 @@
 </tr>
 <tr>
 <td align="left"><code>list_projects</code></td>
-<td align="left">Lists all applications and libraries in the workspace by reading <code>angular.json</code>.</td>
+<td align="left">通过读取 <code>angular.json</code> 列出工作区中的所有应用和库。</td>
 </tr>
 <tr>
 <td align="left"><code>onpush_zoneless_migration</code></td>
-<td align="left">Analyzes code and provides a plan to migrate it to <code>OnPush</code> change detection (prerequisite for zoneless).</td>
+<td align="left">分析代码并提供将其迁移到 <code>OnPush</code> 变更检测的计划（这是实现无 Zone 的前提条件）。</td>
 </tr>
 <tr>
 <td align="left"><code>run_target</code></td>
@@ -114,7 +114,7 @@
 </tr>
 <tr>
 <td align="left"><code>search_documentation</code></td>
-<td align="left">Searches the official documentation at <code>https://angular.dev</code>.</td>
+<td align="left">在 <code>https://angular.dev</code> 搜索官方文档。</td>
 </tr>
 
       </tbody>
@@ -132,12 +132,12 @@
   <p>AI 智能体优化变更检测性能并将组件迁移到无 Zone 就绪状态。</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Discover Workspace</strong>: The AI agent calls <code>list_projects</code> to locate components, projects, and style/test configurations in the workspace.</li>
-<li><strong>Schematic Modernization (Prerequisite)</strong>: The AI agent runs any prerequisite signal migrations using standard <code>ng generate</code> commands (e.g., Signal Inputs, Signal Queries).</li>
-<li><strong>Plan Migration</strong>: The AI agent calls <code>onpush_zoneless_migration</code> with the absolute path of the directory or component file.</li>
-<li><strong>Apply Changes</strong>: The AI agent automatically applies the single actionable change returned by the tool to the codebase.</li>
-<li><strong>Verify Changes</strong>: The AI agent runs unit tests by calling <code>run_target</code> with the target parameter set to <code>&quot;test&quot;</code>.</li>
-<li><strong>Repeat</strong>: The AI agent calls <code>onpush_zoneless_migration</code> again to retrieve the next step, repeating until the tool indicates the migration is complete.</li>
+      <li><strong>探索工作区</strong>：AI 代理调用 <code>list_projects</code>，以定位工作区中的组件、项目以及样式/测试配置。</li>
+<li><strong>原理图现代化（前置条件）</strong>：AI 代理使用标准的 <code>ng generate</code> 命令（例如 Signal Inputs、Signal Queries）运行任何前置的 signal 迁移。</li>
+<li><strong>规划迁移</strong>：AI 代理使用目录或组件文件的绝对路径调用 <code>onpush_zoneless_migration</code>。</li>
+<li><strong>应用更改</strong>：AI 代理会自动将工具返回的单条可执行更改应用到代码库。</li>
+<li><strong>验证改动</strong>：AI 代理会调用 <code>run_target</code> 并将 target 参数设为 <code>&quot;test&quot;</code> 来运行单元测试。</li>
+<li><strong>重复</strong>：AI 代理再次调用 <code>onpush_zoneless_migration</code> 以获取下一步，重复此过程，直到该工具指示迁移完成。</li>
 
     </ol>
     
@@ -147,12 +147,12 @@
   <p>AI 智能体在开发新功能时自动完成研究、实现和验证。</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>API & Syntax Research</strong>: The AI agent uses <code>search_documentation</code> to look up Angular APIs or syntax rules (e.g., <code>@defer</code> block options).</li>
-<li><strong>Load Coding Standards</strong>: The AI agent calls <code>get_best_practices</code> with the workspace path to load Angular version-aligned coding rules.</li>
-<li><strong>Start Local Dev Server</strong>: The AI agent starts a background server by calling <code>devserver_start</code>.</li>
-<li><strong>Monitor Build</strong>: The AI agent uses <code>devserver_wait_for_build</code> to watch build logs and ensure compilation succeeds as it edits the code.</li>
-<li><strong>Write and Execute Tests</strong>: The AI agent identifies the project's test framework (e.g., Jasmine, Jest, Vitest) via <code>list_projects</code>, writes the corresponding test file, and runs the tests using <code>run_target</code> with <code>&quot;test&quot;</code>.</li>
-<li><strong>Stop Dev Server</strong>: When finished, the AI agent stops the active dev server by calling <code>devserver_stop</code>.</li>
+      <li><strong>API 与语法研究</strong>：AI 代理使用 <code>search_documentation</code> 查询 Angular API 或语法规则（例如 <code>@defer</code> 块选项）。</li>
+<li><strong>加载编码规范</strong>：AI 代理使用工作区路径调用 <code>get_best_practices</code>，以加载与 Angular 版本相匹配的编码规则。</li>
+<li><strong>启动本地开发服务器</strong>：AI 代理通过调用 <code>devserver_start</code> 启动后台服务器。</li>
+<li><strong>监视构建</strong>：AI 代理使用 <code>devserver_wait_for_build</code> 查看构建日志，并在编辑代码时确保编译成功。</li>
+<li><strong>编写并执行测试</strong>：AI 代理通过 <code>list_projects</code> 识别项目的测试框架（例如 Jasmine、Jest、Vitest），编写相应的测试文件，并使用 <code>run_target</code> 配合 <code>&quot;test&quot;</code> 运行测试。</li>
+<li><strong>停止开发服务器</strong>：完成后，AI 代理会调用 <code>devserver_stop</code> 停止正在运行的开发服务器。</li>
 
     </ol>
     
@@ -162,17 +162,17 @@
   <p>AI 智能体在交互式沙箱中引导开发者了解 Angular 概念。</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Discover Projects</strong>: The AI agent calls <code>list_projects</code> to scan the workspace and identify the codebase structure.</li>
-<li><strong>Launch Tutor</strong>: The AI agent runs <code>ai_tutor</code> to load the curriculum instructions, persona, and tutoring guidelines.</li>
-<li><strong>Follow the Curriculum</strong>: The AI agent guides the user through the curriculum, explaining concepts and instructing them on what components to build or modify.</li>
-<li><strong>Implement & Verify</strong>: The AI agent helps implement the sandbox code and verifies changes using <code>run_target</code> with <code>&quot;test&quot;</code> or <code>&quot;build&quot;</code>.</li>
+      <li><strong>发现项目</strong>：AI 代理会调用 <code>list_projects</code> 扫描工作区并识别代码库结构。</li>
+<li><strong>启动 Tutor</strong>：AI 代理会运行 <code>ai_tutor</code> 来加载课程说明、角色设定和辅导准则。</li>
+<li><strong>遵循课程</strong>：AI 代理引导用户完成课程，解释概念并指导他们构建或修改哪些组件。</li>
+<li><strong>实现与验证</strong>：AI 代理帮助实现沙箱代码，并使用 <code>run_target</code> 配合 <code>&quot;test&quot;</code> 或 <code>&quot;build&quot;</code> 来验证更改。</li>
 
     </ol>
     
   <h2 id="command-options">
     <a href="#command-options" class="docs-anchor" tabindex="-1" aria-label="Link to Command Options"><code>mcp</code> 命令可以通过以下选项进行配置，这些选项作为参数传递在你的 IDE 的 MCP 配置中：</a>
   </h2>
-  <p>You can pass arguments to the MCP server in the <code>args</code> array of your configuration:</p>
+  <p>你可以在配置的 <code>args</code> 数组中向 MCP 服务器传递参数：</p>
 
   <ul class="docs-list">
     <li><code>boolean</code>: Only registers tools that do not modify the project.</li>

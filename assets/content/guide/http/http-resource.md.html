@@ -80,7 +80,7 @@ If a request is already pending, the resource cancels the outstanding request be
   <h3 id="response-types">
     <a href="#response-types" class="docs-anchor" tabindex="-1" aria-label="Link to Response types">响应类型</a>
   </h3>
-  <p>By default, <a href="/api/common/http/httpResource"><code>httpResource</code></a> returns and parses the response as JSON. However, you can specify an alternate return type with additional functions on <a href="/api/common/http/httpResource"><code>httpResource</code></a>:</p>
+  <p>默认情况下，<a href="/api/common/http/httpResource"><code>httpResource</code></a> 会返回并将响应解析为 JSON。不过，你可以通过 <a href="/api/common/http/httpResource"><code>httpResource</code></a> 上的其他函数来指定替代的返回类型：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/http/httpResource">httpResource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ({ … })); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// returns a string in value()</span></span>
@@ -92,7 +92,7 @@ If a request is already pending, the resource cancels the outstanding request be
   <h3 id="tracking-download-progress">
     <a href="#tracking-download-progress" class="docs-anchor" tabindex="-1" aria-label="Link to Tracking download progress">Tracking download progress</a>
   </h3>
-  <p>Set <code>reportProgress: true</code> in the request object to track the download progress of the response. The latest <a href="/api/common/http/HttpProgressEvent"><code>HttpProgressEvent</code></a> is available through the <code>progress</code> signal of the resource:</p>
+  <p>在请求对象中设置 <code>reportProgress: true</code> 以跟踪响应的下载进度。最新的 <a href="/api/common/http/HttpProgressEvent"><code>HttpProgressEvent</code></a> 可通过资源的 <code>progress</code> signal 获取：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">file </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/http/httpResource">httpResource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">blob</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ({</span></span>
@@ -103,7 +103,7 @@ If a request is already pending, the resource cancels the outstanding request be
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">downloaded </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> <a href="/api/core/computed">computed</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.file.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">progress</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()?.loaded </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Unlike <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>, where <code>reportProgress</code> is deprecated in favor of <code>reportUploadProgress</code> and <code>reportDownloadProgress</code>, <a href="/api/common/http/httpResource"><code>httpResource</code></a> keeps the single <code>reportProgress</code> option. It only enables download progress events.</p>
+        <p><strong>注意：</strong>与 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 不同（其中 <code>reportProgress</code> 已被弃用，取而代之的是 <code>reportUploadProgress</code> 和 <code>reportDownloadProgress</code>），<a href="/api/common/http/httpResource"><code>httpResource</code></a> 保留了单个 <code>reportProgress</code> 选项。它仅启用下载进度事件。</p>
       </div>
       
   <h2 id="response-parsing-and-validation">

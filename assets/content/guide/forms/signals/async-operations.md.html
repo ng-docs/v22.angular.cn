@@ -19,13 +19,13 @@
   <p>当验证逻辑需要外部数据时，使用异步验证。一些常见示例包括：</p>
 
   <ul class="docs-list">
-    <li><strong>Uniqueness checks</strong> - Verify usernames or emails don't already exist</li>
-<li><strong>Database lookups</strong> - Check values against server-side data</li>
-<li><strong>External API validation</strong> - Validate addresses, tax IDs, or other data with third-party services</li>
-<li><strong>Server-side business rules</strong> - Apply validation rules that only the server can verify</li>
+    <li><strong>唯一性检查</strong> - 验证用户名或邮箱是否尚不存在</li>
+<li><strong>数据库查询</strong> - 对照服务端数据检查值</li>
+<li><strong>外部 API 验证</strong> - 使用第三方服务验证地址、税号或其他数据</li>
+<li><strong>服务器端业务规则</strong> - 应用只有服务器才能验证的验证规则</li>
 
   </ul>
-  <p>Don't use async validation for checks you can perform synchronously on the client. Use synchronous validation rules like <a href="/api/forms/signals/pattern"><code>pattern()</code></a>, <a href="/api/forms/signals/email"><code>email()</code></a>, or <a href="/api/forms/signals/validate"><code>validate()</code></a> for format validation and static rules.</p>
+  <p>不要对可以在客户端同步执行的检查使用异步校验。对格式校验和静态规则，请使用同步校验规则，如 <a href="/api/forms/signals/pattern"><code>pattern()</code></a>、<a href="/api/forms/signals/email"><code>email()</code></a> 或 <a href="/api/forms/signals/validate"><code>validate()</code></a>。</p>
 
   <h2 id="how-async-validation-works">
     <a href="#how-async-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How async validation works">异步验证如何工作</a>
@@ -91,8 +91,8 @@
       <li>User types a value</li>
 <li>同步验证规则先运行</li>
 <li>如果同步验证失败，则不运行异步验证</li>
-<li>If synchronous validation passes, async validation starts and <code>pending()</code> becomes <code>true</code></li>
-<li>The request completes and <code>pending()</code> becomes <code>false</code></li>
+<li>如果同步验证通过，异步验证将启动，<code>pending()</code> 变为 <code>true</code></li>
+<li>请求完成，<code>pending()</code> 变为 <code>false</code></li>
 <li>错误根据响应更新</li>
 
     </ol>
@@ -100,12 +100,12 @@
   <h2 id="http-validation-with-validatehttp">
     <a href="#http-validation-with-validatehttp" class="docs-anchor" tabindex="-1" aria-label="Link to HTTP validation with validateHttp()">使用 validateHttp() 进行 HTTP 验证</a>
   </h2>
-  <p>The <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> function provides the most common form of async validation. Use it when you need to validate against a REST API or any HTTP endpoint.</p>
+  <p><a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 函数提供最常见的异步验证形式。当你需要针对 REST API 或任何 HTTP 端点进行验证时使用它。</p>
 
   <h3 id="request-function">
     <a href="#request-function" class="docs-anchor" tabindex="-1" aria-label="Link to Request function">请求函数</a>
   </h3>
-  <p>The <code>request</code> function returns either a URL string or an <a href="/api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> object. Return <code>undefined</code> to skip the validation:</p>
+  <p><code>request</code> 函数返回 URL 字符串或 <a href="/api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> 对象。返回 <code>undefined</code> 可跳过校验：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -149,7 +149,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>For POST requests or custom headers, return an <a href="/api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> object:</p>
+  </div><p>对于 POST 请求或自定义请求头，返回一个 <a href="/api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> 对象：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">request</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ({</span></span>
@@ -161,7 +161,7 @@
   <h3 id="success-and-error-handlers">
     <a href="#success-and-error-handlers" class="docs-anchor" tabindex="-1" aria-label="Link to Success and error handlers">成功和错误处理程序</a>
   </h3>
-  <p>The <code>onSuccess</code> function receives the HTTP response and returns validation errors or <code>undefined</code> for valid values:</p>
+  <p><code>onSuccess</code> 函数接收 HTTP 响应，并返回校验错误，或在值有效时返回 <code>undefined</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSuccess</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">response</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valid</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -191,7 +191,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> errors.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">length</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> errors </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// prettier-ignore</span></span></code></pre>
-  </div><p>The type for <code>onSuccess</code> can be specified either directly in the parameter, or with the <code>parse</code> property of <a href="/api/forms/signals/validateHttp"><code>validateHttp</code></a>'s <code>options</code>.</p>
+  </div><p><code>onSuccess</code> 的类型可以直接在参数中指定，也可以使用 <code>parse</code> 属性（位于 <a href="/api/forms/signals/validateHttp"><code>validateHttp</code></a> 的 <code>options</code> 中）指定。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSuccess</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">response</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">usernameTaken</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">profanity</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -206,7 +206,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSuccess</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">response</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// prettier-ignore</span></span></code></pre>
-  </div><p>The <code>onError</code> function handles request failures like network errors or HTTP errors:</p>
+  </div><p><code>onError</code> 函数处理请求失败，如网络错误或 HTTP 错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -220,7 +220,7 @@
   <h3 id="http-options">
     <a href="#http-options" class="docs-anchor" tabindex="-1" aria-label="Link to HTTP options">HTTP 选项</a>
   </h3>
-  <p>Customize the HTTP request by returning an <a href="/api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> object from the <code>request</code> function:</p>
+  <p>通过从 <code>request</code> 函数返回 <a href="/api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> 对象来自定义 HTTP 请求：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/http/HttpHeaders">HttpHeaders</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common/http'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -248,28 +248,28 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> See the <a href="api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code> API documentation</a> for all available request properties, and the <a href="api/common/http/httpResource">httpResource API documentation</a> for the <code>options</code> parameter.</p>
+        <p><strong>提示：</strong>有关所有可用的请求属性，请参阅 <a href="api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code> API 文档</a>；有关 <code>options</code> 参数，请参阅 <a href="api/common/http/httpResource">httpResource API 文档</a>。</p>
       </div>
       
   <h2 id="custom-async-validation-with-validateasync">
     <a href="#custom-async-validation-with-validateasync" class="docs-anchor" tabindex="-1" aria-label="Link to Custom async validation with validateAsync()">Custom async validation with validateAsync()</a>
   </h2>
-  <p>Most applications should use <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> for async validation. It handles HTTP requests with minimal configuration and covers the majority of use cases.</p>
-<p><a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> is a lower-level API that exposes Angular's resource primitive directly. It offers complete control but requires more code and familiarity with Angular's resource API.</p>
-<p>Consider <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> only when <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> can't meet your needs. Some examples include:</p>
+  <p>大多数应用程序应使用 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 进行异步验证。它以最少的配置处理 HTTP 请求，并覆盖大多数用例。</p>
+<p><a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> 是一个较低层的 API，它直接暴露 Angular 的资源原语。它提供了完全的控制，但需要更多代码，并且需要熟悉 Angular 的资源 API。</p>
+<p>仅当 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 无法满足需求时，才考虑 <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a>。一些示例包括：</p>
 
   <ul class="docs-list">
-    <li><strong>Non-HTTP validation</strong> - WebSocket connections, IndexedDB lookups, or Web Worker computations</li>
-<li><strong>Custom caching strategies</strong> - Application-specific caching beyond simple memoization</li>
-<li><strong>Complex retry logic</strong> - Custom backoff strategies or conditional retries</li>
-<li><strong>Direct resource access</strong> - When you need the full resource lifecycle</li>
+    <li><strong>非 HTTP 验证</strong> - WebSocket 连接、IndexedDB 查询或 Web Worker 计算</li>
+<li><strong>自定义缓存策略</strong> - 超越简单记忆化的应用专用缓存</li>
+<li><strong>复杂重试逻辑</strong> - 自定义退避策略或条件重试</li>
+<li><strong>直接访问资源</strong> - 当你需要完整的资源生命周期时</li>
 
   </ul>
   
   <h3 id="creating-a-custom-validation-rule">
     <a href="#creating-a-custom-validation-rule" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a custom validation rule">Creating a custom validation rule</a>
   </h3>
-  <p>The <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> function requires four properties: <code>params</code>, <code>factory</code>, <code>onSuccess</code>, and <code>onError</code>. The <code>params</code> function returns the parameters for your resource, while <code>factory</code> creates the resource:</p>
+  <p><a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> 函数需要四个属性：<code>params</code>、<code>factory</code>、<code>onSuccess</code> 和 <code>onError</code>。<code>params</code> 函数返回资源的参数，而 <code>factory</code> 创建资源：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -333,12 +333,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>params</code> function runs on every value change. Return <code>undefined</code> to skip validation. The <code>factory</code> function runs once during setup and receives params as a signal. The resource updates automatically when params change.</p>
+  </div><p><code>params</code> 函数在每次值变化时运行。返回 <code>undefined</code> 可跳过校验。<code>factory</code> 函数在设置期间运行一次，并以信号的形式接收 params。当 params 变化时，资源会自动更新。</p>
 
   <h3 id="using-observable-based-services">
     <a href="#using-observable-based-services" class="docs-anchor" tabindex="-1" aria-label="Link to Using Observable-based services">Using Observable-based services</a>
   </h3>
-  <p>If your application has existing services that return Observables, use <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> from <code>@angular/core/rxjs-interop</code>:</p>
+  <p>如果你的应用已有返回 Observable 的服务，请使用 <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a>（来自 <code>@angular/core/rxjs-interop</code>）：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -376,14 +376,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> function works directly with Observables and handles subscription cleanup automatically when the field value changes.</p>
+  </div><p><a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> 函数可直接与 Observable 配合使用，并在字段值变化时自动处理订阅清理。</p>
 
   <h2 id="debouncing">
     <a href="#debouncing" class="docs-anchor" tabindex="-1" aria-label="Link to Debouncing">Debouncing</a>
   </h2>
   <p>The <a href="/api/forms/signals/debounce"><code>debounce</code></a> rule delays when a user's input is committed to the form model. You can think of it as the rule holding back values until the user pauses typing. This is useful when downstream behavior shouldn't react to every keystroke, such as expensive derived computations, validation that flashes errors mid-word, or search filters that reapply on each character.</p>
 <p>Add the <a href="/api/forms/signals/debounce"><code>debounce</code></a> rule inside a schema to delay how a form field's UI changes reach the form model. In its simplest form, <code>debounce(path, ms)</code> holds each UI change for the given number of milliseconds before writing it to the model. A new change within that window resets the timer.</p>
-<p>The following example applies <a href="/api/forms/signals/debounce"><code>debounce</code></a> and <a href="/api/forms/signals/validateHttp"><code>validateHttp</code></a> to the username field to delay the username availability check in a registration form until the user pauses typing:</p>
+<p>以下示例将 <a href="/api/forms/signals/debounce"><code>debounce</code></a> 和 <a href="/api/forms/signals/validateHttp"><code>validateHttp</code></a> 应用于用户名字段，以在注册表单中将用户名可用性检查延迟到用户停止输入之后：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -438,7 +438,7 @@
     <a href="#commit-only-on-blur" class="docs-anchor" tabindex="-1" aria-label="Link to Commit only on blur">仅在失焦时提交</a>
   </h3>
   <p>某些字段完全不应在输入过程中更新，而应仅在用户完成值输入后才更新。例如，如果你有一个在每次更改时重新应用的搜索筛选器，或一个触发昂贵派生状态的表单，那么模型最好等到用户完成输入后再更新。</p>
-<p>In these scenarios, pass <code>&#39;blur&#39;</code> instead of a duration to defer all updates until the field becomes touched:</p>
+<p>在这些场景中，请传入 <code>&#39;blur&#39;</code> 而不是时长，以便将所有更新推迟到字段被触碰时：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -449,7 +449,7 @@
   <h3 id="custom-timing-logic">
     <a href="#custom-timing-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Custom timing logic">Custom timing logic</a>
   </h3>
-  <p>For timing logic that a duration or <code>&#39;blur&#39;</code> can't express, pass a <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a> function. The function receives the field context and an <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal" target="_blank"><code>AbortSignal</code></a>, and returns a <code>Promise&lt;void&gt;</code> that resolves when the model should update:</p>
+  <p>对于持续时间或 <code>&#39;blur&#39;</code> 无法表达的计时逻辑，请传入 <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a> 函数。该函数接收字段上下文和一个 <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal" target="_blank"><code>AbortSignal</code></a>，并返回一个在模型应更新时解析的 <code>Promise&lt;void&gt;</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/debounce">debounce</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/Debouncer">Debouncer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, form} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -530,7 +530,7 @@
     <a href="#composing-resources-in-async-validation-with-a-factory" class="docs-anchor" tabindex="-1" aria-label="Link to Composing resources in async validation with a factory">使用工厂在异步验证中组合资源</a>
   </h2>
   <p>The built-in <a href="api/forms/signals/validateAsync"><code>debounce</code> option</a> covers throttling, but <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> exposes a deeper composition point: the <code>factory</code> function. The factory receives the params as a signal and returns a resource. Between those two points, you're free to compose whatever you need.</p>
-<p>In its simplest form, a factory wraps a single resource. A username-availability check can live as a method on the component class, and then be wired into <a href="/api/forms/signals/validateAsync"><code>validateAsync</code></a> by reference:</p>
+<p>在其最简单的形式中，工厂包装单个资源。用户名可用性检查可以作为组件类上的一个方法存在，然后按引用接入 <a href="/api/forms/signals/validateAsync"><code>validateAsync</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Registration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -610,13 +610,13 @@
   <h2 id="understanding-pending-state">
     <a href="#understanding-pending-state" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding pending state">Understanding pending state</a>
   </h2>
-  <p>When async validation runs, the field's <code>pending()</code> signal returns <code>true</code>. During this time:</p>
+  <p>当异步验证运行时，字段的 <code>pending()</code> 信号返回 <code>true</code>。在此期间：</p>
 
   <ul class="docs-list">
     <li><code>valid()</code> returns <code>false</code></li>
 <li><code>invalid()</code> returns <code>false</code></li>
 <li><code>errors()</code> returns an empty array</li>
-<li><a href="/api/forms/signals/submit"><code>submit()</code></a> does not wait for it; by default the <code>action</code> runs anyway (see <a href="guide/forms/signals/form-submission#controlling-validation-gating-with-ignorevalidators"><code>ignoreValidators</code></a>)</li>
+<li><a href="/api/forms/signals/submit"><code>submit()</code></a> 不会等待它；默认情况下 <code>action</code> 仍会运行（请参阅 <a href="guide/forms/signals/form-submission#controlling-validation-gating-with-ignorevalidators"><code>ignoreValidators</code></a>）</li>
 
   </ul>
   <p>在模板中显示 pending 状态以提供反馈：</p>
@@ -645,7 +645,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> See the <a href="guide/forms/signals/field-state-management">Field State Management guide</a> for more patterns using <code>pending()</code>, <code>valid()</code>, and <code>invalid()</code> signals.</p>
+        <p><strong>提示：</strong>有关使用 <code>pending()</code>、<code>valid()</code> 和 <code>invalid()</code> 信号的更多模式，请参阅<a href="guide/forms/signals/field-state-management">字段状态管理指南</a>。</p>
       </div>
       
   <h3 id="validation-execution-order">
@@ -723,7 +723,7 @@
   <h3 id="skip-validation-when-appropriate">
     <a href="#skip-validation-when-appropriate" class="docs-anchor" tabindex="-1" aria-label="Link to Skip validation when appropriate">适当时跳过验证</a>
   </h3>
-  <p>Return <code>undefined</code> from the <code>request</code> function to skip validation. Use this to avoid validating empty fields or values that don't meet minimum requirements:</p>
+  <p>从 <code>request</code> 函数返回 <code>undefined</code> 以跳过验证。用它来避免验证空字段或不满足最低要求的值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/validateHttp">validateHttp</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -782,7 +782,7 @@
   <h3 id="show-clear-feedback">
     <a href="#show-clear-feedback" class="docs-anchor" tabindex="-1" aria-label="Link to Show clear feedback">显示清晰的反馈</a>
   </h3>
-  <p>Use the <code>pending()</code> signal to show when validation is happening. This helps users understand delays and provides better perceived performance:</p>
+  <p>使用 <code>pending()</code> 信号来显示验证何时正在进行。这有助于用户理解延迟，并提供更好的感知性能：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">field</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pending</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
@@ -801,7 +801,7 @@
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>
   </h2>
-  <p>This guide covered async validation with <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> and <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a>. Related guides explore other aspects of Signal Forms:</p>
+  <p>本指南介绍了使用 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 和 <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> 进行异步校验。相关指南探讨 Signal Forms 的其他方面：</p>
 
     <nav class="docs-pill-row">
       

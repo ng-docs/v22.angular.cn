@@ -81,7 +81,7 @@
     </ol>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> You can bind all route data with key-value pairs to component inputs: route resources, static or resolved route data, path parameters, matrix parameters, and query parameters.</p>
+        <p><strong>注意：</strong> 你可以将具有键值对的所有路由数据绑定到组件输入：路由资源、静态或已解析的路由数据、路径参数、矩阵参数和查询参数。</p>
       </div>
       
   <h3 id="input-binding-priority">
@@ -90,10 +90,10 @@
   <p>当多个路由源定义相同的键时，路由器按以下优先级顺序（从高到低）解决冲突：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Route resources</strong>: Values defined in the route's <code>resources</code> map. Blocking resources bind their unwrapped value (<code>resource.value()</code>), while non-blocking resources bind the <a href="/api/core/Resource"><code>Resource</code></a> instance.</li>
-<li><strong>Route data and resolvers</strong>: Static data defined in <code>data</code> or values resolved via <code>resolve</code>.</li>
-<li><strong>Path parameters and matrix parameters</strong>: Parameters from the URL path (such as <code>:id</code>) and matrix parameters.</li>
-<li><strong>Query parameters</strong>: Parameters from the query string (such as <code>?id=123</code>).</li>
+      <li><strong>路由资源</strong>：在路由的 <code>resources</code> 映射中定义的值。阻塞型资源绑定其解包后的值（<code>resource.value()</code>），而非阻塞型资源绑定 <a href="/api/core/Resource"><code>Resource</code></a> 实例。</li>
+<li><strong>路由数据与解析器</strong>：在 <code>data</code> 中定义的静态数据或通过 <code>resolve</code> 解析的值。</li>
+<li><strong>路径参数和矩阵参数</strong>：来自 URL 路径的参数（如 <code>:id</code>）以及矩阵参数。</li>
+<li><strong>查询参数</strong>：来自查询字符串的参数（例如 <code>?id=123</code>）。</li>
 
     </ol>
     <p>For example, if a route has both a path parameter <code>:id</code> and a query parameter <code>?id=...</code>, the path parameter value is bound to the component's <code>id</code> input. If the route also defines a resource named <code>id</code>, the resource value takes precedence over both.</p>
@@ -101,7 +101,7 @@
   <h3 id="disable-query-parameter-binding">
     <a href="#disable-query-parameter-binding" class="docs-anchor" tabindex="-1" aria-label="Link to Disable query parameter binding">Disable query parameter binding</a>
   </h3>
-  <p>Use <a href="/api/router/ComponentInputBindingOptions"><code>ComponentInputBindingOptions</code></a> to disable query parameter binding if you manage query parameters separately:</p>
+  <p>如果你单独管理查询参数，可使用 <a href="/api/router/ComponentInputBindingOptions"><code>ComponentInputBindingOptions</code></a> 禁用查询参数绑定：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(appRoutes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/withComponentInputBinding">withComponentInputBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({queryParams: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
@@ -109,8 +109,8 @@
   <h3 id="configure-behavior-for-inputs-not-available-in-router-data">
     <a href="#configure-behavior-for-inputs-not-available-in-router-data" class="docs-anchor" tabindex="-1" aria-label="Link to Configure behavior for inputs not available in router data">Configure behavior for inputs not available in router data</a>
   </h3>
-  <p>By default, the router sets an input to <code>undefined</code> if it was not available in the router data during a navigation. This ensures that stale data is not retained.</p>
-<p>If you want to avoid setting <code>undefined</code> for inputs that have <em>never</em> been available in the router data for the active component instance, you can set the <code>unmatchedInputBehavior</code> option to <code>&#39;undefinedIfStale&#39;</code>:</p>
+  <p>默认情况下，如果某输入在导航期间的路由数据中不可用，路由器会将其设置为 <code>undefined</code>。这确保不会保留过期的数据。</p>
+<p>如果你希望避免为活动组件实例的路由数据中<em>从未</em>可用的输入设置 <code>undefined</code>，可以将 <code>unmatchedInputBehavior</code> 选项设置为 <code>&#39;undefinedIfStale&#39;</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(appRoutes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/withComponentInputBinding">withComponentInputBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({unmatchedInputBehavior: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'undefinedIfStale'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
@@ -128,12 +128,12 @@
   <h3 id="inherit-parent-route-data">
     <a href="#inherit-parent-route-data" class="docs-anchor" tabindex="-1" aria-label="Link to Inherit parent route data">Inherit parent route data</a>
   </h3>
-  <p>By default, child routes inherit parameters and data from parent routes (equivalent to <code>paramsInheritanceStrategy: &#39;always&#39;</code>). This means you can access parent route info directly in child components.</p>
-<p>If you need to restore the legacy behavior where parameters were only inherited from empty path routes, you can set <code>paramsInheritanceStrategy</code> to <code>&#39;emptyOnly&#39;</code>:</p>
+  <p>默认情况下，子路由会从父路由继承参数和数据（等同于 <code>paramsInheritanceStrategy: &#39;always&#39;</code>）。这意味着你可以在子组件中直接访问父路由信息。</p>
+<p>如果你需要恢复参数仅从空路径路由继承的旧行为，可以将 <code>paramsInheritanceStrategy</code> 设置为 <code>&#39;emptyOnly&#39;</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/withRouterConfig">withRouterConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({paramsInheritanceStrategy: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'emptyOnly'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
-  </div><p>See <a href="guide/routing/customizing-route-behavior#router-configuration-options">router configuration options</a> for details on other available settings.</p>
+  </div><p>有关其他可用设置的详细信息，请参阅<a href="guide/routing/customizing-route-behavior#router-configuration-options">路由配置选项</a>。</p>
 
   <h2 id="displaying-a-404-page">
     <a href="#displaying-a-404-page" class="docs-anchor" tabindex="-1" aria-label="Link to Displaying a 404 page">显示 404 页面</a>
@@ -146,8 +146,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'second-component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: Second},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'**'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: PageNotFound}, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Wildcard route for a 404 page</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>The last route with the <code>path</code> of <code>**</code> is a wildcard route.
-The router selects this route if the requested URL doesn't match any of the paths earlier in the list and sends the user to the <code>PageNotFound</code>.</p>
+  </div><p>带有 <code>path</code> 为 <code>**</code> 的最后一条路由是通配路由。如果请求的 URL 与列表中靠前的任何路径都不匹配，路由器会选择此路由，并将用户发送到 <code>PageNotFound</code>。</p>
 
   <h2 id="link-parameters-array">
     <a href="#link-parameters-array" class="docs-anchor" tabindex="-1" aria-label="Link to Link parameters array">链接参数数组</a>
@@ -187,7 +186,7 @@ The router selects this route if the requested URL doesn't match any of the path
     <li>此父路由没有参数</li>
 <li>子路由没有默认值，因此你需要选择一个</li>
 <li>你正在导航到 <code>CrisisListComponent</code>，其路由路径为 <code>/</code>，但你不需要显式添加斜杠</li>
-<li>You're navigating to the <code>CrisisList</code>, whose route path is <code>/</code>, but you don't need to explicitly add the slash</li>
+<li>你要导航到 <code>CrisisList</code>，其路由路径为 <code>/</code>，但不必显式添加斜杠</li>
 
   </ul>
   <p>数组中的第一个条目标识父路由 (<code>/crisis-center</code>)</p>
@@ -204,7 +203,7 @@ The router selects this route if the requested URL doesn't match any of the path
 <li>你还可以使用专门的危机中心路由重新定义 <code>AppComponent</code> 模板：</li>
 
   </ul>
-  <p>You could also redefine the <code>App</code> template with Crisis Center routes exclusively:</p>
+  <p>你也可以只用危机中心路由重新定义 <code>App</code> 模板：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

@@ -62,12 +62,12 @@
 <p>如果你遇到这种情况，请将抛出异常的代码移动到应用完成启动后运行，例如：</p>
 
   <ul class="docs-list">
-    <li>Wrap it in <code>setTimeout(() =&gt; /* your code */)</code> so it runs on its own turn instead of during startup.</li>
-<li>Provide it as an <a href="/api/core/APP_BOOTSTRAP_LISTENER"><code>APP_BOOTSTRAP_LISTENER</code></a> instead of running it from a constructor.</li>
-<li>Define your custom elements in <code>ngDoBootstrap</code> instead of your root module's constructor.</li>
+    <li>将其包裹在 <code>setTimeout(() =&gt; /* your code */)</code> 中，让它在自己的时序中运行，而不是在启动期间运行。</li>
+<li>将其作为 <a href="/api/core/APP_BOOTSTRAP_LISTENER"><code>APP_BOOTSTRAP_LISTENER</code></a> 提供，而不是在构造函数中运行。</li>
+<li>在 <code>ngDoBootstrap</code> 中定义自定义元素，而不是在根模块的构造函数中定义。</li>
 
   </ul>
-  <p>Turning on <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners()</code></a> (see below) can also help catch these errors, since they still reach the browser as uncaught errors.</p>
+  <p>开启 <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners()</code></a>（见下文）也有助于捕获这些错误，因为它们仍会作为未捕获错误到达浏览器。</p>
 
   <h2 id="global-error-listeners">
     <a href="#global-error-listeners" class="docs-anchor" tabindex="-1" aria-label="Link to Global error listeners">API</a>

@@ -140,16 +140,16 @@
     <a href="#customizing-the-set-operation" class="docs-anchor" tabindex="-1" aria-label="Link to Customizing the set operation">Customizing the set operation</a>
   </h2>
   <p>Sometimes you may want the <code>set</code> and <code>update</code> operations of a <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> to write back to the source of truth instead of updating the <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>'s value directly. You can customize this behavior by passing a <code>set</code> function in the options.</p>
-<p>The custom <code>set</code> function receives two arguments:</p>
+<p>自定义的 <code>set</code> 函数接收两个参数：</p>
 
     <ol class="docs-ordered-list">
       <li>正在设置的新值。</li>
-<li>A <code>rawSet</code> function, which you can invoke to update the <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>'s internal state directly (matching the default behavior).</li>
+<li>一个 <code>rawSet</code> 函数，你可以调用它直接更新 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 的内部状态（与默认行为一致）。</li>
 
     </ol>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Using <code>rawSet</code> allows you to update the <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>'s value directly. This can be useful to prevent the computation from running, for example if it is an expensive derivation and you already know the result.</p>
+        <p><strong>注意：</strong>使用 <code>rawSet</code> 可以直接更新 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 的值。这对于阻止计算运行很有用，例如当它是一个开销很大的派生计算而你已知结果时。</p>
       </div>
       
   <h3 id="writing-back-to-a-source-signal">

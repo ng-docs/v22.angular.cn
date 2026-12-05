@@ -16,14 +16,14 @@
 <p>Angular 提供对 WebMCP 的实验性支持，使你可以轻松注册与应用依赖注入生命周期绑定的工具，并自动将 Signal 表单转变为 AI 可用的工具。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The WebMCP spec is very early in its lifecycle and is undergoing frequent changes. As such, WebMCP support in Angular is currently <a href="reference/releases#experimental"><strong>experimental</strong></a>. APIs are subject to change even outside of major versions.</p>
+        <p><strong>重要：</strong>WebMCP 规范的生命周期还非常早期，并且经常发生变化。因此，Angular 对 WebMCP 的支持目前是<a href="reference/releases#experimental"><strong>实验性</strong></a>的。API 即使在大版本之外也可能发生变化。</p>
       </div>
       
   <h2 id="provide-tools-for-the-application">
     <a href="#provide-tools-for-the-application" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools for the application">Provide tools for the application</a>
   </h2>
   <p>Use <a href="api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> in your application config to register tools for the entire lifecycle of the application. Tools provided this way are automatically registered when the application initializes and unregistered when the application is destroyed.</p>
-<p>The <code>execute</code> callback is invoked in the injection context of the associated <a href="/api/core/Injector"><code>Injector</code></a>, meaning you can <a href="api/core/inject"><code>inject</code></a> services directly.</p>
+<p><code>execute</code> 回调会在关联的 <a href="/api/core/Injector"><code>Injector</code></a> 的注入上下文中被调用，这意味着你可以直接 <a href="api/core/inject"><code>inject</code></a> 服务。</p>
 <div class="docs-code" header="main.ts">
     <div class="docs-code-header"><h3>main.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/provideExperimentalWebMcpTools">provideExperimentalWebMcpTools</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -120,7 +120,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Use <code>required: [&#39;param1&#39;, &#39;param2&#39;, ...]</code> to remove <code>undefined</code> from the types of those parameters and use <code>additionalProperties: false</code> to restrict the argument object's type to only these parameters.</p>
+        <p><strong>提示：</strong>使用 <code>required: [&#39;param1&#39;, &#39;param2&#39;, ...]</code> 从这些参数的类型中移除 <code>undefined</code>，并使用 <code>additionalProperties: false</code> 将参数对象的类型限制为仅包含这些参数。</p>
       </div>
       
   <h2 id="provide-tools-for-a-route">
@@ -166,7 +166,7 @@
   <h2 id="provide-tools-within-services">
     <a href="#provide-tools-within-services" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools within services">Provide tools within services</a>
   </h2>
-  <p>For dynamic use cases, the <a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> function registers a tool directly within an injection context and automatically unregisters it when that context is destroyed.</p>
+  <p>对于动态用例，<a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> 函数会在注入上下文中直接注册一个工具，并在该上下文被销毁时自动注销它。</p>
 <div class="docs-code" header="counter.ts">
     <div class="docs-code-header"><h3>counter.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/declareExperimentalWebMcpTool">declareExperimentalWebMcpTool</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -185,7 +185,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>While <a href="/api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> works in any injection context, watch out for <a href="#name-collisions">name collisions</a> and prefer using it in root services.</p>
+  </div><p>虽然 <a href="/api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> 可在任何注入上下文中工作，但要注意<a href="#name-collisions">名称冲突</a>，并优先在根服务中使用它。</p>
 
   <h2 id="implicit-tools-in-signal-forms">
     <a href="#implicit-tools-in-signal-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Implicit tools in Signal Forms">Implicit tools in Signal Forms</a>
@@ -195,7 +195,7 @@
   <h3 id="enable-the-webmcp-forms-feature">
     <a href="#enable-the-webmcp-forms-feature" class="docs-anchor" tabindex="-1" aria-label="Link to Enable the WebMCP forms feature">Enable the WebMCP forms feature</a>
   </h3>
-  <p>First, add <a href="api/forms/signals/provideExperimentalWebMcpForms"><code>provideExperimentalWebMcpForms</code></a> to your root application providers:</p>
+  <p>首先，将 <a href="api/forms/signals/provideExperimentalWebMcpForms"><code>provideExperimentalWebMcpForms</code></a> 添加到根应用提供者中：</p>
 <div class="docs-code" header="main.ts">
     <div class="docs-code-header"><h3>main.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -251,15 +251,15 @@
   </div><p>在此示例中，Angular 生成一个带有 JSON 模式的 WebMCP 工具，它：</p>
 
     <ol class="docs-ordered-list">
-      <li>includes <code>firstName</code>, <code>lastName</code>, <code>age</code>, and <code>hobbies</code> as parameters inferred from the initial value of the <a href="/api/core/model"><code>model</code></a> signal.</li>
-<li>defines <code>firstName</code> and <code>lastName</code> as <em>required</em> fields as inferred from the <a href="api/forms/signals/required"><code>required</code></a> validator.</li>
-<li>defines <code>hobbies</code> as an array of strings, allowing the agent to provide an arbitrary amount of hobbies.</li>
+      <li>包含 <code>firstName</code>、<code>lastName</code>、<code>age</code> 和 <code>hobbies</code> 作为从 <a href="/api/core/model"><code>model</code></a> 信号的初始值推断出的参数。</li>
+<li>根据 <a href="api/forms/signals/required"><code>required</code></a> 验证器推断，将 <code>firstName</code> 和 <code>lastName</code> 定义为<em>必填</em>字段。</li>
+<li>将 <code>hobbies</code> 定义为一个字符串数组，允许代理提供任意数量的爱好。</li>
 
     </ol>
     <p>除了推断输入模式，Angular 还将 WebMCP 工具连接到表单的验证逻辑和提交处理程序。这意味着智能体将观察由其输入触发的任何验证错误或提交期间发生的任何失败，使其能够自我纠正并可能重试。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> By default, async validators don't block submission: the submission action runs before they finish, so their errors aren't reported to the agent. Handle these checks in the submission action instead.</p>
+        <p><strong>注意：</strong>默认情况下，异步校验器不会阻止提交：提交动作会在它们完成之前运行，因此它们的错误不会报告给代理。请在提交动作中处理这些检查。</p>
       </div>
       
   <h4 id="constraints">
@@ -268,8 +268,8 @@
   <p>Angular 从表单模型的初始值推断 WebMCP 模式。这要求：</p>
 
   <ul class="docs-list">
-    <li>Concrete initial values (<code>&#39;&#39;</code>, <code>0</code>, <code>false</code>): Angular cannot infer data types from <code>null</code> or <code>undefined</code>.</li>
-<li>Non-empty arrays (<code>[&#39;Hello!&#39;]</code>): Angular cannot infer data types from an empty array and requires at least one initial value.</li>
+    <li>具体的初始值（<code>&#39;&#39;</code>、<code>0</code>、<code>false</code>）：Angular 无法从 <code>null</code> 或 <code>undefined</code> 推断数据类型。</li>
+<li>非空数组（<code>[&#39;Hello!&#39;]</code>）：Angular 无法从空数组推断数据类型，因此至少需要一个初始值。</li>
 
   </ul>
   
@@ -297,4 +297,4 @@
   <h3 id="testing">
     <a href="#testing" class="docs-anchor" tabindex="-1" aria-label="Link to Testing">如果您想在浏览器测试（例如端到端测试）中测试动画是否正在进行动画，可以通过在测试配置中指定 <code>animationsEnabled: true</code> 来配置 TestBed 以启用动画。</a>
   </h3>
-  <p>Consider using a mock WebMCP implementation like <a href="https://www.npmjs.com/package/@mcp-b/webmcp-polyfill" target="_blank"><code>@mcp-b/webmcp-polyfill</code></a> to effectively unit test your tools.</p>
+  <p>可以考虑使用类似 <a href="https://www.npmjs.com/package/@mcp-b/webmcp-polyfill" target="_blank"><code>@mcp-b/webmcp-polyfill</code></a> 的 mock WebMCP 实现，来有效地对你的工具进行单元测试。</p>

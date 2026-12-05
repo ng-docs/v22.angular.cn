@@ -17,7 +17,7 @@
   <ul class="docs-list">
     <li>为表单数据定义 TypeScript 接口</li>
 <li>创建一个保存表单值的信号</li>
-<li>Use the <a href="/api/forms/signals/form"><code>form()</code></a> function to create a Signal Form</li>
+<li>使用 <a href="/api/forms/signals/form"><code>form()</code></a> 函数创建 Signal Form</li>
 
   </ul>
   <p>让我们为登录表单构建基础！</p>
@@ -46,7 +46,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  password</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  rememberMe</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Add this interface above the <a href="/api/core/Component"><code>@Component</code></a> decorator.</p>
+  </div><p>将此接口添加到 <a href="/api/core/Component"><code>@Component</code></a> 装饰器上方。</p>
 
     </li>
     
@@ -57,7 +57,7 @@
     <a href="#import-signal-and-form" class="docs-anchor" tabindex="-1" aria-label="Link to Import signal and form">导入 signal 和表单</a>
   </h3>
   
-      <p>Import the <a href="/api/core/signal"><code>signal</code></a> function from <code>@angular/core</code> and the <code>form</code> function from <code>@angular/forms/signals</code>:</p>
+      <p>从 <code>@angular/core</code> 导入 <a href="/api/core/signal"><code>signal</code></a> 函数，并从 <code>@angular/forms/signals</code> 导入 <code>form</code> 函数：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -72,7 +72,7 @@
     <a href="#create-the-form-model-signal" class="docs-anchor" tabindex="-1" aria-label="Link to Create the form model signal">Create the form model signal</a>
   </h3>
   
-      <p>In your component class, create a <code>loginModel</code> signal with initial values. Use the <code>LoginData</code> interface as the type parameter:</p>
+      <p>在组件类中，创建一个带初始值的 <code>loginModel</code> 信号。使用 <code>LoginData</code> 接口作为类型参数：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginModel </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">LoginData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;({</span></span>
@@ -80,7 +80,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  password: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rememberMe: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The initial values start as empty strings for text fields and <code>false</code> for the checkbox.</p>
+  </div><p>初始值在文本字段中为空字符串，复选框为 <code>false</code>。</p>
 
     </li>
     
@@ -91,14 +91,14 @@
     <a href="#create-the-form" class="docs-anchor" tabindex="-1" aria-label="Link to Create the form">Create the form</a>
   </h3>
   
-      <p>Now create the form by passing your model signal to the <a href="/api/forms/signals/form"><code>form()</code></a> function:</p>
+      <p>现在通过将模型信号传给 <a href="/api/forms/signals/form"><code>form()</code></a> 函数来创建表单：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginModel);</span></span></code></pre>
-  </div><p>The <a href="/api/forms/signals/form"><code>form()</code></a> function creates a form from your model, giving you access to field state and validation.</p>
+  </div><p><a href="/api/forms/signals/form"><code>form()</code></a> 函数会根据你的模型创建一个表单，让你可以访问字段状态和校验。</p>
 
     </li>
     
     </ol>
-    <p>Excellent! You've set up your form model. The <code>loginModel</code> signal holds your form data, and the <code>loginForm</code> provides access to each field with type safety.</p>
-<p>Next, you'll learn <a href="/tutorials/signal-forms/2-connect-form-template">how to connect your form to the template</a>!</p>
+    <p>太棒了！你已经设置好了表单模型。<code>loginModel</code> 信号保存你的表单数据，<code>loginForm</code> 则以类型安全的方式提供对每个字段的访问。</p>
+<p>接下来，你将学习<a href="/tutorials/signal-forms/2-connect-form-template">如何将表单连接到模板</a>！</p>

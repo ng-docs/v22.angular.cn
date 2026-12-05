@@ -26,7 +26,7 @@
     <ol class="docs-ordered-list">
       <li><a href="/api/core/Output"><code>@Output()</code></a> 类成员已更新为其 <a href="/api/core/output"><code>output()</code></a> 等效项。</li>
 <li>组件或指令文件（在 Typescript 模块级别）中的导入也会更新。</li>
-<li>Migrates API calls like <code>event.next()</code>, whose use is not recommended, to <code>event.emit()</code> and removes <code>event.complete()</code> calls.</li>
+<li>将不推荐使用的 <code>event.next()</code> 等 API 调用迁移为 <code>event.emit()</code>，并移除 <code>event.complete()</code> 调用。</li>
 
     </ol>
     <p><strong>一个可注入的服务，提供用于创建控件实例的工厂方法。</strong></p>
@@ -85,9 +85,7 @@
   <h2 id="exceptions">
     <a href="#exceptions" class="docs-anchor" tabindex="-1" aria-label="Link to Exceptions">例外情况</a>
   </h2>
-  <p>In some cases, the migration will not touch the code.
-One of these exceptions is the case where the event is used with a <code>pipe()</code> method outside a test file.
-The following code won't be migrated:</p>
+  <p>在某些情况下，迁移不会改动代码。这些例外之一是在测试文件之外将事件与 <code>pipe()</code> 方法一起使用的情况。以下代码不会被迁移：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyDialogComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -99,7 +97,7 @@ The following code won't be migrated:</p>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.close.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In a test file the migration rewrites the usage instead of skipping the output, so <code>this.close.pipe(…)</code> becomes <code>outputToObservable(this.close).pipe(…)</code>.</p>
+  </div><p>在测试文件中，迁移会重写用法而不是跳过输出，因此 <code>this.close.pipe(…)</code> 会变成 <code>outputToObservable(this.close).pipe(…)</code>。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> The migration recognizes a test file by looking for an import whose path contains <code>jasmine</code> or <code>catalyst</code>. It does not recognize a file that only imports Jest or Vitest, so it skips the output there instead of rewriting it.</p>

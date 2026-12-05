@@ -17,10 +17,10 @@
   <h2 id="using-onpush">
     <a href="#using-onpush" class="docs-anchor" tabindex="-1" aria-label="Link to Using OnPush">使用 <code>OnPush</code></a>
   </h2>
-  <p>OnPush is the default change detection strategy in Angular (since v22). It instructs Angular to run change detection for a component subtree <strong>only</strong> when:</p>
+  <p>OnPush 是 Angular 的默认变更检测策略（自 v22 起）。它指示 Angular <strong>仅在</strong>以下情况时为组件子树运行变更检测：</p>
 
   <ul class="docs-list">
-    <li>The root component of the subtree receives new inputs as the result of a template binding. Angular compares the current and past value of the input with <code>Object.is</code>.</li>
+    <li>子树根组件因模板绑定而接收到新的输入。Angular 用 <code>Object.is</code> 比较输入的当前值和过去的值。</li>
 <li>Angular 在子树的根组件或其任何子组件中处理事件（例如，使用事件绑定、输出绑定或 <a href="/api/core/HostListener"><code>@HostListener</code></a>），无论它们是否使用 OnPush 变更检测。</li>
 <li>A component in the subtree is marked for check, for example with <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ComponentRef.setInput</code></a> or by <a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a>.</li>
 <li>子树中组件模板里读取的信号发生变化。Angular 随后只刷新读取该信号的组件。</li>
@@ -33,7 +33,7 @@
   <p>本节检查几个常见的变更检测场景，以阐明 Angular 的行为。</p>
 
   <h3 id="an-event-is-handled-by-a-component-with-eager-change-detection">
-    <a href="#an-event-is-handled-by-a-component-with-eager-change-detection" class="docs-anchor" tabindex="-1" aria-label="Link to An event is handled by a component with Eager change detection">An event is handled by a component with <code>Eager</code> change detection</a>
+    <a href="#an-event-is-handled-by-a-component-with-eager-change-detection" class="docs-anchor" tabindex="-1" aria-label="Link to An event is handled by a component with Eager change detection">事件由使用 <code>Eager</code> 变更检测的组件处理</a>
   </h3>
   <p>If Angular handles an event within a component with the <code>Eager</code> strategy, the framework executes change detection on the entire component tree. Angular will skip descendant component subtrees with roots using <code>OnPush</code>, which have not received new inputs.</p>
 <p>例如，如果我们将 <code>MainComponent</code> 的变更检测策略设置为 <code>OnPush</code>，并且用户与根为 <code>MainComponent</code> 的子树之外的组件进行交互，除非 <code>MainComponent</code> 接收到新的输入，否则 Angular 将检查下图中的所有粉红色组件（<code>AppComponent</code>、<code>HeaderComponent</code>、<code>SearchComponent</code>、<code>ButtonComponent</code>）：</p>

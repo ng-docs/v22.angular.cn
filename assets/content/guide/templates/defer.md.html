@@ -174,7 +174,7 @@
     <a href="#idle" class="docs-anchor" tabindex="-1" aria-label="Link to idle"><code>idle</code></a>
   </h4>
   <p><code>idle</code> 触发器在浏览器基于 requestIdleCallback 达到空闲状态后加载延迟内容。这是 defer 控制块的默认行为。</p>
-<p>You can optionally specify a timeout in milliseconds that is passed to <a href="https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback" target="_blank"><code>requestIdleCallback</code></a>. If the browser doesn't schedule the callback soon enough, the work will run no later than the specified timeout.</p>
+<p>你可以选择指定一个以毫秒为单位的超时，它会被传递给 <a href="https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback" target="_blank"><code>requestIdleCallback</code></a>。如果浏览器未及时调度回调，该工作将不晚于指定的超时时间运行。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- @defer (on idle) --&gt;</span></span>
@@ -192,7 +192,7 @@
   <h5 id="customizing-idle-behavior">
     <a href="#customizing-idle-behavior" class="docs-anchor" tabindex="-1" aria-label="Link to Customizing idle behavior">Customizing <code>idle</code> behavior</a>
   </h5>
-  <p>You can customize the <code>idle</code> trigger by providing your own <a href="/api/core/IdleService"><code>IdleService</code></a> implementation and registering it with <a href="/api/core/provideIdleServiceWith"><code>provideIdleServiceWith</code></a> in your application's providers.</p>
+  <p>你可以通过提供自己的 <a href="/api/core/IdleService"><code>IdleService</code></a> 实现，并在应用的提供者中用 <a href="/api/core/provideIdleServiceWith"><code>provideIdleServiceWith</code></a> 注册它，来自定义 <code>idle</code> 触发器。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -261,7 +261,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Alternatively, you can specify a <a href="/guide/templates/variables">template reference variable</a> in the same template as the <code>@defer</code> block as the element that is watched for interactions. This variable is passed in as a parameter on the interaction trigger.</p>
+  </div><p>或者，你可以在与 <code>@defer</code> 块相同的模板中指定一个<a href="/guide/templates/variables">模板引用变量</a>作为被监视交互的元素。此变量作为参数传入 interaction 触发器。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #greeting</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -281,7 +281,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Alternatively, you can specify a <a href="/guide/templates/variables">template reference variable</a> in the same template as the <code>@defer</code> block as the element that is hovered over. This variable is passed in as a parameter on the hover trigger.</p>
+  </div><p>或者，你可以在与 <code>@defer</code> 块相同的模板中指定一个<a href="/guide/templates/variables">模板引用变量</a>作为被悬停的元素。此变量作为参数传入 hover 触发器。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #greeting</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -438,14 +438,14 @@
     <a href="#avoid-layout-shifts" class="docs-anchor" tabindex="-1" aria-label="Link to Avoid layout shifts">如果这种情况是必要的，请避免使用 <code>immediate</code>、<code>timer</code>、<code>viewport</code> 和自定义 <code>when</code> 触发器，这些触发器会导致内容在初始页面渲染期间加载。</a>
   </h3>
   <p>Avoid deferring components that are visible in the user’s viewport on initial load. Doing this may negatively affect Core Web Vitals by causing an increase in cumulative layout shift (CLS).</p>
-<p>In the event this is necessary, avoid <code>immediate</code>, <code>timer</code>, <code>viewport</code>, and custom <code>when</code> triggers that cause the content to load during the initial page render.</p>
+<p>在确有必要时，避免使用会导致内容在初始页面渲染期间加载的 <code>immediate</code>、<code>timer</code>、<code>viewport</code> 和自定义 <code>when</code> 触发器。</p>
 
   <h3 id="keep-accessibility-in-mind">
     <a href="#keep-accessibility-in-mind" class="docs-anchor" tabindex="-1" aria-label="Link to Keep accessibility in mind">注意无障碍性</a>
   </h3>
   <p>When using <code>@defer</code> blocks, consider the impact on users with assistive technologies like screen readers.
 Screen readers that focus on a deferred section will initially read the placeholder or loading content, but may not announce changes when the deferred content loads.</p>
-<p>To ensure deferred content changes are announced to screen readers, you can wrap your <code>@defer</code> block in an element with a live region:</p>
+<p>为确保延迟加载的内容变化能被屏幕阅读器播报，你可以将 <code>@defer</code> 块包裹在带有 live region 的元素中：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> aria-live</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"polite"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> aria-atomic</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"true"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>

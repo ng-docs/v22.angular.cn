@@ -74,8 +74,7 @@ It is also an excellent indication to consumers of the registry to differentiate
   <h2 id="entry-points">
     <a href="#entry-points" class="docs-anchor" tabindex="-1" aria-label="Link to Entry points">Entry points</a>
   </h2>
-  <p>An <em>entry point</em> is a module specifier that consumers import from, together with the public API that specifier exposes.
-Every library has one <em>primary entry point</em>, and you can add any number of <em>secondary entry points</em>.</p>
+  <p><em>入口点</em>是一个模块说明符，消费者从中导入，以及该说明符暴露的公共 API。每个库都有一个<em>主入口点</em>，你可以添加任意数量的<em>次级入口点</em>。</p>
 <p>You configure entry points in the library's <code>package.json</code> file using the <code>"exports"</code> field.
 The <code>&quot;.&quot;</code> key defines the primary entry point and points to the TypeScript file that exports its public API:</p>
 <div class="docs-code" header="projects/my-lib/package.json">
@@ -97,8 +96,7 @@ For example, a <code>&quot;./button&quot;</code> export makes <code>my-lib/butto
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {ButtonComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'my-lib/button'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>Angular packages use this same structure.
-For example, <code>@angular/core</code> is the primary entry point and <code>@angular/core/testing</code> is a secondary entry point of the same package.</p>
+  </div><p>Angular 包使用相同的结构。例如，<code>@angular/core</code> 是主入口点，而 <code>@angular/core/testing</code> 是同一个包的次入口点。</p>
 
       <div class="docs-alert docs-alert-helpful">
         <p><strong>HELPFUL:</strong> For an architectural overview of how entry points enable code splitting and define chunk boundaries in the Angular Package Format, see <a href="tools/libraries/angular-package-format#entrypoints-and-code-splitting">入口点和代码拆分</a>.</p>
@@ -107,18 +105,18 @@ For example, <code>@angular/core</code> is the primary entry point and <code>@an
   <h3 id="adding-a-secondary-entry-point">
     <a href="#adding-a-secondary-entry-point" class="docs-anchor" tabindex="-1" aria-label="Link to Adding a secondary entry point">Adding a secondary entry point</a>
   </h3>
-  <p>Use the <a href="cli/generate/entry-point"><code>entry-point</code> schematic</a> to generate a new secondary entry point in your library:</p>
+  <p>使用 <a href="cli/generate/entry-point"><code>entry-point</code> 原理图</a>在库中生成新的次级入口点：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> entry-point</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> button</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --project</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span></code></pre>
-  </div><p>You can also generate nested subpaths, such as <code>testing/harness</code>:</p>
+  </div><p>你还可以生成嵌套子路径，例如 <code>testing/harness</code>：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> entry-point</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> testing/harness</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --project</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span></code></pre>
-  </div><p>Running <code>ng generate entry-point button --project my-lib</code> performs the following steps:</p>
+  </div><p>运行 <code>ng generate entry-point button --project my-lib</code> 会执行以下步骤：</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Creates a <code>button/src/</code> directory inside the library with its own <code>public-api.ts</code> file and initial component files:</p>
+      <li><p>在库内创建一个 <code>button/src/</code> 目录，其中包含自己的 <code>public-api.ts</code> 文件和初始组件文件：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>projects/my-lib/</span></span>
@@ -134,7 +132,7 @@ For example, <code>@angular/core</code> is the primary entry point and <code>@an
 <span class="line"><span>        ├── button.ts</span></span>
 <span class="line"><span>        └── public-api.ts     (secondary entry point: my-lib/button)</span></span></code></pre>
   </div></li>
-<li><p>Registers the <code>&quot;./button&quot;</code> subpath in the library's <code>package.json</code>:</p>
+<li><p>在库的 <code>package.json</code> 中注册 <code>&quot;./button&quot;</code> 子路径：</p>
 <div class="docs-code" header="projects/my-lib/package.json">
     <div class="docs-code-header"><h3>projects/my-lib/package.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -147,7 +145,7 @@ For example, <code>@angular/core</code> is the primary entry point and <code>@an
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  …</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div></li>
-<li><p>Adds a <code>&quot;my-lib/*&quot;</code> wildcard path mapping in the workspace <code>tsconfig.json</code> (if not already present) so applications in the same workspace can resolve secondary entry points from the built library output:</p>
+<li><p>在工作区的 <code>tsconfig.json</code> 中添加 <code>&quot;my-lib/*&quot;</code> 通配路径映射（如果尚不存在），以便同一工作区中的应用可以从构建后的库输出中解析次级入口点：</p>
 <div class="docs-code" header="tsconfig.json">
     <div class="docs-code-header"><h3>tsconfig.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -158,7 +156,7 @@ For example, <code>@angular/core</code> is the primary entry point and <code>@an
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Because <code>&quot;my-lib/*&quot;</code> is a wildcard pattern, it is added the first time you generate a secondary entry point and automatically covers all current and future secondary entry points without further updates to <code>tsconfig.json</code>.</p>
+  </div><p>由于 <code>&quot;my-lib/*&quot;</code> 是通配模式，它会在你首次生成次级入口点时添加，并自动涵盖所有当前和未来的次级入口点，无需进一步更新 <code>tsconfig.json</code>。</p>
 </li>
 
     </ol>
@@ -352,9 +350,9 @@ Angular CLI 使用 <code>tsconfig</code> 路径来告知构建体系在哪里可
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --watch</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The CLI <code>build</code> command uses a different builder for libraries (<code>@angular/build:library</code>) than it does for applications (<code>@angular/build:application</code>).</p>
+        <p><strong>重要：</strong> CLI 的 <code>build</code> 命令对库（<code>@angular/build:library</code>）使用的构建器与应用（<code>@angular/build:application</code>）不同。</p>
       </div>
-      <p>Libraries are compiled and packaged according to the <a href="tools/libraries/angular-package-format">Angular Package Format</a>, which means that TypeScript source code produces different output in a built library than it does in a built application.</p>
+      <p>库按照 <a href="tools/libraries/angular-package-format">Angular 包格式</a>进行编译和打包，这意味着 TypeScript 源代码在构建后的库中产生的输出与在构建后的应用中不同。</p>
 <p>这两个构建体系支持不同的东西，即使在它们支持相同的东西时，它们也会以不同的方式执行这些操作。
 这意味着 TypeScript 源码在构建的库中可能产生与构建的应用中不同的 JavaScript 代码。</p>
 
@@ -465,8 +463,7 @@ Angular 不支持为应用使用更早的版本。</p>
 This partial format is stable between different versions of Angular, so is safe to publish to npm.
 Code with this format is processed during the application build using the same version of the Angular compiler, ensuring that the application and all of its libraries use a single version of Angular.</p>
 <p>如果要发布到 npm，请避免用完整的 Ivy 代码编译库，因为生成的 Ivy 指令依赖于编译器 ABI，而 ABI 可能在次要版本之间发生变化。</p>
-<p>If you've never published a package in npm before, you must create a user account.
-Read more in <a href="https://docs.npmjs.com/getting-started/publishing-npm-packages" target="_blank">Publishing npm Packages</a>.</p>
+<p>如果你以前从未在 npm 上发布过包，必须先创建一个用户账号。更多信息请参阅 <a href="https://docs.npmjs.com/getting-started/publishing-npm-packages" target="_blank">发布 npm 包</a>。</p>
 
   <h2 id="consuming-partial-ivy-code-outside-the-angular-cli">
     <a href="#consuming-partial-ivy-code-outside-the-angular-cli" class="docs-anchor" tabindex="-1" aria-label="Link to Consuming partial-Ivy code outside the Angular CLI">Consuming partial-Ivy code outside the Angular CLI</a>
@@ -474,10 +471,9 @@ Read more in <a href="https://docs.npmjs.com/getting-started/publishing-npm-pack
   <p>An application installs many Angular libraries from npm into its <code>node_modules</code> directory.
 However, the code in these libraries cannot be bundled directly along with the built application as it is not fully compiled.
 To finish compilation, use the Angular linker.</p>
-<p>For applications that don't use the Angular CLI, the linker is available as a <a href="https://babeljs.io" target="_blank">Babel</a> plugin.
-The plugin is to be imported from <code>@angular/compiler-cli/linker/babel</code>.</p>
+<p>对于不使用 Angular CLI 的应用，linker 以 <a href="https://babeljs.io" target="_blank">Babel</a> 插件的形式提供。该插件需从 <code>@angular/compiler-cli/linker/babel</code> 导入。</p>
 <p>Angular linker Babel 插件支持构建缓存，意味着无论其他 npm 操作如何，库只需由 linker 处理一次。</p>
-<p>Example of integrating the plugin into a custom <a href="https://webpack.js.org" target="_blank">webpack</a> build by registering the linker as a <a href="https://babeljs.io" target="_blank">Babel</a> plugin using <a href="https://webpack.js.org/loaders/babel-loader/#options" target="_blank">babel-loader</a>.</p>
+<p>将插件集成到自定义 <a href="https://webpack.js.org" target="_blank">webpack</a> 构建中的示例：把该链接器注册为 <a href="https://babeljs.io" target="_blank">Babel</a> 插件，并使用 <a href="https://webpack.js.org/loaders/babel-loader/#options" target="_blank">babel-loader</a>。</p>
 <div class="docs-code" path="adev/src/content/examples/angular-linker-plugin/webpack.config.mjs" header="webpack.config.mjs">
     <div class="docs-code-header"><h3>webpack.config.mjs</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> linkerPlugin </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/compiler-cli/linker/babel'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -503,6 +499,6 @@ The plugin is to be imported from <code>@angular/compiler-cli/linker/babel</code
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> The Angular CLI integrates the linker plugin automatically, so if consumers of your library are using the CLI, they can install Ivy-native libraries from npm without any additional configuration.</p>
+        <p><strong>有帮助：</strong>Angular CLI 会自动集成 linker 插件，因此如果你的库的使用者使用 CLI，他们无需任何额外配置即可从 npm 安装 Ivy 原生库。</p>
       </div>
       

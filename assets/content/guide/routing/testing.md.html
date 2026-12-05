@@ -19,7 +19,7 @@
   <p>本指南假设您熟悉以下工具和库：</p>
 
   <ul class="docs-list">
-    <li><strong><a href="https://vitest.dev/" target="_blank">Vitest</a></strong> - JavaScript testing framework that provides the testing syntax (<code>describe</code>, <code>it</code>, <code>expect</code>)</li>
+    <li><strong><a href="https://vitest.dev/" target="_blank">Vitest</a></strong> - JavaScript 测试框架，提供测试语法（<code>describe</code>、<code>it</code>、<code>expect</code>）</li>
 <li><strong><a href="guide/testing">Angular 测试工具</a></strong> - Angular 内置的测试工具（<a href="api/core/testing/TestBed"></a><a href="/api/core/testing/TestBed"><code>TestBed</code></a>、<a href="api/core/testing/ComponentFixture"></a><a href="/api/core/testing/ComponentFixture"><code>ComponentFixture</code></a>）</li>
 <li><strong><a href="api/router/testing/RouterTestingHarness"></a><a href="/api/router/testing/RouterTestingHarness"><code>RouterTestingHarness</code></a></strong> - 用于测试具有内置导航和组件测试功能的路由组件的测试工具</li>
 
@@ -341,7 +341,7 @@
       <li><strong>使用 RouterTestingHarness</strong> - 对于测试路由组件，请使用 <a href="api/router/testing/RouterTestingHarness"></a><a href="/api/router/testing/RouterTestingHarness"><code>RouterTestingHarness</code></a>，它提供更简洁的 API，并消除了对测试宿主组件的需求。它提供直接的组件访问、内置导航和更好的类型安全。但是，它不适用于某些场景，例如测试命名出口，在这种情况下您可能需要创建自定义宿主组件。</li>
 <li><strong>慎重处理外部依赖</strong> - 尽可能优先使用真实实现来进行更真实的测试。如果真实实现不可行（例如外部 API），请使用近似真实行为的模拟。仅在万不得已时使用模拟或存根，因为它们会使测试变得脆弱且不可靠。</li>
 <li><strong>测试导航状态</strong> - 同时验证导航操作和由此产生的应用程序状态，包括 URL 更改和组件渲染。</li>
-<li><strong>Handle asynchronous operations</strong> - Router navigation is asynchronous. Use <code>async/await</code> to properly handle timing in your tests.</li>
+<li><strong>处理异步操作</strong> - 路由导航是异步的。请使用 <code>async/await</code> 在测试中正确处理时序。</li>
 <li><strong>测试错误场景</strong> - 包括对无效路由、导航失败和守卫拒绝的测试，以确保您的应用程序能够优雅地处理边缘情况。</li>
 <li><strong>不要模拟 Angular Router</strong> - 相反，请提供真实的路由配置并使用工具进行导航。这使您的测试更加健壮，并且不太可能因 Angular 内部更新而中断，同时还能确保在路由器更新时捕获实际问题，因为模拟可能会隐藏破坏性更改。</li>
 

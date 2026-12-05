@@ -59,11 +59,11 @@
   <p>要修复此错误：</p>
 
     <ol class="docs-ordered-list">
-      <li><p><strong>Check async operations</strong> — Ensure callbacks, promises, and subscriptions are cancelled when the component is destroyed. Use <a href="/api/core/rxjs-interop/takeUntilDestroyed"><code>takeUntilDestroyed()</code></a> or <a href="/api/core/DestroyRef"><code>DestroyRef</code></a> for cleanup.</p>
+      <li><p><strong>检查异步操作</strong> —— 确保在组件销毁时取消回调、promise 和订阅。使用 <a href="/api/core/rxjs-interop/takeUntilDestroyed"><code>takeUntilDestroyed()</code></a> 或 <a href="/api/core/DestroyRef"><code>DestroyRef</code></a> 进行清理。</p>
 </li>
-<li><p><strong>Capture dependencies early</strong> — Store references to services in class fields rather than accessing the injector in callbacks.</p>
+<li><p><strong>尽早捕获依赖</strong> — 将服务的引用保存在类字段中，而不是在回调中访问注入器。</p>
 </li>
-<li><p><strong>Guard against destroyed state</strong> — For operations that might outlive the component, check if the component is still active before accessing services.</p>
+<li><p><strong>防范已销毁状态</strong> —— 对于可能比组件存活更久的操作，在访问服务之前检查组件是否仍处于活动状态。</p>
 </li>
 
     </ol>

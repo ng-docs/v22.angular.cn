@@ -15,9 +15,9 @@
 <p>错误消息会说明属于这两种情况中的哪一种。</p>
 
   <h2 id="writing-to-signals-is-not-allowed-in-a-computed">
-    <a href="#writing-to-signals-is-not-allowed-in-a-computed" class="docs-anchor" tabindex="-1" aria-label="Link to Writing to signals is not allowed in a computed">Writing to signals is not allowed in a <code>computed</code></a>
+    <a href="#writing-to-signals-is-not-allowed-in-a-computed" class="docs-anchor" tabindex="-1" aria-label="Link to Writing to signals is not allowed in a computed">不允许在 <code>computed</code> 中写入 signal</a>
   </h2>
-  <p>A <a href="/api/core/computed"><code>computed</code></a> should derive its value from other signals without side effects:</p>
+  <p><a href="/api/core/computed"><code>computed</code></a> 应从其他信号派生值，且不产生副作用：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">count </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -27,13 +27,13 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.total.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">count</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">*</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// not allowed</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">count</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">*</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>If the value only depends on other signals, make it a <a href="/api/core/computed"><code>computed</code></a> itself instead of storing it:</p>
+  </div><p>如果值仅依赖其他信号，请直接将其设为 <a href="/api/core/computed"><code>computed</code></a>，而不是存储它：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">count </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">total </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">count</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">*</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>Use <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> if the value should also be writable, or an <a href="/api/core/effect"><code>effect</code></a> if the write is a side effect of the change.</p>
-<p>The same error is thrown for writes inside the computation of a <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>.</p>
+  </div><p>如果该值还需要可写，请使用 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>；如果写入是变更的副作用，请使用 <a href="/api/core/effect"><code>effect</code></a>。</p>
+<p>在 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 的计算内部进行写入会抛出同样的错误。</p>
 
   <h2 id="writing-to-signals-is-not-allowed-while-angular-renders-the-template">
     <a href="#writing-to-signals-is-not-allowed-while-angular-renders-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Writing to signals is not allowed while Angular renders the template">Writing to signals is not allowed while Angular renders the template</a>
@@ -58,9 +58,9 @@
   <h2 id="using-untracked">
     <a href="#using-untracked" class="docs-anchor" tabindex="-1" aria-label="Link to Using untracked">Using <code>untracked</code></a>
   </h2>
-  <p>A write wrapped in <a href="/api/core/untracked"><code>untracked</code></a> does not throw. Use it only when the write is intentional and can't be moved, and keep in mind that signals read inside <a href="/api/core/untracked"><code>untracked</code></a> are not tracked either.</p>
+  <p>包裹在 <a href="/api/core/untracked"><code>untracked</code></a> 中的写入不会抛出异常。仅当写入是有意为之且无法移动时才使用它，并记住在 <a href="/api/core/untracked"><code>untracked</code></a> 内读取的 signal 也不会被跟踪。</p>
 
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>The stack trace points to the <code>set</code> or <code>update</code> call. From there, look for the <a href="/api/core/computed"><code>computed</code></a>, <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> or template expression that called it.</p>
+  <p>堆栈跟踪指向 <code>set</code> 或 <code>update</code> 调用。从那里查找调用它的 <a href="/api/core/computed"><code>computed</code></a>、<a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 或模板表达式。</p>

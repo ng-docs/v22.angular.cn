@@ -21,7 +21,7 @@
   <h3 id="for-new-projects">
     <a href="#for-new-projects" class="docs-anchor" tabindex="-1" aria-label="Link to For New Projects">对于新项目</a>
   </h3>
-  <p>To create a new project with Karma and Jasmine pre-configured, run the <code>ng new</code> command with the <code>--test-runner=karma</code> option:</p>
+  <p>要创建预配置 Karma 和 Jasmine 的新项目，请使用 <code>--test-runner=karma</code> 选项运行 <code>ng new</code> 命令：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-karma-app</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --test-runner=karma</span></span></code></pre>
@@ -48,8 +48,8 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bun</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-chrome-launcher</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-coverage</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine-html-reporter</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jasmine-core</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @types/jasmine</span></span></code></pre>
   </div>
     </div></li>
-<li><p><strong>Configure the test runner in <code>angular.json</code>:</strong></p>
-<p>In your <code>angular.json</code> file, find the <code>test</code> target and set the <code>runner</code> option to <code>karma</code>:</p>
+<li><p><strong>在 <code>angular.json</code> 中配置测试运行器：</strong></p>
+<p>在 <code>angular.json</code> 文件中，找到 <code>test</code> 目标并将 <code>runner</code> 选项设置为 <code>karma</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -70,8 +70,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div></li>
-<li><p><strong>Update <code>tsconfig.spec.json</code> for Jasmine types:</strong></p>
-<p>To ensure TypeScript recognizes global testing functions like <code>describe</code> and <code>it</code>, add <code>&quot;jasmine&quot;</code> to the <code>types</code> array in your <code>tsconfig.spec.json</code>:</p>
+<li><p><strong>为 Jasmine 类型更新 <code>tsconfig.spec.json</code>：</strong></p>
+<p>为确保 TypeScript 识别 <code>describe</code> 和 <code>it</code> 等全局测试函数，请将 <code>&quot;jasmine&quot;</code> 添加到 <code>tsconfig.spec.json</code> 的 <code>types</code> 数组中：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -89,11 +89,11 @@
   <h2 id="running-tests">
     <a href="#running-tests" class="docs-anchor" tabindex="-1" aria-label="Link to Running Tests">运行测试</a>
   </h2>
-  <p>Once your project is configured, run the tests using the <a href="cli/test"><code>ng test</code></a> command:</p>
+  <p>项目配置完成后，使用 <a href="cli/test"><code>ng test</code></a> 命令运行测试：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span></span></code></pre>
-  </div><p>The <code>ng test</code> command builds the application in <em>watch mode</em> and launches the <a href="https://karma-runner.github.io" target="_blank">Karma test runner</a>.</p>
+  </div><p><code>ng test</code> 命令以<em>监视模式</em>构建应用，并启动 <a href="https://karma-runner.github.io" target="_blank">Karma 测试运行器</a>。</p>
 <p>控制台输出如下所示：</p>
 <div class="docs-code shell">
     
@@ -105,7 +105,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TOTAL:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 3</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> SUCCESS</span></span></code></pre>
   </div><p>测试输出使用 <a href="https://github.com/dfederm/karma-jasmine-html-reporter" target="_blank">Karma Jasmine HTML Reporter</a> 显示在浏览器中。</p>
 <img alt="Jasmine HTML Reporter in the browser" src="assets/images/guide/testing/initial-jasmine-html-reporter.png"><p>单击测试行可重新运行该测试，或单击描述可重新运行所选测试组（“测试套件”）中的测试。</p>
-<p>Meanwhile, the <code>ng test</code> command is watching for changes. To see this in action, make a small change to a source file and save. The tests run again, the browser refreshes, and the new test results appear.</p>
+<p>同时，<code>ng test</code> 命令正在监视变化。要实际看到这一效果，请对源文件做一个小改动并保存。测试会再次运行，浏览器会刷新，新的测试结果会出现。</p>
 
   <h2 id="configuration">
     <a href="#configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration">配置</a>
@@ -127,7 +127,7 @@
   <h3 id="setting-the-test-runner-in-angularjson">
     <a href="#setting-the-test-runner-in-angularjson" class="docs-anchor" tabindex="-1" aria-label="Link to Setting the Test Runner in angular.json">Setting the Test Runner in <code>angular.json</code></a>
   </h3>
-  <p>To explicitly set Karma as the test runner for your project, locate the <code>test</code> target in your <code>angular.json</code> file and set the <code>runner</code> option to <code>karma</code>:</p>
+  <p>要显式将 Karma 设置为项目的测试运行器，请在 <code>angular.json</code> 文件中找到 <code>test</code> 目标，并将 <code>runner</code> 选项设置为 <code>karma</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -151,7 +151,7 @@
   <h2 id="code-coverage-enforcement">
     <a href="#code-coverage-enforcement" class="docs-anchor" tabindex="-1" aria-label="Link to Code coverage enforcement">代码覆盖率强制执行</a>
   </h2>
-  <p>To enforce a minimum code coverage level, you can use the <code>check</code> property in the <code>coverageReporter</code> section of your <code>karma.conf.js</code> file.</p>
+  <p>要强制实施最低代码覆盖率水平，你可以使用 <code>karma.conf.js</code> 文件中 <code>coverageReporter</code> 部分的 <code>check</code> 属性。</p>
 <p>例如，要求最低 80% 的覆盖率：</p>
 <div class="docs-code">
     

@@ -12,44 +12,44 @@
   </div>
     </header>
     <p>当用户提交表单时，你的应用通常需要同时处理多个关注点：呈现验证错误、防止重复提交、向服务器发送数据等等。手动处理每一项可能繁琐且容易出错。</p>
-<p>Signal Forms provides a <a href="/api/forms/signals/submit"><code>submit()</code></a> function that helps you manage the form submission lifecycle. This guide walks through how to use it.</p>
+<p>Signal Forms 提供了 <a href="/api/forms/signals/submit"><code>submit()</code></a> 函数，帮助你管理表单提交生命周期。本指南将逐步介绍如何使用它。</p>
 
   <h2 id="what-does-submit-do">
     <a href="#what-does-submit-do" class="docs-anchor" tabindex="-1" aria-label="Link to What does submit() do?">What does <code>submit()</code> do?</a>
   </h2>
-  <p>The <a href="/api/forms/signals/submit"><code>submit()</code></a> function runs through a specific sequence:</p>
+  <p><a href="/api/forms/signals/submit"><code>submit()</code></a> 函数会按特定顺序运行：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Mark interactive fields as touched</strong> — Fields that display errors only after being touched will now show their validation errors. Hidden, disabled, and readonly fields are skipped.</li>
-<li><strong>Check validation</strong> — If any validation rules have failed, submission stops and the <code>action</code> function does not run.</li>
-<li><strong>Run the action</strong> — The <code>action</code> function executes with the form's current value. While it runs, <code>submitting()</code> returns <code>true</code>.</li>
-<li><strong>Handle the result</strong> — If the action returns errors, they are routed to their target fields. If it returns nothing, the submission is treated as successful.</li>
+      <li><strong>将交互式字段标记为已接触</strong> —— 仅在接触后才显示错误的字段现在将显示其校验错误。隐藏、禁用和只读的字段会被跳过。</li>
+<li><strong>检查校验</strong> — 如果有任何校验规则失败，提交就会停止，并且不会运行 <code>action</code> 函数。</li>
+<li><strong>运行操作</strong> — <code>action</code> 函数以表单的当前值执行。在其运行期间，<code>submitting()</code> 返回 <code>true</code>。</li>
+<li><strong>处理结果</strong> —— 如果操作返回错误，它们会被路由到目标字段。如果未返回任何内容，则提交将被视为成功。</li>
 
     </ol>
     <p>The <a href="/api/forms/signals/submit"><code>submit()</code></a> function returns a <code>Promise&lt;boolean&gt;</code> that resolves to <code>true</code> when the action completes without errors, and <code>false</code> when validation fails, the action returns errors, or a submission is already in progress. If the action throws, the promise rejects with that error.</p>
 
   <h2 id="setting-up-form-submission-with-formroot">
-    <a href="#setting-up-form-submission-with-formroot" class="docs-anchor" tabindex="-1" aria-label="Link to Setting up form submission with FormRoot">Setting up form submission with <code>FormRoot</code></a>
+    <a href="#setting-up-form-submission-with-formroot" class="docs-anchor" tabindex="-1" aria-label="Link to Setting up form submission with FormRoot">使用 <code>FormRoot</code> 设置表单提交</a>
   </h2>
-  <p>The most common way to use the <a href="/api/forms/signals/submit"><code>submit()</code></a> function is through the <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> directive.</p>
-<p>The <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> directive handles three things automatically when bound to a <code>&lt;form&gt;</code> element:</p>
+  <p>使用 <a href="/api/forms/signals/submit"><code>submit()</code></a> 函数最常见的方式是通过 <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 指令。</p>
+<p>当绑定到 <code>&lt;form&gt;</code> 元素时，<a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 指令会自动处理三件事：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Sets <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form#novalidate" target="_blank"><code>novalidate</code></a></strong> — Disables the browser's built-in validation so Signal Forms manages validation instead</li>
-<li><strong>Prevents default</strong> — Stops the browser from navigating on form submission</li>
+      <li><strong>设置 <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form#novalidate" target="_blank"><code>novalidate</code></a></strong> — 禁用浏览器内置校验，改由 Signal Forms 管理校验</li>
+<li><strong>阻止默认行为</strong> — 阻止浏览器在表单提交时导航</li>
 <li><strong>调用 <a href="/api/forms/signals/submit"><code>submit()</code></a></strong> — Triggers the submission flow when the user submits the form, if the form was created with a <code>submission</code> option</li>
 
     </ol>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> directive sets the <code>novalidate</code> attribute on the <code>form</code> element automatically. You do not need to add it manually when using <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a>.</p>
+        <p><strong>注意：</strong><a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 指令会自动在 <code>form</code> 元素上设置 <code>novalidate</code> 属性。使用 <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 时无需手动添加。</p>
       </div>
-      <p><a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> handles the submission event, but you still need to tell it <em>what to do</em> with the form data. That requires three things:</p>
+      <p><a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 会处理提交事件，但你仍需告诉它<em>如何处理</em>表单数据。这需要三样东西：</p>
 
     <ol class="docs-ordered-list">
-      <li>Bind your form to the <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> directive</li>
-<li>Pass a <code>submission</code> option to the <a href="/api/forms/signals/form"><code>form()</code></a> function</li>
-<li>Define an <code>action</code> function within the <code>submission</code> option that manages the submitted data</li>
+      <li>将表单绑定到 <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 指令</li>
+<li>向 <a href="/api/forms/signals/form"><code>form()</code></a> 函数传递 <code>submission</code> 选项</li>
+<li>在 <code>submission</code> 选项中定义一个管理已提交数据的 <code>action</code> 函数</li>
 
     </ol>
     <div class="docs-code">
@@ -116,7 +116,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Send</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Once the <code>action</code> function succeeds or returns an error, the <code>submitting()</code> signal automatically resets back to <code>false</code>.</p>
+  </div><p>一旦 <code>action</code> 函数成功或返回错误，<code>submitting()</code> 信号会自动重置为 <code>false</code>。</p>
 
   <h2 id="managing-submission-errors">
     <a href="#managing-submission-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Managing submission errors">管理提交错误</a>
@@ -125,12 +125,12 @@
   <h3 id="server-errors">
     <a href="#server-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Server errors">服务器错误</a>
   </h3>
-  <p>When your <code>action</code> function communicates with a server, the server may return errors that need to appear on specific fields. Return these errors from the <code>action</code> to route them to their target fields.</p>
+  <p>当你的 <code>action</code> 函数与服务器通信时，服务器可能返回需要显示在特定字段上的错误。从 <code>action</code> 返回这些错误，以将它们路由到各自的目标字段。</p>
 
   <h4 id="errors-on-the-submitted-field">
     <a href="#errors-on-the-submitted-field" class="docs-anchor" tabindex="-1" aria-label="Link to Errors on the submitted field">已提交字段上的错误</a>
   </h4>
-  <p>By default, errors returned from the <code>action</code> are assigned to the submitted field (the field tree you passed to <a href="/api/forms/signals/submit"><code>submit()</code></a>):</p>
+  <p>默认情况下，<code>action</code> 返回的错误会赋给已提交的字段（即你传给 <a href="/api/forms/signals/submit"><code>submit()</code></a> 的字段树）：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">action</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">field</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -143,7 +143,7 @@
   <h4 id="errors-on-specific-fields">
     <a href="#errors-on-specific-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Errors on specific fields">特定字段上的错误</a>
   </h4>
-  <p>When you want to route an error to a specific field, include a <code>fieldTree</code> property pointing to that field:</p>
+  <p>当你希望将错误路由到特定字段时，请包含一个指向该字段的 <code>fieldTree</code> 属性：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">action</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">field</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -173,11 +173,11 @@
   <h3 id="auto-clearing-submission-errors">
     <a href="#auto-clearing-submission-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Auto-clearing submission errors">自动清除提交错误</a>
   </h3>
-  <p>Submission errors clear automatically when the user edits the field. If the <code>action</code> returns an error on the email field, that error disappears as soon as the user changes the email value.</p>
+  <p>当用户编辑字段时，提交错误会自动清除。如果 <code>action</code> 在电子邮件字段上返回错误，那么只要用户更改电子邮件值，该错误就会消失。</p>
 <p>这与会响应式重新计算的验证错误不同。验证规则在每次更改时重新运行，可能产生相同的错误。提交错误是来自服务器的一次性结果——一旦清除，除非再次提交表单，否则不会重新出现。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Submission errors appear alongside validation errors in the field's <code>errors()</code> signal. For guidance on displaying errors in your template, see the <a href="guide/forms/signals/field-state-management">Field State Management guide</a>.</p>
+        <p><strong>提示：</strong> 提交错误会与校验错误一起显示在字段的 <code>errors()</code> signal 中。关于在模板中显示错误的指导，请参阅<a href="guide/forms/signals/field-state-management">字段状态管理指南</a>。</p>
       </div>
       
   <h2 id="handling-invalid-submissions-with-oninvalid">
@@ -204,12 +204,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>The <code>onInvalid</code> callback receives the same <code>(field, detail)</code> parameters as <code>action</code>. It runs after all interactive fields are marked as touched, so validation errors are already visible in the UI when it executes.</p>
+  </div><p><code>onInvalid</code> 回调接收与 <code>action</code> 相同的 <code>(field, detail)</code> 参数。它在所有交互式字段都被标记为已触碰之后运行，因此执行时校验错误已经在 UI 中可见。</p>
 
   <h2 id="controlling-validation-gating-with-ignorevalidators">
     <a href="#controlling-validation-gating-with-ignorevalidators" class="docs-anchor" tabindex="-1" aria-label="Link to Controlling validation gating with ignoreValidators">Controlling validation gating with <code>ignoreValidators</code></a>
   </h2>
-  <p>By default, <a href="/api/forms/signals/submit"><code>submit()</code></a> ignores pending validators. If no validators have failed, the action runs even if some async validators are still in progress. The <code>ignoreValidators</code> option gives you control over this behavior.</p>
+  <p>默认情况下，<a href="/api/forms/signals/submit"><code>submit()</code></a> 会忽略待处理的校验器。如果没有校验器失败，即使某些异步校验器仍在进行中，action 也会运行。<code>ignoreValidators</code> 选项让你可以控制此行为。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -259,7 +259,7 @@
   <h2 id="manual-submission-with-submit">
     <a href="#manual-submission-with-submit" class="docs-anchor" tabindex="-1" aria-label="Link to Manual submission with submit()">Manual submission with <code>submit()</code></a>
   </h2>
-  <p>The <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> directive is the most common way to trigger submission, but you can also call <a href="/api/forms/signals/submit"><code>submit()</code></a> directly. This is useful for multi-step wizards, auto-save, or triggering submission from outside the form element.</p>
+  <p><a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 指令是触发提交最常见的方式，但你也可以直接调用 <a href="/api/forms/signals/submit"><code>submit()</code></a>。这对于多步骤向导、自动保存或从表单元素外部触发提交很有用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -333,7 +333,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    await</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.router.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">navigate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/confirmation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, contact.id]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When using <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a>, side effects also go inside the <code>action</code> since <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> calls <a href="/api/forms/signals/submit"><code>submit()</code></a> internally:</p>
+  </div><p>使用 <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 时，副作用也放在 <code>action</code> 内部，因为 <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 会在内部调用 <a href="/api/forms/signals/submit"><code>submit()</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">submission</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>

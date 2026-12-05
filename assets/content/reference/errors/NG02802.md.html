@@ -11,18 +11,18 @@
     </a>
   </div>
     </header>
-    <p>Angular produces this warning when code attempts to access an HTTP header that was not transferred from the server to the client by the <code>HttpTransferCache</code>.</p>
+    <p>当代码尝试访问未被 <code>HttpTransferCache</code> 从服务器传输到客户端的 HTTP 头时，Angular 会产生此警告。</p>
 <p>By default, <code>HttpTransferCache</code> does not transfer any headers to avoid potential security issues or unnecessary data transfer. When a header is accessed on the client that wasn't included, Angular logs this warning to help you identify missing headers.</p>
 
   <h2 id="fixing-the-error">
     <a href="#fixing-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Fixing the error">修复此错误</a>
   </h2>
-  <p>To include specific headers in the transfer cache, use the <code>includeHeaders</code> option.</p>
+  <p>要在传输缓存中包含特定响应头，请使用 <code>includeHeaders</code> 选项。</p>
 
   <h3 id="at-the-request-level">
     <a href="#at-the-request-level" class="docs-anchor" tabindex="-1" aria-label="Link to At the request level">在请求级别</a>
   </h3>
-  <p>Add the <code>transferCache</code> parameter to your HTTP request:</p>
+  <p>将 <code>transferCache</code> 参数添加到你的 HTTP 请求：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
@@ -34,7 +34,7 @@
   <h3 id="at-the-application-level">
     <a href="#at-the-application-level" class="docs-anchor" tabindex="-1" aria-label="Link to At the application level">在应用级别</a>
   </h3>
-  <p>Configure <code>includeHeaders</code> when providing the transfer cache:</p>
+  <p>在提供传输缓存时配置 <code>includeHeaders</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>

@@ -33,11 +33,11 @@ The field state is the single source of truth for properties such as <code>min</
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  f</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({age: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">20</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The same applies to a <a href="guide/forms/signals/custom-controls">custom form control</a> when the template binds an input that the field manages, like <code>[max]</code> on a control that declares a <code>max</code> input.</p>
-<p>The properties that cannot be used with <code>[formField]</code> include:</p>
+  </div><p>当模板绑定了字段管理的输入时，同样适用于<a href="guide/forms/signals/custom-controls">自定义表单控件</a>，例如在声明了 <code>max</code> 输入的控件上绑定 <code>[max]</code>。</p>
+<p>不能与 <code>[formField]</code> 一起使用的属性包括：</p>
 
   <ul class="docs-list">
-    <li><strong>Values:</strong> <code>value</code>, <code>checked</code> (managed directly by the underlying model signal)</li>
+    <li><strong>值：</strong> <code>value</code>、<code>checked</code>（由底层模型信号直接管理）</li>
 <li><strong>验证规则：</strong> <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>pattern</code> (as well as native HTML <a href="/api/forms/MinLengthValidator"><code>minlength</code></a> and <a href="/api/forms/MaxLengthValidator"><code>maxlength</code></a>)</li>
 <li><strong>交互状态：</strong> <code>disabled</code>, <code>readonly</code>, <code>hidden</code></li>
 <li><strong>字段状态与元数据：</strong> <code>name</code>, <code>dirty</code>, <code>touched</code>, <code>invalid</code>, <code>errors</code>, <code>pending</code>, <code>disabledReasons</code> (on custom controls, <a href="/api/forms/signals/FormField"><code>FormField</code></a> automatically passes these states to the control, so manually binding them conflicts with the framework's automatic wiring)</li>
@@ -47,8 +47,8 @@ The field state is the single source of truth for properties such as <code>min</
 
   <ul class="docs-list">
     <li><code>min</code> and <code>max</code> are allowed on <code>&lt;input&gt;</code> elements of type <code>date</code>, <code>time</code>, <code>month</code>, <code>week</code>, and <code>datetime-local</code>. On these types the limits are date or time strings like <code>2026-01-01</code>, which the numeric <a href="/api/forms/signals/min"><code>min()</code></a> and <a href="/api/forms/signals/max"><code>max()</code></a> rules can't express.</li>
-<li><code>min</code> and <code>max</code> are also allowed when the <code>type</code> is bound dynamically, because the compiler can't tell what type the input has.</li>
-<li><code>value</code> is allowed on <code>&lt;input type=&quot;radio&quot;&gt;</code>, because there it identifies the option. The field value decides which radio button is checked.</li>
+<li>当 <code>type</code> 动态绑定时，也允许使用 <code>min</code> 和 <code>max</code>，因为编译器无法判断输入的类型。</li>
+<li><code>&lt;input type=&quot;radio&quot;&gt;</code> 上允许使用 <code>value</code>，因为在那里它标识选项。字段值决定选中哪个单选按钮。</li>
 
   </ul>
   
@@ -58,10 +58,10 @@ The field state is the single source of truth for properties such as <code>min</
   <p>从模板中移除该绑定，然后根据其类别处理该属性：</p>
 
   <ul class="docs-list">
-    <li><strong>Values (<code>value</code>, <code>checked</code>):</strong> <code>[formField]</code> automatically binds and two-way synchronizes the element with the underlying model signal. To initialize or change values, update the model signal passed to <a href="/api/forms/signals/form"><code>form()</code></a>.</li>
-<li><strong>Validation rules (<code>required</code>, <code>min</code>, <code>max</code>, <code>maxLength</code>, etc.):</strong> Declare them in the schema function of <a href="/api/forms/signals/form"><code>form()</code></a> using the corresponding <a href="guide/forms/signals/validation">validation rules</a>.</li>
-<li><strong>Interactive state (<code>disabled</code>, <code>readonly</code>, <code>hidden</code>):</strong> Use the schema rules <a href="/api/forms/signals/disabled"><code>disabled()</code></a>, <a href="/api/forms/signals/readonly"><code>readonly()</code></a>, and <a href="/api/forms/signals/hidden"><code>hidden()</code></a>, which also accept an optional <code>when</code> condition, so a rule can depend on other fields. See <a href="guide/forms/signals/form-logic">form logic</a>.</li>
-<li><strong>Field status and metadata (<code>dirty</code>, <code>touched</code>, <code>errors</code>, etc.):</strong> No replacement is needed. <code>[formField]</code> applies them from the field state, and you can read them from the field, for example <code>f.age().dirty()</code>.</li>
+    <li><strong>值（<code>value</code>、<code>checked</code>）：</strong><code>[formField]</code> 会自动将元素与底层模型信号绑定并双向同步。要初始化或更改值，请更新传递给 <a href="/api/forms/signals/form"><code>form()</code></a> 的模型信号。</li>
+<li><strong>验证规则（<code>required</code>、<code>min</code>、<code>max</code>、<code>maxLength</code> 等）：</strong>在 <a href="/api/forms/signals/form"><code>form()</code></a> 的 schema 函数中使用相应的<a href="guide/forms/signals/validation">验证规则</a>声明它们。</li>
+<li><strong>交互状态（<code>disabled</code>、<code>readonly</code>、<code>hidden</code>）：</strong>使用 schema 规则 <a href="/api/forms/signals/disabled"><code>disabled()</code></a>、<a href="/api/forms/signals/readonly"><code>readonly()</code></a> 和 <a href="/api/forms/signals/hidden"><code>hidden()</code></a>，它们还接受可选的 <code>when</code> 条件，因此规则可以依赖于其他字段。请参阅<a href="guide/forms/signals/form-logic">表单逻辑</a>。</li>
+<li><strong>字段状态和元数据（<code>dirty</code>、<code>touched</code>、<code>errors</code> 等）：</strong>无需替换。<code>[formField]</code> 会从字段状态应用它们，你可以从字段中读取它们，例如 <code>f.age().dirty()</code>。</li>
 
   </ul>
   <p>上述示例于是变成：</p>

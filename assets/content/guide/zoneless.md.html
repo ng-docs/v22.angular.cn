@@ -19,7 +19,7 @@
 
   <ul class="docs-list">
     <li><strong>性能提升</strong>：ZoneJS 使用 DOM 事件和异步任务作为应用状态<em>可能</em>已更新的指示器，并随后触发应用同步，以便在应用的视图上运行变更检测。ZoneJS 无法洞察应用状态是否真的发生了变化，因此这种同步被触发的频率高于必要频率。</li>
-<li><strong>Improved Core Web Vitals</strong>: ZoneJS brings a fair amount of overhead, both in payload size and startup time.</li>
+<li><strong>改善核心网页指标</strong>：ZoneJS 会带来相当多的开销，包括负载体积和启动时间两方面。</li>
 <li><strong>改进的调试体验</strong>：ZoneJS 使代码调试更加困难。使用 ZoneJS 时，堆栈跟踪更难理解。当代码由于在 Angular Zone 之外而中断时，也很难理解。</li>
 <li><strong>Better ecosystem compatibility</strong>: ZoneJS works by patching browser APIs but does not automatically have patches for every new browser API. Some APIs, such as <code>async</code>/<code>await</code>, cannot be patched effectively and must be downleveled to work with ZoneJS. Sometimes libraries in the ecosystem are also incompatible with the way ZoneJS patches the native APIs. Removing ZoneJS as a dependency ensures better long-term compatibility by removing a source of complexity, monkey patching, and ongoing maintenance.</li>
 
@@ -28,8 +28,8 @@
   <h2 id="enabling-zoneless-in-an-application">
     <a href="#enabling-zoneless-in-an-application" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling Zoneless in an application">在应用中启用 Zoneless</a>
   </h2>
-  <p>Zoneless is the default in Angular v21+ so you do not need to do anything to enable it. You should verify that <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection</code></a> is not used anywhere to override the default configuration.</p>
-<p>If you are using Angular v20, enable zoneless change detection by adding <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> at bootstrap:</p>
+  <p>Zoneless 在 Angular v21+ 中是默认选项，因此你无需执行任何操作来启用它。你应确认任何地方都没有使用 <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection</code></a> 来覆盖默认配置。</p>
+<p>如果你使用的是 Angular v20，请在引导时添加 <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> 以启用无 Zone 变更检测：</p>
 <div class="docs-code" header="standalone bootstrap">
     <div class="docs-code-header"><h3>standalone bootstrap</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyApp, {providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()]});</span></span></code></pre>
@@ -122,8 +122,8 @@ Similarly, <a href="/api/core/NgZone#isStable"><code>NgZone.isStable</code></a> 
   <h3 id="reactive-forms-in-zoneless-applications">
     <a href="#reactive-forms-in-zoneless-applications" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive forms in zoneless applications">无 Zone 应用中的响应式表单</a>
   </h3>
-  <p>Reactive forms model updates (<code>setValue</code>, <code>patchValue</code>, <a href="/api/forms/FormArray#push"><code>FormArray.push</code></a>, and similar APIs) update form state and emit form observables, but they do not automatically schedule component change detection.</p>
-<p>If a template depends on reactive forms state, connect forms observables to a change-detection notification (for example <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>), or reflect the data through signals consumed by the template.</p>
+  <p>响应式表单的模型更新（<code>setValue</code>、<code>patchValue</code>、<a href="/api/forms/FormArray#push"><code>FormArray.push</code></a> 及类似 API）会更新表单状态并发出表单 observable，但它们不会自动调度组件变更检测。</p>
+<p>如果模板依赖于响应式表单状态，请将表单 observable 连接到变更检测通知（例如 <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>），或通过模板消费的信号来反映数据。</p>
 
   <h2 id="testing-and-debugging">
     <a href="#testing-and-debugging" class="docs-anchor" tabindex="-1" aria-label="Link to Testing and Debugging">测试与排查</a>
@@ -132,8 +132,8 @@ Similarly, <a href="/api/core/NgZone#isStable"><code>NgZone.isStable</code></a> 
   <h3 id="using-zoneless-in-testbed">
     <a href="#using-zoneless-in-testbed" class="docs-anchor" tabindex="-1" aria-label="Link to Using Zoneless in TestBed">在 <code>TestBed</code> 中使用 Zoneless</a>
   </h3>
-  <p><a href="/api/core/testing/TestBed"><code>TestBed</code></a> uses zoneless change detection by default, even when <code>zone.js</code> is loaded via the <code>polyfills</code>.</p>
-<p>To use Zone-based change detection in a test, add <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection()</code></a> to the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> providers. Adding <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> is optional:</p>
+  <p><a href="/api/core/testing/TestBed"><code>TestBed</code></a> 默认使用无 Zone 的变更检测，即使通过 <code>polyfills</code> 加载了 <code>zone.js</code> 也是如此。</p>
+<p>要在测试中使用基于 Zone 的变更检测，请将 <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection()</code></a> 添加到 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 提供者中。添加 <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> 是可选的：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -168,6 +168,6 @@ in tests. If a test needs it, the component usually isn't fully reactive or
   </h3>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> <a href="/api/core/provideCheckNoChangesConfig"><code>provideCheckNoChangesConfig</code></a> is in <a href="reference/releases#developer-preview">developer preview</a>.</p>
+        <p><strong>重要提示：</strong> <a href="/api/core/provideCheckNoChangesConfig"><code>provideCheckNoChangesConfig</code></a> 处于<a href="reference/releases#developer-preview">开发者预览</a>阶段。</p>
       </div>
       <p>Angular 还提供了一个额外的工具来帮助验证应用程序是否以无 Zone 兼容的方式更新状态。<code>provideCheckNoChangesConfig({exhaustive: true, interval: &lt;milliseconds&gt;})</code> 可用于定期检查以确保没有绑定在没有通知的情况下被更新。如果存在一个更新的绑定，而该绑定不会被无 Zone 变更检测刷新，Angular 将抛出 <code>ExpressionChangedAfterItHasBeenCheckedError</code>。</p>

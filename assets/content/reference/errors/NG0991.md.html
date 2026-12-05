@@ -11,14 +11,14 @@
     </a>
   </div>
     </header>
-    <p>This error happens when an <code>Observable</code>-backed resource — <a href="/ecosystem/rxjs-interop#using-rxresource-for-async-data"><code>rxResource</code></a> or <a href="/api/common/http/httpResource"><code>httpResource</code></a> — finishes (completes) without ever sending a value or an error.</p>
+    <p>当由 <code>Observable</code> 支持的资源——<a href="/ecosystem/rxjs-interop#using-rxresource-for-async-data"><code>rxResource</code></a> 或 <a href="/api/common/http/httpResource"><code>httpResource</code></a>——完成（complete）时从未发送值或错误，就会发生此错误。</p>
 <p>A resource always needs to end up with <em>something</em>: a value it loaded, or an error explaining what went wrong. An Observable that just completes silently doesn't give Angular either of those, so Angular doesn't know what to put in the resource — and it throws this error instead.</p>
 
   <h2 id="with-httpresource">
     <a href="#with-httpresource" class="docs-anchor" tabindex="-1" aria-label="Link to With httpResource">With <code>httpResource</code></a>
   </h2>
   <p><a href="/api/common/http/httpResource"><code>httpResource</code></a> doesn't give you an Observable to write yourself — it makes the HTTP call internally through <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> and completes once the response comes back. So if you're seeing this error from <a href="/api/common/http/httpResource"><code>httpResource</code></a>, the request itself isn't the problem; something sitting in front of it is swallowing the response before it gets there.</p>
-<p>The usual suspect is an <a href="/api/common/http/HttpInterceptor"><code>HttpInterceptor</code></a> that catches an error and doesn't re-emit anything, the same <code>EMPTY</code> mistake as below but living in an interceptor instead of your own code:</p>
+<p>最常见的嫌疑对象是一个 <a href="/api/common/http/HttpInterceptor"><code>HttpInterceptor</code></a>：它捕获错误后不再重新发出任何内容，这与下面的 <code>EMPTY</code> 错误相同，只是它位于拦截器中而非你自己的代码里：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -37,7 +37,7 @@
   <h2 id="with-rxresource">
     <a href="#with-rxresource" class="docs-anchor" tabindex="-1" aria-label="Link to With rxResource">With <code>rxResource</code></a>
   </h2>
-  <p>The most common way to accidentally cause this is catching an error and swallowing it with <code>EMPTY</code>:</p>
+  <p>意外触发此问题最常见的方式是捕获错误并用 <code>EMPTY</code> 将其吞掉：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/rxjs-interop/rxResource">rxResource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/rxjs-interop'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -68,7 +68,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`/users/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">params</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    catchError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)), </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// <a href="/api/core/resource">resource</a> resolves with `null` instead of erroring</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ),</span></span></code></pre>
-  </div><p>Either way, make sure the Observable you return from <code>stream</code> always emits at least one value or an error before it completes.</p>
+  </div><p>无论哪种方式，都要确保从 <code>stream</code> 返回的 Observable 在完成之前至少发出一个值或一个错误。</p>
 
   <h2 id="where-youll-actually-see-this-error">
     <a href="#where-youll-actually-see-this-error" class="docs-anchor" tabindex="-1" aria-label="Link to Where you'll actually see this error">Where you'll actually see this error</a>
@@ -78,7 +78,7 @@
 <p>减少此问题的两种方法，按从最推荐到最不推荐排列：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Fix it at the root</strong>, using one of the approaches above, so the resource never ends up in this state.</li>
+      <li><strong>从根源修复</strong>，使用上述方法之一，使资源永远不会陷入这种状态。</li>
 <li><strong>Guard reads of <code>.value()</code></strong> as defense in depth, in case something you don't fully control (a third-party interceptor or service, for example) ever completes empty unexpectedly. Check <code>.hasValue()</code> or <code>.status()</code> before reading <code>.value()</code>, for example with <code>@if (userResource.hasValue()) { {{ userResource.value() }} }</code>, instead of reading <code>.value()</code> unconditionally.</li>
 
     </ol>

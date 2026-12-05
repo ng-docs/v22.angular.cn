@@ -17,8 +17,7 @@
       <h3>Unicode 语言环境 ID</h3>
       
   <ul class="docs-list">
-    <li><p>A locale ID conforms to the <a href="https://cldr.unicode.org/index/cldr-spec" title="Core Specification | Unicode CLDR Project" target="_blank">Unicode Common Locale Data Repository (CLDR) core specification</a>.
-For more information about locale IDs, see <a href="https://cldr.unicode.org/index/cldr-spec/picking-the-right-language-code" title="Unicode Language and Locale Identifiers - Core Specification | Unicode CLDR Project" target="_blank">Unicode Language and Locale Identifiers</a>.</p>
+    <li><p>区域设置 ID 遵循 <a href="https://cldr.unicode.org/index/cldr-spec" title="Core Specification | Unicode CLDR Project" target="_blank">Unicode 通用区域数据仓库（CLDR）核心规范</a>。有关区域设置 ID 的更多信息，请参阅 <a href="https://cldr.unicode.org/index/cldr-spec/picking-the-right-language-code" title="Unicode Language and Locale Identifiers - Core Specification | Unicode CLDR Project" target="_blank">Unicode 语言与区域标识符</a>。</p>
 </li>
 <li><p>CLDR 和 Angular 使用<a href="https://www.rfc-editor.org/info/bcp47" title="BCP 47 | RFC Editor" target="_blank">BCP 47 标签</a>作为语言环境 ID 的基础</p>
 </li>
@@ -109,7 +108,7 @@ For more information about locale IDs, see <a href="https://cldr.unicode.org/ind
   <h2 id="read-the-active-locale-outside-dependency-injection">
     <a href="#read-the-active-locale-outside-dependency-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Read the active locale outside dependency injection">Read the active locale outside dependency injection</a>
   </h2>
-  <p>Inside a component or service, inject the <a href="/api/core/LOCALE_ID"><code>LOCALE_ID</code></a> token to get the active locale.</p>
+  <p>在组件或服务内部，注入 <a href="/api/core/LOCALE_ID"><code>LOCALE_ID</code></a> 令牌以获取当前活动的区域设置。</p>
 <p>If you can't inject <a href="/api/core/LOCALE_ID"><code>LOCALE_ID</code></a>, for example in a plain function outside an injection context, read <a href="/api/localize/init/$localize#locale"><code>$localize.locale</code></a>.
 Each localized build sets this value, and it is what the default <a href="/api/core/LOCALE_ID"><code>LOCALE_ID</code></a> factory reads.
 If your application provides its own <a href="/api/core/LOCALE_ID"><code>LOCALE_ID</code></a>, <a href="/api/localize/init/$localize#locale"><code>$localize.locale</code></a> does not reflect it.</p>
@@ -118,7 +117,7 @@ If your application provides its own <a href="/api/core/LOCALE_ID"><code>LOCALE_
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">declare</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/localize/init/$localize">$localize</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">locale</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> locale</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">typeof</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/localize/init/$localize">$localize</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'undefined'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/localize/init/$localize">$localize</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.locale) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'en-US'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>Put this in a file that has an <code>import</code> or <code>export</code>. If your project already includes the <code>@angular/localize</code> types, omit the <code>declare</code> line.</p>
+  </div><p>将其放在一个包含 <code>import</code> 或 <code>export</code> 的文件中。如果你的项目已经包含 <code>@angular/localize</code> 类型，请省略 <code>declare</code> 行。</p>
 
   <h2 id="whats-next">
     <a href="#whats-next" class="docs-anchor" tabindex="-1" aria-label="Link to What's next">接下来</a>

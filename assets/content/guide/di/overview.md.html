@@ -14,9 +14,7 @@
     </a>
   </div>
 
-        <p><!-- markdownlint-disable-line -->
-
-Dependency Injection (DI) is a design pattern you use to organize and share code across your application by supplying dependencies to a class instead of creating them inside it.</p>
+        <p><!-- markdownlint-disable-line --> 依赖注入（DI）是一种设计模式，你用它来组织和共享应用中的代码：向类提供依赖项，而不是在类内部创建它们。</p>
       </div>
 
       <!-- illustration -->
@@ -536,9 +534,9 @@ Dependency Injection (DI) is a design pattern you use to organize and share code
 <p>在 Angular 中，依赖项通常是服务，但它们也可以是值，例如字符串或函数。应用的注入器（在引导期间自动创建）在需要时实例化依赖项，使用已配置的服务或值的提供者。</p>
 
   <ul class="docs-list">
-    <li><strong>Improved code maintainability</strong>: Dependency injection promotes a clear separation of concerns, making code easier to refactor and reducing duplication.</li>
+    <li><strong>提高代码可维护性</strong>：依赖注入促进了清晰的关注点分离，使代码更易于重构并减少重复。</li>
 <li><strong>延展性</strong>: You can reuse modular functionality across different parts of an application, making it easier to scale.</li>
-<li><strong>Better testing</strong>: DI allows unit tests to use <a href="https://en.wikipedia.org/wiki/Test_double" target="_blank">test doubles</a> in place of real implementations when needed.</li>
+<li><strong>更好的可测试性</strong>：DI 允许单元测试在需要时使用<a href="https://en.wikipedia.org/wiki/Test_double" target="_blank">测试替身</a>替代真实实现。</li>
 
   </ul>
   
@@ -549,8 +547,8 @@ Dependency Injection (DI) is a design pattern you use to organize and share code
 <p>你以两种主要方式与依赖注入系统交互：</p>
 
   <ul class="docs-list">
-    <li>You can <em>provide</em>, or make available, values.</li>
-<li>You can <em>inject</em>, or ask for, those values as dependencies.</li>
+    <li>你可以<em>提供</em>或使值可用。</li>
+<li>你可以<em>注入</em>（即请求）这些值作为依赖。</li>
 
   </ul>
   <p>在此上下文中，"值"可以指任何 JavaScript 值，包括对象、函数或类实例。常见注入依赖项类型包括：</p>
@@ -578,7 +576,7 @@ Dependency Injection (DI) is a design pattern you use to organize and share code
 <li><strong>实用工具函数：</strong> Offers reusable utility functions like data formatting, validation, or calculations</li>
 
   </ul>
-  <p>The following example declares a service named <code>AnalyticsLogger</code>:</p>
+  <p>以下示例声明了一个名为 <code>AnalyticsLogger</code> 的服务：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -595,17 +593,17 @@ Dependency Injection (DI) is a design pattern you use to organize and share code
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <a href="/api/core/Service"><code>@Service</code></a> makes this service available throughout your entire application as a singleton. This is the recommended approach for most services.</p>
+        <p><strong>注意：</strong><a href="/api/core/Service"><code>@Service</code></a> 使此服务作为单例在整个应用程序中可用。这是大多数服务推荐的做法。</p>
       </div>
       
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> The <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service</code></a> decorator is an ergonomic shorthand for <code>@Injectable({providedIn: &#39;root&#39;})</code>.</p>
+        <p><strong>提示：</strong><a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service</code></a> 装饰器是 <code>@Injectable({providedIn: &#39;root&#39;})</code> 的人体工学简写形式。</p>
       </div>
       
   <h2 id="injecting-dependencies-with-inject">
     <a href="#injecting-dependencies-with-inject" class="docs-anchor" tabindex="-1" aria-label="Link to Injecting dependencies with inject()">Injecting dependencies with <code>inject()</code></a>
   </h2>
-  <p>You can inject dependencies using Angular's <code>inject()</code> function.</p>
+  <p>你可以使用 Angular 的 <code>inject()</code> 函数注入依赖。</p>
 <p>Here is an example of a navigation bar that injects <code>AnalyticsLogger</code> and Angular <a href="/api/router/Router"><code>路由器</code></a> service to allow users to navigate to a different page while tracking the event.</p>
 <div class="docs-code">
     
@@ -631,7 +629,7 @@ Dependency Injection (DI) is a design pattern you use to organize and share code
   <h3 id="where-can-inject-be-used">
     <a href="#where-can-inject-be-used" class="docs-anchor" tabindex="-1" aria-label="Link to Where can inject() be used?">Where can <code>inject()</code> be used?</a>
   </h3>
-  <p>You can inject dependencies during construction of a component, directive, or service. The call to <a href="/api/core/inject"><code>inject</code></a> can appear in either the <code>constructor</code> or in a field initializer. Here are some common examples:</p>
+  <p>你可以在组件、指令或服务的构造过程中注入依赖项。对 <a href="/api/core/inject"><code>inject</code></a> 的调用可以出现在 <code>constructor</code> 中或字段初始化器中。以下是一些常见示例：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -670,8 +668,8 @@ Dependency Injection (DI) is a design pattern you use to organize and share code
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> auth</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AuthService);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> auth.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isAuthenticated</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>Angular uses the term "injection context" to describe any place in your code where you can call <a href="/api/core/inject"><code>inject</code></a>. While component, directive, and service construction is the most common, see <a href="/guide/di/dependency-injection-context">injection contexts</a> for more details.</p>
-<p>For more information, see the <a href="api/core/inject#usage-notes">inject API docs</a>.</p>
+  </div><p>Angular 使用术语「注入上下文」来描述代码中可以调用 <a href="/api/core/inject"><code>inject</code></a> 的任何位置。虽然组件、指令和服务的构造是最常见的情况，但有关更多详细信息，请参阅<a href="/guide/di/dependency-injection-context">注入上下文</a>。</p>
+<p>更多信息请参阅 <a href="api/core/inject#usage-notes">inject API 文档</a>。</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>

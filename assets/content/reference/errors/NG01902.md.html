@@ -13,8 +13,7 @@
     </header>
     <p>This error indicates that a <a href="/api/forms/signals/Field"><code>字段</code></a> instance is no longer connected to the current model structure.
 Angular signal forms throw <code>NG01902</code> when a field path that previously existed can no longer be resolved as the same property in the parent object.</p>
-<p>A common trigger is unintentionally setting a field's value to <code>undefined</code>.
-In signal forms, <code>undefined</code> means "field does not exist", so an existing field can become orphaned.</p>
+<p>一个常见的触发原因是不小心将字段的值设为了 <code>undefined</code>。在 signal 表单中，<code>undefined</code> 表示“字段不存在”，因此一个已存在的字段可能会变成孤立的。</p>
 
   <h2 id="why-this-happens">
     <a href="#why-this-happens" class="docs-anchor" tabindex="-1" aria-label="Link to Why this happens">Why this happens</a>
@@ -24,7 +23,7 @@ In signal forms, <code>undefined</code> means "field does not exist", so an exis
 
   <ul class="docs-list">
     <li>a property is removed from the model object</li>
-<li>a property becomes <code>undefined</code> instead of remaining present</li>
+<li>某个属性变为 <code>undefined</code>，而不是继续保持存在</li>
 <li>code holds a stale field reference across structural updates</li>
 
   </ul>
@@ -34,9 +33,9 @@ In signal forms, <code>undefined</code> means "field does not exist", so an exis
   </h2>
   
   <ul class="docs-list">
-    <li>Avoid writing <code>undefined</code> to model fields. Use <code>null</code> or another explicit value when the field should still exist.</li>
+    <li>避免向模型字段写入 <code>undefined</code>。当字段仍应存在时，请使用 <code>null</code> 或其他显式值。</li>
 <li>字段使用期间保持模型形状稳定。</li>
 <li>结构更新后从当前表单树重新读取字段，而非复用陈旧引用。</li>
 
   </ul>
-  <p>For model design guidance, see <a href="/guide/forms/signals/model-design#avoid-undefined">Avoid <code>undefined</code></a>.</p>
+  <p>有关模型设计指导，请参阅<a href="/guide/forms/signals/model-design#avoid-undefined">避免 <code>undefined</code></a>。</p>

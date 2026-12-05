@@ -17,8 +17,8 @@
   <h2 id="adding-directives-to-a-component">
     <a href="#adding-directives-to-a-component" class="docs-anchor" tabindex="-1" aria-label="Link to Adding directives to a component">向组件添加指令</a>
   </h2>
-  <p>You apply directives to a component by adding a <code>hostDirectives</code> property to a component's decorator. Such directives are called <em>host directives</em>.</p>
-<p>In this example, the <code>MenuBehavior</code> directive is applied to the host element of <code>AdminMenu</code>. This works similarly to applying the <code>MenuBehavior</code> to the <code>&lt;admin-menu&gt;</code> element in a template.</p>
+  <p>通过向组件的装饰器添加 <code>hostDirectives</code> 属性，可将指令应用于组件。此类指令称为<em>宿主指令</em>。</p>
+<p>在此示例中，<code>MenuBehavior</code> 指令被应用于 <code>AdminMenu</code> 的宿主元素。这与在模板中将 <code>MenuBehavior</code> 应用于 <code>&lt;admin-menu&gt;</code> 元素的效果类似。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -55,7 +55,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AdminMenu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>By explicitly specifying the inputs and outputs, consumers of the component with <code>hostDirectives</code> can bind them in a template:</p>
+  </div><p>通过显式指定输入和输出，使用 <code>hostDirectives</code> 的组件使用者可以在模板中绑定它们：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> menuId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"top-menu"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (menuClosed)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"logMenuClosed()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
@@ -82,7 +82,7 @@
     <a href="#adding-directives-to-another-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Adding directives to another directive">向另一个指令添加指令</a>
   </h2>
   <p>除了组件之外，你还可以将 <code>hostDirectives</code> 添加到其他指令。这实现了多种行为的传递聚合。</p>
-<p>The following example defines two directives, <a href="/api/aria/menu/Menu"><code>Menu</code></a> and <code>Tooltip</code>, then composes their behavior in <code>MenuWithTooltip</code>. Finally, it applies <code>MenuWithTooltip</code> to <code>SpecializedMenuWithTooltip</code>.</p>
+<p>以下示例定义了两个指令 <a href="/api/aria/menu/Menu"><code>Menu</code></a> 和 <code>Tooltip</code>，然后在 <code>MenuWithTooltip</code> 中组合它们的行为。最后，它将 <code>MenuWithTooltip</code> 应用于 <code>SpecializedMenuWithTooltip</code>。</p>
 <p>When <code>SpecializedMenuWithTooltip</code> is used in a template, it creates instances of all of <a href="/api/aria/menu/Menu"><code>Menu</code></a>, <code>Tooltip</code>, and <code>MenuWithTooltip</code>. Each of these directives' host bindings apply to the host element of <code>SpecializedMenuWithTooltip</code>.</p>
 <div class="docs-code">
     
@@ -178,7 +178,7 @@
   <h4 id="template-match-takes-precedence">
     <a href="#template-match-takes-precedence" class="docs-anchor" tabindex="-1" aria-label="Link to Template match takes precedence">Template match takes precedence</a>
   </h4>
-  <p>If a directive matches an element once through a <strong>template selector</strong> and also appears as a <strong>host directive</strong>, Angular keeps only the template match and discards all host directive matches.</p>
+  <p>如果一个指令通过<strong>模板选择器</strong>匹配某个元素一次，同时又作为<strong>宿主指令</strong>出现，Angular 只保留模板匹配，丢弃所有宿主指令匹配。</p>
 <p>The mental model is that a host directive match represents <code>Partial&lt;YourDirective&gt;</code>, a partial application where only the inputs and outputs explicitly listed in <code>hostDirectives</code> are exposed, while a template match represents the full directive with its complete public API.</p>
 <div class="docs-code">
     
@@ -200,7 +200,7 @@
     <a href="#multiple-host-directive-matches-are-merged" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple host directive matches are merged">Multiple host directive matches are merged</a>
   </h4>
   <p>If the same directive appears <strong>more than once as a host directive</strong>, for example, when two directives both declare a common dependency in their <code>hostDirectives</code>, Angular merges all instances into a single directive instance. The input and output mappings from all instances are combined.</p>
-<p>This resolves the classic <a href="https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem" target="_blank">diamond problem</a> in host directive composition:</p>
+<p>这解决了宿主指令组合中的经典<a href="https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem" target="_blank">菱形问题</a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// A shared behavior that both triggers need</span></span>
@@ -235,14 +235,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> popoverTrigger</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> dropdownTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Actions&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> Because Angular produces only one instance of the shared directive, both <code>PopoverTrigger</code> and <code>DropdownTrigger</code> receive the same <code>TriggerRef</code> instance when they inject it.</p>
+        <p><strong>有用提示：</strong> 由于 Angular 只生成共享指令的一个实例，当 <code>PopoverTrigger</code> 和 <code>DropdownTrigger</code> 注入它时，它们会收到同一个 <code>TriggerRef</code> 实例。</p>
       </div>
       
   <h4 id="conflicting-aliases">
     <a href="#conflicting-aliases" class="docs-anchor" tabindex="-1" aria-label="Link to Conflicting aliases">Conflicting aliases</a>
   </h4>
   <p>当 Angular 合并重复的宿主指令匹配时，也会合并它们的输入和输出映射。</p>
-<p>If two instances of the same host directive expose the <strong>same input or output under different aliases</strong>, Angular throws an error at compile time (<a href="errors/NG8024">NG8024</a>).</p>
+<p>如果同一个宿主指令的两个实例以不同的别名暴露<strong>相同的输入或输出</strong>，Angular 会在编译时抛出错误（<a href="errors/NG8024">NG8024</a>）。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

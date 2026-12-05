@@ -20,13 +20,13 @@
   <h2 id="set-up-for-testing">
     <a href="#set-up-for-testing" class="docs-anchor" tabindex="-1" aria-label="Link to Set up for testing">为测试做准备</a>
   </h2>
-  <p>The Angular CLI downloads and installs everything you need to test an Angular application with the <a href="https://vitest.dev" target="_blank">Vitest testing framework</a>. New projects include <code>vitest</code> and <code>jsdom</code> by default.</p>
+  <p>Angular CLI 会下载并安装使用 <a href="https://vitest.dev" target="_blank">Vitest 测试框架</a>测试 Angular 应用所需的一切。新项目默认包含 <code>vitest</code> 和 <code>jsdom</code>。</p>
 <p>Vitest runs your unit tests in a Node.js environment. To simulate the browser's DOM, Vitest uses a library called <code>jsdom</code>. This allows for faster test execution by avoiding the overhead of launching a browser. You can swap <code>jsdom</code> for an alternative like <code>happy-dom</code> by installing it and uninstalling <code>jsdom</code>. Currently, <code>jsdom</code> and <code>happy-dom</code> are the supported DOM emulation libraries.</p>
-<p>The project you create with the CLI is immediately ready to test. Run the <a href="cli/test"><code>ng test</code></a> command:</p>
+<p>使用 CLI 创建的项目可以立即测试。运行 <a href="cli/test"><code>ng test</code></a> 命令：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span></span></code></pre>
-  </div><p>The <code>ng test</code> command builds the application in <em>watch mode</em> and launches the <a href="https://vitest.dev" target="_blank">Vitest test runner</a>.</p>
+  </div><p><code>ng test</code> 命令以<em>监视模式</em>构建应用，并启动 <a href="https://vitest.dev" target="_blank">Vitest 测试运行器</a>。</p>
 <p>控制台输出如下所示：</p>
 <div class="docs-code shell">
     
@@ -37,23 +37,23 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">     Tests</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> passed</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (2)</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  Start</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> at</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  18:18:01</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  Duration</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  2.46s</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (transform </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">615ms,</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> setup</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 2ms,</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> collect</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 2.21s,</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> tests</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 5ms</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span></code></pre>
-  </div><p>The <code>ng test</code> command also watches your files for changes. If you modify a file and save it, the tests will run again.</p>
+  </div><p><code>ng test</code> 命令还会监视文件变化。如果你修改并保存某个文件，测试将再次运行。</p>
 
   <h2 id="configuration">
     <a href="#configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration">配置</a>
   </h2>
-  <p>The Angular CLI handles most of the Vitest configuration for you. You can customize the test behavior by modifying the <code>test</code> target options in your <code>angular.json</code> file.</p>
+  <p>Angular CLI 会为你处理大部分 Vitest 配置。你可以通过修改 <code>angular.json</code> 文件中的 <code>test</code> 目标选项来自定义测试行为。</p>
 
   <h3 id="angularjson-options">
     <a href="#angularjson-options" class="docs-anchor" tabindex="-1" aria-label="Link to Angular.json options">Angular.json 选项</a>
   </h3>
   
   <ul class="docs-list">
-    <li><code>include</code>: Glob patterns for files to include for testing. Defaults to <code>[&#39;**/*.spec.ts&#39;, &#39;**/*.test.ts&#39;]</code>.</li>
-<li><code>exclude</code>: Glob patterns for files to exclude from testing.</li>
-<li><code>setupFiles</code>: A list of paths to global setup files (e.g., polyfills or global mocks) that are executed before your tests.</li>
-<li><code>providersFile</code>: The path to a file that exports a default array of Angular providers for the test environment. This is useful for setting up global test providers which are injected into your tests.</li>
-<li><code>coverage</code>: A boolean to enable or disable code coverage reporting. Defaults to <code>false</code>.</li>
+    <li><code>include</code>：用于测试的文件 glob 模式。默认为 <code>[&#39;**/*.spec.ts&#39;, &#39;**/*.test.ts&#39;]</code>。</li>
+<li><code>exclude</code>：要从测试中排除的文件的 glob 模式。</li>
+<li><code>setupFiles</code>：在测试运行之前执行的全局设置文件路径列表（例如 polyfills 或全局 mock）。</li>
+<li><code>providersFile</code>：导出测试环境的 Angular providers 默认数组的文件的路径。这对于设置注入到测试中的全局测试 providers 很有用。</li>
+<li><code>coverage</code>：用于启用或禁用代码覆盖率报告的布尔值。默认为 <code>false</code>。</li>
 <li><code>browsers</code>: An array of browser names to run tests in a real browser (e.g., <code>[&quot;chromium&quot;]</code>). Requires a browser provider to be installed. See the <a href="#running-tests-in-a-browser">在浏览器中运行测试</a> section for more details.</li>
 
   </ul>
@@ -61,8 +61,8 @@
   <h3 id="global-test-setup-and-providers">
     <a href="#global-test-setup-and-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Global test setup and providers">全局测试设置与提供者</a>
   </h3>
-  <p>The <code>setupFiles</code> and <code>providersFile</code> options are particularly useful for managing global test configuration.</p>
-<p>For example, you could create a <code>src/test-providers.ts</code> file to provide <a href="/api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting</code></a> to all your tests:</p>
+  <p><code>setupFiles</code> 和 <code>providersFile</code> 选项在管理全局测试配置时特别有用。</p>
+<p>例如，你可以创建 <code>src/test-providers.ts</code> 文件，为所有测试提供 <a href="/api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting</code></a>：</p>
 <div class="docs-code" header="src/test-providers.ts">
     <div class="docs-code-header"><h3>src/test-providers.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/EnvironmentProviders">EnvironmentProviders</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Provider">Provider</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -71,7 +71,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> testProviders</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Provider">Provider</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/EnvironmentProviders">EnvironmentProviders</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)[] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/testing/provideHttpClientTesting">provideHttpClientTesting</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()];</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> default</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> testProviders;</span></span></code></pre>
-  </div><p>You would then reference this file in your <code>angular.json</code>:</p>
+  </div><p>然后你可以在 <code>angular.json</code> 中引用此文件：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -96,12 +96,12 @@
   <h3 id="advanced-vitest-configuration">
     <a href="#advanced-vitest-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced Vitest configuration">高级 Vitest 配置</a>
   </h3>
-  <p>For advanced use cases, you can provide a custom Vitest configuration file using the <code>runnerConfig</code> option in <code>angular.json</code>.</p>
+  <p>对于高级用例，你可以使用 <code>angular.json</code> 中的 <code>runnerConfig</code> 选项提供自定义 Vitest 配置文件。</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> While using a custom configuration enables advanced options, the Angular team does not provide support for the contents of the configuration file or for any third-party plugins. The CLI will also override certain properties (<code>test.projects</code>, <code>test.include</code>) to ensure proper integration.</p>
       </div>
-      <p>You can create a Vitest configuration file (e.g., <code>vitest-base.config.mts</code>) and reference it in your <code>angular.json</code>:</p>
+      <p>你可以创建一个 Vitest 配置文件（例如 <code>vitest-base.config.mts</code>），并在 <code>angular.json</code> 中引用它：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -122,23 +122,23 @@
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vitest</span></span></code></pre>
-  </div><p>This creates a <code>vitest-base.config.mts</code> file that you can customize.</p>
+  </div><p>这会创建一个 <code>vitest-base.config.mts</code> 文件，你可以对其进行自定义。</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> Read more about Vitest configuration in the <a href="https://vitest.dev/config/" target="_blank">official Vitest documentation</a>.</p>
+        <p><strong>有用提示：</strong>在<a href="https://vitest.dev/config/" target="_blank">官方 Vitest 文档</a>中详细了解 Vitest 配置。</p>
       </div>
       
   <h2 id="code-coverage">
     <a href="#code-coverage" class="docs-anchor" tabindex="-1" aria-label="Link to Code coverage">代码覆盖率</a>
   </h2>
-  <p>You can generate a code coverage report by adding the <code>--coverage</code> flag to the <code>ng test</code> command. The report is generated in the <code>coverage/</code> directory.</p>
-<p>For more detailed information, see the <a href="guide/testing/code-coverage">Code coverage guide</a>.</p>
+  <p>你可以通过在 <code>ng test</code> 命令中添加 <code>--coverage</code> 标志来生成代码覆盖率报告。报告生成在 <code>coverage/</code> 目录中。</p>
+<p>有关更详细的信息，请参阅<a href="guide/testing/code-coverage">代码覆盖率指南</a>。</p>
 
   <h2 id="running-tests-in-a-browser">
     <a href="#running-tests-in-a-browser" class="docs-anchor" tabindex="-1" aria-label="Link to Running tests in a browser">在浏览器中运行测试</a>
   </h2>
   <p>虽然默认 Node.js 环境对大多数单元测试更快，你也可以在真实浏览器中运行测试。这对于依赖浏览器特定 API（如渲染）的测试或调试很有用。</p>
-<p>To run tests in a browser, you must first install a browser provider. Read more about Vitest's browser mode in the <a href="https://vitest.dev/guide/browser" target="_blank">official documentation</a>.</p>
+<p>要在浏览器中运行测试，你必须先安装浏览器提供程序。请参阅<a href="https://vitest.dev/guide/browser" target="_blank">官方文档</a>了解有关 Vitest 浏览器模式的更多信息。</p>
 <p>Once the provider is installed, you can run your tests in the browser by configuring the <code>browsers</code> option in <code>angular.json</code> or by using the <code>--browsers</code> CLI flag. Tests run in a headed browser by default. If the <code>CI</code> environment variable is set, headless mode is used instead. To explicitly control headless mode, you can suffix the browser name with <code>Headless</code> (e.g., <code>chromiumHeadless</code>).</p>
 <div class="docs-code shell">
     
@@ -158,7 +158,7 @@
   <h3 id="playwright">
     <a href="#playwright" class="docs-anchor" tabindex="-1" aria-label="Link to Playwright">Playwright</a>
   </h3>
-  <p><a href="https://playwright.dev/" target="_blank">Playwright</a> is a browser automation library that supports Chromium, Firefox, and WebKit.</p>
+  <p><a href="https://playwright.dev/" target="_blank">Playwright</a> 是一个支持 Chromium、Firefox 和 WebKit 的浏览器自动化库。</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -177,7 +177,7 @@
   <h3 id="webdriverio">
     <a href="#webdriverio" class="docs-anchor" tabindex="-1" aria-label="Link to WebdriverIO">WebdriverIO</a>
   </h3>
-  <p><a href="https://webdriver.io/" target="_blank">WebdriverIO</a> is a browser and mobile automation test framework that supports Chrome, Firefox, Safari, and Edge.</p>
+  <p><a href="https://webdriver.io/" target="_blank">WebdriverIO</a> 是一个支持 Chrome、Firefox、Safari 和 Edge 的浏览器与移动端自动化测试框架。</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -196,7 +196,7 @@
   <h3 id="preview">
     <a href="#preview" class="docs-anchor" tabindex="-1" aria-label="Link to Preview">Preview</a>
   </h3>
-  <p>The <code>@vitest/browser-preview</code> provider is designed for WebContainer environments like StackBlitz and is not intended for use in CI/CD.</p>
+  <p><code>@vitest/browser-preview</code> 提供者是专为 StackBlitz 等 WebContainer 环境设计的，不适用于 CI/CD。</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -229,8 +229,8 @@
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span></span></code></pre>
-  </div><p>Most CI servers set a <code>CI=true</code> environment variable, which <code>ng test</code> detects. This automatically configures your tests to run in a non-interactive, single-run mode.</p>
-<p>If your CI server does not set this variable, or if you need to force single-run mode manually, you can use the <code>--no-watch</code> and <code>--no-progress</code> flags:</p>
+  </div><p>大多数 CI 服务器会设置 <code>CI=true</code> 环境变量，<code>ng test</code> 会检测到它。这会自动将你的测试配置为非交互的单次运行模式。</p>
+<p>如果你的 CI 服务器未设置此变量，或者你需要手动强制单次运行模式，可以使用 <code>--no-watch</code> 和 <code>--no-progress</code> 标志：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --no-watch</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --no-progress</span></span></code></pre>

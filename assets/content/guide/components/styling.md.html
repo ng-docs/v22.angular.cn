@@ -69,23 +69,20 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
   <h4 id="ng-deep">
     <a href="#ng-deep" class="docs-anchor" tabindex="-1" aria-label="Link to ::ng-deep"><code>::ng-deep</code></a>
   </h4>
-  <p>Angular's emulated encapsulation mode supports a custom pseudo class, <code>::ng-deep</code>.
-<strong>The Angular team strongly discourages new use of <code>::ng-deep</code></strong>. These APIs remain
-exclusively for backwards compatibility.</p>
+  <p>Angular 的模拟封装模式支持一个自定义伪类 <code>::ng-deep</code>。<strong>Angular 团队强烈不建议新的 <code>::ng-deep</code> 用法</strong>。这些 API 仅保留用于向后兼容。</p>
 <p>When a selector contains <code>::ng-deep</code>, Angular stops applying view-encapsulation boundaries after that point in the selector. Any part of the selector that follows <code>::ng-deep</code> can match elements outside the component’s template.</p>
 <p>例如：</p>
 
   <ul class="docs-list">
-    <li><p>a CSS rule selector like <code>p a</code>, using the emulated encapsulation, will match <code>&lt;a&gt;</code> elements that are descendants of a <code>&lt;p&gt;</code> element,
-both being within the component's own template.</p>
+    <li><p>像 <code>p a</code> 这样的 CSS 规则选择器，在使用模拟封装时，将匹配那些是 <code>&lt;p&gt;</code> 元素后代的 <code>&lt;a&gt;</code> 元素，且两者都位于组件自身的模板内。</p>
 </li>
-<li><p>A selector like <code>::ng-deep p a</code> will match <code>&lt;a&gt;</code> elements anywhere in the application, descendants of a <code>&lt;p&gt;</code> element anywhere in the application.</p>
+<li><p>像 <code>::ng-deep p a</code> 这样的选择器会匹配应用程序中任意位置的 <code>&lt;a&gt;</code> 元素，即应用程序中任意位置某个 <code>&lt;p&gt;</code> 元素的后代。</p>
 <p>这实际上使其表现得像全局样式。</p>
 </li>
-<li><p>In <code>p ::ng-deep a</code>, Angular requires the <code>&lt;p&gt;</code> element to come from the component's own template, but the <code>&lt;a&gt;</code> element may be anywhere in the application.</p>
-<p>So, in effect, the <code>&lt;a&gt;</code> element may be in the component's template, or in any of its projected or child content.</p>
+<li><p>在 <code>p ::ng-deep a</code> 中，Angular 要求 <code>&lt;p&gt;</code> 元素来自组件自身的模板，但 <code>&lt;a&gt;</code> 元素可以位于应用程序中的任何位置。</p>
+<p>因此，实际上 <code>&lt;a&gt;</code> 元素可能位于组件的模板中，也可能位于其任何投影内容或子内容中。</p>
 </li>
-<li><p>With <code>:host ::ng-deep p a</code>, both the <code>&lt;a&gt;</code> and <code>&lt;p&gt;</code> elements must be descendants of the component's host element.</p>
+<li><p>使用 <code>:host ::ng-deep p a</code> 时，<code>&lt;a&gt;</code> 和 <code>&lt;p&gt;</code> 元素都必须是组件宿主元素的后代。</p>
 <p>它们可以来自组件的模板或其子组件的视图，但不能来自应用中的其他位置。</p>
 </li>
 
@@ -135,9 +132,7 @@ outside your application defines a custom property such as <code>--primary-color
 element, your components read that value. This matters when your application shares a page with another
 application or with markup you do not control. Angular does not namespace custom properties until
 you ask it to, and an application that owns its page does not need namespacing.</p>
-<p>To scope the custom properties in your component styles to your application, add
-<a href="api/platform-browser/provideCssVarNamespacing"><code>provideCssVarNamespacing</code></a> to your application's
-providers. It uses the application's <a href="api/core/APP_ID"><code>APP_ID</code></a> as the namespace:</p>
+<p>要将组件样式中的自定义属性限定到你的应用，请将 <a href="api/platform-browser/provideCssVarNamespacing"><code>provideCssVarNamespacing</code></a> 添加到应用的 providers 中。它会使用应用的 <a href="api/core/APP_ID"><code>APP_ID</code></a> 作为命名空间：</p>
 <div class="docs-code" header="app.config.ts">
     <div class="docs-code-header"><h3>app.config.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/APP_ID">APP_ID</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -170,25 +165,18 @@ existing application, review the custom properties that cross between your globa
 your components.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Angular rewrites custom property names only in the styles and bindings it compiles.
-Everywhere else keeps the name you write, and nothing reports the mismatch.</p>
+        <p><strong>重要：</strong> Angular 仅在其编译的样式和绑定中重写自定义属性名。其他所有地方都保留你写入的名称，并且没有任何东西会报告这种不匹配。</p>
       </div>
       <p>Angular 不会在以下情况重写名称：</p>
 
   <ul class="docs-list">
-    <li>Static style attributes, such as <code>style=&quot;--primary-color: red&quot;</code>, including the <code>style</code> entry of a
-component's <code>host</code> object.</li>
-<li>Object and string style bindings, such as <code>[style]=&quot;{&#39;--primary-color&#39;: color}&quot;</code>,
-<code>[style]=&quot;&#39;--primary-color: red&#39;&quot;</code> and <a href="/api/common/NgStyle"><code>ngStyle</code></a>, including the <code>[style]</code> entry of a component's
-<code>host</code> object.</li>
-<li>Custom property names inside a binding's value, such as
-<code>[style.border-color]=&quot;&#39;var(--primary-color)&#39;&quot;</code>.</li>
+    <li>静态样式属性，例如 <code>style=&quot;--primary-color: red&quot;</code>，包括组件 <code>host</code> 对象中的 <code>style</code> 条目。</li>
+<li>对象和字符串样式绑定，例如 <code>[style]=&quot;{&#39;--primary-color&#39;: color}&quot;</code>、<code>[style]=&quot;&#39;--primary-color: red&#39;&quot;</code> 和 <a href="/api/common/NgStyle"><code>ngStyle</code></a>，包括组件 <code>host</code> 对象的 <code>[style]</code> 条目。</li>
+<li>绑定值内部的自定义属性名，例如 <code>[style.border-color]=&quot;&#39;var(--primary-color)&#39;&quot;</code>。</li>
 <li>Calls to <a href="/api/core/Renderer2#setStyle"><code>Renderer2.setStyle</code></a>.</li>
 
   </ul>
-  <p>Each of these produces a property that your namespaced styles no longer read. Namespace those
-names yourself, as described in
-<a href="#using-namespaced-properties-in-typescript">Using namespaced properties in TypeScript</a>.</p>
+  <p>这些中的每一个都会产生一个你的命名空间样式不再读取的属性。请按<a href="#using-namespaced-properties-in-typescript">在 TypeScript 中使用命名空间属性</a>中所述，自行对这些名称进行命名空间化。</p>
 
   <h3 id="opting-out-of-namespacing">
     <a href="#opting-out-of-namespacing" class="docs-anchor" tabindex="-1" aria-label="Link to Opting out of namespacing">Opting out of namespacing</a>
@@ -212,9 +200,7 @@ namespace.</p>
   <h3 id="using-namespaced-properties-in-typescript">
     <a href="#using-namespaced-properties-in-typescript" class="docs-anchor" tabindex="-1" aria-label="Link to Using namespaced properties in TypeScript">Using namespaced properties in TypeScript</a>
   </h3>
-  <p>Prefer a style binding such as <code>[style.--primary-color]</code>, which Angular namespaces for you. When
-you go through a DOM API instead, pass the name you wrote in your styles to
-<a href="api/platform-browser/CssVarNamespacer"><code>CssVarNamespacer</code></a>, including the leading <code>--</code>:</p>
+  <p>优先使用诸如 <code>[style.--primary-color]</code> 的样式绑定，Angular 会为你添加命名空间。当你改用 DOM API 时，请将你在样式中写入的名称（包括开头的 <code>--</code>）传递给 <a href="api/platform-browser/CssVarNamespacer"><code>CssVarNamespacer</code></a>：</p>
 <div class="docs-code" header="profile-photo.ts">
     <div class="docs-code-header"><h3>profile-photo.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

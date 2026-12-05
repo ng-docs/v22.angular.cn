@@ -194,10 +194,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="2-pass-the-form-model-to-form-to-create-a-fieldtree">
-    <a href="#2-pass-the-form-model-to-form-to-create-a-fieldtree" class="docs-anchor" tabindex="-1" aria-label="Link to 2. Pass the form model to form() to create a FieldTree">2. Pass the form model to <code>form()</code> to create a <code>FieldTree</code></a>
+    <a href="#2-pass-the-form-model-to-form-to-create-a-fieldtree" class="docs-anchor" tabindex="-1" aria-label="Link to 2. Pass the form model to form() to create a FieldTree">2. 将表单模型传递给 <code>form()</code> 以创建 <code>FieldTree</code></a>
   </h3>
-  <p>Then, you pass your form model into the <a href="/api/forms/signals/form"><code>form()</code></a> function to create a <strong>field tree</strong> - an object structure that mirrors your model's shape, allowing you to access fields with dot notation.</p>
-<p>Both the root form object and its nested properties are <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> nodes:</p>
+  <p>然后，你将表单模型传入 <a href="/api/forms/signals/form"><code>form()</code></a> 函数以创建一个<strong>字段树</strong>——一个镜像模型形状的对象结构，让你可以用点号表示法访问字段。</p>
+<p>根表单对象及其嵌套属性都是 <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> 节点：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> loginForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(loginModel);</span></span>
@@ -206,9 +206,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm.email; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// is also a FieldTree</span></span></code></pre>
   </div>
   <h3 id="3-bind-html-inputs-with-formfield-directive">
-    <a href="#3-bind-html-inputs-with-formfield-directive" class="docs-anchor" tabindex="-1" aria-label="Link to 3. Bind HTML inputs with [formField] directive">3. Bind HTML inputs with <code>[formField]</code> directive</a>
+    <a href="#3-bind-html-inputs-with-formfield-directive" class="docs-anchor" tabindex="-1" aria-label="Link to 3. Bind HTML inputs with [formField] directive">3. 使用 <code>[formField]</code> 指令绑定 HTML 输入</a>
   </h3>
-  <p>Next, you bind your HTML inputs to the form using the <code>[formField]</code> directive, which creates two-way binding between them:</p>
+  <p>接下来，使用 <code>[formField]</code> 指令将 HTML 输入控件绑定到表单，该指令会在二者之间创建双向绑定：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loginForm.email"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -216,18 +216,18 @@
   </div><p>因此，用户的更改（例如在字段中输入）会自动更新表单。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <code>[formField]</code> directive also syncs field state for attributes like <code>required</code>, <code>disabled</code>, and <code>readonly</code> when appropriate.</p>
+        <p><strong>注意：</strong>在适当情况下，<code>[formField]</code> 指令还会同步 <code>required</code>、<code>disabled</code> 和 <code>readonly</code> 等属性的字段状态。</p>
       </div>
       
   <h3 id="4-read-state-with-fieldtree-signals">
     <a href="#4-read-state-with-fieldtree-signals" class="docs-anchor" tabindex="-1" aria-label="Link to 4. Read state with FieldTree signals">4. Read state with <code>FieldTree</code> signals</a>
   </h3>
-  <p>You can access state for any part of the tree by calling the <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> node as a function. This returns a state object containing reactive signals for the value, validation status, and interaction state:</p>
+  <p>你可以通过将 <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> 节点作为函数调用来访问树中任意部分的状态。这会返回一个状态对象，其中包含用于值、校验状态和交互状态的响应式信号：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">loginForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Returns state for the whole form</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Returns state for the email field</span></span></code></pre>
-  </div><p>To read the current value, access the <code>value()</code> signal:</p>
+  </div><p>要读取当前值，请访问 <code>value()</code> signal：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Render values that update automatically as user types --&gt;</span></span>
@@ -241,7 +241,7 @@
   <h3 id="5-update-values-with-set">
     <a href="#5-update-values-with-set" class="docs-anchor" tabindex="-1" aria-label="Link to 5. Update values with set()">5. Update values with <code>set()</code></a>
   </h3>
-  <p>You can programmatically update values using the <code>value.set()</code> method on any node. This updates both the <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> and the underlying model signal:</p>
+  <p>你可以使用任意节点上的 <code>value.set()</code> 方法以编程方式更新值。这会同时更新 <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> 和底层模型信号：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Update the value programmatically</span></span>
@@ -342,12 +342,12 @@
   <h2 id="basic-usage">
     <a href="#basic-usage" class="docs-anchor" tabindex="-1" aria-label="Link to Basic usage">基本用法</a>
   </h2>
-  <p>The <code>[formField]</code> directive works with all standard HTML input types. Here are the most common patterns:</p>
+  <p><code>[formField]</code> 指令适用于所有标准 HTML 输入类型。以下是最常见的形式：</p>
 
   <h3 id="text-inputs">
     <a href="#text-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Text inputs">文本输入</a>
   </h3>
-  <p>Text inputs work with various <code>type</code> attributes and textareas:</p>
+  <p>文本输入可与各种 <code>type</code> 属性和文本域配合使用：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Text and email --&gt;</span></span>
@@ -366,13 +366,13 @@
   <h4 id="date-and-time">
     <a href="#date-and-time" class="docs-anchor" tabindex="-1" aria-label="Link to Date and time">Date and time</a>
   </h4>
-  <p>Date inputs store values as <code>YYYY-MM-DD</code> strings, and time inputs use <code>HH:mm</code> format:</p>
+  <p>日期输入以 <code>YYYY-MM-DD</code> 字符串存储值，时间输入使用 <code>HH:mm</code> 格式：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Date and time - stores as ISO format strings --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"date"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form.eventDate"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"time"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form.eventTime"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>If you need to convert date strings to Date objects, you can do so by passing the field value into <code>Date()</code>:</p>
+  </div><p>如果你需要将日期字符串转换为 Date 对象，可以将字段值传入 <code>Date()</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> dateObject</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">eventDate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span></code></pre>
@@ -401,7 +401,7 @@
   <h4 id="multiple-checkboxes">
     <a href="#multiple-checkboxes" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple checkboxes">多个复选框</a>
   </h4>
-  <p>For multiple options, create a separate boolean <a href="/api/forms/signals/FormField"><code>formField</code></a> for each:</p>
+  <p>对于多个选项，为每个选项分别创建一个布尔型 <a href="/api/forms/signals/FormField"><code>formField</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -416,7 +416,7 @@
   <h3 id="radio-buttons">
     <a href="#radio-buttons" class="docs-anchor" tabindex="-1" aria-label="Link to Radio buttons">单选按钮</a>
   </h3>
-  <p>Radio buttons work similarly to checkboxes. As long as the radio buttons use the same <code>[formField]</code> value, Signal Forms will automatically bind the same <code>name</code> attribute to all of them:</p>
+  <p>单选按钮的工作方式与复选框类似。只要这些单选按钮使用相同的 <code>[formField]</code> 值，Signal Forms 就会自动为它们全部绑定相同的 <code>name</code> 属性：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -427,7 +427,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"radio"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"premium"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form.plan"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Premium</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>When a user selects a radio button, the form <a href="/api/forms/signals/FormField"><code>formField</code></a> stores the value from that radio button's <code>value</code> attribute. For example, selecting "Premium" sets <code>form.plan().value()</code> to <code>&quot;premium&quot;</code>.</p>
+  </div><p>当用户选择一个单选按钮时，表单的 <a href="/api/forms/signals/FormField"><code>formField</code></a> 会存储该单选按钮 <code>value</code> 属性中的值。例如，选择 "Premium" 会将 <code>form.plan().value()</code> 设置为 <code>&quot;premium&quot;</code>。</p>
 
   <h3 id="select-dropdowns">
     <a href="#select-dropdowns" class="docs-anchor" tabindex="-1" aria-label="Link to Select dropdowns">下拉选择</a>
@@ -451,13 +451,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">select</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Multiple select (<code>&lt;select multiple&gt;</code>) is not supported by the <code>[formField]</code> directive at this time.</p>
+        <p><strong>注意：</strong>目前 <code>[formField]</code> 指令不支持多选（<code>&lt;select multiple&gt;</code>）。</p>
       </div>
       
   <h2 id="validation-and-state">
     <a href="#validation-and-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validation and state">Validation and state</a>
   </h2>
-  <p>Signal Forms provides built-in validators that you can apply to your form fields. To add validation, pass a schema function as the second argument to <a href="/api/forms/signals/form"><code>form()</code></a>:</p>
+  <p>Signal Forms 提供可应用于表单字段的内置验证器。要添加验证，请将 schema 函数作为第二个参数传给 <a href="/api/forms/signals/form"><code>form()</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> loginForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(loginModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -465,14 +465,14 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email);</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The schema function receives a <strong>schema path</strong> parameter that provides paths to your fields for configuring validation rules.</p>
+  </div><p>schema 函数接收一个 <strong>schema 路径</strong>参数，用于提供指向各字段的路径，以便配置校验规则。</p>
 <p>常见验证器包括：</p>
 
   <ul class="docs-list">
-    <li><strong><a href="/api/forms/signals/required"><code>required()</code></a></strong> - Ensures the field has a value</li>
+    <li><strong><a href="/api/forms/signals/required"><code>required()</code></a></strong> - 确保字段有值</li>
 <li><strong><a href="/api/forms/signals/email"><code>email()</code></a></strong> - Validates email format</li>
 <li><strong><a href="/api/forms/signals/min"><code>min()</code></a></strong> / <strong><a href="/api/forms/signals/max"><code>max()</code></a></strong> - Validates number ranges</li>
-<li><strong><a href="/api/forms/signals/minLength"><code>minLength()</code></a></strong> / <strong><a href="/api/forms/signals/maxLength"><code>maxLength()</code></a></strong> - Validates string or collection length</li>
+<li><strong><a href="/api/forms/signals/minLength"><code>minLength()</code></a></strong> / <strong><a href="/api/forms/signals/maxLength"><code>maxLength()</code></a></strong> - 校验字符串或集合长度</li>
 <li><strong><a href="/api/forms/signals/pattern"><code>pattern()</code></a></strong> - Validates against a regex pattern</li>
 
   </ul>
@@ -481,12 +481,12 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Email is required'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Please enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Each node in the <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> exposes its validation and interaction state through reactive signals.</p>
+  </div><p><a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> 中的每个节点都通过响应式信号暴露其校验状态与交互状态。</p>
 
   <h3 id="fieldtree-state-signals">
     <a href="#fieldtree-state-signals" class="docs-anchor" tabindex="-1" aria-label="Link to FieldTree State Signals">FieldTree State Signals</a>
   </h3>
-  <p>Every node in the tree, including the root form object, provides the same signals to track its state. Since every node is a <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a>, the API for monitoring validity and interaction is identical at every level.</p>
+  <p>树中的每个节点（包括根表单对象）都提供相同的信号来跟踪其状态。由于每个节点都是一个 <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a>，因此用于监视有效性和交互的 API 在每个层级都是相同的。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -500,23 +500,23 @@
       <tbody>
         <tr>
 <td><code>valid()</code></td>
-<td>Returns <code>true</code> if the node passes all validation rules</td>
+<td>如果节点通过所有验证规则，则返回 <code>true</code></td>
 </tr>
 <tr>
 <td><code>invalid()</code></td>
-<td>Returns <code>true</code> if there are validation errors</td>
+<td>如果有验证错误则返回 <code>true</code></td>
 </tr>
 <tr>
 <td><code>pending()</code></td>
-<td>Returns <code>true</code> if async validation is in progress</td>
+<td>如果异步验证正在进行，则返回 <code>true</code></td>
 </tr>
 <tr>
 <td><code>touched()</code></td>
-<td>Returns <code>true</code> if the user has focused and blurred the field or any child field</td>
+<td>如果用户已聚焦并失焦该字段或任一子字段，则返回 <code>true</code></td>
 </tr>
 <tr>
 <td><code>dirty()</code></td>
-<td>Returns <code>true</code> if the value has been changed by the user</td>
+<td>如果该值已被用户更改，则返回 <code>true</code></td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/disabled"><code>disabled()</code></a></td>
@@ -528,7 +528,7 @@
 </tr>
 <tr>
 <td><code>errors()</code></td>
-<td>Returns an array of validation errors with <code>kind</code> and <code>message</code> properties</td>
+<td>返回一个校验错误数组，包含 <code>kind</code> 和 <code>message</code> 属性</td>
 </tr>
 
       </tbody>
@@ -694,7 +694,7 @@
     <li><a href="guide/forms/signals/overview">概览</a> - Introduction to Signal Forms and when to use them</li>
 <li><a href="guide/forms/signals/models">表单模型</a> - Creating and managing form data with signals</li>
 <li><a href="guide/forms/signals/field-state-management">字段状态管理</a> - Working with validation state, interaction tracking, and field visibility</li>
-<li><a href="guide/forms/signals/validation">Validation</a> - Built-in validators, custom validation rules, and async validation</li>
+<li><a href="guide/forms/signals/validation">校验</a> - 内置校验器、自定义校验规则和异步校验</li>
 
   </ul>
   

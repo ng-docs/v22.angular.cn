@@ -14,7 +14,7 @@
     <p>Angular 在模板中有两种类型的变量声明：局部模板变量和模板引用变量。</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> In this guide, “template” does not mean the entire HTML template file. It refers only to a specific template construct or expression within the file.</p>
+        <p><strong>实用提示：</strong>在本指南中，"模板"并非指整个 HTML 模板文件。它仅指文件中的特定模板结构或表达式。</p>
       </div>
       
   <h2 id="local-template-variables-with-let">
@@ -211,14 +211,14 @@
 <p>Similarly, <a href="guide/templates/control-flow">control flow blocks</a> like <code>@if</code> and <code>@for</code>, <a href="guide/directives/structural-directives">structural directives</a>, and <code>&lt;ng-template&gt;</code> declarations create a new nested template scope, much like JavaScript's control flow statements like <code>if</code> and <code>for</code> create new lexical scopes. You cannot access template variables within one of these nested templates from outside of its boundaries.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> Define a variable only once in the template so the runtime value remains predictable.</p>
+        <p><strong>有用提示：</strong>在模板中只定义变量一次，以便运行时值保持可预测。</p>
       </div>
       
   <h4 id="accessing-in-a-nested-template">
     <a href="#accessing-in-a-nested-template" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing in a nested template">在嵌套模板中访问</a>
   </h4>
   <p>内部模板可以访问外部模板定义的模板变量。</p>
-<p>In the following example, changing the text in the <code>&lt;input&gt;</code> changes the value in the <code>&lt;span&gt;</code> because Angular immediately updates changes through the template variable, <code>ref1</code>.</p>
+<p>在以下示例中，更改 <code>&lt;input&gt;</code> 中的文本会改变 <code>&lt;span&gt;</code> 中的值，因为 Angular 会通过模板变量 <code>ref1</code> 立即更新更改。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #ref1</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"firstExample"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -226,7 +226,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Value: {{ ref1.value }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In this case, the <code>@if</code> block creates a new template scope, which includes the <code>ref1</code> variable from its parent scope.</p>
+  </div><p>在这种情况下，<code>@if</code> 块会创建一个新的模板作用域，其中包含来自其父作用域的 <code>ref1</code> 变量。</p>
 <p>但是，在父模板中从子作用域访问模板变量是行不通的：</p>
 <div class="docs-code docs-code-avoid">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span></div>
@@ -235,4 +235,4 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Value: {{ ref2?.value }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Here, <code>ref2</code> is declared in the child scope created by <code>@if</code>, and is not accessible from the parent template.</p>
+  </div><p>这里，<code>ref2</code> 声明在由 <code>@if</code> 创建的子作用域中，无法从父模板访问。</p>

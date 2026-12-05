@@ -288,7 +288,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Prefer <a href="guide/ssr#providing-platform-specific-implementations">platform-specific providers</a> over runtime checks with <a href="/api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> or <a href="/api/common/isPlatformServer"><code>isPlatformServer</code></a>.</p>
+        <p><strong>注意：</strong>优先使用<a href="guide/ssr#providing-platform-specific-implementations">平台专用提供者</a>，而不是用 <a href="/api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> 或 <a href="/api/common/isPlatformServer"><code>isPlatformServer</code></a> 做运行时检查。</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
@@ -438,7 +438,7 @@
   <h3 id="prerendered-file-output-format">
     <a href="#prerendered-file-output-format" class="docs-anchor" tabindex="-1" aria-label="Link to Prerendered file output format">Prerendered file output format</a>
   </h3>
-  <p>The <code>format</code> property of the <code>prerender</code> option controls the file structure Angular writes for each prerendered route. For a route with the path <code>about</code>:</p>
+  <p><code>prerender</code> 选项的 <code>format</code> 属性控制 Angular 为每个预渲染路由写入的文件结构。对于路径为 <code>about</code> 的路由：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -462,7 +462,7 @@
       </tbody>
     </table>
   </div>
-  <p>Depending on your static hosting provider, you can set <code>format</code> to <code>&quot;file&quot;</code> if your host requires <code>&lt;route&gt;.html</code> files to serve routes without redirecting to a trailing slash.</p>
+  <p>根据你的静态托管提供者，如果你的主机要求提供 <code>&lt;route&gt;.html</code> 文件以便在不重定向到末尾斜杠的情况下提供路由，你可以将 <code>format</code> 设置为 <code>&quot;file&quot;</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -483,7 +483,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <code>format</code> option is only considered when the build does not produce a server.</p>
+        <p><strong>注意：</strong>仅当构建不生成服务器时才会考虑 <code>format</code> 选项。</p>
       </div>
       
   <h2 id="caching-data-when-using-httpclient">
@@ -495,7 +495,7 @@
     <a href="#configuring-the-response-body-size-limit" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring the response body size limit">Configuring the response body size limit</a>
   </h3>
   <p>When <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> uses the default fetch backend during server-side rendering, Angular limits each response body to 1 MB. This limit prevents the server from buffering unexpectedly large responses during rendering. If a response exceeds the configured limit, the request fails with the <a href="errors/NG02825">NG02825</a> error.</p>
-<p>If your application needs to fetch larger responses during server rendering, set <code>maxResponseBodySize</code> in the <code>provideServerRendering</code> options:</p>
+<p>如果你的应用程序在服务端渲染期间需要获取更大的响应，请在 <code>provideServerRendering</code> 选项中设置 <code>maxResponseBodySize</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {provideServerRendering, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/ssr/withRoutes">withRoutes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -512,7 +512,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p><code>maxResponseBodySize</code> is configured in bytes and applies globally to server-side <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> requests that use the fetch backend.</p>
+  </div><p><code>maxResponseBodySize</code> 以字节为单位配置，全局应用于使用 fetch 后端的服务端 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 请求。</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> Keep this limit as small as your application allows. Increasing it lets server-side requests buffer larger response bodies, which can increase memory use and denial-of-service risk. Prefer moving large downloads outside server rendering.</p>
@@ -551,7 +551,7 @@
   <h3 id="includeheaders">
     <a href="#includeheaders" class="docs-anchor" tabindex="-1" aria-label="Link to includeHeaders"><code>includeHeaders</code></a>
   </h3>
-  <p>Specifies which headers from the server response should be included in cached entries.<br>No headers are included by default.</p>
+  <p>指定服务器响应中的哪些响应头应包含在缓存条目中。<br>默认不包含任何响应头。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -559,36 +559,36 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Avoid including sensitive headers like authentication tokens. These can leak user‑specific data between requests.</p>
+        <p><strong>重要：</strong>避免包含认证 token 等敏感请求头。它们可能在请求之间泄露特定用户的数据。</p>
       </div>
       <p>Including <code>Cache-Control</code> in <code>includeHeaders</code> only makes that header available on the hydrated response. Angular already evaluates <code>Cache-Control</code> headers automatically when deciding whether a request or response is eligible for transfer cache.</p>
 
   <h3 id="includepostrequests">
     <a href="#includepostrequests" class="docs-anchor" tabindex="-1" aria-label="Link to includePostRequests"><code>includePostRequests</code></a>
   </h3>
-  <p>By default, only <code>GET</code>, <code>QUERY</code> and <code>HEAD</code> requests are cached.<br>You can enable caching for <code>POST</code> requests when they are used as read operations such as GraphQL queries.</p>
+  <p>默认情况下，只有 <code>GET</code>、<code>QUERY</code> 和 <code>HEAD</code> 请求会被缓存。<br>当 <code>POST</code> 请求被用作读操作（例如 GraphQL 查询）时，你可以为其启用缓存。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  includePostRequests: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Use this only when <code>POST</code> requests are <strong>idempotent</strong> and safe to reuse between server and client renders.</p>
+  </div><p>仅在 <code>POST</code> 请求是<strong>幂等</strong>且可在服务端与客户端渲染之间安全复用时，才使用此选项。</p>
 
   <h3 id="includerequestswithauthheaders">
     <a href="#includerequestswithauthheaders" class="docs-anchor" tabindex="-1" aria-label="Link to includeRequestsWithAuthHeaders"><code>includeRequestsWithAuthHeaders</code></a>
   </h3>
-  <p>Determines whether requests containing <code>Authorization</code>, <code>Proxy‑Authorization</code>, or <code>Cookie</code> headers are eligible for caching.<br>By default, these are excluded to prevent caching user‑specific responses.</p>
+  <p>确定包含 <code>Authorization</code>、<code>Proxy‑Authorization</code> 或 <code>Cookie</code> 头的请求是否有资格缓存。<br>默认情况下，这些请求会被排除，以防止缓存用户特定的响应。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  includeRequestsWithAuthHeaders: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Enable only when authentication headers do <strong>not</strong> affect the response content (for example, public tokens for analytics APIs).</p>
+  </div><p>仅当认证头<strong>不会</strong>影响响应内容时才启用（例如用于分析 API 的公共 token）。</p>
 
   <h3 id="includerequestswithcredentials">
     <a href="#includerequestswithcredentials" class="docs-anchor" tabindex="-1" aria-label="Link to includeRequestsWithCredentials"><code>includeRequestsWithCredentials</code></a>
   </h3>
-  <p>Determines whether requests sent using <code>withCredentials</code> or Fetch API <code>credentials</code> modes (<code>include</code> or <code>same-origin</code>) are eligible for caching.<br>By default, these are excluded to prevent caching user‑specific responses.</p>
+  <p>确定使用 <code>withCredentials</code> 或 Fetch API <code>credentials</code> 模式（<code>include</code> 或 <code>same-origin</code>）发送的请求是否有资格缓存。<br>默认情况下，这些请求会被排除，以防止缓存用户特定的响应。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -610,7 +610,7 @@
   <h3 id="perrequest-overrides">
     <a href="#perrequest-overrides" class="docs-anchor" tabindex="-1" aria-label="Link to Per‑request overrides">Per‑request overrides</a>
   </h3>
-  <p>You can override caching behavior for a specific request using the <code>transferCache</code> request option.</p>
+  <p>你可以使用 <code>transferCache</code> 请求选项覆盖特定请求的缓存行为。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Include specific headers for this request</span></span>
@@ -624,7 +624,7 @@
   <h4 id="globally">
     <a href="#globally" class="docs-anchor" tabindex="-1" aria-label="Link to Globally">Globally</a>
   </h4>
-  <p>To disable caching for all requests in your application, use the <a href="/api/platform-browser/withNoHttpTransferCache"><code>withNoHttpTransferCache</code></a> feature:</p>
+  <p>要为应用中的所有请求禁用缓存，请使用 <a href="/api/platform-browser/withNoHttpTransferCache"><code>withNoHttpTransferCache</code></a> 特性：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -640,7 +640,7 @@
   <h4 id="filtering">
     <a href="#filtering" class="docs-anchor" tabindex="-1" aria-label="Link to Filtering">Filtering</a>
   </h4>
-  <p>You can also selectively disable caching for certain requests using the <a href="api/common/http/HttpTransferCacheOptions"><code>filter</code></a> option in <a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a>. For example, you can disable caching for a specific API endpoint:</p>
+  <p>你还可以使用 <a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> 中的 <a href="api/common/http/HttpTransferCacheOptions"><code>filter</code></a> 选项，选择性地禁用某些请求的缓存。例如，你可以禁用某个特定 API 端点的缓存：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -658,12 +658,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Use this option to exclude endpoints with user‑specific or dynamic data (for example <code>/api/profile</code>).</p>
+  </div><p>使用此选项排除包含用户特定数据或动态数据的端点（例如 <code>/api/profile</code>）。</p>
 
   <h4 id="per-request">
     <a href="#per-request" class="docs-anchor" tabindex="-1" aria-label="Link to Per-request">Per-request</a>
   </h4>
-  <p>To disable caching for an individual request, you can specify the <a href="api/common/http/HttpRequest#transferCache"><code>transferCache</code></a> option in an <a href="/api/common/http/HttpRequest"><code>HttpRequest</code></a>.</p>
+  <p>要为单个请求禁用缓存，你可以在 <a href="/api/common/http/HttpRequest"><code>HttpRequest</code></a> 中指定 <a href="api/common/http/HttpRequest#transferCache"><code>transferCache</code></a> 选项。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">httpClient.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/sensitive-data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {transferCache: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
@@ -733,4 +733,4 @@
   <h2 id="security">
     <a href="#security" class="docs-anchor" tabindex="-1" aria-label="Link to Security">安全性</a>
   </h2>
-  <p>For detailed information on preventing Server-Side Request Forgery (SSRF) and configuring allowed hosts, see the <a href="best-practices/security#preventing-server-side-request-forgery-ssrf">Server-side security</a> guide.</p>
+  <p>有关防止服务端请求伪造（SSRF）和配置允许的主机的详细信息，请参阅<a href="best-practices/security#preventing-server-side-request-forgery-ssrf">服务端安全</a>指南。</p>

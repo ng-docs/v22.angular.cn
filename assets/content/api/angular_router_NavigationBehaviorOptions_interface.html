@@ -16,10 +16,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Navigate to /view</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.router.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">navigate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/view'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], { replaceUrl: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> });</span></span></code></pre>
-  </div></div></div></div></div><div id="state" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3><a class="docs-anchor" href="#state">state</a></h3><code>{ [k: string]: any; } | undefined</code></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><div><p>Developer-defined state that can be passed to any navigation.
-Access this value through the <a href="/api/router/Navigation#extras"><code>Navigation.extras</code></a> object
-returned from the <a href="api/router/Router#currentNavigation">Router.currentNavigation()
-method</a> while a navigation is executing.</p>
+  </div></div></div></div></div><div id="state" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3><a class="docs-anchor" href="#state">state</a></h3><code>{ [k: string]: any; } | undefined</code></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><div><p>开发者定义的状态，可以传递给任何导航。在导航执行期间，通过 <a href="/api/router/Navigation#extras"><code>Navigation.extras</code></a> 对象访问此值，该对象由 <a href="api/router/Router#currentNavigation">Router.currentNavigation() 方法</a>返回。</p>
 <p>导航完成后，路由器会将一个包含此值的对象以及 <code>navigationId</code> 写入 <code>history.state</code>。
 当在激活此路由之前调用 <code>location.go()</code> 或 <code>location.replaceState()</code> 时，会写入该值。</p>
 <p>请注意，<code>history.state</code> 未通过对象相等性测试，因为路由器在每次导航时都会添加 <code>navigationId</code>。</p></div></div></div></div><div id="info" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3><a class="docs-anchor" href="#info">info</a></h3><code>unknown</code></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><div><p>使用此项来传达关于此特定导航的瞬时信息，例如它是如何发生的。
@@ -41,15 +38,12 @@ method</a> while a navigation is executing.</p>
 
   <ul class="docs-list">
     <li>当为 'manual' 时，即使启用了滚动恢复，路由器在导航完成时也不会执行滚动。</li>
-<li>When 'after-transition', scrolling will be performed after the <a href="/api/router/NavigationEnd"><code>NavigationEnd</code></a> event,
-according to the behavior configured in the router scrolling feature.</li>
+<li>当为 'after-transition' 时，将根据路由器滚动功能中配置的行为，在 <a href="/api/router/NavigationEnd"><code>NavigationEnd</code></a> 事件之后执行滚动。</li>
 
-  </ul></div></div></div></div><div id="focusReset" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3><a class="docs-anchor" href="#focusReset">focusReset</a></h3><code>&quot;manual&quot; | &quot;after-transition&quot; | undefined</code></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><span class="docs-member-tag">@experimental</span><div><p>Configures whether the browser resets focus when the navigation is complete. It only applies
-when the router uses the browser Navigation API (<a href="/api/router/withExperimentalPlatformNavigation"><code>withExperimentalPlatformNavigation</code></a>).</p>
+  </ul></div></div></div></div><div id="focusReset" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3><a class="docs-anchor" href="#focusReset">focusReset</a></h3><code>&quot;manual&quot; | &quot;after-transition&quot; | undefined</code></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><span class="docs-member-tag">@experimental</span><div><p>配置浏览器是否在导航完成时重置焦点。它仅在路由器使用浏览器 Navigation API（<a href="/api/router/withExperimentalPlatformNavigation"><code>withExperimentalPlatformNavigation</code></a>）时适用。</p>
 
   <ul class="docs-list">
-    <li>When 'after-transition' (the default), the browser moves focus to the first element with the
-<code>autofocus</code> attribute, or to the <code>&lt;body&gt;</code>.</li>
+    <li>当为 'after-transition'（默认值）时，浏览器会将焦点移到第一个带有 <code>autofocus</code> 属性的元素，或移到 <code>&lt;body&gt;</code>。</li>
 <li>为 'manual' 时，浏览器不会重置焦点。例如，在用户输入时更新查询参数的搜索字段会保持焦点。</li>
 
   </ul></div></div></div></div></div></div></div>

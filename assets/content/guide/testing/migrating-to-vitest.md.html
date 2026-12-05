@@ -11,10 +11,10 @@
     </a>
   </div>
     </header>
-    <p>The Angular CLI uses <a href="https://vitest.dev/" target="_blank">Vitest</a> as the default unit test runner for new projects. This guide provides instructions for migrating an existing project from Karma and Jasmine to Vitest.</p>
+    <p>Angular CLI 使用 <a href="https://vitest.dev/" target="_blank">Vitest</a> 作为新项目的默认单元测试运行器。本指南提供了将现有项目从 Karma 和 Jasmine 迁移到 Vitest 的说明。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Migrating an existing project to Vitest is considered experimental. This process also requires the use of the <code>application</code> build system, which is the default for all newly created projects.</p>
+        <p><strong>重要：</strong>将现有项目迁移到 Vitest 被视为实验性功能。此过程还需要使用 <code>application</code> 构建系统，这是所有新创建项目的默认设置。</p>
       </div>
       
   <h2 id="manual-migration-steps">
@@ -44,7 +44,7 @@
   <h3 id="2-update-angularjson">
     <a href="#2-update-angularjson" class="docs-anchor" tabindex="-1" aria-label="Link to 2. Update angular.json">2. Update <code>angular.json</code></a>
   </h3>
-  <p>In your <code>angular.json</code> file, find the <code>test</code> target for your project and change the <code>builder</code> to <code>@angular/build:unit-test</code>.</p>
+  <p>在 <code>angular.json</code> 文件中，找到项目的 <code>test</code> 目标，并将 <code>builder</code> 改为 <code>@angular/build:unit-test</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -62,19 +62,19 @@
 <p>The <code>@angular/build:karma</code> builder previously allowed build options (like <code>polyfills</code>, <code>assets</code>, or <code>styles</code>) to be configured directly within the <code>test</code> target. The new <code>@angular/build:unit-test</code> builder does not support this. If your test-specific build options differ from your existing <code>development</code> build configuration, you must move them to a dedicated build target configuration. If your test build options already match your <code>development</code> build configuration, no action is needed.</p>
 
   <h3 id="3-handle-custom-karmaconfjs-configurations">
-    <a href="#3-handle-custom-karmaconfjs-configurations" class="docs-anchor" tabindex="-1" aria-label="Link to 3. Handle custom karma.conf.js configurations">3. Handle custom <code>karma.conf.js</code> configurations</a>
+    <a href="#3-handle-custom-karmaconfjs-configurations" class="docs-anchor" tabindex="-1" aria-label="Link to 3. Handle custom karma.conf.js configurations">3. 处理自定义 <code>karma.conf.js</code> 配置</a>
   </h3>
-  <p>Custom configurations in <code>karma.conf.js</code> are not automatically migrated. Before deleting your <code>karma.conf.js</code> file, review it for any custom settings that need to be migrated.</p>
-<p>Many Karma options have equivalents in Vitest that can be set in a custom Vitest configuration file (e.g., <code>vitest.config.ts</code>) and linked to your <code>angular.json</code> via the <code>runnerConfig</code> option.</p>
+  <p><code>karma.conf.js</code> 中的自定义配置不会自动迁移。在删除 <code>karma.conf.js</code> 文件之前，请检查其中是否有需要迁移的自定义设置。</p>
+<p>许多 Karma 选项在 Vitest 中都有等价项，可以在自定义的 Vitest 配置文件（例如 <code>vitest.config.ts</code>）中设置，并通过 <code>runnerConfig</code> 选项链接到你的 <code>angular.json</code>。</p>
 <p>常见的迁移路径包括：</p>
 
   <ul class="docs-list">
     <li><strong>Reporters</strong>: Karma reporters must be replaced with Vitest-compatible reporters. These can often be configured directly in your <code>angular.json</code> under the <code>test.options.reporters</code> property. For more advanced configurations, use a custom <code>vitest.config.ts</code> file.</li>
-<li><strong>Plugins</strong>: Karma plugins may have Vitest equivalents that you will need to find and install. Note that code coverage is a first-class feature in the Angular CLI and can be enabled with <code>ng test --coverage</code>.</li>
-<li><strong>Custom Browser Launchers</strong>: These are replaced by the <code>browsers</code> option in <code>angular.json</code> and the installation of a browser provider like <code>@vitest/browser-playwright</code>.</li>
+<li><strong>插件</strong>：Karma 插件可能有对应的 Vitest 等价物，你需要找到并安装它们。请注意，代码覆盖率是 Angular CLI 的一项一等功能，可以通过 <code>ng test --coverage</code> 启用。</li>
+<li><strong>自定义浏览器启动器</strong>：这些已被 <code>angular.json</code> 中的 <code>browsers</code> 选项以及安装诸如 <code>@vitest/browser-playwright</code> 之类的浏览器提供者所取代。</li>
 
   </ul>
-  <p>For other settings, consult the official <a href="https://vitest.dev/config/" target="_blank">Vitest documentation</a>.</p>
+  <p>其他设置请查阅官方 <a href="https://vitest.dev/config/" target="_blank">Vitest 文档</a>。</p>
 
   <h3 id="4-remove-karma-and-testts-files">
     <a href="#4-remove-karma-and-testts-files" class="docs-anchor" tabindex="-1" aria-label="Link to 4. Remove Karma and test.ts files">4. Remove Karma and <code>test.ts</code> files</a>
@@ -98,14 +98,14 @@
   <h3 id="5-configure-browser-mode-optional">
     <a href="#5-configure-browser-mode-optional" class="docs-anchor" tabindex="-1" aria-label="Link to 5. Configure browser mode (optional)">5. 配置浏览器模式（可选）</a>
   </h3>
-  <p>If you need to run tests in a real browser, you must install a browser provider and configure your <code>angular.json</code>.</p>
+  <p>如果你需要在真实浏览器中运行测试，必须安装浏览器提供者并配置 <code>angular.json</code>。</p>
 <p><strong>安装浏览器提供者：</strong></p>
 <p>根据你的需求选择以下浏览器提供者之一：</p>
 
   <ul class="docs-list">
-    <li><strong>Playwright</strong>: <code>@vitest/browser-playwright</code> for Chromium, Firefox, and WebKit.</li>
-<li><strong>WebdriverIO</strong>: <code>@vitest/browser-webdriverio</code> for Chrome, Firefox, Safari, and Edge.</li>
-<li><strong>Preview</strong>: <code>@vitest/browser-preview</code> for WebContainer environments (like StackBlitz).</li>
+    <li><strong>Playwright</strong>：用于 Chromium、Firefox 和 WebKit 的 <code>@vitest/browser-playwright</code>。</li>
+<li><strong>WebdriverIO</strong>：适用于 Chrome、Firefox、Safari 和 Edge 的 <code>@vitest/browser-webdriverio</code>。</li>
+<li><strong>预览</strong>：用于 WebContainer 环境（如 StackBlitz）的 <code>@vitest/browser-preview</code>。</li>
 
   </ul>
   <div class="docs-code-multifile" style="display: none">
@@ -123,7 +123,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bun</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @vitest/browser-playwright</span></span></code></pre>
   </div>
     </div><p><strong>Update <code>angular.json</code> for browser mode:</strong></p>
-<p>Add the <code>browsers</code> option to your <code>test</code> target's options. The browser name depends on the provider you installed (e.g., <code>chromium</code> for Playwright, <code>chrome</code> for WebdriverIO).</p>
+<p>将 <code>browsers</code> 选项添加到 <code>test</code> 目标的选项中。浏览器名称取决于你所安装的提供者（例如 Playwright 用 <code>chromium</code>，WebdriverIO 用 <code>chrome</code>）。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -140,41 +140,41 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Headless mode is enabled automatically if the <code>CI</code> environment variable is set or if a browser name includes "Headless" (e.g., <code>ChromeHeadless</code>). Otherwise, tests will run in a headed browser.</p>
+  </div><p>如果设置了 <code>CI</code> 环境变量，或者浏览器名称包含「Headless」（例如 <code>ChromeHeadless</code>），则会自动启用无头模式。否则，测试将在有头浏览器中运行。</p>
 
   <h2 id="automated-test-refactoring-with-schematics">
     <a href="#automated-test-refactoring-with-schematics" class="docs-anchor" tabindex="-1" aria-label="Link to Automated test refactoring with schematics">使用原理图自动重构测试</a>
   </h2>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The <code>refactor-jasmine-vitest</code> schematic is experimental and may not cover all possible test patterns. Always review the changes made by the schematic.</p>
+        <p><strong>重要：</strong> <code>refactor-jasmine-vitest</code> 原理图是实验性的，可能无法覆盖所有可能的测试模式。请务必审查该原理图所做的更改。</p>
       </div>
-      <p>The Angular CLI provides the <code>refactor-jasmine-vitest</code> schematic to automatically refactor your Jasmine tests to use Vitest.</p>
+      <p>Angular CLI 提供 <code>refactor-jasmine-vitest</code> 原理图，可自动将你的 Jasmine 测试重构为使用 Vitest。</p>
 
   <h3 id="overview">
     <a href="#overview" class="docs-anchor" tabindex="-1" aria-label="Link to Overview">概览</a>
   </h3>
-  <p>The schematic automates the following transformations in your test files (<code>.spec.ts</code>):</p>
+  <p>此原理图会自动在你的测试文件（<code>.spec.ts</code>）中执行以下转换：</p>
 
   <ul class="docs-list">
-    <li>Converts <code>fit</code> and <code>fdescribe</code> to <code>it.only</code> and <code>describe.only</code>.</li>
-<li>Converts <code>xit</code> and <code>xdescribe</code> to <code>it.skip</code> and <code>describe.skip</code>.</li>
-<li>Converts <code>spyOn</code> calls to the equivalent <code>vi.spyOn</code>.</li>
-<li>Replaces <code>jasmine.objectContaining</code> with <code>expect.objectContaining</code>.</li>
+    <li>将 <code>fit</code> 和 <code>fdescribe</code> 转换为 <code>it.only</code> 和 <code>describe.only</code>。</li>
+<li>将 <code>xit</code> 和 <code>xdescribe</code> 转换为 <code>it.skip</code> 和 <code>describe.skip</code>。</li>
+<li>将 <code>spyOn</code> 调用转换为等效的 <code>vi.spyOn</code>。</li>
+<li>用 <code>expect.objectContaining</code> 替换 <code>jasmine.objectContaining</code>。</li>
 <li>Replaces <code>jasmine.any</code> with <code>expect.any</code>.</li>
 <li>Replaces <code>jasmine.createSpy</code> with <code>vi.fn</code>.</li>
-<li>Updates <code>beforeAll</code>, <code>beforeEach</code>, <code>afterAll</code>, and <code>afterEach</code> to their Vitest equivalents.</li>
-<li>Converts <code>fail()</code> to Vitest's <code>expect.fail()</code>.</li>
+<li>将 <code>beforeAll</code>、<code>beforeEach</code>、<code>afterAll</code> 和 <code>afterEach</code> 更新为对应的 Vitest 等价物。</li>
+<li>将 <code>fail()</code> 转换为 Vitest 的 <code>expect.fail()</code>。</li>
 <li>调整断言以匹配 Vitest API</li>
 <li>为无法自动转换的代码添加 TODO 注释</li>
 
   </ul>
-  <p>The schematic <strong>does not</strong> perform the following actions:</p>
+  <p>该 schematic <strong>不会</strong>执行以下操作：</p>
 
   <ul class="docs-list">
-    <li>It does not install <code>vitest</code> or other related dependencies.</li>
-<li>It does not change your <code>angular.json</code> to use the Vitest builder or migrate any build options (like <code>polyfills</code> or <code>styles</code>) from the <code>test</code> target.</li>
-<li>It does not remove <code>karma.conf.js</code> or <code>test.ts</code> files.</li>
+    <li>它不会安装 <code>vitest</code> 或其他相关依赖。</li>
+<li>它不会更改你的 <code>angular.json</code> 以使用 Vitest 构建器，也不会从 <code>test</code> 目标迁移任何构建选项（如 <code>polyfills</code> 或 <code>styles</code>）。</li>
+<li>它不会删除 <code>karma.conf.js</code> 或 <code>test.ts</code> 文件。</li>
 <li>它不处理复杂或嵌套的 spy 场景，这些可能需要手动重构。</li>
 
   </ul>
@@ -183,7 +183,7 @@
     <a href="#running-the-schematic" class="docs-anchor" tabindex="-1" aria-label="Link to Running the schematic">运行原理图</a>
   </h3>
   <p>项目配置为 Vitest 后，你可以运行原理图来重构测试文件。</p>
-<p>To refactor <strong>all</strong> test files in your default project, run:</p>
+<p>要重构默认项目中的<strong>所有</strong>测试文件，请运行：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> g</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @schematics/angular:refactor-jasmine-vitest</span></span></code></pre>
@@ -217,7 +217,7 @@
 </tr>
 <tr>
 <td align="left"><code>--add-imports</code></td>
-<td align="left">Add explicit <code>vitest</code> imports if you have disabled globals in your Vitest configuration.</td>
+<td align="left">如果在 Vitest 配置中禁用了全局变量，请添加显式的 <code>vitest</code> 导入。</td>
 </tr>
 <tr>
 <td align="left"><code>--verbose</code></td>
@@ -238,16 +238,16 @@
   <p>原理图完成后，良好的做法是：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Run your tests</strong>: Execute <code>ng test</code> to ensure that all tests still pass after the refactoring.</li>
-<li><strong>Review the changes</strong>: Look over the changes made by the schematic, paying close attention to any complex tests, especially those with intricate spies or mocks, as they may require further manual adjustments.</li>
+      <li><strong>运行测试</strong>：执行 <code>ng test</code> 以确保重构后所有测试仍然通过。</li>
+<li><strong>审查更改</strong>：检查 schematic 所做的更改，密切关注任何复杂的测试，尤其是那些带有复杂 spy 或 mock 的测试，因为它们可能需要进一步的手动调整。</li>
 
     </ol>
-    <p>The <code>ng test</code> command builds the application in <em>watch mode</em> and launches the configured runner. Watch mode is enabled by default when using an interactive terminal and not running on CI.</p>
+    <p><code>ng test</code> 命令以<em>监视模式</em>构建应用并启动配置的运行器。当使用交互式终端且不在 CI 上运行时，监视模式默认启用。</p>
 
   <h2 id="configuration">
     <a href="#configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration">配置</a>
   </h2>
-  <p>The Angular CLI takes care of the Vitest configuration for you, constructing the full configuration in memory based on options in <code>angular.json</code>.</p>
+  <p>Angular CLI 会为你处理 Vitest 配置，根据 <code>angular.json</code> 中的选项在内存中构建完整配置。</p>
 
   <h3 id="custom-vitest-configuration">
     <a href="#custom-vitest-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Custom Vitest configuration">Custom Vitest configuration</a>
@@ -256,7 +256,7 @@
       <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> While using a custom configuration enables advanced options, the Angular team does not provide direct support for the specific contents of the configuration file or for any third-party plugins used within it. The CLI will also override certain properties (<code>test.projects</code>, <code>test.include</code>) to ensure proper operation.</p>
       </div>
-      <p>You can provide a custom Vitest configuration file to override the default settings. For a full list of available options, see the official <a href="https://vitest.dev/config/" target="_blank">Vitest documentation</a>.</p>
+      <p>你可以提供自定义的 Vitest 配置文件来覆盖默认设置。有关可用选项的完整列表，请参阅官方的 <a href="https://vitest.dev/config/" target="_blank">Vitest 文档</a>。</p>
 <p><strong>1. 直接路径：</strong>
 Provide a direct path to a Vitest configuration file in your <code>angular.json</code>:</p>
 <div class="docs-code">
@@ -279,9 +279,9 @@ If you set <code>runnerConfig</code> to <code>true</code>, the builder will auto
   <h2 id="zonejs-vitest-patch">
     <a href="#zonejs-vitest-patch" class="docs-anchor" tabindex="-1" aria-label="Link to zone.js Vitest patch"><code>zone.js</code> Vitest patch</a>
   </h2>
-  <p>In order to use functions like <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a>, <a href="/api/core/testing/flush"><code>flush</code></a> or <a href="/api/core/testing/waitForAsync"><code>waitForAsync</code></a>, or to enable your existing tests to work with them, you can add <code>zone.js/plugins/vitest-patch</code> to your test target polyfills in <code>angular.json</code>.</p>
-<p>Regardless, we strongly recommend you start planning to convert your existing test suites to native <code>async</code> and Vitest fake timers, since this is the established approach.</p>
-<p>See <a href="/guide/testing/components-scenarios#async-test-with-a-vitest-fake-timers">an example here</a> for fake timers usage with Vitest.</p>
+  <p>为了使用 <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a>、<a href="/api/core/testing/flush"><code>flush</code></a> 或 <a href="/api/core/testing/waitForAsync"><code>waitForAsync</code></a> 等函数，或使现有测试能够与它们配合工作，你可以将 <code>zone.js/plugins/vitest-patch</code> 添加到 <code>angular.json</code> 中测试 target 的 polyfills 中。</p>
+<p>无论如何，我们强烈建议你开始计划将现有测试套件转换为原生 <code>async</code> 和 Vitest 假定时器，因为这是既定的做法。</p>
+<p>有关在 Vitest 中使用假定时器的示例，请参阅<a href="/guide/testing/components-scenarios#async-test-with-a-vitest-fake-timers">此处</a>。</p>
 
   <h2 id="bug-reports">
     <a href="#bug-reports" class="docs-anchor" tabindex="-1" aria-label="Link to Bug reports">错误报告</a>

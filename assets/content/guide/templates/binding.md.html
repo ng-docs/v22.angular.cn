@@ -56,7 +56,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Rendered </span><a style="--shiki-light:#6A737D;--shiki-dark:#6A737D" href="/api/core/Output">Output</a><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Your color preference is light.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>你可以在通常在 HTML 中编写文本的任何地方使用文本插值。</p>
-<p>Expression values are converted to a string. <code>null</code> and <code>undefined</code> render as an empty string. Objects and arrays are converted using the value’s <code>toString</code> method.</p>
+<p>表达式值会转换为字符串。<code>null</code> 和 <code>undefined</code> 渲染为空字符串。对象和数组使用值的 <code>toString</code> 方法进行转换。</p>
 
   <h2 id="binding-dynamic-properties-and-attributes">
     <a href="#binding-dynamic-properties-and-attributes" class="docs-anchor" tabindex="-1" aria-label="Link to Binding dynamic properties and attributes">绑定动态属性（Property）和属性（Attribute）</a>
@@ -92,14 +92,14 @@
   <h3 id="attributes">
     <a href="#attributes" class="docs-anchor" tabindex="-1" aria-label="Link to Attributes">属性（Attribute）</a>
   </h3>
-  <p>When you need to set HTML attributes that do not have corresponding DOM properties, such as SVG attributes, you can bind attributes to elements in your template with the <code>attr.</code> prefix.</p>
+  <p>当你需要设置没有对应 DOM 属性的 HTML 属性（例如 SVG 属性）时，可以在模板中使用 <code>attr.</code> 前缀将属性绑定到元素。</p>
 <!-- prettier-ignore -->
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Bind the `role` attribute on the `&lt;ul&gt;` element to the component's `listRole` property. --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ul</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [attr.role]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"listRole()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>在这个范例中，每次 <code>listRole</code> 更改时，Angular 都会通过调用 <code>setAttribute</code> 自动设置 <code>&lt;ul&gt;</code> 元素的 <code>role</code> 属性（Attribute）。</p>
-<p>If the value of an attribute binding is <code>null</code> or <code>undefined</code>, Angular removes the attribute by calling <code>removeAttribute</code>.</p>
+<p>如果属性绑定的值为 <code>null</code> 或 <code>undefined</code>，Angular 会调用 <code>removeAttribute</code> 移除该属性。</p>
 
   <h3 id="text-interpolation-in-properties-and-attributes">
     <a href="#text-interpolation-in-properties-and-attributes" class="docs-anchor" tabindex="-1" aria-label="Link to Text interpolation in properties and attributes">在属性（Property）和属性（Attribute）中使用文本插值</a>
@@ -275,5 +275,5 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [aria-label]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"actionLabel()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">actionLabel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Angular writes the string value to the element’s <code>aria-label</code> attribute and removes it when the bound value is <code>null</code> or <code>undefined</code>.</p>
+  </div><p>Angular 会将字符串值写入元素的 <code>aria-label</code> 属性，并在绑定值为 <code>null</code> 或 <code>undefined</code> 时移除该属性。</p>
 <p>Some ARIA features expose DOM properties or directive inputs that accept structured values (such as element references). Use standard property bindings for those cases. See the <a href="/best-practices/a11y#aria-attributes-and-properties">accessibility guide</a> for examples and additional guidance.</p>

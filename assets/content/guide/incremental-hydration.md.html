@@ -23,7 +23,7 @@
     <a href="#how-do-you-enable-incremental-hydration-in-angular" class="docs-anchor" tabindex="-1" aria-label="Link to How do you enable incremental hydration in Angular?">如何在 Angular 中启用增量式水合？</a>
   </h2>
   <p>你可以为已经使用带水合功能的服务端渲染 (SSR) 的应用启用增量式水合。请按照<a href="guide/ssr">Angular SSR 指南</a>启用服务端渲染，并首先按照<a href="guide/hydration">Angular 水合指南</a>启用水合。</p>
-<p>Incremental hydration is enabled by default when you use <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a>.</p>
+<p>当你使用 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a> 时，增量水合默认启用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -33,9 +33,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Incremental Hydration depends on and enables <a href="guide/hydration#capturing-and-replaying-events">event replay</a> automatically. If you already have <a href="/api/platform-browser/withEventReplay"><code>withEventReplay()</code></a> in your list, you can safely remove it.</p>
+        <p><strong>注意：</strong>增量水合依赖并自动启用<a href="guide/hydration#capturing-and-replaying-events">事件重放</a>。如果你的列表中已有 <a href="/api/platform-browser/withEventReplay"><code>withEventReplay()</code></a>，可以安全地将其移除。</p>
       </div>
-      <p>To opt out of incremental hydration, use <a href="/api/platform-browser/withNoIncrementalHydration"><code>withNoIncrementalHydration()</code></a>:</p>
+      <p>要退出增量水合，请使用 <a href="/api/platform-browser/withNoIncrementalHydration"><code>withNoIncrementalHydration()</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -109,7 +109,7 @@
     <a href="#hydrate-on-idle" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate on idle"><code>hydrate on idle</code></a>
   </h4>
   <p><code>hydrate on idle</code> 触发器在浏览器达到空闲状态后（基于 <code>requestIdleCallback</code>）加载可延迟视图的依赖项并水合内容。</p>
-<p>You can optionally specify a timeout in milliseconds that is passed to <a href="https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback" target="_blank"><code>requestIdleCallback</code></a>. If the browser doesn't schedule the callback soon enough, the work will run no later than the specified timeout.</p>
+<p>你可以选择指定一个以毫秒为单位的超时，它会被传递给 <a href="https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback" target="_blank"><code>requestIdleCallback</code></a>。如果浏览器未及时调度回调，该工作将不晚于指定的超时时间运行。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on idle) {</span></span>

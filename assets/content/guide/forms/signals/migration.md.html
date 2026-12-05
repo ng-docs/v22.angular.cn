@@ -16,8 +16,7 @@
   <h2 id="top-down-migration-using-compatform">
     <a href="#top-down-migration-using-compatform" class="docs-anchor" tabindex="-1" aria-label="Link to Top-down migration using compatForm">Top-down migration using <code>compatForm</code></a>
   </h2>
-  <p>Sometimes you may want to use existing reactive <a href="/api/forms/FormControl"><code>FormControl</code></a> instances within a Signal Form. This is useful for
-controls that involve:</p>
+  <p>有时你可能希望在 Signal Form 中使用现有的响应式 <a href="/api/forms/FormControl"><code>FormControl</code></a> 实例。这对于涉及以下内容的控件很有用：</p>
 
   <ul class="docs-list">
     <li>复杂的异步逻辑。</li>
@@ -29,8 +28,7 @@ controls that involve:</p>
   <h3 id="integrating-a-formcontrol-into-a-signal-form">
     <a href="#integrating-a-formcontrol-into-a-signal-form" class="docs-anchor" tabindex="-1" aria-label="Link to Integrating a FormControl into a signal form">Integrating a <code>FormControl</code> into a signal form</a>
   </h3>
-  <p>Consider an existing <code>passwordControl</code> that uses a specialized <code>enterprisePasswordValidator</code>. Instead of rewriting the
-validator, you can bridge the control into your signal state.</p>
+  <p>考虑一个现有的 <code>passwordControl</code>，它使用了专门的 <code>enterprisePasswordValidator</code>。无需重写该校验器，你可以将该控件桥接进你的 signal 状态。</p>
 <p>We can do it using <a href="/api/forms/signals/compat/compatForm"><code>compatForm</code></a>:</p>
 <div class="docs-code">
     
@@ -86,7 +84,7 @@ validator, you can bridge the control into your signal state.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Errors from the existing validators are <code>CompatValidationError</code>s. They don't set <code>message</code>; the error object returned by the validator is available as <code>context</code> instead:</p>
+  </div><p>来自现有校验器的错误是 <code>CompatValidationError</code>。它们不会设置 <code>message</code>；相反，校验器返回的错误对象可通过 <code>context</code> 获取：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/ValidationError">ValidationError</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -190,8 +188,7 @@ validator, you can bridge the control into your signal state.</p>
   <h3 id="integrating-a-formgroup-into-a-signal-form">
     <a href="#integrating-a-formgroup-into-a-signal-form" class="docs-anchor" tabindex="-1" aria-label="Link to Integrating a FormGroup into a signal form">Integrating a <code>FormGroup</code> into a signal form</a>
   </h3>
-  <p>You can also wrap an entire <a href="/api/forms/FormGroup"><code>FormGroup</code></a>. This is common when a reusable sub-section of a form—such as an
-<strong>Address Block</strong>—is still managed by existing Reactive Forms.</p>
+  <p>你也可以包裹整个 <a href="/api/forms/FormGroup"><code>FormGroup</code></a>。当表单中可复用的子区域——例如<strong>地址块</strong>——仍由现有响应式表单管理时，这种做法很常见。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -215,8 +212,7 @@ validator, you can bridge the control into your signal state.</p>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> f</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/compat/compatForm">compatForm</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(checkoutModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(p.customerName);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The <code>shippingAddress</code> field acts as a branch in your Signal Form tree. You can bind these nested controls in your
-template by accessing the underlying existing controls via <code>.control()</code>:</p>
+  </div><p><code>shippingAddress</code> 字段在你的 Signal Form 树中充当一个分支。你可以通过 <code>.control()</code> 访问底层的现有控件，从而在模板中绑定这些嵌套控件：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> novalidate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -391,7 +387,7 @@ template by accessing the underlying existing controls via <code>.control()</cod
   <h3 id="accessing-values">
     <a href="#accessing-values" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing values">访问值</a>
   </h3>
-  <p>While <a href="/api/forms/signals/compat/compatForm"><code>compatForm</code></a> proxies value access on the <a href="/api/forms/FormControl"><code>FormControl</code></a> level, the full form value preserves the control:</p>
+  <p>虽然 <a href="/api/forms/signals/compat/compatForm"><code>compatForm</code></a> 在 <a href="/api/forms/FormControl"><code>FormControl</code></a> 层面代理值访问，但完整表单值会保留该控件：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> passwordControl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'password'</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> /** ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -404,7 +400,7 @@ template by accessing the underlying existing controls via <code>.control()</cod
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> form</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/compat/compatForm">compatForm</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(user);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">password</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 'password'</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// { email: '', password: FormControl}</span></span></code></pre>
-  </div><p>If you need the whole form value with the controls unwrapped, use <a href="/api/forms/signals/compat/extractValue"><code>extractValue</code></a> from <code>@angular/forms/signals/compat</code>:</p>
+  </div><p>如果你需要控件已解包的整个表单值，请使用 <a href="/api/forms/signals/compat/extractValue"><code>extractValue</code></a>（来自 <code>@angular/forms/signals/compat</code>）：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/compat/extractValue">extractValue</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals/compat'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -418,8 +414,7 @@ template by accessing the underlying existing controls via <code>.control()</cod
   <h3 id="integrating-a-signal-form-into-a-formgroup">
     <a href="#integrating-a-signal-form-into-a-formgroup" class="docs-anchor" tabindex="-1" aria-label="Link to Integrating a Signal Form into a FormGroup">Integrating a Signal Form into a <code>FormGroup</code></a>
   </h3>
-  <p>You can use <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> to expose a signal-based form as a standard <a href="/api/forms/FormControl"><code>FormControl</code></a>. This is useful when you want
-to migrate leaf nodes of a form to Signals while keeping the parent <a href="/api/forms/FormGroup"><code>FormGroup</code></a> structure.</p>
+  <p>你可以使用 <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> 将基于信号的表单暴露为标准 <a href="/api/forms/FormControl"><code>FormControl</code></a>。当你希望将表单的叶节点迁移到 Signals，同时保留父级 <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 结构时，这很有用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -457,7 +452,7 @@ to migrate leaf nodes of a form to Signals while keeping the parent <a href="/ap
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.value); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// {email: 'new@example.com'}</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li><strong>Reactive -> Signal</strong>: Updating the value via the parent <a href="/api/forms/FormGroup"><code>FormGroup</code></a> updates the Signal Forms state.</li>
+    <li><strong>响应式 -> 信号</strong>：通过父级 <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 更新值会更新 Signal Forms 状态。</li>
 
   </ul>
   <div class="docs-code">
@@ -471,7 +466,7 @@ to migrate leaf nodes of a form to Signals while keeping the parent <a href="/ap
   <h3 id="binding-signalformcontrol">
     <a href="#binding-signalformcontrol" class="docs-anchor" tabindex="-1" aria-label="Link to Binding SignalFormControl">Binding <code>SignalFormControl</code></a>
   </h3>
-  <p>To use <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> in a <a href="/api/forms/FormGroup"><code>FormGroup</code></a>, pass it as a control and bind it in the template using <code>.fieldTree</code>:</p>
+  <p>要在 <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 中使用 <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a>，请将其作为控件传入，并在模板中通过 <code>.fieldTree</code> 绑定：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readonly emailControl </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/compat/SignalFormControl">SignalFormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(p); });</span></span>
@@ -496,18 +491,18 @@ to migrate leaf nodes of a form to Signals while keeping the parent <a href="/ap
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControlDirective">formControl</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"emailControl"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div>
   <h3 id="why-signalformcontrol-takes-a-value-instead-of-a-signal">
-    <a href="#why-signalformcontrol-takes-a-value-instead-of-a-signal" class="docs-anchor" tabindex="-1" aria-label="Link to Why SignalFormControl takes a value instead of a signal">Why <code>SignalFormControl</code> takes a value instead of a signal</a>
+    <a href="#why-signalformcontrol-takes-a-value-instead-of-a-signal" class="docs-anchor" tabindex="-1" aria-label="Link to Why SignalFormControl takes a value instead of a signal">为什么 <code>SignalFormControl</code> 接收值而不是 signal</a>
   </h3>
-  <p>In standard Signal Forms, you create a form by passing a signal: <code>form(mySignal)</code>.</p>
-<p>However, <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> takes a <strong>raw value</strong> (like a string or object) as its first argument:</p>
+  <p>在标准 Signal Forms 中，通过传入信号来创建表单：<code>form(mySignal)</code>。</p>
+<p>但是，<a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> 以<strong>原始值</strong>（如字符串或对象）作为其第一个参数：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Takes a raw value, not a signal</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> userControl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/compat/SignalFormControl">SignalFormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  email: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'pirojok@example.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p><a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> creates the signal internally to intercept writes and trigger the <strong>synchronous updates</strong> expected by Reactive Forms.</p>
-<p>You can still access the internal signal via <code>.sourceValue</code>:</p>
+  </div><p><a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> 在内部创建信号，以拦截写入并触发响应式表单所期望的<strong>同步更新</strong>。</p>
+<p>你仍然可以通过 <code>.sourceValue</code> 访问内部 signal：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> userControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sourceValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
@@ -564,8 +559,7 @@ in <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl
   <h3 id="dynamic-manipulation">
     <a href="#dynamic-manipulation" class="docs-anchor" tabindex="-1" aria-label="Link to Dynamic manipulation">Dynamic manipulation</a>
   </h3>
-  <p>Imperative APIs for adding or removing validators (like <code>addValidators()</code>, <code>removeValidators()</code>, <code>setValidators()</code>) are
-intentionally not supported in <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a>.</p>
+  <p>用于添加或移除校验器的命令式 API（如 <code>addValidators()</code>、<code>removeValidators()</code>、<code>setValidators()</code>）在 <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> 中有意不受支持。</p>
 <p>尝试调用这些方法将抛出错误。</p>
 <div class="docs-code docs-code-avoid">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span></div>
@@ -583,7 +577,7 @@ intentionally not supported in <a href="/api/forms/signals/compat/SignalFormCont
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Instead, use <a href="/api/forms/signals/applyWhen"><code>applyWhen</code></a> rule to conditionally apply validators:</p>
+  </div><p>请改用 <a href="/api/forms/signals/applyWhen"><code>applyWhen</code></a> 规则来有条件地应用验证器：</p>
 <div class="docs-code docs-code-prefer">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -615,9 +609,8 @@ in the schema.</p>
   <h2 id="automatic-status-classes">
     <a href="#automatic-status-classes" class="docs-anchor" tabindex="-1" aria-label="Link to Automatic status classes">自动状态类</a>
   </h2>
-  <p>Reactive/Template Forms automatically adds <a href="/guide/forms/template-driven-forms#track-control-states">class attributes</a> (
-such as <code>.ng-valid</code> or <code>.ng-dirty</code>) to facilitate styling control states. Signal Forms does not do that.</p>
-<p>If you want to preserve this behavior, you can provide the <a href="/api/forms/signals/compat/NG_STATUS_CLASSES"><code>NG_STATUS_CLASSES</code></a> preset:</p>
+  <p>响应式表单/模板驱动表单会自动添加 <a href="/guide/forms/template-driven-forms#track-control-states">类属性</a>（如 <code>.ng-valid</code> 或 <code>.ng-dirty</code>）以便于为控件状态设置样式。Signal Forms 不会这样做。</p>
+<p>如果你想保留此行为，可以提供 <a href="/api/forms/signals/compat/NG_STATUS_CLASSES"><code>NG_STATUS_CLASSES</code></a> 预设：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/provideSignalFormsConfig">provideSignalFormsConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -659,9 +652,7 @@ migrate existing <a href="/api/forms/ControlValueAccessor"><code>ControlValueAcc
 <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a>/<a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> without breaking existing usages.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Do <strong>not</strong> implement both <a href="/api/forms/ControlValueAccessor"><code>ControlValueAccessor</code></a> and
-<a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a>/<a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> on the same component. Implement one or
-the other.</p>
+        <p><strong>重要：</strong>请<strong>不要</strong>在同一个组件上同时实现 <a href="/api/forms/ControlValueAccessor"><code>ControlValueAccessor</code></a> 和 <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a>/<a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a>。实现其中之一即可。</p>
       </div>
       <p>给定以下自定义控件：</p>
 <div class="docs-code">
@@ -686,9 +677,7 @@ the other.</p>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  /** The current input value */</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>You can use this custom control with reactive forms as you would a native input
-or a custom control based on <a href="/api/forms/ControlValueAccessor"><code>ControlValueAccessor</code></a>. For example, consider this
-simple component with a Reactive Form.</p>
+  </div><p>你可以像使用原生输入或基于 <a href="/api/forms/ControlValueAccessor"><code>ControlValueAccessor</code></a> 的自定义控件一样，将此自定义控件与响应式表单一起使用。例如，考虑这个带有响应式表单的简单组件。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -710,5 +699,4 @@ simple component with a Reactive Form.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    reactiveControlName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Any change to the custom <code>app-basic-input</code> control will be reflected in the
-reactive <a href="/api/forms/FormControl"><code>FormControl</code></a>.</p>
+  </div><p>对自定义 <code>app-basic-input</code> 控件的任何改动都会反映到响应式 <a href="/api/forms/FormControl"><code>FormControl</code></a> 中。</p>

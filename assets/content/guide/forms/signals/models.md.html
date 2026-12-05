@@ -26,7 +26,7 @@
   <h2 id="creating-models">
     <a href="#creating-models" class="docs-anchor" tabindex="-1" aria-label="Link to Creating models">创建模型</a>
   </h2>
-  <p>A form model is a writable signal created with Angular's <a href="/api/core/signal"><code>signal()</code></a> function. The signal holds an object that represents your form's data structure.</p>
+  <p>表单模型是使用 Angular 的 <a href="/api/core/signal"><code>signal()</code></a> 函数创建的可写信号。该信号保存一个表示表单数据结构的对象。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -49,7 +49,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  loginForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginModel);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>The <a href="api/forms/signals/form"><code>form()</code></a> function accepts the model signal and creates a <strong>field tree</strong> - a special object structure that mirrors your model's shape. The field tree is both navigable (access child fields with dot notation like <code>loginForm.email</code>) and callable (call a field as a function to access its state).</p>
-<p>The <code>[formField]</code> directive binds each input element to its corresponding field in the field tree, enabling automatic two-way synchronization between the UI and model.</p>
+<p><code>[formField]</code> 指令将每个输入元素绑定到字段树中对应的字段，从而实现 UI 与模型之间的自动双向同步。</p>
 
   <h3 id="supported-model-structures">
     <a href="#supported-model-structures" class="docs-anchor" tabindex="-1" aria-label="Link to Supported model structures">支持的模型结构</a>
@@ -82,12 +82,12 @@
       </div>
       
   <ul class="docs-list">
-    <li><strong>Class instances</strong> lose their prototype on the first write because Signal Forms shallow-copies parent objects on update. Methods, getters, and <code>instanceof</code> checks are gone afterward.</li>
-<li><strong>Non-extensible or frozen objects inside arrays</strong> throw when Signal Forms assigns a tracking symbol to preserve item identity across reorders.</li>
-<li><strong><code>Map</code> and <code>Set</code></strong> produce empty field trees, because Signal Forms enumerates children with <code>Object.keys</code>.</li>
+    <li><strong>类实例</strong>在第一次写入时会丢失其原型，因为 Signal Forms 在更新时会浅拷贝父对象。之后，方法、getter 和 <code>instanceof</code> 检查都会消失。</li>
+<li><strong>数组内的不可扩展或冻结对象</strong>在 Signal Forms 分配跟踪符号以在重排序时保持项身份时会抛出错误。</li>
+<li><strong><code>Map</code> 和 <code>Set</code></strong> 会产生空的字段树，因为 Signal Forms 使用 <code>Object.keys</code> 枚举子节点。</li>
 
   </ul>
-  <p>If your application uses classes for domain modeling, translate to plain objects at the form boundary. See <a href="guide/forms/signals/model-design#translating-between-form-model-and-domain-model">Translating between form model and domain model</a>.</p>
+  <p>如果你的应用程序使用类进行领域建模，请在表单边界处转换为纯对象。请参阅<a href="guide/forms/signals/model-design#translating-between-form-model-and-domain-model">在表单模型与领域模型之间转换</a>。</p>
 
   <h3 id="using-typescript-types">
     <a href="#using-typescript-types" class="docs-anchor" tabindex="-1" aria-label="Link to Using TypeScript types">Using TypeScript types</a>
@@ -108,7 +108,7 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  loginForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginModel);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>With explicit types, the field tree provides full type safety. Accessing <code>loginForm.email</code> is typed as <code>FieldTree&lt;string&gt;</code>, and attempting to access a non-existent property results in a compile-time error.</p>
+  </div><p>使用显式类型时，字段树可提供完整的类型安全。<code>loginForm.email</code> 的类型为 <code>FieldTree&lt;string&gt;</code>，尝试访问不存在的属性会导致编译时错误。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// TypeScript knows this is FieldTree&lt;string&gt;</span></span>
@@ -137,7 +137,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  email: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // age field is not defined - cannot access userForm.age</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>For optional fields, explicitly set them to an empty value or <code>null</code>:</p>
+  </div><p>对于可选字段，请将其显式设置为空值或 <code>null</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -153,9 +153,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> Native text controls like <code>&lt;input type=text&gt;</code> and <code>&lt;textarea&gt;</code> don't support <code>null</code>, use <code>&#39;&#39;</code> to represent an empty value.</p>
+        <p><strong>提示：</strong>像 <code>&lt;input type=text&gt;</code> 和 <code>&lt;textarea&gt;</code> 这样的原生文本控件不支持 <code>null</code>，请使用 <code>&#39;&#39;</code> 表示空值。</p>
       </div>
-      <p>Fields set to <code>undefined</code> are excluded from the field tree. A model with <code>{value: undefined}</code> behaves identically to <code>{}</code> - accessing the field returns <code>undefined</code> rather than a <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a>.</p>
+      <p>设为 <code>undefined</code> 的字段会被排除在字段树之外。带有 <code>{value: undefined}</code> 的模型与 <code>{}</code> 的行为完全相同——访问该字段会返回 <code>undefined</code>，而不是一个 <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a>。</p>
 
   <h2 id="reading-model-values">
     <a href="#reading-model-values" class="docs-anchor" tabindex="-1" aria-label="Link to Reading model values">读取模型值</a>
@@ -180,7 +180,7 @@
   <h3 id="reading-from-field-state">
     <a href="#reading-from-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Reading from field state">从字段状态读取</a>
   </h3>
-  <p>Each field in the field tree is a function. Calling a field returns a <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> object containing reactive signals for the field's value, validation status, and interaction state.</p>
+  <p>字段树中的每个字段都是一个函数。调用字段会返回一个 <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> 对象，其中包含用于该字段的值、校验状态和交互状态的响应式 signal。</p>
 <p>在模板或响应式计算中处理单个字段时访问字段状态：</p>
 <div class="docs-code">
     
@@ -201,9 +201,9 @@
   </div><p>字段状态为每个字段的值提供响应式信号，适合显示特定于字段的信息或创建派生状态。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Field state includes many more signals beyond <code>value()</code>, such as validation state (e.g., valid, invalid, errors), interaction tracking (e.g., touched, dirty), and visibility (e.g., hidden, disabled).</p>
+        <p><strong>提示：</strong>字段状态除了 <code>value()</code> 之外还包含许多信号，例如校验状态（如 valid、invalid、errors）、交互跟踪（如 touched、dirty）和可见性（如 hidden、disabled）。</p>
       </div>
-      <p>See the <a href="guide/forms/signals/field-state-management">Field State Management guide</a> for complete coverage.</p>
+      <p>有关完整内容，请参阅<a href="guide/forms/signals/field-state-management">字段状态管理指南</a>。</p>
 
   <h2 id="updating-form-models-programmatically">
     <a href="#updating-form-models-programmatically" class="docs-anchor" tabindex="-1" aria-label="Link to Updating form models programmatically">Updating form models programmatically</a>
@@ -212,7 +212,7 @@
   <h3 id="replacing-form-models-with-set">
     <a href="#replacing-form-models-with-set" class="docs-anchor" tabindex="-1" aria-label="Link to Replacing form models with set()">Replacing form models with <code>set()</code></a>
   </h3>
-  <p>Use <code>set()</code> on the form model to replace the entire value:</p>
+  <p>对表单模型使用 <code>set()</code> 替换整个值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">loadUserData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -233,9 +233,9 @@
   </div><p>此方法适用于从 API 加载数据或重置整个表单的场景。</p>
 
   <h3 id="update-a-single-field-directly-with-set-or-update">
-    <a href="#update-a-single-field-directly-with-set-or-update" class="docs-anchor" tabindex="-1" aria-label="Link to Update a single field directly with set() or update()">Update a single field directly with <code>set()</code> or <code>update()</code></a>
+    <a href="#update-a-single-field-directly-with-set-or-update" class="docs-anchor" tabindex="-1" aria-label="Link to Update a single field directly with set() or update()">使用 <code>set()</code> 或 <code>update()</code> 直接更新单个字段</a>
   </h3>
-  <p>Use <code>set()</code> on individual field values to directly update the field state:</p>
+  <p>对单个字段值使用 <code>set()</code> 以直接更新字段状态：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">clearEmail</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -310,7 +310,7 @@ update the service's form model when the form fields update the component's form
   <h2 id="two-way-data-binding">
     <a href="#two-way-data-binding" class="docs-anchor" tabindex="-1" aria-label="Link to Two-way data binding">Two-way data binding</a>
   </h2>
-  <p>The <code>[formField]</code> directive creates automatic two-way synchronization between the model, form state, and UI.</p>
+  <p><code>[formField]</code> 指令会在模型、表单状态和 UI 之间自动创建双向同步。</p>
 
   <h3 id="how-data-flows">
     <a href="#how-data-flows" class="docs-anchor" tabindex="-1" aria-label="Link to How data flows">数据如何流动</a>
@@ -320,7 +320,7 @@ update the service's form model when the form fields update the component's form
 
     <ol class="docs-ordered-list">
       <li>User types in an input element</li>
-<li>The <code>[formField]</code> directive detects the change</li>
+<li><code>[formField]</code> 指令检测到该变化</li>
 <li>字段状态更新</li>
 <li>模型信号更新</li>
 
@@ -328,10 +328,10 @@ update the service's form model when the form fields update the component's form
     <p><strong>编程式更新 → UI：</strong></p>
 
     <ol class="docs-ordered-list">
-      <li>Code updates the model with <code>set()</code> or <code>update()</code></li>
+      <li>代码使用 <code>set()</code> 或 <code>update()</code> 更新模型</li>
 <li>模型信号通知订阅者</li>
 <li>字段状态更新</li>
-<li>The <code>[formField]</code> directive updates the input element</li>
+<li><code>[formField]</code> 指令会更新输入元素</li>
 
     </ol>
     <p>这种同步会自动发生。你无需编写订阅或事件处理程序来保持模型与 UI 同步。</p>
@@ -357,7 +357,7 @@ update the service's form model when the form fields update the component's form
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // <a href="/api/core/Input">Input</a> automatically displays 'Bob'</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When the user types in the input, <code>userModel().name</code> updates. When the button is clicked, the input value changes to "Bob". No manual synchronization code is required.</p>
+  </div><p>当用户在输入框中输入时，<code>userModel().name</code> 会更新。当按钮被点击时，输入值变为“Bob”。无需任何手动同步代码。</p>
 
   <h2 id="model-structure-patterns">
     <a href="#model-structure-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Model structure patterns">模型结构模式</a>
@@ -397,7 +397,7 @@ update the service's form model when the form fields update the component's form
 
   <ul class="docs-list">
     <li>字段没有清晰的概念分组</li>
-<li>You want simpler field access (<code>userForm.city</code> vs <code>userForm.address.city</code>)</li>
+<li>你希望更简单的字段访问（<code>userForm.city</code> 与 <code>userForm.address.city</code>）</li>
 <li>Validation rules span multiple potential groups</li>
 
   </ul>

@@ -22,7 +22,7 @@ If needed, you can temporarily opt out by setting the <code>strictTemplates</cod
   <h3 id="basic-mode">
     <a href="#basic-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Basic mode">基本模式</a>
   </h3>
-  <p>In the basic type-checking mode, with the <code>strictTemplates</code> flag set to <code>false</code>, Angular validates only top-level expressions in a template.</p>
+  <p>在基本类型检查模式下，当 <code>strictTemplates</code> 标志设为 <code>false</code> 时，Angular 只验证模板中的顶层表达式。</p>
 <p>如果你编写了 <code>&lt;map [city]="user.address.city"&gt;</code>，编译器会验证以下内容：</p>
 
   <ul class="docs-list">
@@ -35,7 +35,7 @@ If needed, you can temporarily opt out by setting the <code>strictTemplates</cod
 <p>在这种模式下，编译器还有一些主要的局限性：</p>
 
   <ul class="docs-list">
-    <li>Importantly, it doesn't check embedded views, such as <code>@if</code>, <code>@for</code>, <code>*ngIf</code>, <code>*ngFor</code>, or other <code>&lt;ng-template&gt;</code> embedded views.</li>
+    <li>重要的是，它不检查内嵌视图，例如 <code>@if</code>、<code>@for</code>、<code>*ngIf</code>、<code>*ngFor</code> 或其他 <code>&lt;ng-template&gt;</code> 内嵌视图。</li>
 <li>它无法确定 <code>#refs</code> 的类型、管道的结果或事件绑定中 <code>$event</code> 的类型。</li>
 
   </ul>
@@ -44,15 +44,15 @@ If needed, you can temporarily opt out by setting the <code>strictTemplates</cod
   <h3 id="strict-mode">
     <a href="#strict-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Strict mode">严格模式</a>
   </h3>
-  <p>Strict mode is the default, and is enabled when the <code>strictTemplates</code> flag is <code>true</code> or not set.</p>
+  <p>严格模式是默认模式，当 <code>strictTemplates</code> 标志为 <code>true</code> 或未设置时启用。</p>
 <p>在严格模式下，Angular 执行以下操作：</p>
 
   <ul class="docs-list">
-    <li>Checks embedded views (such as those within <code>@if</code>, <code>@for</code>, <code>*ngIf</code>, or <code>*ngFor</code>)</li>
+    <li>检查内嵌视图（例如 <code>@if</code>、<code>@for</code>、<code>*ngIf</code> 或 <code>*ngFor</code> 中的视图）</li>
 <li>Infers the correct return type of pipes</li>
 <li>Infers the correct type of local references to directives and pipes</li>
 <li>验证组件/指令绑定是否可赋值给它们的 <a href="/api/core/input"><code>input()</code></a></li>
-<li>Obeys TypeScript's <code>strictNullChecks</code> flag when validating input bindings</li>
+<li>在验证输入绑定时遵循 TypeScript 的 <code>strictNullChecks</code> 标志</li>
 <li>推断组件/指令的正确类型，包括泛型</li>
 <li>在配置的位置推断模板上下文类型（例如，允许对 <a href="/api/common/NgFor"><code>NgFor</code></a> 进行正确的类型检查）</li>
 <li>推断组件/指令、DOM 和动画事件绑定中 <code>$event</code> 的正确类型</li>
@@ -108,7 +108,7 @@ In strict mode, Angular knows that the <code>user</code> in the <code>&lt;span&g
 <li>如果想同时使用 <code>strictTemplates</code> 和 <code>strictNullChecks</code>，请使用 <code>strictNullInputTypes</code> 专门为输入绑定选择退出严格的 null 类型检查</li>
 
   </ul>
-  <p>Each following option is set to the value for <code>strictTemplates</code> (<code>true</code> when <code>strictTemplates</code> is <code>true</code> and conversely, the other way around):</p>
+  <p>以下每个选项都设置为 <code>strictTemplates</code> 的值（当 <code>strictTemplates</code> 为 <code>true</code> 时即为 <code>true</code>，反之亦然）：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -154,7 +154,7 @@ In strict mode, Angular knows that the <code>user</code> in the <code>&lt;span&g
 </tr>
 <tr>
 <td align="left"><code>strictLiteralTypes</code></td>
-<td align="left">Whether object and array literals declared in the template will have their type inferred. If disabled, the type of such literals will be <code>any</code>.</td>
+<td align="left">模板中声明的对象和数组字面量是否会推断其类型。如果禁用，此类字面量的类型将为 <code>any</code>。</td>
 </tr>
 
       </tbody>
@@ -184,7 +184,7 @@ In strict mode, Angular knows that the <code>user</code> in the <code>&lt;span&g
       </tbody>
     </table>
   </div>
-  <p>If you still have issues after troubleshooting with these flags, an option of last resort is to fall back to basic mode by disabling <code>strictTemplates</code>.</p>
+  <p>如果使用这些标志进行故障排查后仍然存在问题，最后的手段是通过禁用 <code>strictTemplates</code> 回退到基本模式。</p>
 <p>你无法使用任何推荐方法求解的类型检查错误可能是模板类型检查器本身的错误造成的。
 如果你遇到的错误需要回退到基本模式，则很可能是这种错误。
 如果发生这种情况，请<a href="https://github.com/angular/angular/issues" target="_blank">提交 issue</a>，以便团队可以解决它。</p>

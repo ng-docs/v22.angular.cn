@@ -16,14 +16,14 @@
 <p>在以下情况下你可以获得注入上下文：</p>
 
   <ul class="docs-list">
-    <li>During construction (via the <code>constructor</code>) of a class instantiated by the DI system, such as an <a href="/api/core/Injectable"><code>@Injectable</code></a> or <a href="/api/core/Component"><code>@Component</code></a>.</li>
+    <li>在 DI 系统实例化的类的构造过程中（通过 <code>constructor</code>），例如 <a href="/api/core/Injectable"><code>@Injectable</code></a> 或 <a href="/api/core/Component"><code>@Component</code></a>。</li>
 <li>在此类类的字段初始化器中。</li>
 <li>在为 <a href="/api/core/Provider"><code>Provider</code></a> 的 <code>useFactory</code> 或 <a href="/api/core/Injectable"><code>@Injectable</code></a> 指定的工厂函数中。</li>
 <li>在为 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 指定的 <code>factory</code> 函数中。</li>
 <li>了解你何时处于注入上下文中，将允许你使用 <a href="api/core/inject"><code>inject</code></a> 函数来注入实例。</li>
 
   </ul>
-  <p>Knowing when you are in an injection context allows you to use the <a href="api/core/inject"><code>inject</code></a> function to retrieve dependencies.</p>
+  <p>了解自己何时处于注入上下文中，可以让你使用 <a href="api/core/inject"><code>inject</code></a> 函数来获取依赖。</p>
 
       <div class="docs-alert docs-alert-note">
         <p>每次 DI 体系实例化一个类时，它都会在注入上下文中执行此操作。这由框架本身处理。该类的构造函数在该运行时上下文中执行，这也允许使用 <a href="api/core/inject"><code>inject</code></a> 函数注入令牌。</p>
@@ -32,7 +32,7 @@
   <h2 id="stack-frame-in-context">
     <a href="#stack-frame-in-context" class="docs-anchor" tabindex="-1" aria-label="Link to Stack frame in context">上下文中的堆栈帧</a>
   </h2>
-  <p>Some APIs are designed to run within an injection context. This is the case, for example, with router guards. This allows you to use <a href="api/core/inject"><code>inject</code></a> within the guard function to access services.</p>
+  <p>有些 API 被设计为在注入上下文中运行。例如路由守卫就是这种情况。这让你可以在守卫函数内使用 <a href="api/core/inject"><code>inject</code></a> 来访问服务。</p>
 <p>这是 <a href="/api/router/CanActivateFn"><code>CanActivateFn</code></a> 的示例</p>
 <div class="docs-code">
     
@@ -46,8 +46,7 @@
   <h2 id="run-within-an-injection-context">
     <a href="#run-within-an-injection-context" class="docs-anchor" tabindex="-1" aria-label="Link to Run within an injection context">API</a>
   </h2>
-  <p>If you need to run a function within an injection context without already being in one, you can use <a href="/api/core/runInInjectionContext"><code>runInInjectionContext</code></a>.
-This requires access to an injector, such as the <a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a>:</p>
+  <p>如果你需要在尚未处于注入上下文时在其中运行函数，可以使用 <a href="/api/core/runInInjectionContext"><code>runInInjectionContext</code></a>。这需要访问注入器，例如 <a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a>：</p>
 <div class="docs-code" header="hero.service.ts">
     <div class="docs-code-header"><h3>hero.service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -60,7 +59,7 @@ This requires access to an injector, such as the <a href="/api/core/EnvironmentI
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Note that <a href="/api/core/inject"><code>inject</code></a> returns an instance only if the injector can resolve the requested token.</p>
+  </div><p>注意，只有当注入器能够解析所请求的令牌时，<a href="/api/core/inject"><code>inject</code></a> 才会返回实例。</p>
 
   <h2 id="asserts-the-context">
     <a href="#asserts-the-context" class="docs-anchor" tabindex="-1" aria-label="Link to Asserts the context">API</a>
@@ -92,4 +91,4 @@ This requires access to an injector, such as the <a href="/api/core/EnvironmentI
   <h2 id="using-di-outside-of-a-context">
     <a href="#using-di-outside-of-a-context" class="docs-anchor" tabindex="-1" aria-label="Link to Using DI outside of a context">在注入上下文外调用 <a href="api/core/inject"><code>inject</code></a> 或调用 <a href="/api/core/assertInInjectionContext"><code>assertInInjectionContext</code></a> 将会抛出 <a href="/errors/NG0203">错误 NG0203</a>。</a>
   </h2>
-  <p>If you call <a href="api/core/inject"><code>inject</code></a> or <a href="/api/core/assertInInjectionContext"><code>assertInInjectionContext</code></a> outside of an injection context, Angular throws <a href="/errors/NG0203">error NG0203</a>.</p>
+  <p>如果你在注入上下文之外调用 <a href="api/core/inject"><code>inject</code></a> 或 <a href="/api/core/assertInInjectionContext"><code>assertInInjectionContext</code></a>，Angular 会抛出<a href="/errors/NG0203">错误 NG0203</a>。</p>

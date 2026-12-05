@@ -34,7 +34,7 @@
       <tbody>
         <tr>
 <td align="left">注入器分层</td>
-<td align="left">Configure an <a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> in this hierarchy using <a href="/api/core/Service"><code>@Service()</code></a> or <code>providers</code> array in <a href="/api/core/ApplicationConfig"><code>ApplicationConfig</code></a>.</td>
+<td align="left">在此层级中使用 <a href="/api/core/Service"><code>@Service()</code></a> 或 <a href="/api/core/ApplicationConfig"><code>ApplicationConfig</code></a> 中的 <code>providers</code> 数组配置 <a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a>。</td>
 </tr>
 <tr>
 <td align="left"><a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> 层级</td>
@@ -69,7 +69,7 @@
 
     </div>
     <p>使用 <a href="/api/core/Injectable"><code>@Injectable()</code></a> 的 <code>providedIn</code> 属性比使用 <code>ApplicationConfig</code> 的 <code>providers</code> 数组更可取。通过 <a href="/api/core/Injectable"><code>@Injectable()</code></a> 的 <code>providedIn</code>，优化工具可以执行摇树优化，移除您的应用未使用的服务。这可以减小捆绑包的大小。</p>
-<p>Provide services using <a href="/api/core/Service"><code>@Service()</code></a> as follows:</p>
+<p>使用 <a href="/api/core/Service"><code>@Service()</code></a> 提供服务，如下所示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -78,7 +78,7 @@
 <span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ItemService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'telephone'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/core/Service"><code>@Service()</code></a> or <a href="/api/core/Injectable"><code>@Injectable()</code></a> decorators identify a service class.</p>
+  </div><p><a href="/api/core/Service"><code>@Service()</code></a> 或 <a href="/api/core/Injectable"><code>@Injectable()</code></a> 装饰器用于标识服务类。</p>
 
   <h3 id="moduleinjector">
     <a href="#moduleinjector" class="docs-anchor" tabindex="-1" aria-label="Link to ModuleInjector">ModuleInjector</a>
@@ -232,7 +232,7 @@ Angular 就不会再查找同一服务的另一个提供者。</p>
   </h3>
   <p><code>skipSelf</code> 和 <code>self</code>。</p>
 <p>optional</p>
-<p>For example, in the following <code>SelfNoData</code>, notice the injected <code>LeafService</code> as a property.</p>
+<p>例如，在下面的 <code>SelfNoData</code> 中，注意作为属性注入的 <code>LeafService</code>。</p>
 <div class="docs-code" header="self-no-data.ts">
     <div class="docs-code-header"><h3>self-no-data.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -244,8 +244,7 @@ Angular 就不会再查找同一服务的另一个提供者。</p>
 <span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> leaf</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LeafService, {optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, self: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>self</p>
-<p>Another example shows the component class with a provider for <code>FlowerService</code>.
-In this case, the injector looks no further than the current <code>ElementInjector</code> because it finds the <code>FlowerService</code><span class="docs-emoji"> and returns the tulip 🌷.</span></p>
+<p>另一个示例展示了带有 <code>FlowerService</code> provider 的组件类。在这种情况下，注入器不会查找超过当前 <code>ElementInjector</code> 的范围，因为它找到了 <code>FlowerService</code><span class="docs-emoji">，并返回郁金香 🌷。</span></p>
 <div class="docs-code" header="src/app/self/self.ts">
     <div class="docs-code-header"><h3>src/app/self/self.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -270,8 +269,7 @@ So if the parent <code>ElementInjector</code> were using the fern <code><span cl
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LeafService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  emoji</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '🌿'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><span class="docs-emoji">Imagine that in the child component, you had a different value, maple leaf 🍁 but you wanted to use the parent's value instead.
-This is when you'd use </span><code>skipSelf</code>:</p>
+  </div><p><span class="docs-emoji">假设在子组件中，你有一个不同的值——枫叶 🍁，但你希望改用父组件的值。这时你就需要使用 </span><code>skipSelf</code>：</p>
 <div class="docs-code" header="skipself.ts">
     <div class="docs-code-header"><h3>skipself.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -285,7 +283,7 @@ This is when you'd use </span><code>skipSelf</code>:</p>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Use skipSelf as inject option</span></span>
 <span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> leaf</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LeafService, {skipSelf: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In this case, the value you'd get for <code>emoji</code> would be fern <code><span class="docs-emoji">🌿</span></code>, not maple leaf <code><span class="docs-emoji">🍁</span></code>.</p>
+  </div><p>在这种情况下，你为 <code>emoji</code> 得到的值将是蕨类 <code><span class="docs-emoji">🌿</span></code>，而不是枫叶 <code><span class="docs-emoji">🍁</span></code>。</p>
 
   <h4 id="skipself-option-with-optional">
     <a href="#skipself-option-with-optional" class="docs-anchor" tabindex="-1" aria-label="Link to skipSelf option with optional">要在代码中看到这一点，假设以下 <code>emoji</code> 值是父组件正在使用的值，如下服务所示：</a>
@@ -429,15 +427,14 @@ These aren't real attributes but are here to demonstrate what is going on under 
   <h3 id="example-app-structure">
     <a href="#example-app-structure" class="docs-anchor" tabindex="-1" aria-label="Link to Example app structure">如果 <code>Token</code> 在逻辑树的这个位置被注入，它的值将是 <code>Value</code>。</a>
   </h3>
-  <p>The example application has a <code>FlowerService</code> provided in <code>root</code> with an <code>emoji</code> value of red hibiscus <code><span class="docs-emoji">🌺</span></code>.</p>
+  <p>示例应用中有一个在 <code>root</code> 中提供的 <code>FlowerService</code>，其 <code>emoji</code> 值为表示红色木槿的 <code><span class="docs-emoji">🌺</span></code>。</p>
 <div class="docs-code" header="flower.service.ts">
     <div class="docs-code-header"><h3>flower.service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FlowerService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  emoji</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '🌺'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Consider an application with only an <code>App</code> and a <code>Child</code>.
-The most basic rendered view would look like nested HTML elements such as the following:</p>
+  </div><p>考虑一个只有 <code>App</code> 和 <code>Child</code> 的应用程序。最基本的渲染视图看起来像如下所示的嵌套 HTML 元素：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -515,7 +512,7 @@ The most basic rendered view would look like nested HTML elements such as the fo
   <h3 id="using-the-providers-array">
     <a href="#using-the-providers-array" class="docs-anchor" tabindex="-1" aria-label="Link to Using the providers array">在此范例中，约束条件为：</a>
   </h3>
-  <p>Now, in the <code>Child</code> class, add a provider for <code>FlowerService</code> to demonstrate more complex resolution rules in the upcoming sections:</p>
+  <p>现在，在 <code>Child</code> 类中为 <code>FlowerService</code> 添加一个提供者，以便在后续章节中演示更复杂的解析规则：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -530,11 +527,11 @@ The most basic rendered view would look like nested HTML elements such as the fo
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>结束位置恰好与组件本身相同，因为它是此应用中最顶层的组件。</p>
-<p>The next step is to add a binding to the <code>Child</code> template.</p>
+<p>下一步是在 <code>Child</code> 模板中添加绑定。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from FlowerService: {{flower.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>To render the new values, add <code>&lt;app-child&gt;</code> to the bottom of the <code>App</code> template so the view also displays the sunflower:</p>
+  </div><p>要渲染新的值，请将 <code>&lt;app-child&gt;</code> 添加到 <code>App</code> 模板的底部，使视图也会显示向日葵：</p>
 <div class="docs-code" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Child </span><a href="/api/core/Component">Component</a></span>
@@ -571,8 +568,7 @@ It stops as soon as it finds the <code>FlowerService</code> and never sees the r
         <p>要渲染新值，请将 <code>&lt;app-child&gt;</code> 添加到 <code>AppComponent</code> 模板的底部，以便视图也显示向日葵：</p>
       </div>
       <p>在逻辑树中，这表示为如下形式：</p>
-<p>For demonstration, we are building an <code>AnimalService</code> to demonstrate <code>viewProviders</code>.
-First, create an <code>AnimalService</code> with an <code>emoji</code> property of whale <code><span class="docs-emoji">🐳</span></code>:</p>
+<p>为了演示，我们正在构建一个 <code>AnimalService</code> 来演示 <code>viewProviders</code>。首先，创建一个具有值为鲸鱼 <code><span class="docs-emoji">🐳</span></code> 的 <code>emoji</code> 属性的 <code>AnimalService</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -581,7 +577,7 @@ First, create an <code>AnimalService</code> with an <code>emoji</code> property 
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AnimalService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  emoji</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '🐳'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Following the same pattern as with the <code>FlowerService</code>, inject the <code>AnimalService</code> in the <code>App</code> class:</p>
+  </div><p>按照与 <code>FlowerService</code> 相同的模式，在 <code>App</code> 类中注入 <code>AnimalService</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -593,8 +589,7 @@ First, create an <code>AnimalService</code> with an <code>emoji</code> property 
         <p>有关分步说明，请继续阅读本节。
 如果你可以自行建立，请跳至<a href="#visibility-of-provided-tokens">修改服务可用性</a>。</p>
       </div>
-      <p>Add a <code>viewProviders</code> array and inject the <code>AnimalService</code> in the <code>&lt;app-child&gt;</code> class, too, but give <code>emoji</code><span class="docs-emoji"> a different value.
-Here, it has a value of dog 🐶.</span></p>
+      <p>添加一个 <code>viewProviders</code> 数组，并在 <code>&lt;app-child&gt;</code> 类中也注入 <code>AnimalService</code>，但为 <code>emoji</code><span class="docs-emoji"> 赋予不同的值。这里它的值是狗 🐶。</span></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -610,12 +605,11 @@ Here, it has a value of dog 🐶.</span></p>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  animal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Add bindings to the <code>Child</code> and the <code>App</code> templates.
-In the <code>Child</code> template, add the following binding:</p>
+  </div><p>为 <code>Child</code> 和 <code>App</code> 模板添加绑定。在 <code>Child</code> 模板中，添加以下绑定：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Additionally, add the same to the <code>App</code> template:</p>
+  </div><p>此外，在 <code>App</code> 模板中添加相同的内容：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
@@ -663,13 +657,12 @@ In <code>inspector.ts</code>, inject the <code>FlowerService</code> and <code>An
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  animal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>You do not need a <code>providers</code> or <code>viewProviders</code> array.
-Next, in <code>inspector.html</code>, add the same markup from previous components:</p>
+  </div><p>你不需要 <code>providers</code> 或 <code>viewProviders</code> 数组。接下来，在 <code>inspector.html</code> 中添加与前面组件相同的标记：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from FlowerService: {{flower.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Remember to add the <code>Inspector</code> to the <code>Child</code> <code>imports</code> array.</p>
+  </div><p>记得将 <code>Inspector</code> 添加到 <code>Child</code> 的 <code>imports</code> 数组中。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -688,8 +681,8 @@ Next, in <code>inspector.html</code>, add the same markup from previous componen
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Inside the view&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p><code>&lt;ng-content&gt;</code> allows you to project content, and <code>&lt;app-inspector&gt;</code> inside the <code>Child</code> template makes the <code>Inspector</code> a child component of <code>Child</code>.</p>
-<p>Next, add the following to <code>app.html</code> to take advantage of content projection.</p>
+  </div><p><code>&lt;ng-content&gt;</code> 允许你投影内容，而 <code>Child</code> 模板中的 <code>&lt;app-inspector&gt;</code> 使 <code>Inspector</code> 成为 <code>Child</code> 的子组件。</p>
+<p>接下来，将以下内容添加到 <code>app.html</code> 以利用内容投影。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -713,7 +706,7 @@ Instead, the projected content sees the whale <code><span class="docs-emoji">�
 The reason is that Angular DI tracks <strong>where a component was declared</strong>, not where it ends up being rendered.
 <code>&lt;app-inspector&gt;</code> lives in <code>App</code>'s template, inside <code>App</code>'s <code>&lt;#VIEW&gt;</code>, so its lookup never goes through <code>Child</code>'s <code>&lt;#VIEW&gt;</code>.
 Projecting it into <code>Child</code> cuts off access to <code>Child</code>'s <code>viewProviders</code> (<code><span class="docs-emoji">🐶</span></code>), but the root <code>AnimalService</code> (<code><span class="docs-emoji">🐳</span></code>) is still reachable up the tree.</p>
-<p>However, in the next output section though, the <code>Inspector</code> is an actual child component of <code>Child</code>, <code>Inspector</code> is inside the <code>&lt;#VIEW&gt;</code>, so when it asks for the <code>AnimalService</code>, it sees the dog <code><span class="docs-emoji">🐶</span></code>.</p>
+<p>然而，在下一个输出部分中，<code>Inspector</code> 是 <code>Child</code> 的实际子组件，<code>Inspector</code> 位于 <code>&lt;#VIEW&gt;</code> 内，因此当它请求 <code>AnimalService</code> 时，它看到的是狗 <code><span class="docs-emoji">🐶</span></code>。</p>
 <p>接下来，将以下内容添加到 <code>app.component.html</code> 以利用内容投影。</p>
 <div class="docs-code">
     
@@ -748,14 +741,14 @@ Projecting it into <code>Child</code> cuts off access to <code>Child</code>'s <c
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>The projected <code>&lt;app-inspector&gt;</code> gets <code><span class="docs-emoji">🐳</span></code> because <code><span class="docs-emoji">🐶</span></code> belongs to <code>Child</code>'s view and projected content can't reach it.
 <code><span class="docs-emoji">🐳</span></code> is accessible because <code>&lt;app-inspector&gt;</code> was declared in <code>App</code>'s template, so it can still walk up to the root <code>AnimalService</code>.</p>
-<p>The <code>&lt;app-inspector&gt;</code> that lives directly inside <code>Child</code>'s template (not projected) gets <code><span class="docs-emoji">🐶</span></code> — it's inside the <code>&lt;#VIEW&gt;</code>, so no boundary to cross.</p>
+<p>直接位于 <code>Child</code> 模板内部（未被投影）的 <code>&lt;app-inspector&gt;</code> 获得 <code><span class="docs-emoji">🐶</span></code>——它位于 <code>&lt;#VIEW&gt;</code> 内部，因此无需跨越边界。</p>
 
   <h3 id="giving-projected-content-access-to-a-view-injector">
     <a href="#giving-projected-content-access-to-a-view-injector" class="docs-anchor" tabindex="-1" aria-label="Link to Giving projected content access to a view injector">Giving projected content access to a view injector</a>
   </h3>
-  <p>Content projected with <code>&lt;ng-content&gt;</code> can't see a component's <code>viewProviders</code>, because Angular resolves injection against the injector where the content is declared, not where it renders.</p>
-<p>When you specifically want projected content to reach a view-level service — or the projecting component instance itself — accept the content as a template instead of <code>&lt;ng-content&gt;</code> and render it with an explicit injector.</p>
-<p>Update <code>Child</code> to provide <code>AnimalService</code> in <code>viewProviders</code>, query the projected template, and render it through <a href="/api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a> with <code>ngTemplateOutletInjector</code> set to an injector that can see that service:</p>
+  <p>通过 <code>&lt;ng-content&gt;</code> 投影的内容无法看到组件的 <code>viewProviders</code>，因为 Angular 是根据内容声明处的注入器而非渲染处的注入器来解析注入的。</p>
+<p>当你特别希望投影内容到达视图级服务——或投影组件实例本身——时，请将内容作为模板接受，而不是使用 <code>&lt;ng-content&gt;</code>，并使用显式注入器渲染它。</p>
+<p>更新 <code>Child</code>，在 <code>viewProviders</code> 中提供 <code>AnimalService</code>，查询投影的模板，并通过 <a href="/api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a> 渲染它，将 <code>ngTemplateOutletInjector</code> 设置为能够看到该服务的注入器：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -770,7 +763,7 @@ Projecting it into <code>Child</code> cuts off access to <code>Child</code>'s <c
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> content</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/TemplateRef">TemplateRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> injector</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The consumer wraps the projected markup in an <code>&lt;ng-template&gt;</code>:</p>
+  </div><p>使用方将投影的标记包裹在 <code>&lt;ng-template&gt;</code> 中：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -815,7 +808,7 @@ The UI renders the following:</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Though <code>&lt;app-child&gt;</code> provides the sunflower <code><span class="docs-emoji">🌻</span></code>, the application renders the red hibiscus <code><span class="docs-emoji">🌺</span></code> because <code>skipSelf</code> causes the current injector (<code>app-child</code>) to skip itself and look to its parent.</p>
+  </div><p>尽管 <code>&lt;app-child&gt;</code> 提供了向日葵 <code><span class="docs-emoji">🌻</span></code>，但应用渲染的是红色木槿 <code><span class="docs-emoji">🌺</span></code>，因为 <code>skipSelf</code> 使当前注入器（<code>app-child</code>）跳过自身并查找其父级。</p>
 <p>可见性装饰器会影响在逻辑树中，对注入令牌的搜索从哪里开始以及在哪里结束。
 为此，请将可见性配置放在注入点，即调用 <code>inject()</code> 时，而不是在对象声明点。</p>
 <div class="docs-code">
@@ -870,7 +863,7 @@ Because the injector has only to look at the <code>ElementInjector</code> of the
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>With <code>skipSelf</code> in the <code>&lt;app-child&gt;</code>, the injector begins its search for the <code>AnimalService</code> in the <code>&lt;app-root&gt;</code> <code>ElementInjector</code><span class="docs-emoji"> and finds whale 🐳.</span></p>
+  </div><p>在 <code>&lt;app-child&gt;</code> 中使用 <code>skipSelf</code> 时，注入器从 <code>&lt;app-root&gt;</code> 的 <code>ElementInjector</code><span class="docs-emoji"> 开始搜索 <code>AnimalService</code>，并找到了鲸鱼 🐳。</span></p>
 
   <h3 id="host-and-viewproviders">
     <a href="#host-and-viewproviders" class="docs-anchor" tabindex="-1" aria-label="Link to host and viewProviders"><code>skipSelf</code> 和 <code>viewProviders</code></a>
@@ -905,7 +898,7 @@ You can also see <code>host</code> the <code>inject()</code>:</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Add a <code>viewProviders</code> array with a third animal, hedgehog <code><span class="docs-emoji">🦔</span></code>, to the <code>app.ts</code> <a href="/api/core/Component"><code>@Component()</code></a> metadata:</p>
+  </div><p>向 <code>app.ts</code> 的 <a href="/api/core/Component"><code>@Component()</code></a> 元数据添加一个包含第三种动物刺猬 <code><span class="docs-emoji">🦔</span></code> 的 <code>viewProviders</code> 数组：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -916,8 +909,7 @@ You can also see <code>host</code> the <code>inject()</code>:</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    { provide: AnimalService, useValue: { emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🦔'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
-  </div><p>Next, add <code>skipSelf</code> along with <code>host</code> to the <code>inject()</code> for the <code>AnimalService</code> injection in <code>child.ts</code>.
-Here are <code>host</code> and <code>skipSelf</code> in the <code>animal</code> property initialization:</p>
+  </div><p>接下来，在 <code>child.ts</code> 中为 <code>AnimalService</code> 的注入在 <code>inject()</code> 里添加 <code>skipSelf</code> 与 <code>host</code>。以下是在 <code>animal</code> 属性初始化中的 <code>host</code> 和 <code>skipSelf</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -926,7 +918,7 @@ Here are <code>host</code> and <code>skipSelf</code> in the <code>animal</code> 
   </div><!-- TODO: This requires a rework. It seems not well explained what `viewProviders`/`injectors` is here
   and how `host` works.
  --><p><code>host</code> 和 <code>viewProviders</code></p>
-<p>However, the <code>AnimalService</code>, which is provided in the <code>App</code> <code>viewProviders</code> array, is visible.</p>
+<p>但是，在 <code>App</code> 的 <code>viewProviders</code> 数组中提供的 <code>AnimalService</code> 是可见的。</p>
 <p><code>host: true</code> 导致注入器一直查找，直到遇到 <code>&lt;#VIEW&gt;</code> 的边缘。</p>
 <div class="docs-code">
     
@@ -963,7 +955,7 @@ For example, consider we build a <code>VillainsList</code> that displays a list 
 It gets those villains from a <code>VillainsService</code>.</p>
 <p>If you provide <code>VillainsService</code> in the root <code>AppModule</code>, it will make <code>VillainsService</code> visible everywhere in the application.
 If you later modify the <code>VillainsService</code>, you could break something in other components that started depending on this service by accident.</p>
-<p>Instead, you should provide the <code>VillainsService</code> in the <code>providers</code> metadata of the <code>VillainsList</code> like this:</p>
+<p>相反，你应该像这样在 <code>VillainsList</code> 的 <code>providers</code> 元数据中提供 <code>VillainsService</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -972,7 +964,7 @@ If you later modify the <code>VillainsService</code>, you could break something 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [VillainsService],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> VillainsList</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>By providing <code>VillainsService</code> in the <code>VillainsList</code> metadata and nowhere else, the service becomes available only in the <code>VillainsList</code> and its subcomponent tree.</p>
+  </div><p>通过在 <code>VillainsList</code> 元数据中（且仅在此处）提供 <code>VillainsService</code>，该服务仅在 <code>VillainsList</code> 及其子组件树中可用。</p>
 <p><code>VillainsService</code> is a singleton with respect to <code>VillainsList</code> because that is where it is declared.
 As long as <code>VillainsList</code> does not get destroyed it will be the same instance of <code>VillainsService</code> but if there are multiple instances of <code>VillainsList</code>, then each instance of <code>VillainsList</code> will have its own instance of <code>VillainsService</code>.</p>
 
@@ -981,7 +973,7 @@ As long as <code>VillainsList</code> does not get destroyed it will be the same 
 如果你稍后修改 <code>VillainsService</code>，你可能会破坏其他组件中的某些内容，这些组件可能在不经意间开始依赖此服务。</a>
   </h3>
   <p>相反，你应该像这样在 <code>VillainsListComponent</code> 的 <code>providers</code> 元数据中提供 <code>VillainsService</code>：</p>
-<p>To demonstrate that scenario, imagine a <code>HeroList</code> that displays a list of super heroes.</p>
+<p>为了演示该场景，假设有一个显示超级英雄列表的 <code>HeroList</code>。</p>
 <p>通过在 <code>VillainsListComponent</code> 元数据中提供 <code>VillainsService</code> 且不在其他任何地方提供，该服务仅在 <code>VillainsListComponent</code> 及其子组件树中可用。</p>
 <p><code>VillainService</code> 相对于 <code>VillainsListComponent</code> 是单例的，因为正是在那里声明的。
 只要 <code>VillainsListComponent</code> 没有被销毁，它将是 <code>VillainService</code> 的同一个实例，但是如果存在 <code>VillainsListComponent</code> 的多个实例，则 <code>VillainsListComponent</code> 的每个实例都将拥有自己的 <code>VillainService</code> 实例。</p>
@@ -1029,7 +1021,7 @@ You could delegate that management to a helper service, as this example does.</p
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">saveTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.currentTaxReturn).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Here is the <code>HeroTaxReturnEditor</code> that makes use of <code>HeroTaxReturnService</code>.</p>
+  </div><p>以下是使用 <code>HeroTaxReturnService</code> 的 <code>HeroTaxReturnEditor</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -1082,7 +1074,7 @@ The service's getter always returns what the service says is the current state o
 The component also asks the service to save and restore this tax return.</p>
 <p><code>HeroTaxReturnService</code> 缓存单个 <code>HeroTaxReturn</code>，跟踪对该申报表的更改，并且可以保存或恢复它。
 它还委托给应用范围内的单例 <code>HeroService</code>，它通过依赖注入获得该服务。</p>
-<p>To prevent this, configure the component-level injector of <code>HeroTaxReturnEditor</code> to provide the service, using the <code>providers</code> property in the component metadata.</p>
+<p>为避免这种情况，请使用组件元数据中的 <code>providers</code> 属性配置 <code>HeroTaxReturnEditor</code> 的组件级注入器来提供该服务。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [HeroTaxReturnService];</span></span></code></pre>

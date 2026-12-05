@@ -18,8 +18,8 @@
     <a href="#testing-form-logic-in-isolation" class="docs-anchor" tabindex="-1" aria-label="Link to Testing form logic in isolation">Testing form logic in isolation</a>
   </h2>
   <p>当你只需验证验证状态、禁用状态、必填状态或错误输出时，直接测试表单而非渲染组件。隔离测试使设置保持小巧，并让测试专注于表单的行为。</p>
-<p>The key requirement is the injector. Signal Forms needs an injection context during form creation. If a test calls <a href="/api/forms/signals/form"><code>form()</code></a> without one, the call throws before the test can assert anything about the form.</p>
-<p>The most direct way to satisfy this requirement is to pass an injector explicitly. The following test creates a form with a <code>required</code> rule and verifies that the field becomes valid after receiving a value:</p>
+<p>关键要求是注入器。Signal Forms 在表单创建期间需要注入上下文。如果测试在未提供注入上下文的情况下调用 <a href="/api/forms/signals/form"><code>form()</code></a>，该调用会在测试能够对表单做出任何断言之前抛出异常。</p>
+<p>满足此要求最直接的方法是显式传入注入器。以下测试创建一个带有 <code>required</code> 规则的表单，并验证字段在接收到值后变为有效：</p>
 <div class="docs-code" header="profile-form.spec.ts">
     <div class="docs-code-header"><h3>profile-form.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -49,7 +49,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>此模式非常适合大多数隔离测试，因为注入器要求保持在调用点可见。它也镜像了 Angular 源码中 Signal 表单单元测试创建表单的方式。</p>
-<p>When the code under test calls <a href="/api/forms/signals/form"><code>form()</code></a> internally, you may not be able to pass the injector directly. In that case, wrap the call in an ambient injection context:</p>
+<p>当被测代码在内部调用 <a href="/api/forms/signals/form"><code>form()</code></a> 时，你可能无法直接传入注入器。这种情况下，请将该调用包裹在一个环境注入上下文中：</p>
 <div class="docs-code" header="profile-form.spec.ts">
     <div class="docs-code-header"><h3>profile-form.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -128,8 +128,8 @@
       <li>创建一个形状最小、能重现该行为的模型信号。</li>
 <li>使用显式注入器构建表单。</li>
 <li>断言初始字段状态。</li>
-<li>Change a field with <code>.value.set(...)</code>, including sibling fields when testing cross-field rules.</li>
-<li>Assert the updated state signals, usually <code>errors()</code>, <code>valid()</code>, or <code>invalid()</code>.</li>
+<li>使用 <code>.value.set(...)</code> 更改字段，在测试跨字段规则时包括同级字段。</li>
+<li>断言更新后的状态信号，通常是 <code>errors()</code>、<code>valid()</code> 或 <code>invalid()</code>。</li>
 
     </ol>
     <p>当测试关注的是模式行为而非渲染时，默认采用这种隔离风格。它比组件测试更快，并且当行为变化时更容易看出是哪条规则负责。</p>
@@ -142,7 +142,7 @@
   <h3 id="setting-up-a-component-test">
     <a href="#setting-up-a-component-test" class="docs-anchor" tabindex="-1" aria-label="Link to Setting up a component test">Setting up a component test</a>
   </h3>
-  <p>Component-bound tests render the component so you can interact with actual DOM elements. Create the component with <a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent()</code></a> and wait for rendering to complete before asserting:</p>
+  <p>组件绑定的测试会渲染组件，以便你可以与真实的 DOM 元素交互。使用 <a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent()</code></a> 创建组件，并在断言前等待渲染完成：</p>
 <div class="docs-code" header="profile-form.ts">
     <div class="docs-code-header"><h3>profile-form.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -185,7 +185,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>Notice that the component uses <a href="/api/forms/signals/form"><code>form()</code></a> without an explicit injector because the component's own injection context provides it automatically. After each change, <code>await fixture.whenStable()</code> waits for rendering and effects to complete before asserting.</p>
-<p>The same pattern works for async operations such as async validators or server calls. Call <code>await fixture.whenStable()</code> after the async work resolves.</p>
+<p>同样的模式适用于异步操作，例如异步验证器或服务器调用。在异步工作完成后调用 <code>await fixture.whenStable()</code>。</p>
 
   <h2 id="when-to-use-each-approach">
     <a href="#when-to-use-each-approach" class="docs-anchor" tabindex="-1" aria-label="Link to When to use each approach">When to use each approach</a>

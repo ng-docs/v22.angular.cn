@@ -112,12 +112,12 @@
       </tbody>
     </table>
   </div>
-  <p>Non-constraint validators like <a href="/api/forms/signals/email"><code>email()</code></a> and <a href="/api/forms/signals/validate"><code>validate()</code></a> do not contribute to metadata. They run their check and surface a validation error, but they do not publish a reactive value for templates to read.</p>
+  <p>像 <a href="/api/forms/signals/email"><code>email()</code></a> 和 <a href="/api/forms/signals/validate"><code>validate()</code></a> 这样的非约束性校验器不会贡献元数据。它们会运行检查并暴露校验错误，但不会发布供模板读取的响应式值。</p>
 
   <h2 id="when-to-use-custom-metadata">
     <a href="#when-to-use-custom-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to When to use custom metadata">When to use custom metadata</a>
   </h2>
-  <p>When you need reactive data attached to a specific field that built-in state signals like <code>valid()</code>, <a href="/api/forms/signals/disabled"><code>disabled()</code></a>, and <code>touched()</code> do not cover, use <strong>custom metadata</strong>.</p>
+  <p>当你需要将响应式数据附加到某个特定字段，而 <code>valid()</code>、<a href="/api/forms/signals/disabled"><code>disabled()</code></a> 和 <code>touched()</code> 等内置状态 signal 无法覆盖时，请使用<strong>自定义元数据</strong>。</p>
 <p>一些示例可能包括：</p>
 
   <ul class="docs-list">
@@ -131,22 +131,22 @@
   <h2 id="creating-a-metadata-key">
     <a href="#creating-a-metadata-key" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a metadata key">创建元数据键</a>
   </h2>
-  <p>When you want to create a custom key, call <code>createMetadataKey&lt;TWrite&gt;()</code>. The type parameter describes the value your schema rules will contribute.</p>
+  <p>当你想要创建自定义键时，调用 <code>createMetadataKey&lt;TWrite&gt;()</code>。类型参数描述你的 schema 规则将贡献的值。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/createMetadataKey">createMetadataKey</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> USERNAME_HELP</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/createMetadataKey">createMetadataKey</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span></code></pre>
-  </div><p>Every <a href="/api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> call creates a new unique key. Two calls with matching type parameters are still two distinct keys, so define each key once at module scope and import it wherever it's needed.</p>
+  </div><p>每次调用 <a href="/api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> 都会创建一个新的唯一键。即使类型参数匹配，两次调用仍然是两个不同的键，因此在模块作用域中定义每个键一次，并在需要的地方导入它。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> A key created without a reducer uses "override" semantics by default: the last contribution wins if multiple rules set the key.</p>
+        <p><strong>注意：</strong>未指定 reducer 创建的键默认使用“覆盖”语义：如果多条规则设置了该键，则最后一次贡献生效。</p>
       </div>
       
   <h2 id="setting-values-from-a-schema">
     <a href="#setting-values-from-a-schema" class="docs-anchor" tabindex="-1" aria-label="Link to Setting values from a schema">从模式设置值</a>
   </h2>
-  <p>When you need to register a value for the key on a specific field, use <code>metadata(path, key, logic)</code> inside a schema function.</p>
+  <p>当你需要在特定字段上为某个键注册值时，请在 schema 函数内使用 <code>metadata(path, key, logic)</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -192,18 +192,18 @@
   <h2 id="reading-metadata-from-a-field">
     <a href="#reading-metadata-from-a-field" class="docs-anchor" tabindex="-1" aria-label="Link to Reading metadata from a field">从字段读取元数据</a>
   </h2>
-  <p><code>hasMetadata(key)</code> returns <code>true</code> if any schema rule registered the key on this field. <code>state.metadata(key)</code> returns <code>undefined</code> when no rule has registered the key, and a signal of the current reduced value otherwise.</p>
+  <p><code>hasMetadata(key)</code> 如果任何 schema 规则在此字段上注册了该键，则返回 <code>true</code>。<code>state.metadata(key)</code> 在没有规则注册该键时返回 <code>undefined</code>，否则返回当前归约值的信号。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasMetadata</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// true if any metadata() rule registered this key</span></span></code></pre>
-  </div><p>The shape of that inner value (whether it can itself be <code>undefined</code>, what type it holds) depends on the key's reducer. Reducers are covered in the next section.</p>
-<p>When the key may not be registered, gate the read with <code>hasMetadata()</code>:</p>
+  </div><p>该内部值的形状（它本身能否为 <code>undefined</code>、它持有何种类型）取决于该键的 reducer。reducer 将在下一节中介绍。</p>
+<p>当该键可能未注册时，用 <code>hasMetadata()</code> 保护读取：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasMetadata</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"help"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When you know a rule always registers the key (because the schema in the same file does so), you can skip the <code>hasMetadata()</code> check and use optional chaining as a compact alternative:</p>
+  </div><p>当你确知某规则始终会注册该键（因为同一文件中的 schema 会这样做）时，你可以跳过 <code>hasMetadata()</code> 检查，并使用可选链作为一种简洁的替代方案：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)?.();</span></span>
@@ -213,7 +213,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// message: string | undefined (still, because the inner value may be undefined)</span></span></code></pre>
-  </div><p>The component example above uses optional chaining inside a <a href="/api/core/computed"><code>computed()</code></a> so the template binds to a plain <code>string</code>, with an empty fallback for the initial frame.</p>
+  </div><p>上面的组件示例在 <a href="/api/core/computed"><code>computed()</code></a> 内部使用可选链，以便模板绑定到普通的 <code>string</code>，并在初始帧使用空字符串回退。</p>
 <p>这是单个贡献者的完整 API。下一节介绍当多个模式规则贡献到同一个键时会发生什么，以及如何用 reducer 组合这些贡献。</p>
 
   <h2 id="combining-contributions-with-reducers">
@@ -229,7 +229,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.username, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Usernames are 3 to 20 characters.'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>After both rules run, <code>state.metadata(HELP)!()</code> returns only the second message. This is almost never what you want. Contributions often come from different sources: two schemas composed with <a href="/api/forms/signals/apply"><code>apply()</code></a> that each attach help text, or multiple validation rules that each contribute a hint.</p>
-<p>To combine contributions, pass a reducer to <a href="/api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a>. A reducer describes how to fold individual values into an accumulated result:</p>
+<p>要合并贡献值，请向 <a href="/api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> 传入一个 reducer。reducer 描述如何将各个值折叠为累计结果：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/createMetadataKey">createMetadataKey</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/MetadataReducer">MetadataReducer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -251,7 +251,7 @@
   <h3 id="built-in-reducers">
     <a href="#built-in-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in reducers">内置 reducer</a>
   </h3>
-  <p>Angular provides six built-in reducers on the <a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a> namespace. <code>override()</code> has two forms with slightly different semantics, listed separately in the table:</p>
+  <p>Angular 在 <a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a> 命名空间上提供了六个内置 reducer。<code>override()</code> 有两种语义略有不同的形式，已在表中分别列出：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -268,7 +268,7 @@
         <tr>
 <td><code>list&lt;T&gt;()</code></td>
 <td><code>T[]</code></td>
-<td>Accepts <code>T | undefined</code> contributions; appends non-<code>undefined</code> values</td>
+<td>接受 <code>T | undefined</code> 类型的贡献；追加非 <code>undefined</code> 的值</td>
 <td><code>[]</code></td>
 </tr>
 <tr>
@@ -333,42 +333,42 @@
         <tr>
 <td><a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a></td>
 <td><code>or()</code></td>
-<td>If any <a href="/api/forms/signals/required"><code>required()</code></a> rule evaluates to <code>true</code>, the field is required.</td>
+<td>如果任一 <a href="/api/forms/signals/required"><code>required()</code></a> 规则求值为 <code>true</code>，则该字段为必填。</td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a></td>
 <td><a href="/api/forms/signals/max"><code>max()</code></a></td>
-<td>A minimum-number constraint is strictest when largest. If one rule requires <code>&gt;= 5</code> and another <code>&gt;= 10</code>, the effective minimum is <code>10</code>.</td>
+<td>最小数值约束以最大者为最严格。如果一条规则要求 <code>&gt;= 5</code>，另一条要求 <code>&gt;= 10</code>，则生效的最小值为 <code>10</code>。</td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a></td>
 <td><a href="/api/forms/signals/max"><code>max()</code></a></td>
-<td>Same logic as <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a>: the latest required date wins.</td>
+<td>逻辑与 <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a> 相同：最晚的必需日期获胜。</td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/MAX_NUMBER"><code>MAX_NUMBER</code></a></td>
 <td><a href="/api/forms/signals/min"><code>min()</code></a></td>
-<td>A maximum-number constraint is strictest when smallest. If one rule caps at <code>100</code> and another at <code>50</code>, the effective maximum is <code>50</code>.</td>
+<td>最大数值约束以最小者为最严格。如果一条规则上限为 <code>100</code>，另一条为 <code>50</code>，则生效的最大值为 <code>50</code>。</td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/MAX_DATE"><code>MAX_DATE</code></a></td>
 <td><a href="/api/forms/signals/min"><code>min()</code></a></td>
-<td>Same logic as <a href="/api/forms/signals/MAX_NUMBER"><code>MAX_NUMBER</code></a>: the earliest allowed date wins.</td>
+<td>逻辑与 <a href="/api/forms/signals/MAX_NUMBER"><code>MAX_NUMBER</code></a> 相同：最早的允许日期获胜。</td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/MIN_LENGTH"><code>MIN_LENGTH</code></a></td>
 <td><a href="/api/forms/signals/max"><code>max()</code></a></td>
-<td>Same logic as <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a>: the longest required length wins.</td>
+<td>逻辑与 <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a> 相同：最长的必需长度获胜。</td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/MAX_LENGTH"><code>MAX_LENGTH</code></a></td>
 <td><a href="/api/forms/signals/min"><code>min()</code></a></td>
-<td>Same logic as <a href="/api/forms/signals/MAX_NUMBER"><code>MAX_NUMBER</code></a>: the shortest allowed length wins.</td>
+<td>逻辑与 <a href="/api/forms/signals/MAX_NUMBER"><code>MAX_NUMBER</code></a> 相同：最短的允许长度获胜。</td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/PATTERN"><code>PATTERN</code></a></td>
 <td><code>list&lt;RegExp&gt;()</code></td>
-<td>Each <a href="/api/forms/signals/pattern"><code>pattern()</code></a> call contributes a regex; the value must match all of them.</td>
+<td>每次 <a href="/api/forms/signals/pattern"><code>pattern()</code></a> 调用贡献一个正则；值必须匹配所有正则。</td>
 </tr>
 
       </tbody>
@@ -380,14 +380,14 @@
   <h3 id="writing-a-custom-reducer">
     <a href="#writing-a-custom-reducer" class="docs-anchor" tabindex="-1" aria-label="Link to Writing a custom reducer">Writing a custom reducer</a>
   </h3>
-  <p>When you want to write your own reducer, implement an object matching the <code>MetadataReducer&lt;TAcc, TItem&gt;</code> interface:</p>
+  <p>当你想编写自己的 reducer 时，实现一个匹配 <code>MetadataReducer&lt;TAcc, TItem&gt;</code> 接口的对象：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/MetadataReducer">MetadataReducer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TAcc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TItem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  reduce</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">acc</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TAcc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">item</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TItem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TAcc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  getInitial</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TAcc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>You can define a custom reducer when none of the built-ins match the semantics you need. For example, a <code>SEVERITY</code> key that keeps the most severe level contributed by any rule:</p>
+  </div><p>当所有内置 reducer 都不符合你需要的语义时，你可以定义自定义 reducer。例如，一个 <code>SEVERITY</code> 键，用于保留任何规则贡献的最严重级别：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/createMetadataKey">createMetadataKey</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/MetadataReducer">MetadataReducer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -415,7 +415,7 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    /</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">password</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">|</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">1234</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">i</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">test</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'error'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'info'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The reducer runs whenever any contribution's signals change, so <code>state.metadata(SEVERITY)!()</code> stays in sync with the current worst case across all rules.</p>
+  </div><p>每当任何贡献的信号发生变化时，reducer 都会运行，因此 <code>state.metadata(SEVERITY)!()</code> 与所有规则中当前最坏情况保持同步。</p>
 
       <div class="docs-alert docs-alert-tip">
         <p><strong>TIP:</strong> 保持 reducer 纯净： <code>reduce()</code> should depend only on its two arguments, and <code>getInitial()</code> should return the same value every time it is called. Reducers run inside a reactive computation that re-executes when any contribution's signals change, so impure reducers produce inconsistent metadata.</p>
@@ -429,7 +429,7 @@
   <h3 id="creating-a-managed-key">
     <a href="#creating-a-managed-key" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a managed key">Creating a managed key</a>
   </h3>
-  <p>When you want to define a managed key, call <code>createManagedMetadataKey&lt;TRead, TWrite&gt;(create)</code>. The <code>create</code> function you pass produces the value the key holds.</p>
+  <p>当你想要定义托管键时，调用 <code>createManagedMetadataKey&lt;TRead, TWrite&gt;(create)</code>。你传入的 <code>create</code> 函数会生成该键所持有的值。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -455,7 +455,7 @@
   <h3 id="using-a-managed-key-in-a-form">
     <a href="#using-a-managed-key-in-a-form" class="docs-anchor" tabindex="-1" aria-label="Link to Using a managed key in a form">Using a managed key in a form</a>
   </h3>
-  <p>When you need to use a managed key in a form, register a <a href="/api/forms/signals/metadata"><code>metadata()</code></a> rule for the key, and then read the returned object from the field state.</p>
+  <p>当你需要在表单中使用托管键时，为该键注册一个 <a href="/api/forms/signals/metadata"><code>metadata()</code></a> 规则，然后从字段状态中读取返回的对象。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -520,10 +520,10 @@
 <p>有关详细的 API 文档，请参阅：</p>
 
   <ul class="docs-list">
-    <li><a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> - Define a metadata key with optional reducer</li>
+    <li><a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> - 定义一个带可选 reducer 的元数据键</li>
 <li><a href="api/forms/signals/createManagedMetadataKey"><code>createManagedMetadataKey()</code></a> - Define a lifecycle-aware metadata key</li>
-<li><a href="api/forms/signals/metadata"><code>metadata()</code></a> - Contribute a value to a metadata key in a schema</li>
-<li><a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a> - Built-in reducers for combining contributions</li>
+<li><a href="api/forms/signals/metadata"><code>metadata()</code></a> - 为 schema 中的元数据键贡献一个值</li>
+<li><a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a> - 用于合并贡献的内置 reducer</li>
 
   </ul>
   <p>有关 Signal 表单的更多相关指南，请参阅：</p>

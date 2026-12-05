@@ -16,7 +16,7 @@
   <h2 id="fixing-the-error">
     <a href="#fixing-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Fixing the error">修复此错误</a>
   </h2>
-  <p>Set <code>maxResponseBodySize</code> in the <code>provideServerRendering</code> options to increase the limit:</p>
+  <p>在 <code>provideServerRendering</code> 选项中设置 <code>maxResponseBodySize</code> 以提高限制：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {provideServerRendering, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/ssr/withRoutes">withRoutes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -33,7 +33,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p><code>maxResponseBodySize</code> configures the maximum number of response body bytes Angular buffers for each server-side <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> request that uses the fetch backend. The value is configured in bytes and applies globally.</p>
+  </div><p><code>maxResponseBodySize</code> 配置 Angular 为每个使用 fetch 后端的服务端 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 请求缓冲的最大响应体字节数。该值以字节为单位配置，并全局生效。</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> Keep this limit as small as your application allows. Increasing it lets server-side requests buffer larger response bodies, which can increase memory use and denial-of-service risk. Prefer moving large downloads outside server rendering.</p>
@@ -42,7 +42,7 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>The error message includes the configured <code>maxResponseBodySize</code> limit in bytes. To identify which HTTP request is returning a large response, check your network logs or the SSR server console for the failing request URL.</p>
+  <p>错误消息包含配置的 <code>maxResponseBodySize</code> 限制（以字节为单位）。要确定哪个 HTTP 请求返回了大型响应，请检查你的网络日志或 SSR 服务器控制台中的失败请求 URL。</p>
 <p>如果大响应仅在客户端需要而服务器端渲染不需要，你可以为该特定请求禁用传输缓存：</p>
 <div class="docs-code">
     

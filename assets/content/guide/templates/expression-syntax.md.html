@@ -283,7 +283,7 @@
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Assignment and increment/decrement operators are only valid in <a href="#event-listener-statements">event listener statements</a>. Using them in a binding or interpolation is a compile error, unless they are inside an arrow function.</p>
+        <p><strong>注意：</strong>赋值和递增/递减运算符仅在<a href="#event-listener-statements">事件监听器语句</a>中有效。在绑定或插值中使用它们会导致编译错误，除非它们位于箭头函数内。</p>
       </div>
       <p>箭头函数必须具有表达式体。管道不能在箭头函数内使用，但可以将箭头函数作为参数传递给管道。</p>
 <p>可选链式调用*</p>
@@ -320,14 +320,14 @@
   </h3>
   <p>Prior to Angular 22, the optional chaining operator (<code>?.</code>) returned <code>null</code> when the left-hand side is <code>null</code> or <code>undefined</code>, whereas standard JavaScript's <code>?.</code> returns <code>undefined</code>.
 Since Angular 22, the optional chaining operator behavior in Angular expressions is aligned with the standard JavaScript behavior.</p>
-<p>During the migration to v22, the <code>ng update</code> schematics adds a <code>$safeNavigationMigration</code> function to existing expressions to preserve the previous behavior.</p>
+<p>在迁移到 v22 期间，<code>ng update</code> schematic 会向现有表达式添加 <code>$safeNavigationMigration</code> 函数，以保留之前的行为。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ $safeNavigationMigration(foo?.bar) }}</span></span></code></pre>
   </div><p><code>$safeNavigationMigration</code> is a <strong>temporary migration aid only</strong>. It instructs the compiler to compile the wrapped safe-navigation expression using the legacy null-returning semantics rather than the standard JavaScript <code>?.</code> semantics. It is not a real function and cannot be called from TypeScript.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Prefer migrating expressions to no longer rely on <code>null</code> vs <code>undefined</code> distinctions so that <code>$safeNavigationMigration</code> can be removed. This function may be removed in a future version of Angular.</p>
+        <p><strong>注意：</strong>建议迁移表达式，使其不再依赖 <code>null</code> 与 <code>undefined</code> 的区别，以便可以移除 <code>$safeNavigationMigration</code>。此函数可能会在 Angular 的未来版本中移除。</p>
       </div>
       
   <h3 id="unsupported-operators">
@@ -414,10 +414,10 @@ Since Angular 22, the optional chaining operator behavior in Angular expressions
   <h2 id="event-listener-statements">
     <a href="#event-listener-statements" class="docs-anchor" tabindex="-1" aria-label="Link to Event listener statements">事件侦听器语句</a>
   </h2>
-  <p>Event handlers are <strong>statements</strong> rather than expressions. While they support all of the same syntax as Angular expressions, there are two key differences:</p>
+  <p>事件处理程序是<strong>语句</strong>而非表达式。虽然它们支持与 Angular 表达式相同的所有语法，但有两点关键区别：</p>
 
     <ol class="docs-ordered-list">
-      <li>Statements <strong>do support</strong> assignment operators (but not destructuring assignments)</li>
+      <li>语句<strong>确实支持</strong>赋值运算符（但不支持解构赋值）</li>
 <li>Statements <strong>do not support</strong> pipes</li>
 
     </ol>

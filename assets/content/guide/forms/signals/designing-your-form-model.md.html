@@ -39,7 +39,7 @@
   <h3 id="use-specific-types">
     <a href="#use-specific-types" class="docs-anchor" tabindex="-1" aria-label="Link to Use specific types">Use specific types</a>
   </h3>
-  <p>Always define interfaces or types for your models as shown in <a href="/guide/forms/signals/models#using-typescript-types">Using TypeScript types</a>. Explicit types provide better IntelliSense, catch errors at compile time, and serve as documentation for what data the form contains.</p>
+  <p>始终为你的模型定义接口或类型，如<a href="/guide/forms/signals/models#using-typescript-types">使用 TypeScript 类型</a>所示。显式类型可提供更好的 IntelliSense、在编译时捕获错误，并作为表单包含哪些数据的文档。</p>
 
   <h3 id="initialize-all-fields">
     <a href="#initialize-all-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Initialize all fields">初始化所有字段</a>
@@ -97,13 +97,13 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  newPassword</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  confirmPassword</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>This structure makes cross-field validation (like checking if <code>newPassword</code> matches <code>confirmPassword</code>) more natural.</p>
+  </div><p>这种结构使跨字段校验（例如检查 <code>newPassword</code> 是否与 <code>confirmPassword</code> 匹配）更加自然。</p>
 
   <h3 id="match-data-types-to-ui-controls">
     <a href="#match-data-types-to-ui-controls" class="docs-anchor" tabindex="-1" aria-label="Link to Match data types to UI controls">将数据类型与 UI 控件匹配</a>
   </h3>
   <p>表单模型上的属性应与 UI 控件期望的数据类型匹配。</p>
-<p>For example, consider a beverage order form with a <code>size</code> field (6, 12, or 24 pack) and a <code>quantity</code> field. The UI uses a dropdown (<code>&lt;select&gt;</code>) for size and a number input (<code>&lt;input type=&quot;number&quot;&gt;</code>) for quantity.</p>
+<p>例如，考虑一个饮料订单表单，其中包含一个 <code>size</code> 字段（6、12 或 24 包装）和一个 <code>quantity</code> 字段。UI 对 size 使用下拉框（<code>&lt;select&gt;</code>），对 quantity 使用数字输入框（<code>&lt;input type=&quot;number&quot;&gt;</code>）。</p>
 <p>Although the size options look numeric, <code>&lt;select&gt;</code> elements work with string values, so <code>size</code> should be modeled as a string. An <code>&lt;input type=&quot;number&quot;&gt;</code> on the other hand, does work with numbers, so <code>quantity</code> can be modeled as a number.</p>
 <div class="docs-code docs-code-prefer" header="Appropriate data types for the bound UI controls">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Appropriate data types for the bound UI controls</h3></div>
@@ -145,7 +145,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  username</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When creating the form we encounter a dilemma, what should the initial value in the model be? It may be tempting to create a <code>form&lt;CreateAccountFormModel | null&gt;()</code> since we don't have any input from the user yet.</p>
+  </div><p>创建表单时我们遇到一个两难问题：模型中的初始值应该是什么？由于我们还没有来自用户的任何输入，可能会想创建 <code>form&lt;CreateAccountFormModel | null&gt;()</code>。</p>
 <div class="docs-code docs-code-avoid" header="Using null as empty value for complex object">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>Using null as empty value for complex object</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">createAccountForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">CreateAccountFormModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* what goes here, null? */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span></code></pre>
@@ -161,7 +161,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    username: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>Using this representation, all of the subfields we need now exist, and we can bind them using the <code>[formField]</code> directive in our template.</p>
+  </div><p>使用这种表示形式，我们需要的所有子字段现在都已存在，我们可以在模板中使用 <code>[formField]</code> 指令绑定它们。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">First: &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"createAccountForm.name.first"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt; Last:</span></span>
@@ -188,7 +188,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">section</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Account Number &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt; Routing Number &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">section</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">section</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The best way to handle this is to use a form model with a static structure that includes fields for <em>all</em> potential payment methods. In our schema, we can hide or disable the fields that are not currently available.</p>
+  </div><p>处理此问题的最佳方法是使用具有静态结构的表单模型，其中包含<em>所有</em>潜在支付方式的字段。在我们的 schema 中，我们可以隐藏或禁用当前不可用的字段。</p>
 <div class="docs-code docs-code-prefer" header="Static structure model">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Static structure model</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BillPayFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -279,7 +279,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // but that's ok because the location picker treats this field as atomic.</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  location</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/Location">Location</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In the template, we bind the <code>location</code> field directly to our custom control:</p>
+  </div><p>在模板中，我们将 <code>location</code> 字段直接绑定到自定义控件：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Username: &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"userForm.username"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt; </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/Location">Location</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
@@ -308,7 +308,7 @@
     <a href="#domain-model-to-form-model" class="docs-anchor" tabindex="-1" aria-label="Link to Domain model to form model">Domain model to form model</a>
   </h3>
   <p>When we're creating a form to edit some existing domain model in the system, we'll typically receive that domain model either as an <a href="/api/core/input"><code>input()</code></a> to our form component or from a backend (e.g. via a resource). In either case, <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> provides an excellent way to apply our transform.</p>
-<p>In the case where we receive the domain model as an <a href="/api/core/input"><code>input()</code></a>, we can use <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> to create a writable form model from the input signal.</p>
+<p>在我们将领域模型作为 <a href="/api/core/input"><code>input()</code></a> 接收的情况下，我们可以使用 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 从输入信号创建可写表单模型。</p>
 <div class="docs-code docs-code-prefer" header="Use linkedSignal to convert domain model to form model">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Use linkedSignal to convert domain model to form model</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -355,7 +355,7 @@
     <a href="#form-model-to-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Form model to domain model">表单模型到领域模型</a>
   </h3>
   <p>当我们准备将用户的输入保存回系统时，需要将其转换为领域模型表示。这通常发生在用户提交表单时，或对于自动保存的表单在用户编辑时持续进行。</p>
-<p>To save on submit, we can handle the conversion in the <a href="/api/forms/signals/submit"><code>submit</code></a> function.</p>
+<p>要在提交时保存，我们可以在 <a href="/api/forms/signals/submit"><code>submit</code></a> 函数中处理转换。</p>
 <div class="docs-code docs-code-prefer" header="Convert form model to domain model on submit">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Convert form model to domain model on submit</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -371,7 +371,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>或者，你也可以将表单模型直接发送到服务器，并在服务器上完成从表单模型到领域模型的转换。</p>
-<p>For continuous saving, update the domain model in an <a href="/api/core/effect"><code>effect</code></a>.</p>
+<p>要持续保存，请在 <a href="/api/core/effect"><code>effect</code></a> 中更新领域模型。</p>
 <div class="docs-code docs-code-prefer" header="Convert form model to domain model in an effect for auto-saving">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Convert form model to domain model in an effect for auto-saving</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>

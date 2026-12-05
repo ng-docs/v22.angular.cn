@@ -13,13 +13,13 @@
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> <code>@boundary</code> is in <a href="reference/releases#developer-preview">developer preview</a>.</p>
+        <p><strong>重要：</strong><code>@boundary</code> 处于<a href="reference/releases#developer-preview">开发者预览</a>阶段。</p>
       </div>
       <p>Angular 模板支持错误边界，以优雅地处理渲染和变更检测期间发生的运行时错误。</p>
 <p>错误边界可防止单个组件的故障导致整个应用崩溃，并提供向用户显示回退 UI 的方式。</p>
 
   <h2 id="catching-errors-with-boundary-and-error">
-    <a href="#catching-errors-with-boundary-and-error" class="docs-anchor" tabindex="-1" aria-label="Link to Catching errors with @boundary and @error">Catching errors with <code>@boundary</code> and <code>@error</code></a>
+    <a href="#catching-errors-with-boundary-and-error" class="docs-anchor" tabindex="-1" aria-label="Link to Catching errors with @boundary and @error">使用 <code>@boundary</code> 和 <code>@error</code> 捕获错误</a>
   </h2>
   <p>The <code>@boundary</code> block wraps a section of your template. If any component or directive inside this boundary throws an error during initialization or change detection, the framework catches the error and renders the <code>@error</code> block instead.</p>
 <div class="docs-code">
@@ -33,7 +33,7 @@
   <h2 id="accessing-the-error-object">
     <a href="#accessing-the-error-object" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing the error object">Accessing the error object</a>
   </h2>
-  <p>You can access the caught error by accessing the implicit <code>$error</code> variable:</p>
+  <p>你可以通过访问隐式的 <code>$error</code> 变量来获取捕获的错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -45,7 +45,7 @@
   <h2 id="resetting-the-boundary">
     <a href="#resetting-the-boundary" class="docs-anchor" tabindex="-1" aria-label="Link to Resetting the boundary">Resetting the boundary</a>
   </h2>
-  <p>You can attempt to re-render the content of the <code>@boundary</code> by calling the implicit <code>$reset</code> function in the <code>@error</code> block. When called, it resets the boundary state and tries to render the original content again.</p>
+  <p>你可以通过在 <code>@error</code> 块中调用隐式的 <code>$reset</code> 函数来尝试重新渲染 <code>@boundary</code> 的内容。调用时，它会重置边界状态并再次尝试渲染原始内容。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -58,7 +58,7 @@
   <h2 id="conditional-error-handling-with-when">
     <a href="#conditional-error-handling-with-when" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional error handling with when">Conditional error handling with <code>when</code></a>
   </h2>
-  <p>You can use <code>when</code> clauses to conditionally handle specific types of errors, allowing you to provide different fallback UIs. Angular evaluates this condition when it catches an error.</p>
+  <p>你可以使用 <code>when</code> 子句有条件地处理特定类型的错误，从而提供不同的回退 UI。Angular 在捕获错误时会求值此条件。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -74,7 +74,7 @@
   <h2 id="global-error-handler-integration">
     <a href="#global-error-handler-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Global error handler integration">Global error handler integration</a>
   </h2>
-  <p>When a boundary catches an error, Angular can still notify the global <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>. You can implement the optional <code>onViewError</code> hook in your custom <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> to log these caught errors to your error tracking service.</p>
+  <p>当边界捕获错误时，Angular 仍然可以通知全局 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>。你可以在自定义 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 中实现可选的 <code>onViewError</code> 钩子，以将这些捕获的错误记录到你的错误跟踪服务中。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -91,13 +91,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> If an <code>@error</code> block itself throws an error, the error propagates to the next outer <code>@boundary</code> or Angular treats it as an unhandled application error.</p>
+        <p><strong>重要：</strong>如果 <code>@error</code> 块本身抛出错误，该错误会传播到下一个外层 <code>@boundary</code>，否则 Angular 会将其视为未处理的应用程序错误。</p>
       </div>
       
   <h2 id="content-projection">
     <a href="#content-projection" class="docs-anchor" tabindex="-1" aria-label="Link to Content projection">Content projection</a>
   </h2>
-  <p>If your component uses <a href="guide/components/content-projection">content projection</a>, wrapping <code>&lt;ng-content&gt;</code> in a <code>@boundary</code> does not catch errors from projected content. That content belongs to the view that declares it, not the receiving component's view.</p>
+  <p>如果你的组件使用<a href="guide/components/content-projection">内容投影</a>，将 <code>&lt;ng-content&gt;</code> 包裹在 <code>@boundary</code> 中不会捕获来自投影内容的错误。该内容属于声明它的视图，而不属于接收组件的视图。</p>
 <p>例如，具有以下模板的包装器组件不会捕获投影到其中的组件的错误：</p>
 <div class="docs-code docs-code-avoid">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span></div>
@@ -106,7 +106,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Something went wrong!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>To catch those errors, wrap the wrapper component and its projected content in a <code>@boundary</code> in the parent template:</p>
+  </div><p>要捕获这些错误，请在父模板中将包装组件及其投影内容包裹在 <code>@boundary</code> 中：</p>
 <div class="docs-code docs-code-prefer">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>

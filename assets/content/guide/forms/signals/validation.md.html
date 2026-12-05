@@ -175,12 +175,12 @@
   <h2 id="validation-basics">
     <a href="#validation-basics" class="docs-anchor" tabindex="-1" aria-label="Link to Validation basics">验证基础</a>
   </h2>
-  <p>Validation in Signal Forms is defined through a schema function passed as the second argument to <a href="/api/forms/signals/form"><code>form()</code></a>.</p>
+  <p>Signal Forms 中的校验通过一个 schema 函数定义，该函数作为第二个参数传给 <a href="/api/forms/signals/form"><code>form()</code></a>。</p>
 
   <h3 id="the-schema-function">
     <a href="#the-schema-function" class="docs-anchor" tabindex="-1" aria-label="Link to The schema function">模式函数</a>
   </h3>
-  <p>The schema function receives a <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> object that lets you define your validation rules:</p>
+  <p>schema 函数接收一个 <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> 对象，让你可以定义验证规则：</p>
 <div class="docs-code" path="adev/src/content/examples/signal-forms/src/login-validation-complete/app/app.ts" visiblelines="29,30,31,32,33,34" header="app.ts">
     <div class="docs-code-header"><h3>app.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/**</span></span>
@@ -233,7 +233,7 @@
   </div><p>The schema function runs once during form initialization. Validation rules bind to fields using the schema path parameter (such as <code>schemaPath.email</code>, <code>schemaPath.password</code>), and validation runs automatically whenever field values change.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The schema callback parameter (<code>schemaPath</code> in these examples) is a <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> object that provides paths to all fields in your form. You can name this parameter anything you like.</p>
+        <p><strong>注意：</strong>schema 回调参数（这些示例中的 <code>schemaPath</code>）是一个 <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> 对象，它提供指向表单中所有字段的路径。你可以随意命名此参数。</p>
       </div>
       
   <h3 id="how-validation-works">
@@ -242,10 +242,10 @@
   <p>Signal 表单中的验证遵循此模式：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Define validation rules in schema</strong> - Bind validation rules to fields in the schema function</li>
-<li><strong>Automatic execution</strong> - Validation rules run when field values change</li>
-<li><strong>Error propagation</strong> - Validation errors are exposed through field state signals</li>
-<li><strong>Reactive updates</strong> - UI automatically updates when validation state changes</li>
+      <li><strong>在 schema 中定义验证规则</strong> - 在 schema 函数中将验证规则绑定到字段</li>
+<li><strong>自动执行</strong> - 字段值变化时运行校验规则</li>
+<li><strong>错误传播</strong> - 校验错误通过字段状态信号暴露</li>
+<li><strong>响应式更新</strong> - 校验状态变化时 UI 自动更新</li>
 
     </ol>
     <p>验证在交互字段的每次值变化时运行。隐藏、禁用和只读字段不运行验证——它们的验证规则会被跳过，直到字段再次变为可交互。</p>
@@ -256,18 +256,18 @@
   <p>验证规则按以下顺序执行：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Synchronous validation</strong> - All synchronous validation rules run when value changes</li>
-<li><strong>Asynchronous validation</strong> - Asynchronous validation rules run only after all synchronous validation rules pass</li>
+      <li><strong>同步验证</strong> - 值变化时运行所有同步验证规则</li>
+<li><strong>异步校验</strong> - 异步校验规则仅在所有同步校验规则通过后才运行</li>
 <li><strong>字段状态更新</strong> - The <code>valid()</code>, <code>invalid()</code>, <code>errors()</code>, and <code>pending()</code> signals update</li>
 
     </ol>
-    <p>Synchronous validation rules (like <a href="/api/forms/signals/required"><code>required()</code></a>, <a href="/api/forms/signals/email"><code>email()</code></a>) complete immediately. Asynchronous validation rules (like <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a>) may take time and set the <code>pending()</code> signal to <code>true</code> while executing.</p>
-<p>All validation rules run on every change - validation doesn't short-circuit after the first error. If a field has both <a href="/api/forms/signals/required"><code>required()</code></a> and <a href="/api/forms/signals/email"><code>email()</code></a> validation rules, both run, and both can produce errors simultaneously.</p>
+    <p>同步校验规则（如 <a href="/api/forms/signals/required"><code>required()</code></a>、<a href="/api/forms/signals/email"><code>email()</code></a>）会立即完成。异步校验规则（如 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a>）可能需要一些时间，并在执行期间将 <code>pending()</code> 信号设置为 <code>true</code>。</p>
+<p>所有校验规则在每次变化时都会运行——校验不会在第一个错误后短路。如果字段同时具有 <a href="/api/forms/signals/required"><code>required()</code></a> 和 <a href="/api/forms/signals/email"><code>email()</code></a> 校验规则，则两者都会运行，且两者可以同时产生错误。</p>
 
   <h3 id="native-html-validation">
     <a href="#native-html-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Native HTML validation">Native HTML validation</a>
   </h3>
-  <p>Signal Forms <strong>does not</strong> use the browser's built-in <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank">constraint validation</a> to run validation rules. This is by design: Signal Forms allows any component to act as a form control, not just native form elements.</p>
+  <p>Signal Forms <strong>不会</strong>使用浏览器内置的<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank">约束校验</a>来运行校验规则。这是有意为之：Signal Forms 允许任何组件充当表单控件，而不仅仅是原生表单元素。</p>
 <p>Instead, your validation rules run entirely in Angular, and validation state is exposed through field state signals such as <code>valid()</code>, <code>invalid()</code>, and <code>errors()</code> rather than through the element's native validity state. The <a href="guide/forms/signals/form-submission"><code>FormRoot</code> directive</a> also sets the <code>novalidate</code> attribute on the form element so the browser does not block submission.</p>
 <p>When a field is bound to a native form element, some built-in validation rules mirror their constraint to the corresponding native attribute: <a href="/api/forms/signals/required"><code>required()</code></a>, <a href="/api/forms/signals/min"><code>min()</code></a>, <a href="/api/forms/signals/max"><code>max()</code></a>, <a href="/api/forms/signals/minLength"><code>minLength()</code></a>, and <a href="/api/forms/signals/maxLength"><code>maxLength()</code></a> set the <code>required</code>, <code>min</code>, <code>max</code>, <a href="/api/forms/MinLengthValidator"><code>minlength</code></a>, and <a href="/api/forms/MaxLengthValidator"><code>maxlength</code></a> attributes when the element supports them. An exception is <a href="/api/forms/signals/pattern"><code>pattern()</code></a>, which does not set the native <code>pattern</code> attribute. Signal Forms sets these attributes to control input behavior and to improve accessibility, <strong>not to trigger native validation</strong>.</p>
 
@@ -288,7 +288,7 @@
   <h3 id="required">
     <a href="#required" class="docs-anchor" tabindex="-1" aria-label="Link to required()">required()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/required"><code>required()</code></a> validation rule ensures a field has a value:</p>
+  <p><a href="/api/forms/signals/required"><code>required()</code></a> 验证规则确保字段有值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -324,8 +324,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Email is required'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>A field is considered "empty" when its value is one of the following, and non-empty for every other
-value — including <code>0</code> and the empty array <code>[]</code>:</p>
+  </div><p>当字段的值为以下之一时，该字段被视为"空"；对于其他任何值——包括 <code>0</code> 和空数组 <code>[]</code>——都视为非空：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -364,13 +363,12 @@ value — including <code>0</code> and the empty array <code>[]</code>:</p>
   <p>最后两项值得特别说明：</p>
 
   <ul class="docs-list">
-    <li><code>false</code> is empty to follow the native semantics of <code>required</code> on <code>&lt;input type=&quot;checkbox&quot;&gt;</code>, where
-an unchecked box fails validation.</li>
+    <li><code>false</code> 视为空，以遵循 <code>&lt;input type=&quot;checkbox&quot;&gt;</code> 上 <code>required</code> 的原生语义，即未勾选的复选框无法通过校验。</li>
 <li>Non-finite numbers (<code>NaN</code>, <code>无穷大</code>, <code>-Infinity</code>) are empty because they are not valid numbers
 in form controls and clear native numeric controls.</li>
 
   </ul>
-  <p>For conditional requirements, use the <code>when</code> option:</p>
+  <p>对于条件性必填，请使用 <code>when</code> 选项：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">registrationForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -379,16 +377,16 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    when</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.applyDiscount),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The validation rule only runs when the <code>when</code> function returns <code>true</code>.</p>
+  </div><p>仅当 <code>when</code> 函数返回 <code>true</code> 时才运行该校验规则。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> <code>required</code> treats an empty array as present (valid), so use <a href="#minlength-and-maxlength"><code>minLength()</code></a> to enforce a minimum number of array items.</p>
+        <p><strong>注意：</strong><code>required</code> 将空数组视为存在（有效），因此请使用 <a href="#minlength-and-maxlength"><code>minLength()</code></a> 强制数组项的最小数量。</p>
       </div>
       
   <h3 id="email">
     <a href="#email" class="docs-anchor" tabindex="-1" aria-label="Link to email()">email()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/email"><code>email()</code></a> validation rule checks for valid email format:</p>
+  <p><a href="/api/forms/signals/email"><code>email()</code></a> 验证规则检查有效的电子邮件格式：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -413,12 +411,12 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Please enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/forms/signals/email"><code>email()</code></a> validation rule uses a standard email format regex. It accepts addresses like <code>user@example.com</code> but rejects malformed addresses like <code>user@</code> or <code>@example.com</code>.</p>
+  </div><p><a href="/api/forms/signals/email"><code>email()</code></a> 校验规则使用标准的电子邮件格式正则。它接受像 <code>user@example.com</code> 这样的地址，但会拒绝像 <code>user@</code> 或 <code>@example.com</code> 这样的格式错误地址。</p>
 
   <h3 id="min-and-max">
     <a href="#min-and-max" class="docs-anchor" tabindex="-1" aria-label="Link to min() and max()">min() and max()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/min"><code>min()</code></a> and <a href="/api/forms/signals/max"><code>max()</code></a> validation rules work with numeric values:</p>
+  <p><a href="/api/forms/signals/min"><code>min()</code></a> 和 <a href="/api/forms/signals/max"><code>max()</code></a> 验证规则适用于数值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -504,12 +502,12 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> today</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Date.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">UTC</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(now.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getFullYear</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), now.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getMonth</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), now.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getDate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()));</span></span>
 <span class="line"></span>
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/minDate">minDate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.checkIn, today, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Check-in cannot be in the past'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Passing <code>new Date()</code> directly can reject today's date, because the value picked in the input is midnight UTC, which is earlier than the current time. This happens in UTC and in the time zones behind it.</p>
+  </div><p>直接传入 <code>new Date()</code> 可能会拒绝今天的日期，因为输入中选择的值是 UTC 午夜，早于当前时间。这会在 UTC 及其之后的时区中发生。</p>
 
   <h3 id="minlength-and-maxlength">
     <a href="#minlength-and-maxlength" class="docs-anchor" tabindex="-1" aria-label="Link to minLength() and maxLength()">minLength() and maxLength()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/minLength"><code>minLength()</code></a> and <a href="/api/forms/signals/maxLength"><code>maxLength()</code></a> validation rules work with strings and arrays:</p>
+  <p><a href="/api/forms/signals/minLength"><code>minLength()</code></a> 和 <a href="/api/forms/signals/maxLength"><code>maxLength()</code></a> 校验规则适用于字符串和数组：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -550,7 +548,7 @@ in form controls and clear native numeric controls.</li>
   <h3 id="pattern">
     <a href="#pattern" class="docs-anchor" tabindex="-1" aria-label="Link to pattern()">pattern()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/pattern"><code>pattern()</code></a> validation rule validates against a regular expression:</p>
+  <p><a href="/api/forms/signals/pattern"><code>pattern()</code></a> 校验规则依据正则表达式进行校验：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -671,7 +669,7 @@ in form controls and clear native numeric controls.</li>
   <p>当验证规则失败时，它们产生描述出错原因的错误对象。理解错误结构有助于你向用户提供清晰的反馈。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> This section covers the errors that validation rules produce. For displaying and using validation errors in your UI, see the <a href="guide/forms/signals/field-state-management">Field State Management guide</a>.</p>
+        <p><strong>注意：</strong> 本节介绍校验规则产生的错误。关于如何在 UI 中显示和使用校验错误，请参阅<a href="guide/forms/signals/field-state-management">字段状态管理指南</a>。</p>
       </div>
       
   <h3 id="error-structure">
@@ -701,12 +699,12 @@ in form controls and clear native numeric controls.</li>
       </tbody>
     </table>
   </div>
-  <p>Built-in validation rules automatically set the <code>kind</code> property. The <code>message</code> property is optional - you can provide custom messages through validation rule options.</p>
+  <p>内置校验规则会自动设置 <code>kind</code> 属性。<code>message</code> 属性是可选的——你可以通过校验规则选项提供自定义消息。</p>
 
   <h3 id="custom-error-messages">
     <a href="#custom-error-messages" class="docs-anchor" tabindex="-1" aria-label="Link to Custom error messages">Custom error messages</a>
   </h3>
-  <p>All built-in validation rules accept a <code>message</code> option for custom error text:</p>
+  <p>所有内置校验规则都接受 <code>message</code> 选项以自定义错误文本：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -761,7 +759,7 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  minLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Email is too short'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>If the email field is empty, only the <a href="/api/forms/signals/required"><code>required()</code></a> error appears. If the user types "a@", both <a href="/api/forms/signals/email"><code>email()</code></a> and <a href="/api/forms/signals/minLength"><code>minLength()</code></a> errors appear. All validation rules run - validation doesn't stop after the first failure.</p>
+  </div><p>如果 email 字段为空，则只会出现 <a href="/api/forms/signals/required"><code>required()</code></a> 错误。如果用户输入「a@」，则 <a href="/api/forms/signals/email"><code>email()</code></a> 和 <a href="/api/forms/signals/minLength"><code>minLength()</code></a> 错误都会出现。所有校验规则都会运行——校验不会在第一次失败后停止。</p>
 
       <div class="docs-alert docs-alert-tip">
         <p><strong>TIP:</strong> Use the <code>touched() &amp;&amp; invalid()</code> pattern in your templates to prevent errors from appearing before users have interacted with a field. For comprehensive guidance on displaying validation errors, see the <a href="guide/forms/signals/field-state-management#conditional-error-display">Field State Management guide</a>.</p>
@@ -775,7 +773,7 @@ in form controls and clear native numeric controls.</li>
   <h3 id="using-validate">
     <a href="#using-validate" class="docs-anchor" tabindex="-1" aria-label="Link to Using validate()">Using validate()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/validate"><code>validate()</code></a> function creates custom validation rules. It receives a validator function that accesses the field context and returns:</p>
+  <p><a href="/api/forms/signals/validate"><code>validate()</code></a> 函数用于创建自定义校验规则。它接收一个可访问字段上下文的校验函数，并返回：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -832,7 +830,7 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The validator function receives a <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a> object with:</p>
+  </div><p>验证器函数接收一个 <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a> 对象，其中包含：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -886,14 +884,14 @@ in form controls and clear native numeric controls.</li>
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Child fields also have a <code>key</code> signal, and array item fields have both <code>key</code> and <code>index</code> signals.</p>
+        <p><strong>注意：</strong>子字段也有一个 <code>key</code> 信号，而数组项字段同时具有 <code>key</code> 和 <code>index</code> 信号。</p>
       </div>
-      <p>Return an error object with <code>kind</code> and <code>message</code> when validation fails. Return <code>null</code> or <code>undefined</code> when validation passes.</p>
+      <p>校验失败时返回带有 <code>kind</code> 和 <code>message</code> 的错误对象。校验通过时返回 <code>null</code> 或 <code>undefined</code>。</p>
 
   <h3 id="using-validatetree">
     <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree()">Using validateTree()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/validateTree"><code>validateTree()</code></a> function creates custom validation rules that can target multiple fields or provide complex validation logic for a whole subtree.</p>
+  <p><a href="/api/forms/signals/validateTree"><code>validateTree()</code></a> 函数创建自定义验证规则，可针对多个字段，或为整个子树提供复杂的验证逻辑。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -925,12 +923,12 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/forms/signals/validateTree"><code>validateTree()</code></a> validator function receives the same <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a> object as <a href="/api/forms/signals/validate"><code>validate()</code></a>.</p>
+  </div><p><a href="/api/forms/signals/validateTree"><code>validateTree()</code></a> 验证器函数接收与 <a href="/api/forms/signals/validate"><code>validate()</code></a> 相同的 <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a> 对象。</p>
 
   <h3 id="reusable-validation-rules">
     <a href="#reusable-validation-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Reusable validation rules">可复用验证规则</a>
   </h3>
-  <p>Create reusable validation rule functions by wrapping <a href="/api/forms/signals/validate"><code>validate()</code></a>:</p>
+  <p>通过包装 <a href="/api/forms/signals/validate"><code>validate()</code></a> 创建可复用的校验规则函数：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> url</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">path</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/SchemaPath">SchemaPath</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">options</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) {</span></span>
@@ -1034,11 +1032,11 @@ in form controls and clear native numeric controls.</li>
 <p>由于验证规则位于模式函数中，你可以使用与组合模式相同的结构函数按条件应用它们：</p>
 
   <ul class="docs-list">
-    <li>Use <a href="guide/forms/signals/form-logic#conditional-logic-with-applywhen"><code>applyWhen()</code></a> to activate a group of rules based on reactive form state, including the values of other fields.</li>
+    <li>使用 <a href="guide/forms/signals/form-logic#conditional-logic-with-applywhen"><code>applyWhen()</code></a> 基于响应式表单状态（包括其他字段的值）来激活一组规则。</li>
 <li>Use <a href="guide/forms/signals/schemas#type-narrowing-with-applywhenvalue"><code>applyWhenValue()</code></a> to apply rules based on a field's own value. When the predicate is a type guard, the rules are typed to the narrowed value, which makes it the recommended way to validate discriminated unions and other variant types.</li>
 
   </ul>
-  <p>For complete examples, including reusable schemas and discriminated unions, see the <a href="guide/forms/signals/schemas">Schemas and schema composability guide</a>.</p>
+  <p>有关完整示例（包括可复用 schema 和可辨识联合），请参阅<a href="guide/forms/signals/schemas">Schema 与 schema 可组合性指南</a>。</p>
 
   <h2 id="async-validation">
     <a href="#async-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Async validation">异步验证</a>
@@ -1048,7 +1046,7 @@ in form controls and clear native numeric controls.</li>
   <h3 id="using-validatehttp">
     <a href="#using-validatehttp" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateHttp()">Using validateHttp()</a>
   </h3>
-  <p>The <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> function performs HTTP-based validation:</p>
+  <p><a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 函数执行基于 HTTP 的验证：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -1097,10 +1095,10 @@ in form controls and clear native numeric controls.</li>
   </div><p>The <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> validation rule:</p>
 
     <ol class="docs-ordered-list">
-      <li>Calls the URL or request returned by the <code>request</code> function</li>
-<li>Maps the successful response to a validation error or <code>null</code> using <code>onSuccess</code></li>
-<li>Handles request failures (network errors, HTTP errors) using <code>onError</code></li>
-<li>Sets <code>pending()</code> to <code>true</code> while the request is in progress</li>
+      <li>调用由 <code>request</code> 函数返回的 URL 或请求</li>
+<li>使用 <code>onSuccess</code> 将成功响应映射为校验错误或 <code>null</code></li>
+<li>使用 <code>onError</code> 处理请求失败（网络错误、HTTP 错误）</li>
+<li>在请求进行期间将 <code>pending()</code> 设置为 <code>true</code></li>
 <li>仅在所有同步验证规则通过后运行</li>
 
     </ol>
@@ -1108,13 +1106,13 @@ in form controls and clear native numeric controls.</li>
   <h3 id="pending-state">
     <a href="#pending-state" class="docs-anchor" tabindex="-1" aria-label="Link to Pending state">pending 状态</a>
   </h3>
-  <p>While async validation runs, the field's <code>pending()</code> signal returns <code>true</code>. Use this to show loading indicators:</p>
+  <p>异步校验运行期间，字段的 <code>pending()</code> 信号会返回 <code>true</code>。可用它来显示加载指示器：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pending</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"spinner"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Checking...&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>valid()</code> signal returns <code>false</code> while validation is pending, even if there are no errors yet. The <code>invalid()</code> signal only returns <code>true</code> if errors exist.</p>
+  </div><p>在验证挂起期间，<code>valid()</code> 信号返回 <code>false</code>，即使尚无错误也是如此。<code>invalid()</code> 信号仅在存在错误时返回 <code>true</code>。</p>
 
   <h2 id="integration-with-schema-validation-libraries">
     <a href="#integration-with-schema-validation-libraries" class="docs-anchor" tabindex="-1" aria-label="Link to Integration with schema validation libraries">与模式验证库的集成</a>

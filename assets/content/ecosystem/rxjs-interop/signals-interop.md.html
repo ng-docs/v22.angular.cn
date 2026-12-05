@@ -14,7 +14,7 @@
     <p><code>@angular/core/rxjs-interop</code> 包提供了帮助您集成 RxJS 和 Angular Signals 的 API。</p>
 
   <h2 id="create-a-signal-from-an-rxjs-observable-with-tosignal">
-    <a href="#create-a-signal-from-an-rxjs-observable-with-tosignal" class="docs-anchor" tabindex="-1" aria-label="Link to Create a signal from an RxJS Observable with toSignal">Create a signal from an RxJS Observable with <code>toSignal</code></a>
+    <a href="#create-a-signal-from-an-rxjs-observable-with-tosignal" class="docs-anchor" tabindex="-1" aria-label="Link to Create a signal from an RxJS Observable with toSignal">使用 <code>toSignal</code> 从 RxJS Observable 创建 signal</a>
   </h2>
   <p>使用 <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> 函数来创建一个跟踪 Observable 值的 Signal。它的行为类似于模板中的 <code>async</code> pipe，但更灵活，并且可以在应用程序的任何地方使用。</p>
 <div class="docs-code">
@@ -63,7 +63,7 @@
     <a href="#the-requiresync-option" class="docs-anchor" tabindex="-1" aria-label="Link to The requireSync option"><code>requireSync</code> 选项</a>
   </h4>
   <p>某些 Observable 保证同步发出值，例如 <code>BehaviorSubject</code>。在这些情况下，你可以指定 <code>requireSync: true</code> 选项。</p>
-<p>When <code>requireSync</code> is <code>true</code>, <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> enforces that the Observable emits synchronously on subscription. This guarantees that the signal always has a value, and no <code>undefined</code> type or initial value is required.</p>
+<p>当 <code>requireSync</code> 为 <code>true</code> 时，<a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> 会强制 Observable 在订阅时同步发出值。这保证了信号始终有值，无需 <code>undefined</code> 类型或初始值。</p>
 
   <h3 id="manualcleanup">
     <a href="#manualcleanup" class="docs-anchor" tabindex="-1" aria-label="Link to manualCleanup"><code>manualCleanup</code></a>
@@ -165,5 +165,5 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>The <code>stream</code> property accepts a factory function for an RxJS <code>Observable</code>. This factory function is passed the resource's <code>params</code> value and returns an <code>Observable</code>. The resource calls this factory function every time the <code>params</code> computation produces a new value. See <a href="/guide/signals/resource#resource-loaders">资源加载器</a> for more details on the parameters passed to the factory function.</p>
-<p>In all other ways, <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> behaves like and provides the same APIs as <a href="/api/core/resource"><code>resource</code></a> for specifying parameters, reading values, checking loading state, and examining errors.</p>
-<p>The <code>Observable</code> returned from <code>stream</code> must always emit a value or an error before it completes; see <a href="/errors/NG0991"><code>NG0991</code></a> for what happens otherwise and how to avoid it.</p>
+<p>在其他所有方面，<a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> 在指定参数、读取值、检查加载状态和检查错误方面，其行为与提供的 API 都与 <a href="/api/core/resource"><code>resource</code></a> 相同。</p>
+<p>从 <code>stream</code> 返回的 <code>Observable</code> 必须始终在其完成之前发出值或错误；有关否则会发生什么以及如何避免，请参阅 <a href="/errors/NG0991"><code>NG0991</code></a>。</p>

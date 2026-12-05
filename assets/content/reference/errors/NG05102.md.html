@@ -16,7 +16,7 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>Check for a typo in the target name used with <a href="/api/core/HostListener"><code>@HostListener</code></a> or <a href="/api/core/Renderer2#listen"><code>Renderer2.listen()</code></a>. A small mistake like <code>&#39;windw&#39;</code> instead of <code>&#39;window&#39;</code> is enough to trigger this:</p>
+  <p>检查与 <a href="/api/core/HostListener"><code>@HostListener</code></a> 或 <a href="/api/core/Renderer2#listen"><code>Renderer2.listen()</code></a> 一起使用的目标名称是否有拼写错误。像用 <code>&#39;windw&#39;</code> 代替 <code>&#39;window&#39;</code> 这样的小错误就足以触发此问题：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -27,7 +27,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/HostListener">HostListener</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'windw:resize'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// typo — should be 'window'</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onResize</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The same applies when calling <a href="/api/core/Renderer2#listen"><code>Renderer2.listen()</code></a> directly with a string that Angular doesn't know about:</p>
+  </div><p>直接使用 Angular 不认识的字符串调用 <a href="/api/core/Renderer2#listen"><code>Renderer2.listen()</code></a> 时也是如此：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.renderer.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">listen</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'global'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'click'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, handler); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 'global' is not supported</span></span></code></pre>

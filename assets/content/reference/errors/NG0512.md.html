@@ -17,11 +17,11 @@
     <a href="#a-common-cause-the-server-html-changed-before-hydration" class="docs-anchor" tabindex="-1" aria-label="Link to A common cause: the server HTML changed before hydration">A common cause: the server HTML changed before hydration</a>
   </h2>
   <p>水合复用服务器端渲染产生的文本节点。如果在浏览器运行应用之前某些东西移除或合并了这些文本节点，Angular 查找的节点就不见了。</p>
-<p>Common sources are an HTML minifier, a proxy or CDN that rewrites the response, a browser extension, or application code that writes text with <code>innerHTML</code> outside of Angular.</p>
+<p>常见的来源包括 HTML 压缩器、重写响应的代理或 CDN、浏览器扩展，或在 Angular 之外用 <code>innerHTML</code> 写入文本的应用代码。</p>
 
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>See the <a href="errors/NG0500">error NG0500</a> for tips on debugging causes related to direct DOM manipulation.</p>
+  <p>有关调试与直接操作 DOM 相关原因的提示，请参阅<a href="errors/NG0500">错误 NG0500</a>。</p>
 <p>比较服务器发送的 HTML 与浏览器接收的 HTML。请使用页面源代码而非元素检查器，因为检查器显示的是水合运行后的 DOM。如果文本出现在服务器响应中但浏览器中缺失，请查找中间重写 HTML 的工具。</p>
 <p>If you do not control the HTML for a component, you can add the <code>ngSkipHydration</code> attribute to its host node as a last resort. This disables hydration for that component and its children, and should be considered a bug that needs to be fixed.</p>

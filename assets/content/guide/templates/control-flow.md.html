@@ -14,7 +14,7 @@
     <p>Angular 模板支持控制流控制块，它们允许你根据条件显示、隐藏和重复元素。</p>
 
   <h2 id="conditionally-display-content-with-if-else-if-and-else">
-    <a href="#conditionally-display-content-with-if-else-if-and-else" class="docs-anchor" tabindex="-1" aria-label="Link to Conditionally display content with @if, @else if and @else">Conditionally display content with <code>@if</code>, <code>@else if</code> and <code>@else</code></a>
+    <a href="#conditionally-display-content-with-if-else-if-and-else" class="docs-anchor" tabindex="-1" aria-label="Link to Conditionally display content with @if, @else if and @else">使用 <code>@if</code>、<code>@else if</code> 和 <code>@else</code> 有条件地显示内容</a>
   </h2>
   <p>当 <code>@if</code> 控制块的条件表达式为真值时，它会根据条件显示其内容：</p>
 <div class="docs-code">
@@ -157,14 +157,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>条件表达式的值使用三等号 (<code>===</code>) 运算符与 case 表达式进行比较。</p>
 <p><strong><code>@switch</code> 没有贯穿 (fallthrough) 行为</strong>，因此你不需要在控制块中使用等效于 <code>break</code> 或 <code>return</code> 语句的语句。</p>
-<p>You can specify multiple conditions for a single block by having consecutive <code>@case</code> statements.</p>
+<p>你可以通过连续的 <code>@case</code> 语句为单个块指定多个条件。</p>
 <p>你可以选择包含一个 <code>@default</code> 控制块。如果前面的 case 表达式均不与 switch 值匹配，则显示 <code>@default</code> 控制块的内容。</p>
 <p>如果没有 <code>@case</code> 与表达式匹配，并且没有 <code>@default</code> 控制块，则不显示任何内容。</p>
 
   <h3 id="exhaustive-type-checking">
     <a href="#exhaustive-type-checking" class="docs-anchor" tabindex="-1" aria-label="Link to Exhaustive type checking">详尽类型检查</a>
   </h3>
-  <p><code>@switch</code> supports exhaustive type checking, allowing Angular to verify at compile time that all possible values of a union type are handled.</p>
+  <p><code>@switch</code> 支持穷尽式类型检查，允许 Angular 在编译时验证联合类型的所有可能值都已被处理。</p>
 <p>By using <code>@default never;</code>, you explicitly declare that no remaining cases should exist. If the union type is later extended and a new case is not covered by an @case, Angular’s template type checker will report an error, helping you catch missing branches early.</p>
 
       <div class="docs-alert docs-alert-note">

@@ -13,13 +13,13 @@
     </header>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> This guide assumes familiarity with <a href="essentials/signal-forms">Signal Forms essentials</a>.</p>
+        <p><strong>注意：</strong> 本指南假定你已熟悉 <a href="essentials/signal-forms">Signal Forms 基础</a>。</p>
       </div>
       <p>浏览器内置的表单控件（如 input、select、textarea）处理常见情况，但应用常常需要专门的输入。带有日历 UI 的日期选择器、带格式工具栏的富文本编辑器，或带自动完成的标签选择器都需要自定义实现。</p>
 <p>Signal Forms works with any component that implements specific interfaces. A <strong>control interface</strong> defines the properties and signals that allow your component to communicate with the form system. When your component implements one of these interfaces, the <code>[formField]</code> directive automatically connects your control to form state, validation, and data binding.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> Custom Signal Form Controls <a href="guide/forms/signals/migration#custom-controls">can be used</a> with Signal, Reactive and Template-Driven Forms without any extra compatibility code.</p>
+        <p><strong>提示：</strong>自定义 Signal 表单控件<a href="guide/forms/signals/migration#custom-controls">可用于</a> Signal 表单、响应式表单和模板驱动表单，无需任何额外的兼容代码。</p>
       </div>
       
   <h2 id="creating-a-basic-custom-control">
@@ -30,7 +30,7 @@
   <h3 id="minimal-input-control">
     <a href="#minimal-input-control" class="docs-anchor" tabindex="-1" aria-label="Link to Minimal input control">最小输入控件</a>
   </h3>
-  <p>A basic custom input only needs to implement the <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> interface and define the required <code>value</code> model signal.</p>
+  <p>基本的自定义输入控件只需实现 <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> 接口，并定义必需的 <code>value</code> 模型信号。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -60,7 +60,7 @@
   <p>复选框样式的控件需要两样东西：</p>
 
     <ol class="docs-ordered-list">
-      <li>Implement the <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> interface so the <a href="/api/forms/signals/FormField"><code>FormField</code></a> directive will recognize it as a form control</li>
+      <li>实现 <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> 接口，使 <a href="/api/forms/signals/FormField"><code>FormField</code></a> 指令能将其识别为表单控件</li>
 <li>Provide a <code>checked</code> model signal</li>
 
     </ol>
@@ -89,7 +89,7 @@
   <h3 id="using-your-custom-control">
     <a href="#using-your-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Using your custom control">Using your custom control</a>
   </h3>
-  <p>Once you've created a control, you can use it anywhere you would use a built-in input by adding the <a href="/api/forms/signals/FormField"><code>FormField</code></a> directive to it:</p>
+  <p>创建控件后，只要为它添加 <a href="/api/forms/signals/FormField"><code>FormField</code></a> 指令，就可以在任何原本使用内置输入控件的地方使用它：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -128,9 +128,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The schema callback parameter (<code>schemaPath</code> in these examples) is a <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> object that provides paths to all fields in your form. You can name this parameter anything you like.</p>
+        <p><strong>注意：</strong>schema 回调参数（这些示例中的 <code>schemaPath</code>）是一个 <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> 对象，它提供指向表单中所有字段的路径。你可以随意命名此参数。</p>
       </div>
-      <p>The <code>[formField]</code> directive works identically for custom controls and built-in inputs. Signal Forms treats them the same - validation runs, state updates, and data binding works automatically.</p>
+      <p><code>[formField]</code> 指令对自定义控件和内置输入的工作方式完全相同。Signal Forms 对它们一视同仁——校验会运行、状态会更新，数据绑定会自动生效。</p>
 
   <h2 id="understanding-control-interfaces">
     <a href="#understanding-control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding control interfaces">Understanding control interfaces</a>
@@ -140,42 +140,42 @@
   <h3 id="control-interfaces">
     <a href="#control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Control interfaces">Control interfaces</a>
   </h3>
-  <p>The <code>BasicInput</code> and <code>BasicToggle</code> components you created implement specific control interfaces that tell Signal Forms how to interact with them.</p>
+  <p>你创建的 <code>BasicInput</code> 和 <code>BasicToggle</code> 组件实现了特定的控件接口，这些接口告诉 Signal Forms 如何与它们交互。</p>
 
   <h4 id="formvaluecontrol">
     <a href="#formvaluecontrol" class="docs-anchor" tabindex="-1" aria-label="Link to FormValueControl">FormValueControl</a>
   </h4>
-  <p><a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> is the interface for most input types - text inputs, number inputs, date pickers, select dropdowns, and any control that edits a single value. When your component implements this interface:</p>
+  <p><a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> 是大多数输入类型的接口——文本输入、数字输入、日期选择器、select 下拉框，以及任何编辑单个值的控件。当你的组件实现此接口时：</p>
 
   <ul class="docs-list">
-    <li><strong>Required property</strong>: Your component must provide a <code>value</code> model signal</li>
-<li><strong>What the FormField directive does</strong>: Binds the form field's value to your control's <code>value</code> signal</li>
+    <li><strong>必需属性</strong>：你的组件必须提供一个 <code>value</code> 模型信号</li>
+<li><strong>FormField 指令的作用</strong>：将表单字段的值绑定到控件的 <code>value</code> 信号</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Controls implementing <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> must NOT have a <code>checked</code> property</p>
+        <p><strong>重要提示：</strong>实现 <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> 的控件不得具有 <code>checked</code> 属性</p>
       </div>
       
   <h4 id="formcheckboxcontrol">
     <a href="#formcheckboxcontrol" class="docs-anchor" tabindex="-1" aria-label="Link to FormCheckboxControl">FormCheckboxControl</a>
   </h4>
-  <p><a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> is the interface for checkbox-like controls - toggles, switches, and any control that represents a boolean on/off state. When your component implements this interface:</p>
+  <p><a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> 是类复选框控件（开关、切换器以及任何表示布尔开/关状态的控件）的接口。当你的组件实现此接口时：</p>
 
   <ul class="docs-list">
-    <li><strong>Required property</strong>: Your component must provide a <code>checked</code> model signal</li>
-<li><strong>What the FormField directive does</strong>: Binds the form field's value to your control's <code>checked</code> signal</li>
+    <li><strong>必需属性</strong>：你的组件必须提供一个 <code>checked</code> 模型信号</li>
+<li><strong>FormField 指令的作用</strong>：将表单字段的值绑定到你的控件的 <code>checked</code> 信号</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Controls implementing <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> must NOT have a <code>value</code> property</p>
+        <p><strong>重要提示：</strong>实现 <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> 的控件不得具有 <code>value</code> 属性</p>
       </div>
       
   <h3 id="optional-state-properties">
     <a href="#optional-state-properties" class="docs-anchor" tabindex="-1" aria-label="Link to Optional state properties">可选状态属性</a>
   </h3>
-  <p>Both <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> and <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> extend <a href="/api/forms/signals/FormUiControl"><code>FormUiControl</code></a> - a base interface that provides optional properties for integrating with form state.</p>
+  <p><a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> 和 <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> 都扩展自 <a href="/api/forms/signals/FormUiControl"><code>FormUiControl</code></a>——一个提供可选属性以集成表单状态的基础接口。</p>
 <p>所有属性都是可选的，只实现控件需要的内容。</p>
 
   <h4 id="interaction-state">
@@ -275,7 +275,7 @@
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> <code>disabledReasons</code> is an array of <a href="/api/forms/signals/DisabledReason"><code>DisabledReason</code></a> objects. Each object has a <code>fieldTree</code> property (reference to the field tree) and an optional <code>message</code> property. Access the message via <code>reason.message</code>.</p>
+        <p><strong>注意：</strong><code>disabledReasons</code> 是一个 <a href="/api/forms/signals/DisabledReason"><code>DisabledReason</code></a> 对象数组。每个对象都有一个 <code>fieldTree</code> 属性（对字段树的引用）和一个可选的 <code>message</code> 属性。通过 <code>reason.message</code> 访问消息。</p>
       </div>
       
   <h4 id="validation-constraints">
@@ -299,11 +299,11 @@
 </tr>
 <tr>
 <td><code>min</code></td>
-<td>Minimum numeric value (<code>undefined</code> if no constraint)</td>
+<td>最小数值（如果没有约束，则为 <code>undefined</code>）</td>
 </tr>
 <tr>
 <td><code>max</code></td>
-<td>Maximum numeric value (<code>undefined</code> if no constraint)</td>
+<td>最大数值（如果没有约束，则为 <code>undefined</code>）</td>
 </tr>
 <tr>
 <td><code>minLength</code></td>
@@ -349,7 +349,7 @@
   <h3 id="how-the-formfield-directive-works">
     <a href="#how-the-formfield-directive-works" class="docs-anchor" tabindex="-1" aria-label="Link to How the FormField directive works">FormField 指令如何工作</a>
   </h3>
-  <p>The <code>[formField]</code> directive detects which interface your control implements and automatically binds the appropriate signals:</p>
+  <p><code>[formField]</code> 指令会检测你的控件实现了哪个接口，并自动绑定相应的信号：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -379,14 +379,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> For complete coverage of creating and managing form models, see the <a href="guide/forms/signals/models">Form Models guide</a>.</p>
+        <p><strong>提示：</strong>有关创建和管理表单模型的完整内容，请参阅<a href="guide/forms/signals/models">表单模型指南</a>。</p>
       </div>
-      <p>When you bind <code>[formField]=&quot;userForm.username&quot;</code>, the FormField directive:</p>
+      <p>当你绑定 <code>[formField]=&quot;userForm.username&quot;</code> 时，FormField 指令会：</p>
 
     <ol class="docs-ordered-list">
       <li>Detects your control implements <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a></li>
-<li>Internally accesses <code>userForm.username().value()</code> and binds it to your control's <code>value</code> model signal</li>
-<li>Binds form state signals (<a href="/api/forms/signals/disabled"><code>disabled()</code></a>, <code>errors()</code>, etc.) to your control's optional input signals</li>
+<li>在内部访问 <code>userForm.username().value()</code> 并将其绑定到你的控件的 <code>value</code> 模型信号</li>
+<li>将表单状态信号（<a href="/api/forms/signals/disabled"><code>disabled()</code></a>、<code>errors()</code> 等）绑定到你的控件的可选输入信号</li>
 <li>Updates occur automatically through signal reactivity</li>
 
     </ol>
@@ -483,7 +483,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When the user types an invalid email, the FormField directive automatically updates <code>invalid()</code> and <code>errors()</code>. Your control can display the validation feedback.</p>
+  </div><p>当用户输入无效的电子邮件时，FormField 指令会自动更新 <code>invalid()</code> 和 <code>errors()</code>。你的控件可以显示验证反馈。</p>
 
   <h3 id="working-with-debounceblur">
     <a href="#working-with-debounceblur" class="docs-anchor" tabindex="-1" aria-label="Link to Working with debounce(&#39;blur&#39;)">Working with <code>debounce(&#39;blur&#39;)</code></a>
@@ -509,7 +509,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  touch</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>With the <code>touch</code> output in place, <code>debounce(&#39;blur&#39;)</code> behaves the same for your control as it does for built-in inputs:</p>
+  </div><p>有了 <code>touch</code> 输出后，<code>debounce(&#39;blur&#39;)</code> 对你的控件而言，其行为与内置输入控件相同：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -540,8 +540,8 @@
 <p>Use <a href="/api/forms/signals/transformedValue"><code>transformedValue()</code></a> (from <code>@angular/forms/signals</code>) to keep the raw value shown in the UI in sync with the model value. It takes the control's <code>value</code> model signal plus a <code>parse</code> and a <code>format</code> function, and returns a writable signal holding the raw value:</p>
 
   <ul class="docs-list">
-    <li><code>format</code> converts the model value into the raw value the template renders.</li>
-<li><code>parse</code> converts what the user typed back into a model value, and can report parse errors instead.</li>
+    <li><code>format</code> 将模型值转换为模板所渲染的原始值。</li>
+<li><code>parse</code> 会把用户输入的内容转换回模型值，也可以改为报告解析错误。</li>
 
   </ul>
   <div class="docs-code">
@@ -568,7 +568,7 @@
   <h3 id="reporting-parse-errors">
     <a href="#reporting-parse-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Reporting parse errors">Reporting parse errors</a>
   </h3>
-  <p>Sometimes the raw value has no valid model representation - a half-typed date, or letters in a numeric field. The <code>NumberInput</code> above has this problem: <code>Number(&#39;abc&#39;)</code> is <code>NaN</code>, which <code>parse</code> happily writes into the model.</p>
+  <p>有时原始值没有有效的模型表示——例如输入了一半的日期，或数字字段中的字母。上面的 <code>NumberInput</code> 就有这个问题：<code>Number(&#39;abc&#39;)</code> 是 <code>NaN</code>，而 <code>parse</code> 会愉快地将其写入模型。</p>
 <p>Return <code>{error}</code> instead:</p>
 <div class="docs-code">
     
@@ -586,8 +586,8 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    format</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">val</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> val?.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Return both <code>value</code> and <code>error</code> when you want to update the model <em>and</em> flag a problem.</p>
-<p>When the control is bound with <code>[formField]</code>, parse errors are automatically reported to the field, so they show up in the field's <code>errors()</code> signal alongside validation errors:</p>
+  </div><p>当你既要更新模型<em>又要</em>标记问题时，同时返回 <code>value</code> 和 <code>error</code>。</p>
+<p>当控件通过 <code>[formField]</code> 绑定时，解析错误会自动报告给字段，因此它们会与校验错误一起显示在字段的 <code>errors()</code> signal 中：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -614,7 +614,7 @@
   <h3 id="resetting">
     <a href="#resetting" class="docs-anchor" tabindex="-1" aria-label="Link to Resetting">Resetting</a>
   </h3>
-  <p>Calling <code>reset()</code> on the field clears any pending parse errors and re-formats the raw value from the model, so a control left in an unparseable state returns to a clean display value:</p>
+  <p>对字段调用 <code>reset()</code> 会清除任何挂起的解析错误，并根据模型重新格式化原始值，因此处于无法解析状态的控件会恢复为干净的显示值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">orderForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">amount</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
@@ -623,7 +623,7 @@
     <a href="#validation-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Validation integration">Validation integration</a>
   </h2>
   <p>Controls display validation state but don't perform validation. Validation happens in the form schema - your control receives <code>invalid()</code> and <code>errors()</code> signals from the FormField directive and displays them (as shown in the StatefulInput example above).</p>
-<p>The FormField directive also passes validation constraint values like <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, and <code>pattern</code>. Your control can use these to enhance the UI:</p>
+<p>FormField 指令还会传递诸如 <code>required</code>、<code>min</code>、<code>max</code>、<code>minLength</code>、<code>maxLength</code> 和 <code>pattern</code> 等校验约束值。你的控件可以使用这些来增强 UI：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> NumberInput</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormValueControl">FormValueControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
@@ -634,10 +634,10 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  min</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  max</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When you add <a href="/api/forms/signals/min"><code>min()</code></a> and <a href="/api/forms/signals/max"><code>max()</code></a> validation rules to the schema, the FormField directive passes these values to your control. Use them to apply HTML5 attributes or show constraint hints in your template.</p>
+  </div><p>当你向 schema 添加 <a href="/api/forms/signals/min"><code>min()</code></a> 和 <a href="/api/forms/signals/max"><code>max()</code></a> 校验规则时，FormField 指令会将这些值传递给你的控件。使用它们来应用 HTML5 属性或在模板中显示约束提示。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Don't implement validation logic in your control. Define validation rules in the form schema and let your control display the results:</p>
+        <p><strong>重要：</strong>不要在控件中实现验证逻辑。在表单 schema 中定义验证规则，让控件显示结果：</p>
       </div>
       <div class="docs-code docs-code-avoid">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span></div>
@@ -667,7 +667,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Email is required'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>A consumer imports the companion schema and composes it into their form with <a href="/api/forms/signals/apply"><code>apply()</code></a>:</p>
+  </div><p>使用方导入配套 schema 并使用 <a href="/api/forms/signals/apply"><code>apply()</code></a> 将其组合到表单中：</p>
 <div class="docs-code" header="registration.ts">
     <div class="docs-code-header"><h3>registration.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/apply">apply</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

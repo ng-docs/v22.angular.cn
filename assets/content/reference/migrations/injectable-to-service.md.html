@@ -17,7 +17,7 @@ It is available as of v22.1, and only migrates classes that are considered safe 
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:service</span></span></code></pre>
-  </div><p>A class declared with <code>providedIn: &#39;root&#39;</code> becomes a <a href="/api/core/Service"><code>@Service</code></a> with no options.</p>
+  </div><p>使用 <code>providedIn: &#39;root&#39;</code> 声明的类会变成不带选项的 <a href="/api/core/Service"><code>@Service</code></a>。</p>
 
   <h4 id="before">
     <a href="#before" class="docs-anchor" tabindex="-1" aria-label="Link to Before">一个可注入的服务，提供用于创建控件实例的工厂方法。</a>
@@ -38,8 +38,7 @@ It is available as of v22.1, and only migrates classes that are considered safe 
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>A class declared without options is not provided automatically, so the migration keeps that behavior with <code>autoProvided: false</code>.
-You remain responsible for adding it to a <code>providers</code> array, as before.</p>
+  </div><p>未带选项声明的类不会自动提供，因此迁移通过 <code>autoProvided: false</code> 保留该行为。与之前一样，你仍需负责将其添加到 <code>providers</code> 数组中。</p>
 
   <h4 id="no-options-before">
     <a href="#no-options-before" class="docs-anchor" tabindex="-1" aria-label="Link to Before">一个可注入的服务，提供用于创建控件实例的工厂方法。</a>
@@ -60,7 +59,7 @@ You remain responsible for adding it to a <code>providers</code> array, as befor
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({autoProvided: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>For more details, see <a href="guide/di/creating-and-using-services#opting-out-of-automatic-provisioning">Opting out of automatic provisioning</a>.</p>
+  </div><p>更多详情请参阅<a href="guide/di/creating-and-using-services#opting-out-of-automatic-provisioning">退出自动提供</a>。</p>
 
   <h2 id="configuration-options">
     <a href="#configuration-options" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration options">配置选项</a>
@@ -81,12 +80,11 @@ You remain responsible for adding it to a <code>providers</code> array, as befor
 
   <ul class="docs-list">
     <li>该类，或你自己的源代码中定义构造函数的最接近祖先，通过其构造函数注入依赖项。</li>
-<li>The <a href="/api/core/Injectable"><code>@Injectable</code></a> decorator receives any option other than <code>providedIn</code>.</li>
-<li>The <code>providedIn</code> option is set to anything other than <code>&#39;root&#39;</code>.</li>
+<li><a href="/api/core/Injectable"><code>@Injectable</code></a> 装饰器接收除 <code>providedIn</code> 以外的任何选项。</li>
+<li><code>providedIn</code> 选项被设置为 <code>&#39;root&#39;</code> 以外的任何值。</li>
 
   </ul>
-  <p>When every <a href="/api/core/Injectable"><code>@Injectable</code></a> in a file migrates, the migration removes the <a href="/api/core/Injectable"><code>Injectable</code></a> import.
-A file with both migrated and skipped classes keeps both imports.</p>
+  <p>当文件中的每个 <a href="/api/core/Injectable"><code>@Injectable</code></a> 都迁移时，迁移会移除 <a href="/api/core/Injectable"><code>Injectable</code></a> 导入。同时包含已迁移和已跳过类的文件会保留两个导入。</p>
 <p>If the migration reports that it did not find any files to migrate, it did not change any file.
 Either it found no <a href="/api/core/Injectable"><code>@Injectable</code></a> class it could convert, or the code is already migrated.
 Constructor injection is the most common reason for a skip, and you can run the <a href="reference/migrations/inject-function">migration to the <code>inject</code> function</a> first, then run this one again.</p>

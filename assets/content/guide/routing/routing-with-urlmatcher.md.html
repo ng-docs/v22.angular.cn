@@ -14,8 +14,7 @@
     <p>Angular 路由器支持强大的匹配策略，你可以用它来帮助用户导航你的应用。
 这种匹配策略支持静态路由、带参数的变量路由、通配符路由等等。
 此外，你还可以为 URL 更复杂的情况构建自己的自定义模式匹配。</p>
-<p>In this tutorial, you'll build a custom route matcher using Angular's <a href="/api/router/UrlMatcher"><code>UrlMatcher</code></a>.
-This matcher looks for an X (formerly Twitter) handle in the URL.</p>
+<p>在本教程中，你将使用 Angular 的 <a href="/api/router/UrlMatcher"><code>UrlMatcher</code></a> 构建一个自定义路由匹配器。该匹配器会在 URL 中查找 X（原 Twitter）用户名。</p>
 
   <h2 id="objectives">
     <a href="#objectives" class="docs-anchor" tabindex="-1" aria-label="Link to Objectives">目标</a>
@@ -44,12 +43,12 @@ This matcher looks for an X (formerly Twitter) handle in the URL.</p>
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> component</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> profile</span></span></code></pre>
   </div></li>
-<li><p>In your code editor, locate the file, <code>profile.html</code> and replace the placeholder content with the following HTML.</p>
+<li><p>在代码编辑器中，找到 <code>profile.html</code> 文件，并用以下 HTML 替换占位内容。</p>
 <div class="docs-code" path="adev/src/content/examples/routing-with-urlmatcher/src/app/profile/profile.html" header="profile.html">
     <div class="docs-code-header"><h3>profile.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello {{ </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div></li>
-<li><p>In your code editor, locate the file, <code>app.html</code> and replace the placeholder content with the following HTML.</p>
+<li><p>在代码编辑器中，找到 <code>app.html</code> 文件，并用以下 HTML 替换占位内容。</p>
 <div class="docs-code" path="adev/src/content/examples/routing-with-urlmatcher/src/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Routing with Custom Matching&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>

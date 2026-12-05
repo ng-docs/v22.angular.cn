@@ -15,8 +15,8 @@
 <p>最常见的原因是：</p>
 
     <ol class="docs-ordered-list">
-      <li>A service class is missing the <a href="/api/core/Service"><code>@Service()</code></a> or the <a href="/api/core/Injectable"><code>@Injectable</code></a> decorator</li>
-<li>An <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> lacks a proper provider definition</li>
+      <li>某个服务类缺少 <a href="/api/core/Service"><code>@Service()</code></a> 或 <a href="/api/core/Injectable"><code>@Injectable</code></a> 装饰器</li>
+<li><a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 缺少正确的 provider 定义</li>
 <li>无法解析构造函数参数</li>
 
     </ol>
@@ -32,13 +32,13 @@
   <h3 id="missing-service-decorator">
     <a href="#missing-service-decorator" class="docs-anchor" tabindex="-1" aria-label="Link to Missing @Service() decorator">Missing <code>@Service()</code> decorator</a>
   </h3>
-  <p>When a class has constructor dependencies but lacks the <a href="/api/core/Service"><code>@Service()</code></a> decorator, Angular cannot resolve its parameters:</p>
+  <p>当某个类具有构造函数依赖但缺少 <a href="/api/core/Service"><code>@Service()</code></a> 装饰器时，Angular 无法解析其参数：</p>
 <div class="docs-code" header="Missing @Service() decorator">
     <div class="docs-code-header"><h3>Missing @Service() decorator</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserClient</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> http</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/HttpClient">HttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {} </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Angular can't resolve this</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Add the <a href="/api/core/Service"><code>@Service()</code></a> decorator to fix this:</p>
+  </div><p>添加 <a href="/api/core/Service"><code>@Service()</code></a> 装饰器来修复此问题：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -57,7 +57,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Angular can't resolve 'config' without a provider</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Ensure all constructor parameters either have providers configured or use <a href="/api/core/Optional"><code>@Optional()</code></a> for optional dependencies.</p>
+  </div><p>确保所有构造函数参数要么已配置提供者，要么对可选依赖使用 <a href="/api/core/Optional"><code>@Optional()</code></a>。</p>
 
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
@@ -65,16 +65,16 @@
   <p>错误消息包含有关哪个令牌无法解析的详细信息：</p>
 
   <ul class="docs-list">
-    <li><code>Can&#39;t resolve all parameters for X: (?, ?, ?)</code> — The <code>?</code> marks indicate unresolvable parameters. Check that the class has <a href="/api/core/Service"><code>@Service</code></a> or <a href="/api/core/Injectable"><code>@Injectable()</code></a> and all dependencies have providers.</li>
-<li><code>Token X is missing a ɵprov definition</code> — An <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> was used without configuring a provider. Register the token with a value using <code>{provide: TOKEN, useValue: ...}</code> or add a default factory to the token definition.</li>
+    <li><code>Can&#39;t resolve all parameters for X: (?, ?, ?)</code> —— <code>?</code> 标记表示无法解析的参数。请检查该类是否具有 <a href="/api/core/Service"><code>@Service</code></a> 或 <a href="/api/core/Injectable"><code>@Injectable()</code></a>，并且所有依赖都有提供者。</li>
+<li><code>Token X is missing a ɵprov definition</code> —— 使用了 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 但未配置 provider。请使用 <code>{provide: TOKEN, useValue: ...}</code> 为该 token 注册一个值，或向 token 定义添加默认工厂。</li>
 
   </ul>
   <p>从错误的堆栈跟踪逆向追踪，以识别有问题的注入发生的位置，然后验证：</p>
 
     <ol class="docs-ordered-list">
-      <li>The class has a <a href="/api/core/Service"><code>@Service</code></a> or <a href="/api/core/Injectable"><code>@Injectable()</code></a> decorator</li>
+      <li>该类具有 <a href="/api/core/Service"><code>@Service</code></a> 或 <a href="/api/core/Injectable"><code>@Injectable()</code></a> 装饰器</li>
 <li>所有构造函数参数都有已注册的提供者</li>
-<li>Any <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> has a configured provider or default value</li>
+<li>任何 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 都配置了 provider 或默认值</li>
 
     </ol>
     

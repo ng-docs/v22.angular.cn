@@ -50,7 +50,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> dataService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(DataStore); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ERROR: Not available to parent</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>Angular 只向上搜索层次结构，从不向下搜索。父组件无法访问子组件中提供的服务。</p>
-<p><strong>Solution:</strong> Provide the service at a higher level (application or parent component).</p>
+<p><strong>解决方案：</strong>在更高层级（应用或父组件）提供服务。</p>
 <div class="docs-code docs-code-prefer">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -61,7 +61,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> <a href="/api/core/Service"><code>@Service</code></a> makes services available everywhere and enables tree-shaking. If you don't want to scope it to the entire app, specify <code>autoProvided: false</code>.</p>
+        <p><strong>提示：</strong><a href="/api/core/Service"><code>@Service</code></a> 使服务在所有地方可用并支持 tree-shaking。如果你不想将其作用域限定为整个应用程序，请指定 <code>autoProvided: false</code>。</p>
       </div>
       
   <h4 id="services-and-lazy-loaded-routes">
@@ -97,7 +97,7 @@
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> By default, route injectors and their services persist even after navigating away from the route. They are not destroyed until the application is closed. For automatic cleanup of unused route injectors, see <a href="guide/routing/customizing-route-behavior#automatic-cleanup-of-unused-route-injectors">customizing route behavior</a>.</p>
       </div>
-      <p><strong>Solution:</strong> Use <a href="/api/core/Service"><code>@Service</code></a> for services that need to be shared across lazy boundaries.</p>
+      <p><strong>解决方案：</strong>对于需要跨惰性加载边界共享的服务，请使用 <a href="/api/core/Service"><code>@Service</code></a>。</p>
 <div class="docs-code docs-code-prefer" header="Provide at root for shared services">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Provide at root for shared services</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -139,7 +139,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserSettings</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> userService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(UserClient);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Each component gets its own <code>UserClient</code> instance. Changes in one component don't affect the other.</p>
+  </div><p>每个组件都会获得自己的 <code>UserClient</code> 实例。一个组件中的改动不会影响另一个组件。</p>
 <p><strong>Solution:</strong> Use <a href="/api/core/Service"><code>@Service</code></a> for singletons.</p>
 <div class="docs-code docs-code-prefer" header="Root-level singleton">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Root-level singleton</h3></div>
@@ -191,7 +191,7 @@
   <h3 id="incorrect-inject-usage">
     <a href="#incorrect-inject-usage" class="docs-anchor" tabindex="-1" aria-label="Link to Incorrect inject() usage">错误的 inject() 用法</a>
   </h3>
-  <p>The <code>inject()</code> function only works in specific contexts during class construction and factory execution.</p>
+  <p><code>inject()</code> 函数仅在类构造和工厂执行期间的特定上下文中可用。</p>
 
   <h4 id="using-inject-in-lifecycle-hooks">
     <a href="#using-inject-in-lifecycle-hooks" class="docs-anchor" tabindex="-1" aria-label="Link to Using inject() in lifecycle hooks">Using inject() in lifecycle hooks</a>
@@ -214,7 +214,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userName </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> userService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getUser</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().name;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><strong>Solution:</strong> Capture dependencies and derive values in field initializers.</p>
+  </div><p><strong>解决方案：</strong> 捕获依赖，并在字段初始化器中派生值。</p>
 <div class="docs-code docs-code-prefer" header="Derive values in field initializers">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Derive values in field initializers</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -232,7 +232,7 @@
   <h4 id="using-the-injector-for-deferred-injection">
     <a href="#using-the-injector-for-deferred-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Using the Injector for deferred injection">Using the Injector for deferred injection</a>
   </h4>
-  <p>When you need to retrieve services outside an injection context, use the captured <a href="/api/core/Injector"><code>Injector</code></a> directly with <code>injector.get()</code>:</p>
+  <p>当需要在注入上下文之外获取服务时，可直接使用捕获的 <a href="/api/core/Injector"><code>Injector</code></a> 调用 <code>injector.get()</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -256,7 +256,7 @@
   <h4 id="using-runininjectioncontext-for-callbacks">
     <a href="#using-runininjectioncontext-for-callbacks" class="docs-anchor" tabindex="-1" aria-label="Link to Using runInInjectionContext for callbacks">Using runInInjectionContext for callbacks</a>
   </h4>
-  <p>Use <a href="/api/core/runInInjectionContext"><code>runInInjectionContext()</code></a> when you need to enable <strong>other code</strong> to call <code>inject()</code>. This is useful when accepting callbacks that might use dependency injection:</p>
+  <p>当你需要让<strong>其他代码</strong>能够调用 <code>inject()</code> 时，请使用 <a href="/api/core/runInInjectionContext"><code>runInInjectionContext()</code></a>。在接收可能使用依赖注入的回调时很有用：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/runInInjectionContext">runInInjectionContext</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -277,26 +277,26 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/core/runInInjectionContext"><code>runInInjectionContext()</code></a> function creates a temporary injection context, allowing code inside the callback to call <code>inject()</code>.</p>
+  </div><p><a href="/api/core/runInInjectionContext"><code>runInInjectionContext()</code></a> 函数创建一个临时注入上下文，使回调内的代码可以调用 <code>inject()</code>。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Always capture dependencies at the class level when possible. Use <code>injector.get()</code> for simple deferred retrieval, and <a href="/api/core/runInInjectionContext"><code>runInInjectionContext()</code></a> only when external code needs to call <code>inject()</code>.</p>
+        <p><strong>重要：</strong>在可能的情况下，始终在类级别捕获依赖项。对于简单的延迟获取，使用 <code>injector.get()</code>，仅当外部代码需要调用 <code>inject()</code> 时才使用 <a href="/api/core/runInInjectionContext"><code>runInInjectionContext()</code></a>。</p>
       </div>
       
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Use <a href="/api/core/assertInInjectionContext"><code>assertInInjectionContext()</code></a> to verify your code is running in a valid injection context. This is useful when creating reusable functions that call <code>inject()</code>. See <a href="guide/di/dependency-injection-context#asserts-the-context">Asserting the context</a> for details.</p>
+        <p><strong>提示：</strong>使用 <a href="/api/core/assertInInjectionContext"><code>assertInInjectionContext()</code></a> 验证你的代码运行在有效的注入上下文中。这在创建调用 <code>inject()</code> 的可复用函数时很有用。有关详细信息，请参阅<a href="guide/di/dependency-injection-context#asserts-the-context">断言上下文</a>。</p>
       </div>
       
   <h3 id="providers-vs-viewproviders-confusion">
     <a href="#providers-vs-viewproviders-confusion" class="docs-anchor" tabindex="-1" aria-label="Link to providers vs viewProviders confusion">providers vs viewProviders confusion</a>
   </h3>
-  <p>The difference between <code>providers</code> and <code>viewProviders</code> affects content projection scenarios.</p>
+  <p><code>providers</code> 与 <code>viewProviders</code> 之间的差异会影响内容投影场景。</p>
 
   <h4 id="understanding-the-difference">
     <a href="#understanding-the-difference" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding the difference">Understanding the difference</a>
   </h4>
-  <p><strong>providers:</strong> Available to the component's template AND any content projected into the component (ng-content).</p>
-<p><strong>viewProviders:</strong> Only available to the component's template, NOT to projected content.</p>
+  <p><strong>providers：</strong>可供组件的模板以及投影到组件中的任何内容（ng-content）使用。</p>
+<p><strong>viewProviders：</strong>仅对组件模板可用，对投影内容不可用。</p>
 <div class="docs-code" header="parent-view.ts">
     <div class="docs-code-header"><h3>parent-view.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -359,8 +359,8 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p><strong>When projected into <code>app-parent</code>:</strong> The child component can inject <code>ThemeStore</code> because <code>providers</code> makes it available to projected content.</p>
-<p><strong>When projected into <code>app-parent-view</code>:</strong> The child component cannot inject <code>ThemeStore</code> because <code>viewProviders</code> restricts it to the parent's template only.</p>
+  </div><p><strong>当投影到 <code>app-parent</code> 中时：</strong>子组件可以注入 <code>ThemeStore</code>，因为 <code>providers</code> 使其对投影内容可用。</p>
+<p><strong>当投影到 <code>app-parent-view</code> 中时：</strong>子组件无法注入 <code>ThemeStore</code>，因为 <code>viewProviders</code> 将其限制为仅父组件的模板可用。</p>
 
   <h4 id="choosing-between-providers-and-viewproviders">
     <a href="#choosing-between-providers-and-viewproviders" class="docs-anchor" tabindex="-1" aria-label="Link to Choosing between providers and viewProviders">在 providers 和 viewProviders 之间选择</a>
@@ -428,8 +428,8 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FeatureView</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">APP_CONFIG</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ERROR: Different token instance!</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Even though both tokens have the description <code>&#39;app config&#39;</code>, they are different objects. Angular compares tokens by reference, not by description.</p>
-<p><strong>Solution:</strong> Import the same token instance.</p>
+  </div><p>尽管两个 token 的描述都是 <code>&#39;app config&#39;</code>，但它们是不同的对象。Angular 按引用而非描述比较 token。</p>
+<p><strong>解决方案：</strong>导入同一个令牌实例。</p>
 <div class="docs-code docs-code-prefer" header="feature-view.ts">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>feature-view.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -444,7 +444,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Always export tokens from a shared file and import them everywhere they're needed. Never create multiple <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> instances with the same description.</p>
+        <p><strong>提示：</strong> 始终从共享文件中导出 token，并在所有需要的地方导入它们。切勿创建多个描述相同的 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 实例。</p>
       </div>
       
   <h4 id="trying-to-inject-interfaces">
@@ -466,7 +466,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ERROR: Interfaces don't exist at runtime</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><strong>Solution:</strong> Use <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> for interface types.</p>
+  </div><p><strong>解决方案：</strong>对接口类型使用 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a>。</p>
 <div class="docs-code docs-code-prefer" header="Use InjectionToken for interfaces">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Use InjectionToken for interfaces</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -497,23 +497,23 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  protected</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USER_CONFIG</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> exists at runtime and can be used for injection, while the <code>UserConfig</code> interface provides type safety during development.</p>
+  </div><p><a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 在运行时存在并可用于注入，而 <code>UserConfig</code> 接口在开发期间提供类型安全。</p>
 
   <h3 id="circular-dependencies">
     <a href="#circular-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Circular dependencies">循环依赖</a>
   </h3>
-  <p>Circular dependencies occur when services inject each other, creating a cycle that Angular cannot resolve. For detailed explanations and code examples, see <a href="errors/NG0200">NG0200: Circular dependency</a>.</p>
+  <p>当服务相互注入时会形成循环依赖，造成 Angular 无法解析的循环。有关详细解释和代码示例，请参阅 <a href="errors/NG0200">NG0200：循环依赖</a>。</p>
 <p><strong>解析策略</strong> (in order of preference):</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Restructure</strong> - Extract shared logic to a third service, breaking the cycle</li>
-<li><strong>Use events</strong> - Replace direct dependencies with event-based communication (such as <code>Subject</code>)</li>
-<li><strong>Lazy injection</strong> - Use <a href="/api/core/Injector#get"><code>Injector.get()</code></a> to defer one dependency (last resort)</li>
+      <li><strong>重构</strong> - 将共享逻辑抽取到第三个服务，打破循环</li>
+<li><strong>使用事件</strong> - 用基于事件的通信（如 <code>Subject</code>）替代直接依赖</li>
+<li><strong>延迟注入</strong> - 使用 <a href="/api/core/Injector#get"><code>Injector.get()</code></a> 延迟一个依赖（最后手段）</li>
 
     </ol>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Do not use <a href="/api/core/forwardRef"><code>forwardRef()</code></a> for service circular dependencies—it only solves circular imports in standalone component configurations.</p>
+        <p><strong>注意：</strong>请勿使用 <a href="/api/core/forwardRef"><code>forwardRef()</code></a> 处理服务的循环依赖——它只能解决独立组件配置中的循环导入。</p>
       </div>
       
   <h2 id="debugging-dependency-resolution">
@@ -523,25 +523,25 @@
   <h3 id="understanding-the-resolution-process">
     <a href="#understanding-the-resolution-process" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding the resolution process">Understanding the resolution process</a>
   </h3>
-  <p>Angular resolves dependencies by walking up the injector hierarchy. When a <code>NullInjectorError</code> occurs, understanding this search order helps you identify where to add the missing provider.</p>
+  <p>Angular 通过沿注入器层级向上查找来解析依赖。当出现 <code>NullInjectorError</code> 时，理解这个查找顺序有助于你确定应在何处添加缺失的提供者。</p>
 <p>Angular 按以下顺序搜索：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Element injector</strong> - The current component or directive</li>
-<li><strong>Parent element injectors</strong> - Up the DOM tree through parent components</li>
-<li><strong>Environment injector</strong> - The route or application injector</li>
-<li><strong>NullInjector</strong> - Throws <code>NullInjectorError</code> if not found</li>
+      <li><strong>元素注入器</strong> - 当前组件或指令</li>
+<li><strong>父元素注入器</strong> - 沿 DOM 树向上通过父组件</li>
+<li><strong>环境注入器</strong> - 路由或应用注入器</li>
+<li><strong>NullInjector</strong> - 如果未找到，则抛出 <code>NullInjectorError</code></li>
 
     </ol>
-    <p>When you see a <code>NullInjectorError</code>, the service isn't provided at any level the component can access. Check that:</p>
+    <p>当你看到 <code>NullInjectorError</code> 时，说明该服务未在组件可访问的任何层级提供。请检查：</p>
 
   <ul class="docs-list">
     <li>The service has <a href="/api/core/Service"><code>@Service()</code></a> or</li>
-<li>The service has <code>@Injectable({providedIn: &#39;root&#39;})</code>, or</li>
-<li>The service is in a <code>providers</code> array the component can reach</li>
+<li>该服务具有 <code>@Injectable({providedIn: &#39;root&#39;})</code>，或者</li>
+<li>该服务位于组件可以访问的 <code>providers</code> 数组中</li>
 
   </ul>
-  <p>You can modify this search behavior with resolution modifiers like <code>self</code>, <code>skipSelf</code>, <code>host</code>, and <code>optional</code>. For complete coverage of resolution rules and modifiers, see the <a href="guide/di/hierarchical-dependency-injection">Hierarchical injectors guide</a>.</p>
+  <p>你可以使用诸如 <code>self</code>、<code>skipSelf</code>、<code>host</code> 和 <code>optional</code> 之类的解析修饰符来修改此搜索行为。有关解析规则和修饰符的完整说明，请参阅<a href="guide/di/hierarchical-dependency-injection">分层注入器指南</a>。</p>
 
   <h3 id="using-angular-devtools">
     <a href="#using-angular-devtools" class="docs-anchor" tabindex="-1" aria-label="Link to Using Angular DevTools">Using Angular DevTools</a>
@@ -555,7 +555,7 @@
 <li><strong>多个实例？</strong> If a singleton service appears in multiple component injectors, it's likely provided in component <code>providers</code> arrays instead of using <a href="/api/core/Service"><code>@Service</code></a> or <code>providedIn: &#39;root&#39;</code>.</li>
 
   </ul>
-  <p>If a service never appears in any injector, verify it has the <a href="/api/core/Service"><code>@Service</code></a> decorator or is listed in a <code>providers</code> array.</p>
+  <p>如果某个服务从未出现在任何注入器中，请确认它带有 <a href="/api/core/Service"><code>@Service</code></a> 装饰器，或已被列入 <code>providers</code> 数组。</p>
 
   <h3 id="logging-and-tracing-injection">
     <a href="#logging-and-tracing-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Logging and tracing injection">记录和跟踪注入</a>
@@ -665,8 +665,8 @@
   <p><strong>步骤 2：检查基础</strong></p>
 
   <ul class="docs-list">
-    <li>Does the service have <a href="/api/core/Service"><code>@Service</code></a> or <a href="/api/core/Injectable"><code>@Injectable()</code></a>?</li>
-<li>If you use <a href="/api/core/Injectable"><code>@Injectable</code></a>, is <code>providedIn</code> set correctly?</li>
+    <li>该服务是否具有 <a href="/api/core/Service"><code>@Service</code></a> 或 <a href="/api/core/Injectable"><code>@Injectable()</code></a>？</li>
+<li>如果使用 <a href="/api/core/Injectable"><code>@Injectable</code></a>，<code>providedIn</code> 设置是否正确？</li>
 <li>导入是否正确？</li>
 <li>文件是否包含在编译中？</li>
 
@@ -711,12 +711,12 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>NG0201: No provider found for `UserClient`. Path: AuthClient -&gt; UserClient.</span></span></code></pre>
-  </div><p>The dependency path shows that <code>AuthClient</code> tried to inject <code>UserClient</code>, but no provider was found.</p>
+  </div><p>依赖路径显示 <code>AuthClient</code> 试图注入 <code>UserClient</code>，但未找到任何提供者。</p>
 
   <h4 id="missing-the-service--or-injectable-decorator">
-    <a href="#missing-the-service--or-injectable-decorator" class="docs-anchor" tabindex="-1" aria-label="Link to Missing the @Service  or @Injectable decorator">Missing the <code>@Service </code> or <code>@Injectable</code> decorator</a>
+    <a href="#missing-the-service--or-injectable-decorator" class="docs-anchor" tabindex="-1" aria-label="Link to Missing the @Service  or @Injectable decorator">缺少 <code>@Service </code> 或 <code>@Injectable</code> 装饰器</a>
   </h4>
-  <p>The most common cause is forgetting the <a href="/api/core/Service"><code>@Service</code></a> or <a href="/api/core/Injectable"><code>@Injectable()</code></a> decorator on a service class.</p>
+  <p>最常见的原因是在服务类上忘记添加 <a href="/api/core/Service"><code>@Service</code></a> 或 <a href="/api/core/Injectable"><code>@Injectable()</code></a> 装饰器。</p>
 <div class="docs-code docs-code-avoid" header="Missing decorator">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>Missing decorator</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserClient</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -724,7 +724,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Alice'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Angular requires the <a href="/api/core/Service"><code>@Service()</code></a> decorator to generate the metadata needed for dependency injection.</p>
+  </div><p>Angular 需要 <a href="/api/core/Service"><code>@Service()</code></a> 装饰器来生成依赖注入所需的元数据。</p>
 <div class="docs-code docs-code-prefer" header="Include @Service">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Include @Service</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -737,13 +737,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Classes with zero-argument constructors can work without <a href="/api/core/Service"><code>@Service()</code></a>, but this is not recommended. Always include the decorator for consistency and to avoid issues when adding dependencies later.</p>
+        <p><strong>注意：</strong>具有零参数构造函数的类可以在没有 <a href="/api/core/Service"><code>@Service()</code></a> 的情况下工作，但不建议这样做。为了保持一致并避免以后添加依赖项时出现问题，请始终包含该装饰器。</p>
       </div>
       
   <h4 id="missing-providedin-configuration">
     <a href="#missing-providedin-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Missing providedIn configuration">缺少 providedIn 配置</a>
   </h4>
-  <p>A service may have <a href="/api/core/Injectable"><code>@Injectable()</code></a> but not specify where it should be provided.</p>
+  <p>某个服务可能带有 <a href="/api/core/Injectable"><code>@Injectable()</code></a>，但未指定应在何处提供。</p>
 <div class="docs-code docs-code-avoid" header="No providedIn specified">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>No providedIn specified</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -754,7 +754,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Alice'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Use the <a href="/api/core/Service"><code>@Service</code></a> decorator to make the service available throughout your application.</p>
+  </div><p>使用 <a href="/api/core/Service"><code>@Service</code></a> 装饰器使服务在整个应用中可用。</p>
 <div class="docs-code docs-code-prefer" header="Specify providedIn">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Specify providedIn</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -765,7 +765,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Alice'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/core/Service"><code>@Service</code></a> decorator makes the service available application-wide and enables tree-shaking (the service is removed from the bundle if never injected).</p>
+  </div><p><a href="/api/core/Service"><code>@Service</code></a> 装饰器使服务在整个应用程序范围内可用，并支持 tree-shaking（如果从未被注入，该服务会从包中移除）。</p>
 
   <h4 id="standalone-component-missing-imports">
     <a href="#standalone-component-missing-imports" class="docs-anchor" tabindex="-1" aria-label="Link to Standalone component missing imports">独立组件缺少导入</a>
@@ -784,7 +784,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> userService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(UserClient); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ERROR: No provider</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  user</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getUser</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Ensure the service uses <a href="/api/core/Service"><code>@Service</code></a> or add it to the component's <code>providers</code> array.</p>
+  </div><p>确保该服务使用 <a href="/api/core/Service"><code>@Service</code></a>，或将其添加到组件的 <code>providers</code> 数组中。</p>
 <div class="docs-code docs-code-prefer" header="Service uses providedIn: root">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Service uses providedIn: root</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -814,7 +814,7 @@
 <li>No provider for <code>LoggerStore</code> was found</li>
 
     </ol>
-    <p>Start your investigation at the end of the chain (<code>LoggerStore</code>) and verify it has proper configuration.</p>
+    <p>从依赖链的末端（<code>LoggerStore</code>）开始排查，并确认它具有正确的配置。</p>
 
   <h4 id="checking-provider-availability-with-optional-injection">
     <a href="#checking-provider-availability-with-optional-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Checking provider availability with optional injection">使用可选注入检查提供者可用性</a>
@@ -833,13 +833,13 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> userService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(UserClient, {optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  serviceAvailable</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userService </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Optional injection returns <code>null</code> if no provider is found, allowing you to handle the absence gracefully.</p>
+  </div><p>如果未找到提供者，可选注入会返回 <code>null</code>，让你可以优雅地处理缺失情况。</p>
 
   <h3 id="ng0203-inject-must-be-called-from-an-injection-context">
     <a href="#ng0203-inject-must-be-called-from-an-injection-context" class="docs-anchor" tabindex="-1" aria-label="Link to NG0203: inject() must be called from an injection context">NG0203: inject() must be called from an injection context</a>
   </h3>
   <p><strong>错误代码：</strong> NG0203</p>
-<p>This error occurs when you call <code>inject()</code> outside of a valid injection context. Angular requires <code>inject()</code> to be called synchronously during class construction or factory execution.</p>
+<p>当你在有效的注入上下文之外调用 <code>inject()</code> 时会发生此错误。Angular 要求 <code>inject()</code> 在类构造或工厂执行期间同步调用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>NG0203: The `UserClient` token injection failed. `inject()` function must</span></span>
@@ -850,7 +850,7 @@
   <h4 id="valid-injection-contexts">
     <a href="#valid-injection-contexts" class="docs-anchor" tabindex="-1" aria-label="Link to Valid injection contexts">Valid injection contexts</a>
   </h4>
-  <p>Angular allows <code>inject()</code> in these locations:</p>
+  <p>Angular 允许在以下位置使用 <code>inject()</code>：</p>
 
     <ol class="docs-ordered-list">
       <li><p><strong>类字段初始化器</strong></p>
@@ -925,7 +925,7 @@
   </div></li>
 
     </ol>
-    <p>Other injection contexts that <code>inject()</code> also works in include:</p>
+    <p><code>inject()</code> 同样适用的其他注入上下文包括：</p>
 
   <ul class="docs-list">
     <li><a href="api/core/provideAppInitializer">provideAppInitializer</a></li>
@@ -942,10 +942,10 @@
   <p>此错误在以下情况下发生：</p>
 
   <ul class="docs-list">
-    <li>Calling <code>inject()</code> in lifecycle hooks (<code>ngOnInit</code>, <code>ngAfterViewInit</code>, etc.)</li>
-<li>Calling <code>inject()</code> after <code>await</code> in async functions</li>
-<li>Calling <code>inject()</code> in callbacks (<code>setTimeout</code>, <code>Promise.then()</code>, etc.)</li>
-<li>Calling <code>inject()</code> outside of class construction phase</li>
+    <li>在生命周期钩子中调用 <code>inject()</code>（<code>ngOnInit</code>、<code>ngAfterViewInit</code> 等）</li>
+<li>在异步函数中于 <code>await</code> 之后调用 <code>inject()</code></li>
+<li>在回调中调用 <code>inject()</code>（<code>setTimeout</code>、<code>Promise.then()</code> 等）</li>
+<li>在类构造阶段之外调用 <code>inject()</code></li>
 
   </ul>
   <p>有关详细示例和解决方案，请参阅"错误的 inject() 用法"部分。</p>
@@ -990,7 +990,7 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>NG0200: Circular dependency detected for `AuthClient`. Path: AuthClient -&gt; UserClient -&gt; AuthClient.</span></span></code></pre>
-  </div><p>The dependency path shows the cycle: <code>AuthClient</code> depends on <code>UserClient</code>, which depends back on <code>AuthClient</code>.</p>
+  </div><p>依赖路径显示了循环：<code>AuthClient</code> 依赖 <code>UserClient</code>，而 <code>UserClient</code> 又反过来依赖 <code>AuthClient</code>。</p>
 
   <h4 id="understanding-the-error">
     <a href="#understanding-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding the error">Understanding the error</a>
@@ -1014,17 +1014,17 @@
   <p>有关详细示例和解决方案，请参阅"循环依赖"部分：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Restructure</strong> - Extract shared logic to a third service (recommended)</li>
-<li><strong>Use events</strong> - Replace direct dependencies with event-based communication</li>
-<li><strong>Lazy injection</strong> - Use <a href="/api/core/Injector#get"><code>Injector.get()</code></a> to defer one dependency (last resort)</li>
+      <li><strong>重构</strong> - 将共享逻辑抽取到第三个服务中（推荐）</li>
+<li><strong>使用事件</strong> - 用基于事件的通信取代直接依赖</li>
+<li><strong>延迟注入</strong> - 使用 <a href="/api/core/Injector#get"><code>Injector.get()</code></a> 延迟一个依赖（最后手段）</li>
 
     </ol>
-    <p>Do NOT use <a href="/api/core/forwardRef"><code>forwardRef()</code></a> for service circular dependencies. It only solves circular imports in component configurations.</p>
+    <p>请勿将 <a href="/api/core/forwardRef"><code>forwardRef()</code></a> 用于服务的循环依赖。它只能解决组件配置中的循环导入问题。</p>
 
   <h3 id="other-di-error-codes">
     <a href="#other-di-error-codes" class="docs-anchor" tabindex="-1" aria-label="Link to Other DI error codes">其他 DI 错误代码</a>
   </h3>
-  <p>For detailed explanations and solutions for these errors, see the <a href="errors">Angular error reference</a>:</p>
+  <p>有关这些错误的详细说明和解决方案，请参阅<a href="errors">Angular 错误参考</a>：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -1038,7 +1038,7 @@
       <tbody>
         <tr>
 <td><a href="errors/NG0204">NG0204</a></td>
-<td>Can't resolve all parameters - missing <a href="/api/core/Injectable"><code>@Injectable()</code></a> decorator</td>
+<td>无法解析所有参数 - 缺少 <a href="/api/core/Injectable"><code>@Injectable()</code></a> 装饰器</td>
 </tr>
 <tr>
 <td><a href="errors/NG0205">NG0205</a></td>
@@ -1046,7 +1046,7 @@
 </tr>
 <tr>
 <td><a href="errors/NG0207">NG0207</a></td>
-<td>EnvironmentProviders in wrong context - using <a href="/api/common/http/provideHttpClient"><code>provideHttpClient()</code></a> in component providers</td>
+<td>处于错误上下文的 EnvironmentProviders - 在组件提供者中使用 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient()</code></a></td>
 </tr>
 
       </tbody>
@@ -1060,7 +1060,7 @@
 
     <ol class="docs-ordered-list">
       <li>仔细阅读错误消息和依赖路径</li>
-<li>Verify basic configuration (decorators, <code>providedIn</code>, imports)</li>
+<li>验证基本配置（装饰器、<code>providedIn</code>、导入）</li>
 <li>检查注入上下文和时机</li>
 <li>Use DevTools and logging to investigate</li>
 <li>简化并隔离问题</li>
@@ -1069,9 +1069,9 @@
     <p>要深入了解依赖注入的特定主题，请参阅：</p>
 
   <ul class="docs-list">
-    <li><a href="guide/di">Understanding dependency injection</a> - Core DI concepts and patterns</li>
-<li><a href="guide/di/hierarchical-dependency-injection">Hierarchical dependency injection</a> - How the injector hierarchy works</li>
-<li><a href="guide/testing">Testing with dependency injection</a> - Using TestBed and mocking dependencies</li>
+    <li><a href="guide/di">理解依赖注入</a> - 核心 DI 概念与模式</li>
+<li><a href="guide/di/hierarchical-dependency-injection">分层依赖注入</a> - 注入器层级如何工作</li>
+<li><a href="guide/testing">带依赖注入的测试</a> - 使用 TestBed 并模拟依赖</li>
 
   </ul>
   

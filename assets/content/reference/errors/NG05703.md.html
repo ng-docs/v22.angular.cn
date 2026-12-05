@@ -37,10 +37,10 @@
   <p>检查触发错误的 URL。确保它不包含意外的反斜杠、换行符或其他可能触发解析异常的字符：</p>
 
   <ul class="docs-list">
-    <li>Avoid using backslashes (<code>\</code>) in relative URLs or routing paths.</li>
+    <li>避免在相对 URL 或路由路径中使用反斜杠（<code>\</code>）。</li>
 <li>确保在 SSR 中处理任何用户提供的 URL 或查询参数之前对其进行正确验证和清理。</li>
 <li><strong>使 SSR 引导 URL 与配置的基础 URL 对齐：</strong> If the error occurs on startup in an SSR environment, ensure that the <code>url</code> passed to the renderer matches the expected base origin/host (e.g. <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>). Avoid using dynamic URLs from raw request headers (like <code>X-Forwarded-Host</code>) if they do not match the trusted application origin.</li>
-<li>If you intentionally want to make requests to a different domain via a protocol-relative URL (<code>//other-domain.com/path</code>), ensure it is allowed by the configuration or use an explicit scheme (<code>http://</code> or <code>https://</code>).</li>
+<li>如果你有意想通过协议相对 URL（<code>//other-domain.com/path</code>）向其他域发出请求，请确保配置允许它，或使用显式方案（<code>http://</code> 或 <code>https://</code>）。</li>
 
   </ul>
   

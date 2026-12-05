@@ -21,7 +21,7 @@
   <h2 id="lazily-injecting-a-service">
     <a href="#lazily-injecting-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Lazily injecting a service">Lazily injecting a service</a>
   </h2>
-  <p>Imagine a <code>ReportExporter</code> that depends on a heavy spreadsheet library. Most users open the report; only a few click <strong>Export</strong>. Load the exporter on demand:</p>
+  <p>设想一个依赖笨重电子表格库的 <code>ReportExporter</code>。大多数用户会打开报告；只有少数人会点击<strong>导出</strong>。按需加载导出器：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/injectAsync">injectAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -38,8 +38,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    exporter.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The first call to <code>this.exporter()</code> triggers the dynamic import and resolves the service from DI. Subsequent calls reuse the same promise, so the chunk is only fetched once.</p>
-<p>If the lazy-loaded service is the <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export#using_the_default_export" target="_blank">default export</a>, pass the dynamic import directly, Angular unwraps the <code>default</code> for you:</p>
+  </div><p>对 <code>this.exporter()</code> 的第一次调用会触发动态导入并从 DI 中解析该服务。后续调用会复用同一个 promise，因此该代码块只会被获取一次。</p>
+<p>如果懒加载的服务是<a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export#using_the_default_export" target="_blank">默认导出</a>，直接传入动态 import 即可，Angular 会为你解包 <code>default</code>：</p>
 <div class="docs-code" header="report-exporter.ts">
     <div class="docs-code-header"><h3>report-exporter.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -54,7 +54,7 @@
     <a href="#prefetching-the-dependency" class="docs-anchor" tabindex="-1" aria-label="Link to Prefetching the dependency">预取依赖项</a>
   </h2>
   <p>By default, the lazy chunk is only fetched when you invoke the returned function. You can start the download earlier by passing a <code>prefetch</code> trigger in the options. A trigger is any function that returns a <code>Promise</code>, when it resolves, Angular kicks off the loader.</p>
-<p>Angular ships with <a href="/api/core/onIdle"><code>onIdle</code></a>, a built-in trigger that waits until the browser becomes idle:</p>
+<p>Angular 内置了 <a href="/api/core/onIdle"><code>onIdle</code></a>，这是一个等待浏览器进入空闲状态的触发器：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/injectAsync">injectAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/onIdle">onIdle</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -65,19 +65,19 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    prefetch: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/onIdle">onIdle</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>You can also configure <a href="/api/core/onIdle"><code>onIdle</code></a> with a maximum wait time so the prefetch always happens within a known window, even on busy pages:</p>
+  </div><p>你还可以为 <a href="/api/core/onIdle"><code>onIdle</code></a> 配置最大等待时间，使预取始终在已知时间窗内发生，即使在繁忙的页面上也是如此：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/injectAsync">injectAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(loader, {</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">prefetch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/onIdle">onIdle</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({timeout: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1_000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Prefetching is opportunistic. If the user invokes the feature before the prefetch fires, Angular still loads the dependency immediately and resolves your <code>await</code> as soon as it's ready.</p>
+        <p><strong>注意：</strong>预取是机会性的。如果用户在预取触发之前调用了该功能，Angular 仍会立即加载依赖项，并在其就绪后立即解析你的 <code>await</code>。</p>
       </div>
       
   <h2 id="provide-a-custom-prefetch-trigger">
     <a href="#provide-a-custom-prefetch-trigger" class="docs-anchor" tabindex="-1" aria-label="Link to Provide a custom prefetch trigger">Provide a custom prefetch trigger</a>
   </h2>
-  <p>A <a href="/api/core/PrefetchTrigger"><code>PrefetchTrigger</code></a> is just a function that returns a promise, the loader runs as soon as the promise resolves. Use this to align prefetching with your own signals, such as a hover or a scheduler tick:</p>
+  <p><a href="/api/core/PrefetchTrigger"><code>PrefetchTrigger</code></a> 只是一个返回 promise 的函数，promise 一解析加载器就会运行。使用它可以将预取与你自己的信号（例如悬停或调度器 tick）对齐：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/PrefetchTrigger">PrefetchTrigger</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

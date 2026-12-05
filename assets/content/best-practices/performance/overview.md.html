@@ -16,7 +16,7 @@
   <h2 id="loading-performance">
     <a href="#loading-performance" class="docs-anchor" tabindex="-1" aria-label="Link to Loading performance">加载性能</a>
   </h2>
-  <p>Loading performance determines how quickly your application becomes visible and interactive. Slow loading directly impacts <a href="https://web.dev/vitals/" target="_blank">Core Web Vitals</a> like Largest Contentful Paint (LCP) and Time to First Byte (TTFB).</p>
+  <p>加载性能决定了应用变为可见和可交互的速度。加载缓慢会直接影响 <a href="https://web.dev/vitals/" target="_blank">Core Web Vitals</a>，例如 Largest Contentful Paint (LCP) 和 Time to First Byte (TTFB)。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -46,12 +46,12 @@
 </tr>
 <tr>
 <td align="left"><a href="best-practices/performance/image-optimization">图片优化</a></td>
-<td align="left">Prioritizes LCP images, lazy loads others, generates responsive <code>srcset</code> attributes</td>
+<td align="left">优先处理 LCP 图片，延迟加载其他图片，生成响应式 <code>srcset</code> 属性</td>
 <td align="left">任何显示图片的应用</td>
 </tr>
 <tr>
 <td align="left"><a href="best-practices/performance/ssr">服务器端渲染</a></td>
-<td align="left">Renders pages on the server for faster first paint and better SEO, with <a href="guide/hydration">hydration</a> to restore interactivity and <a href="guide/incremental-hydration">incremental hydration</a> to defer hydrating sections until needed</td>
+<td align="left">在服务器上渲染页面，以实现更快的首次绘制和更好的 SEO，并通过<a href="guide/hydration">水合</a>恢复交互性，通过<a href="guide/incremental-hydration">增量水合</a>将页面的水合推迟到需要时。</td>
 <td align="left">内容密集型应用、需要搜索引擎索引的页面</td>
 </tr>
 
@@ -87,7 +87,7 @@
 </tr>
 <tr>
 <td align="left"><a href="best-practices/skipping-subtrees">跳过组件子树</a></td>
-<td align="left">Uses <code>OnPush</code> change detection to skip unchanged component trees</td>
+<td align="left">使用 <code>OnPush</code> 变更检测跳过未更改的组件树</td>
 <td align="left">需要对变更检测进行更精细控制的应用</td>
 </tr>
 <tr>
@@ -131,12 +131,12 @@
   <h2 id="what-to-optimize-first">
     <a href="#what-to-optimize-first" class="docs-anchor" tabindex="-1" aria-label="Link to What to optimize first">What to optimize first</a>
   </h2>
-  <p>If you are unsure where to start, profile your application first using the <a href="best-practices/profiling-with-chrome-devtools">Chrome DevTools Angular track</a> to identify specific bottlenecks.</p>
+  <p>如果不确定从何处着手，请先使用 <a href="best-practices/profiling-with-chrome-devtools">Chrome DevTools Angular 轨道</a>分析你的应用程序，以确定具体的瓶颈。</p>
 <p>作为一般起点：</p>
 
   <ul class="docs-list">
-    <li><strong>Slow initial load</strong> — Use <a href="best-practices/performance/defer"><code>@defer</code></a> to split large components out of the main bundle, <a href="best-practices/performance/image-optimization"><code>NgOptimizedImage</code></a> to prioritize above-the-fold images, and <a href="best-practices/performance/ssr">server-side rendering</a> to deliver content faster.</li>
-<li><strong>Slow interactions after load</strong> — Check whether <a href="guide/zoneless">zoneless change detection</a> is enabled, look for <a href="best-practices/slow-computations">slow computations</a> in templates or lifecycle hooks, and consider <a href="best-practices/skipping-subtrees"><code>OnPush</code></a> to reduce unnecessary change detection.</li>
+    <li><strong>初始加载缓慢</strong> —— 使用 <a href="best-practices/performance/defer"><code>@defer</code></a> 将大型组件从主包中拆分出来，使用 <a href="best-practices/performance/image-optimization"><code>NgOptimizedImage</code></a> 优先处理首屏图片，并使用 <a href="best-practices/performance/ssr">服务端渲染</a> 更快地交付内容。</li>
+<li><strong>加载后交互缓慢</strong> —— 检查是否启用了<a href="guide/zoneless">无 Zone 变更检测</a>，查找模板或生命周期钩子中的<a href="best-practices/slow-computations">缓慢计算</a>，并考虑使用 <a href="best-practices/skipping-subtrees"><code>OnPush</code></a> 以减少不必要的变更检测。</li>
 
   </ul>
   

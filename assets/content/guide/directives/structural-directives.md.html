@@ -19,7 +19,7 @@
   </h2>
   <p>This guide uses a directive called <code>SelectDirective</code> as its running example. The directive fetches data from a given data source and renders its template when that data is available. It is named after the SQL keyword <code>SELECT</code> and matched with an attribute selector, <code>[select]</code>.</p>
 <p><code>SelectDirective</code> has an input naming the data source to use, called <code>selectFrom</code>. The <code>select</code> prefix for this input is important for the <a href="#structural-directive-shorthand">shorthand syntax</a>. The directive instantiates its <code>&lt;ng-template&gt;</code> with a template context providing the selected data.</p>
-<p>Using this directive directly on an <code>&lt;ng-template&gt;</code> looks like this:</p>
+<p>直接在 <code>&lt;ng-template&gt;</code> 上使用该指令如下所示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> select</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> let-data</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [selectFrom]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"source"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -28,7 +28,7 @@
   </div><p>结构型指令可以等待数据变为可用，然后渲染其 <code>&lt;ng-template&gt;</code>。</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> Angular's <code>&lt;ng-template&gt;</code> element defines a template that doesn't render anything by default. If you wrap elements in an <code>&lt;ng-template&gt;</code> without applying a structural directive, those elements are not rendered.</p>
+        <p><strong>有帮助：</strong>Angular 的 <code>&lt;ng-template&gt;</code> 元素定义了一个默认不渲染任何内容的模板。如果你将元素包裹在 <code>&lt;ng-template&gt;</code> 中而不应用结构指令，则这些元素不会被渲染。</p>
       </div>
       <p>欲知详情，请参阅 <a href="api/core/ng-template">ng-template API</a> 文档。</p>
 
@@ -67,11 +67,11 @@
   <p>结构型指令是注入两个依赖项的指令类：</p>
 
   <ul class="docs-list">
-    <li><a href="api/core/TemplateRef"><code>TemplateRef</code></a> gives the directive access to the content of the <code>&lt;ng-template&gt;</code> it is applied to.</li>
-<li><a href="api/core/ViewContainerRef"><code>ViewContainerRef</code></a> represents the location in the DOM where the directive can render that template.</li>
+    <li><a href="api/core/TemplateRef"><code>TemplateRef</code></a> 使指令可以访问其所应用的 <code>&lt;ng-template&gt;</code> 的内容。</li>
+<li><a href="api/core/ViewContainerRef"><code>ViewContainerRef</code></a> 表示指令可以在其中渲染该模板的 DOM 位置。</li>
 
   </ul>
-  <p>The directive controls rendering by creating, or not creating, embedded views from the template in the view container. The complete <code>SelectDirective</code> looks like this:</p>
+  <p>该指令通过从视图容器中的模板创建（或不创建）内嵌视图来控制渲染。完整的 <code>SelectDirective</code> 如下所示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/TemplateRef">TemplateRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ViewContainerRef">ViewContainerRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -98,16 +98,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>selectFrom</code> input names the data source the directive reads from. It uses <a href="guide/components/inputs#required-inputs"><code>input.required()</code></a> because the directive can't do anything useful without a data source.</p>
+  </div><p><code>selectFrom</code> 输入指定了该指令读取的数据源。它使用 <a href="guide/components/inputs#required-inputs"><code>input.required()</code></a>，因为如果没有数据源，该指令无法做任何有用的事。</p>
 <p>When Angular initializes the directive, it loads the data and then renders the template by calling <code>createEmbeddedView()</code>. The second argument is the template's <em>context object</em>: values the template can bind to with <code>let</code> declarations. Assigning the data to the <code>$implicit</code> key makes it the default value that <code>let-data</code> (or <code>let data</code> in shorthand) receives.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> This example renders its template once, when the directive initializes. It does not re-render when the bound data source changes.</p>
+        <p><strong>注意：</strong>此示例在指令初始化时仅渲染一次模板。当绑定的数据源变化时，它不会重新渲染。</p>
       </div>
-      <p>Once the directive works, consider <a href="#typing-the-directives-context">adding template type-checking support</a>.</p>
+      <p>指令工作正常后，考虑<a href="#typing-the-directives-context">添加模板类型检查支持</a>。</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> The CLI command <a href="tools/cli/schematics"><code>ng generate directive</code></a> scaffolds a directive along with its test file.</p>
+        <p><strong>有用提示：</strong>CLI 命令 <a href="tools/cli/schematics"><code>ng generate directive</code></a> 会生成指令及其测试文件的脚手架。</p>
       </div>
       
   <h2 id="structural-directive-syntax-reference">

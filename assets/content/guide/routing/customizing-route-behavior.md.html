@@ -48,7 +48,7 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/withRouterConfig">withRouterConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({onSameUrlNavigation: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'reload'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
-  </div><p>You can also control this behavior on individual navigations rather than globally. This allows you to keep the default of <code>&#39;ignore&#39;</code> while selectively enabling reload behavior for specific use cases:</p>
+  </div><p>你也可以在单次导航上而不是全局控制此行为。这使你可以在保持默认值 <code>&#39;ignore&#39;</code> 的同时，为特定用例有选择地启用重新加载行为：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">router.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">navigate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/some-path'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], {onSameUrlNavigation: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'reload'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
@@ -96,11 +96,11 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  projectId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.route.snapshot.params[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'projectId'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  customerId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.route.snapshot.params[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'customerId'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>To restore the legacy behavior, set <code>paramsInheritanceStrategy</code> to <code>&#39;emptyOnly&#39;</code>. With <code>&#39;emptyOnly&#39;</code>, child routes inherit params only when their path is empty or the parent does not declare a component:</p>
+  </div><p>要恢复旧版行为，请将 <code>paramsInheritanceStrategy</code> 设置为 <code>&#39;emptyOnly&#39;</code>。使用 <code>&#39;emptyOnly&#39;</code> 时，子路由仅在其路径为空或父路由未声明组件时才继承参数：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/withRouterConfig">withRouterConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({paramsInheritanceStrategy: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'emptyOnly'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
-  </div><p>In that case, the <code>Customer</code> component has to read the parent parameters from its ancestor routes:</p>
+  </div><p>在这种情况下，<code>Customer</code> 组件必须从其祖先路由读取父级参数：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -133,8 +133,8 @@
   <h3 id="configure-trailing-slash-handling">
     <a href="#configure-trailing-slash-handling" class="docs-anchor" tabindex="-1" aria-label="Link to Configure trailing slash handling">配置尾部斜杠处理</a>
   </h3>
-  <p>By default, the <a href="/api/common/Location"><code>Location</code></a> service strips trailing slashes from URLs on read.</p>
-<p>You can configure the <a href="/api/common/Location"><code>Location</code></a> service to force a trailing slash on all URLs written to the browser by providing the <a href="/api/common/TrailingSlashPathLocationStrategy"><code>TrailingSlashPathLocationStrategy</code></a> in your application.</p>
+  <p>默认情况下，<a href="/api/common/Location"><code>Location</code></a> 服务在读取时会去除 URL 末尾的斜杠。</p>
+<p>你可以配置 <a href="/api/common/Location"><code>Location</code></a> 服务，通过在应用中提供 <a href="/api/common/TrailingSlashPathLocationStrategy"><code>TrailingSlashPathLocationStrategy</code></a>，强制所有写入浏览器的 URL 都带末尾斜杠。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/LocationStrategy">LocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/TrailingSlashPathLocationStrategy">TrailingSlashPathLocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -143,7 +143,7 @@
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/LocationStrategy">LocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/TrailingSlashPathLocationStrategy">TrailingSlashPathLocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>You can also force the <a href="/api/common/Location"><code>Location</code></a> service to never have a trailing slash on all URLs written to the browser by providing the <a href="/api/common/NoTrailingSlashPathLocationStrategy"><code>NoTrailingSlashPathLocationStrategy</code></a> in your application.</p>
+  </div><p>你也可以通过在应用中提供 <a href="/api/common/NoTrailingSlashPathLocationStrategy"><code>NoTrailingSlashPathLocationStrategy</code></a>，强制 <a href="/api/common/Location"><code>Location</code></a> 服务在写入浏览器的所有 URL 上从不带末尾斜杠。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/LocationStrategy">LocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/NoTrailingSlashPathLocationStrategy">NoTrailingSlashPathLocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -152,8 +152,7 @@
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/LocationStrategy">LocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/NoTrailingSlashPathLocationStrategy">NoTrailingSlashPathLocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>These strategies only affect the URL written to the browser.
-<a href="/api/common/Location#path"><code>Location.path()</code></a> and <a href="/api/common/Location#normalize"><code>Location.normalize()</code></a> will continue to strip trailing slashes when reading the URL.</p>
+  </div><p>这些策略只影响写入浏览器的 URL。<a href="/api/common/Location#path"><code>Location.path()</code></a> 和 <a href="/api/common/Location#normalize"><code>Location.normalize()</code></a> 在读取 URL 时仍会去除末尾斜杠。</p>
 <p>shouldDetach</p>
 
     <nav class="docs-pill-row">
@@ -192,7 +191,7 @@
   </h3>
   <p>预加载策略</p>
 <p>预加载策略决定了 Angular 何时在后台加载惰性加载的路由模块。虽然惰性加载通过延迟模块下载来改善初始加载时间，但用户在首次导航到惰性路由时仍会遇到延迟。预加载策略通过在用户请求模块之前加载它们来消除这种延迟。</p>
-<p>The <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> class provides the following methods that control the lifecycle of route components:</p>
+<p><a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> 类提供以下用于控制路由组件生命周期的方法：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -283,14 +282,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Inherited route <a href="guide/routing/data-fetching-with-resources#resource-inheritance">resources</a> do not work with a custom <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> that detaches a route without also detaching the ancestors whose resources it depends on.</p>
+        <p><strong>重要：</strong> 继承的路由<a href="guide/routing/data-fetching-with-resources#resource-inheritance">资源</a>无法与某种自定义 <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> 配合工作——该策略会分离路由，却未同时分离该路由所依赖资源的祖先。</p>
       </div>
       
   <h3 id="manually-destroying-detached-route-handles">
     <a href="#manually-destroying-detached-route-handles" class="docs-anchor" tabindex="-1" aria-label="Link to Manually destroying detached route handles">手动销毁分离的路由句柄</a>
   </h3>
   <p>When implementing a custom <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a>, you may need to manually destroy a <a href="/api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> if you decide to discard it without reattaching it. For example, if your strategy has a cache size limit or expires handles after a certain time, you must ensure the component and its state are properly destroyed to avoid memory leaks.</p>
-<p>Since <a href="/api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> is an opaque type, you cannot call a destroy method directly on it. Instead, use the <a href="/api/router/destroyDetachedRouteHandle"><code>destroyDetachedRouteHandle</code></a> function provided by the Router.</p>
+<p>由于 <a href="/api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> 是不透明类型，你不能直接对其调用 destroy 方法。请改用 Router 提供的 <a href="/api/router/destroyDetachedRouteHandle"><code>destroyDetachedRouteHandle</code></a> 函数。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/destroyDetachedRouteHandle">destroyDetachedRouteHandle</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -321,7 +320,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/withAutoCleanupInjectors">withAutoCleanupInjectors</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>If you do not provide a custom <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> or your custom strategy extends <a href="/api/router/BaseRouteReuseStrategy"><code>BaseRouteReuseStrategy</code></a>, injectors will now be destroyed when the route is inactive.</p>
+  </div><p>如果你没有提供自定义的 <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a>，或你的自定义策略继承自 <a href="/api/router/BaseRouteReuseStrategy"><code>BaseRouteReuseStrategy</code></a>，那么现在当路由处于非活动状态时，其注入器将被销毁。</p>
 
   <h4 id="cleanup-with-a-custom-routereusestrategy">
     <a href="#cleanup-with-a-custom-routereusestrategy" class="docs-anchor" tabindex="-1" aria-label="Link to Cleanup with a custom RouteReuseStrategy">Cleanup with a custom <code>RouteReuseStrategy</code></a>
@@ -337,7 +336,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">route.data[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'retainInjector'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>If your strategy ever stores a <a href="/api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a>, you will also need to tell the Router about these so it does not destroy any injectors needed by that detached handle:</p>
+  </div><p>如果你的策略曾经存储了 <a href="/api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a>，你还需要将这些告知 Router，以便它不会销毁该分离句柄所需的任何注入器：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -600,7 +599,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'v3/docs'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>If you enable <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a>, the component receives the extracted parameters through route inputs:</p>
+  </div><p>如果你启用了 <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a>，组件会通过路由输入接收提取出的参数：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

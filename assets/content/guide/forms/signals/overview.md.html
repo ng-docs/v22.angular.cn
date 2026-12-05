@@ -173,7 +173,7 @@
   <p>Signal 表单是一个库，通过构建在信号的响应式基础之上，允许你在 Angular 应用中管理表单状态。借助自动双向绑定、类型安全的字段访问和基于模式的验证，Signal 表单帮助你创建健壮的表单。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> For a quick introduction to Signal Forms, see the <a href="essentials/signal-forms">Signal Forms essentials guide</a>.</p>
+        <p><strong>提示：</strong>要快速了解 Signal Forms，请参阅<a href="essentials/signal-forms">Signal Forms 基础指南</a>。</p>
       </div>
       
   <h2 id="why-signal-forms">
@@ -183,15 +183,15 @@
 <p>Signal 表单通过以下方式应对这些挑战：</p>
 
   <ul class="docs-list">
-    <li><strong>Synchronizing state automatically</strong> - Automatically syncs the form data model with bound form fields</li>
-<li><strong>Providing type safety</strong> - Supports fully type safe schemas & bindings between your UI controls and data model</li>
-<li><strong>Centralizing validation logic</strong> - Define all validation rules in one place using a validation schema</li>
+    <li><strong>自动同步状态</strong> - 自动将表单数据模型与所绑定的表单字段同步</li>
+<li><strong>提供类型安全</strong> - 在你的 UI 控件与数据模型之间支持完全类型安全的 schema 与绑定</li>
+<li><strong>集中校验逻辑</strong> - 使用校验 schema 在一处定义所有校验规则</li>
 
   </ul>
   <p>Signal 表单最适合使用信号构建的新应用。如果你在维护使用响应式表单的现有应用，响应式表单仍是可靠的选择。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> If you're coming from template or reactive forms, you may be interested in the <a href="guide/forms/signals/comparison">comparison guide</a>.</p>
+        <p><strong>注意：</strong>如果你来自模板驱动表单或响应式表单，可能会对<a href="guide/forms/signals/comparison">对比指南</a>感兴趣。</p>
       </div>
       
   <h2 id="prerequisites">
@@ -207,11 +207,11 @@
   <h2 id="setup">
     <a href="#setup" class="docs-anchor" tabindex="-1" aria-label="Link to Setup">Setup</a>
   </h2>
-  <p>Signal Forms are already included in the <code>@angular/forms</code> package. Import the necessary functions and directives from <code>@angular/forms/signals</code>:</p>
+  <p>Signal Forms 已包含在 <code>@angular/forms</code> 包中。从 <code>@angular/forms/signals</code> 导入必要的函数和指令：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/FormField">FormField</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, email} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>The <a href="/api/forms/signals/FormField"><code>FormField</code></a> directive must be imported into any component that binds form fields to HTML inputs:</p>
+  </div><p>任何将表单字段绑定到 HTML 输入框的组件都必须导入 <a href="/api/forms/signals/FormField"><code>FormField</code></a> 指令：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

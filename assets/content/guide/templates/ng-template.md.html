@@ -238,12 +238,12 @@
   <h2 id="providing-injectors-to-template-fragments">
     <a href="#providing-injectors-to-template-fragments" class="docs-anchor" tabindex="-1" aria-label="Link to Providing injectors to template fragments">为模板片段提供注入器</a>
   </h2>
-  <p>When you render a template fragment, its injector context comes from the <strong>template declaration's location</strong>, not from where it is rendered. You can override this behavior by providing a custom injector.</p>
+  <p>渲染模板片段时，其注入器上下文来自<strong>模板声明的位置</strong>，而不是来自渲染它的位置。你可以通过提供自定义注入器来覆盖此行为。</p>
 
   <h3 id="using-ngtemplateoutlet-with-injectors">
     <a href="#using-ngtemplateoutlet-with-injectors" class="docs-anchor" tabindex="-1" aria-label="Link to Using NgTemplateOutlet">使用 <code>NgTemplateOutlet</code></a>
   </h3>
-  <p>You can pass a custom <a href="/api/core/Injector"><code>Injector</code></a> to the <code>ngTemplateOutletInjector</code> input:</p>
+  <p>你可以将自定义 <a href="/api/core/Injector"><code>Injector</code></a> 传给 <code>ngTemplateOutletInjector</code> 输入：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> THEME_DATA</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'THEME_DATA'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
@@ -277,7 +277,7 @@
   <h4 id="inheriting-the-outlets-injector">
     <a href="#inheriting-the-outlets-injector" class="docs-anchor" tabindex="-1" aria-label="Link to Inheriting the outlet's injector">继承出口的注入器</a>
   </h4>
-  <p>You can set <code>ngTemplateOutletInjector</code> to the string <code>&#39;outlet&#39;</code> to make the embedded view inherit its injector from the outlet's location in the DOM instead of from where the template was declared.</p>
+  <p>你可以将 <code>ngTemplateOutletInjector</code> 设置为字符串 <code>&#39;outlet&#39;</code>，使嵌入式视图从 outlet 在 DOM 中的位置继承其注入器，而不是从声明模板的位置继承。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #node</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> let-items</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -291,16 +291,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-container</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> *</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgTemplateOutlet">ngTemplateOutlet</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"node; context: {$implicit: topLevelItems}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>Each recursive rendering of the <code>node</code> template inherits the injector from the surrounding <code>&lt;item-component&gt;</code>, allowing each nested level to access providers scoped to its parent component.</p>
+  </div><p><code>node</code> 模板的每次递归渲染都会继承周围 <code>&lt;item-component&gt;</code> 的注入器，从而允许每个嵌套层级访问作用域限定在其父组件上的提供者。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> This is useful for building recursive structures or any situation where the rendered template needs access to providers from the component tree at the outlet site.</p>
+        <p><strong>注意：</strong> 这对于构建递归结构，或渲染的模板需要在出口位置访问组件树中提供者的任何场景都很有用。</p>
       </div>
       
   <h3 id="using-viewcontainerref-with-injectors">
     <a href="#using-viewcontainerref-with-injectors" class="docs-anchor" tabindex="-1" aria-label="Link to Using ViewContainerRef">使用 <code>ViewContainerRef</code></a>
   </h3>
-  <p>You can pass a custom injector as part of the options object in <code>createEmbeddedView</code>:</p>
+  <p>你可以在 <code>createEmbeddedView</code> 的选项对象中传入自定义注入器：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.viewContainer.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">createEmbeddedView</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.myFragment, context, {</span></span>

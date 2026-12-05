@@ -14,11 +14,11 @@
     <p>Angular 提供两种使服务可用于注入的方法：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Automatic provision</strong> - Using <code>providedIn</code> in the <a href="/api/core/Injectable"><code>@Injectable</code></a> decorator, the <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service</code></a> decorator, or by providing a factory in the <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> configuration</li>
-<li><strong>Manual provision</strong> - Using the <code>providers</code> array in components, directives, routes, or application config</li>
+      <li><strong>自动提供</strong> —— 在 <a href="/api/core/Injectable"><code>@Injectable</code></a> 装饰器中使用 <code>providedIn</code>、使用 <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service</code></a> 装饰器，或在 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 配置中提供工厂</li>
+<li><strong>手动提供</strong> - 在组件、指令、路由或应用配置中使用 <code>providers</code> 数组</li>
 
     </ol>
-    <p>In the <a href="/guide/di/creating-and-using-services">previous guide</a>, you learned how to create services using <code>providedIn: &#39;root&#39;</code>, which handles most common use cases. This guide explores additional patterns for both automatic and manual provider configuration.</p>
+    <p>在<a href="/guide/di/creating-and-using-services">上一篇指南</a>中，你学习了如何使用 <code>providedIn: &#39;root&#39;</code> 创建服务，这可以处理大多数常见用例。本指南探讨了自动和手动 provider 配置的其他模式。</p>
 
   <h2 id="automatic-provision-for-non-class-dependencies">
     <a href="#automatic-provision-for-non-class-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Automatic provision for non-class dependencies">自动提供非类依赖项</a>
@@ -47,13 +47,13 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> CONFIG_TOKEN</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app.config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The string parameter (e.g., <code>&#39;api.url&#39;</code>) is a description purely for debugging — Angular identifies tokens by their object reference, not this string.</p>
+        <p><strong>注意：</strong>字符串参数（例如 <code>&#39;api.url&#39;</code>）是纯粹用于调试的说明——Angular 通过对象的引用而非此字符串来标识 token。</p>
       </div>
       
   <h3 id="injectiontoken-with-providedin-root">
     <a href="#injectiontoken-with-providedin-root" class="docs-anchor" tabindex="-1" aria-label="Link to InjectionToken with providedIn: &#39;root&#39;">InjectionToken with <code>providedIn: &#39;root&#39;</code></a>
   </h3>
-  <p>An <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> that has a <code>factory</code> results in <code>providedIn: &#39;root&#39;</code> by default (but can be overridden via the <code>providedIn</code> prop).</p>
+  <p><a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 若带有 <code>factory</code>，默认会得到 <code>providedIn: &#39;root&#39;</code>（但可通过 <code>providedIn</code> 属性覆盖）。</p>
 <div class="docs-code" header="/app/config.token.ts">
     <div class="docs-code-header"><h3>/app/config.token.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -145,23 +145,23 @@
   </div><p>此方法具有以下若干优点：</p>
 
   <ul class="docs-list">
-    <li><strong>No manual provider configuration needed</strong> - Works just like <code>providedIn: &#39;root&#39;</code> for services</li>
-<li><strong>Tree-shakeable</strong> - Only included if actually used</li>
-<li><strong>Type-safe</strong> - Full TypeScript support for non-class values</li>
-<li><strong>Can inject other dependencies</strong> - Factory functions can use <code>inject()</code> to access other services</li>
+    <li><strong>无需手动配置提供者</strong> - 其行为就像服务的 <code>providedIn: &#39;root&#39;</code></li>
+<li><strong>可摇树优化</strong> - 仅在真正使用时才会包含</li>
+<li><strong>类型安全</strong> - 对非类值提供完整的 TypeScript 支持</li>
+<li><strong>可注入其他依赖</strong> - 工厂函数可以使用 <code>inject()</code> 访问其他服务</li>
 
   </ul>
   
   <h2 id="understanding-manual-provider-configuration">
     <a href="#understanding-manual-provider-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding manual provider configuration">Understanding manual provider configuration</a>
   </h2>
-  <p>When you need more control than <code>providedIn: &#39;root&#39;</code> offers, you can manually configure providers. Manual configuration through the <code>providers</code> array is useful when:</p>
+  <p>当你需要的控制力超出 <code>providedIn: &#39;root&#39;</code> 所能提供的范围时，可以手动配置提供者。通过 <code>providers</code> 数组进行手动配置在以下情况下很有用：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>The service doesn't have <code>providedIn</code></strong> - Services without automatic provision must be manually provided</li>
-<li><strong>You want a new instance</strong> - To create a separate instance at the component/directive level instead of using the shared one</li>
-<li><strong>You need runtime configuration</strong> - When service behavior depends on runtime values</li>
-<li><strong>You're providing non-class values</strong> - Configuration objects, functions, or primitive values</li>
+      <li><strong>该服务没有 <code>providedIn</code></strong> - 没有自动提供机制的服务必须手动提供</li>
+<li><strong>你需要一个新实例</strong> - 以便在组件/指令级别创建独立实例，而不是使用共享实例</li>
+<li><strong>需要运行时配置</strong> - 当服务行为取决于运行时值时</li>
+<li><strong>提供非类值</strong> - 配置对象、函数或原始值</li>
 
     </ol>
     
@@ -224,9 +224,9 @@
 <p>此层次结构支持：</p>
 
   <ul class="docs-list">
-    <li><strong>Scoped instances</strong>: Different parts of your app can have different instances of the same service</li>
-<li><strong>Override behavior</strong>: Child components can override providers from parent components</li>
-<li><strong>Memory efficiency</strong>: Services are only instantiated where needed</li>
+    <li><strong>作用域实例</strong>：应用的不同部分可以拥有同一服务的不同实例</li>
+<li><strong>覆盖行为</strong>：子组件可以覆盖父组件的提供者</li>
+<li><strong>内存效率</strong>：服务仅在需要的地方实例化</li>
 
   </ul>
   <p>在 Angular 中，任何带有组件或指令的元素都可以向其所有后代提供值。</p>
@@ -241,8 +241,8 @@ graph TD
     end<p>在上面的范例中：</p>
 
     <ol class="docs-ordered-list">
-      <li><code>SocialApp</code> can provide values for <code>UserProfile</code> and <code>FriendList</code></li>
-<li><code>FriendList</code> can provide values for injection to <code>FriendEntry</code>, but cannot provide values for injection in <code>UserProfile</code> because it's not part of the tree</li>
+      <li><code>SocialApp</code> 可以为 <code>UserProfile</code> 和 <code>FriendList</code> 提供值</li>
+<li><code>FriendList</code> 可以为 <code>FriendEntry</code> 提供注入值，但无法为 <code>UserProfile</code> 提供注入值，因为它不属于该树</li>
 
     </ol>
     
@@ -252,7 +252,7 @@ graph TD
   <p>将 Angular 的依赖注入系统视为哈希映射或字典。每个提供者配置对象定义一个键值对：</p>
 
   <ul class="docs-list">
-    <li><strong>Key (Provider identifier)</strong>: The unique identifier you use to request a dependency</li>
+    <li><strong>Key（提供者标识符）</strong>：用于请求依赖的唯一标识符</li>
 <li><strong>值</strong>: What Angular should return when that token is requested</li>
 
   </ul>
@@ -286,13 +286,13 @@ graph TD
   <p>每个提供者配置对象都有两个主要部分：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Provider identifier</strong>: The unique key that Angular uses to get the dependency (set via the <code>provide</code> property)</li>
+      <li><strong>提供者标识符</strong>：Angular 用来获取依赖的唯一键（通过 <code>provide</code> 属性设置）</li>
 <li><strong>Value</strong>: The actual dependency that you want Angular to fetch, configured with different keys based on the desired type:
   <ul class="docs-list">
     <li><code>useClass</code> - Provides a JavaScript class</li>
 <li><code>useValue</code> - Provides a static value</li>
-<li><code>useFactory</code> - Provides a factory function that returns the value</li>
-<li><code>useExisting</code> - Provides an alias to an existing provider</li>
+<li><code>useFactory</code> - 提供返回值的工厂函数</li>
+<li><code>useExisting</code> - 为现有 provider 提供别名</li>
 
   </ul>
   </li>
@@ -326,12 +326,12 @@ graph TD
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Example</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  /* ... */</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The class serves as both the identifier and the implementation, which is why Angular provides the shorthand <code>providers: [LocalService]</code>.</p>
+  </div><p>该类同时充当标识符和实现，这就是 Angular 提供简写 <code>providers: [LocalService]</code> 的原因。</p>
 
   <h4 id="injection-tokens">
     <a href="#injection-tokens" class="docs-anchor" tabindex="-1" aria-label="Link to Injection tokens">注入令牌</a>
   </h4>
-  <p>Angular provides a built-in <a href="api/core/InjectionToken"><code>InjectionToken</code></a> class that creates a unique object reference for injectable values or when you want to provide multiple implementations of the same interface.</p>
+  <p>Angular 提供了一个内置的 <a href="api/core/InjectionToken"><code>InjectionToken</code></a> 类，用于为可注入值创建唯一的对象引用，或在你想要为同一接口提供多个实现时使用。</p>
 <div class="docs-code" header="/app/tokens.ts">
     <div class="docs-code-header"><h3>/app/tokens.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -340,7 +340,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> DATA_SERVICE_TOKEN</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">DataService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'DataService'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The string <code>&#39;DataService&#39;</code> is a description used purely for debugging purposes. Angular identifies the token by its object reference, not this string.</p>
+        <p><strong>注意：</strong>字符串 <code>&#39;DataService&#39;</code> 是纯粹用于调试目的的说明。Angular 通过对象的引用而非此字符串来标识 token。</p>
       </div>
       <p>在提供者配置中使用该令牌：</p>
 <div class="docs-code">
@@ -396,7 +396,7 @@ graph TD
   <h4 id="useclass">
     <a href="#useclass" class="docs-anchor" tabindex="-1" aria-label="Link to useClass">useClass</a>
   </h4>
-  <p><code>useClass</code> provides a JavaScript class as a dependency. This is the default when using the shorthand syntax:</p>
+  <p><code>useClass</code> 提供一个 JavaScript 类作为依赖。使用简写语法时这是默认值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Shorthand</span></span>
@@ -466,7 +466,7 @@ graph TD
   <h4 id="usevalue">
     <a href="#usevalue" class="docs-anchor" tabindex="-1" aria-label="Link to useValue">useValue</a>
   </h4>
-  <p><code>useValue</code> provides any JavaScript data type as a static value:</p>
+  <p><code>useValue</code> 提供任意 JavaScript 数据类型作为静态值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -476,13 +476,13 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> TypeScript types and interfaces cannot serve as dependency values. They exist only at compile-time.</p>
+        <p><strong>重要：</strong>TypeScript 类型和接口不能作为依赖值。它们仅存在于编译期。</p>
       </div>
       
   <h4 id="practical-example-application-configuration">
     <a href="#practical-example-application-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Practical example: Application configuration">实际示例：应用配置</a>
   </h4>
-  <p>A common use case for <code>useValue</code> is providing application configuration:</p>
+  <p><code>useValue</code> 的一个常见用例是提供应用配置：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Define configuration interface</span></span>
@@ -526,7 +526,7 @@ graph TD
   <h4 id="usefactory">
     <a href="#usefactory" class="docs-anchor" tabindex="-1" aria-label="Link to useFactory">useFactory</a>
   </h4>
-  <p><code>useFactory</code> provides a function that generates a new value for injection:</p>
+  <p><code>useFactory</code> 提供一个函数，用于生成供注入的新值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> loggerFactory</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -613,7 +613,7 @@ graph TD
   <h4 id="useexisting">
     <a href="#useexisting" class="docs-anchor" tabindex="-1" aria-label="Link to useExisting">useExisting</a>
   </h4>
-  <p><code>useExisting</code> creates an alias for a provider that was already defined. Both tokens return the same instance:</p>
+  <p><code>useExisting</code> 会为已定义的提供者创建别名。两个令牌返回同一个实例：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -622,13 +622,13 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Don't confuse <code>useExisting</code> with <code>useClass</code>. <code>useClass</code> creates separate instances, while <code>useExisting</code> ensures you get the same singleton instance.</p>
+        <p><strong>重要：</strong>不要将 <code>useExisting</code> 与 <code>useClass</code> 混淆。<code>useClass</code> 创建单独的实例，而 <code>useExisting</code> 确保你获得同一个单例实例。</p>
       </div>
       
   <h3 id="multiple-providers">
     <a href="#multiple-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple providers">多个提供者</a>
   </h3>
-  <p>Use the <code>multi: true</code> flag when multiple providers contribute values to the same token:</p>
+  <p>当多个提供者为同一令牌贡献值时，使用 <code>multi: true</code> 标志：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> INTERCEPTOR_TOKEN</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Interceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[]&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'interceptors'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -638,7 +638,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {provide: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">INTERCEPTOR_TOKEN</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: LoggingInterceptor, multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {provide: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">INTERCEPTOR_TOKEN</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: RetryInterceptor, multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>When you inject <code>INTERCEPTOR_TOKEN</code>, you'll receive an array containing instances of all three interceptors.</p>
+  </div><p>当你注入 <code>INTERCEPTOR_TOKEN</code> 时，会收到一个包含全部三个拦截器实例的数组。</p>
 
   <h2 id="where-can-you-specify-providers">
     <a href="#where-can-you-specify-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Where can you specify providers?">在哪里可以指定提供者？</a>
@@ -647,7 +647,7 @@ graph TD
 
   <ul class="docs-list">
     <li><a href="#application-bootstrap"><strong>应用引导</strong></a> - Global singletons available everywhere</li>
-<li><a href="#component-or-directive-providers"><strong>On an element (component or directive)</strong></a> - Isolated instances for specific component trees</li>
+<li><a href="#component-or-directive-providers"><strong>在元素上（组件或指令）</strong></a> - 为特定组件树提供隔离实例</li>
 <li><a href="#route-providers"><strong>路由</strong></a> - Feature-specific services for lazy-loaded modules</li>
 
   </ul>
@@ -655,13 +655,13 @@ graph TD
   <h3 id="application-bootstrap">
     <a href="#application-bootstrap" class="docs-anchor" tabindex="-1" aria-label="Link to Application bootstrap">应用引导</a>
   </h3>
-  <p>Use application-level providers in <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> when:</p>
+  <p>在以下情况下，请在 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> 中使用应用级 provider：</p>
 
   <ul class="docs-list">
-    <li><strong>The service is used across multiple feature areas</strong> - Services like HTTP clients, logging, or authentication that many parts of your app need</li>
-<li><strong>You want a true singleton</strong> - One instance shared by the entire application</li>
-<li><strong>The service has no component-specific configuration</strong> - General-purpose utilities that work the same everywhere</li>
-<li><strong>You're providing global configuration</strong> - API endpoints, feature flags, or environment settings</li>
+    <li><strong>该服务在多个功能区域中使用</strong> —— 诸如 HTTP 客户端、日志记录或身份验证这类应用程序许多部分都需要的服务</li>
+<li><strong>你需要真正的单例</strong> - 整个应用共享一个实例</li>
+<li><strong>该服务没有组件特定的配置</strong> - 在各处行为都相同的通用工具</li>
+<li><strong>提供全局配置</strong> - API 端点、功能标志或环境设置</li>
 
   </ul>
   <div class="docs-code" header="main.ts">
@@ -692,14 +692,14 @@ graph TD
   </ul>
   
   <h4 id="why-provide-during-bootstrap-instead-of-using-providedin-root">
-    <a href="#why-provide-during-bootstrap-instead-of-using-providedin-root" class="docs-anchor" tabindex="-1" aria-label="Link to Why provide during bootstrap instead of using providedIn: &#39;root&#39;?">Why provide during bootstrap instead of using <code>providedIn: &#39;root&#39;</code>?</a>
+    <a href="#why-provide-during-bootstrap-instead-of-using-providedin-root" class="docs-anchor" tabindex="-1" aria-label="Link to Why provide during bootstrap instead of using providedIn: &#39;root&#39;?">为什么要在启动期间提供，而不是使用 <code>providedIn: &#39;root&#39;</code>？</a>
   </h4>
   <p>在引导期间，你可能需要提供者，当：</p>
 
   <ul class="docs-list">
     <li>提供者有副作用（例如安装客户端路由器）</li>
 <li>提供者需要配置（例如路由）</li>
-<li>You're using Angular's <code>provideSomething</code> pattern (e.g., <a href="/api/router/provideRouter"><code>provideRouter</code></a>, <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a>)</li>
+<li>你正在使用 Angular 的 <code>provideSomething</code> 模式（例如 <a href="/api/router/provideRouter"><code>provideRouter</code></a>、<a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a>）</li>
 
   </ul>
   
@@ -709,10 +709,10 @@ graph TD
   <p>在以下情况下使用组件或指令提供者：</p>
 
   <ul class="docs-list">
-    <li><strong>The service has component-specific state</strong> - Form validators, component-specific caches, or UI state managers</li>
-<li><strong>You need isolated instances</strong> - Each component needs its own copy of the service</li>
-<li><strong>The service is only used by one component tree</strong> - Specialized services that don't need global access</li>
-<li><strong>You're creating reusable components</strong> - Components that should work independently with their own services</li>
+    <li><strong>该服务具有组件特定的状态</strong> - 表单校验器、组件特定的缓存或 UI 状态管理器</li>
+<li><strong>你需要隔离的实例</strong> - 每个组件都需要自己的服务副本</li>
+<li><strong>该服务仅由一个组件树使用</strong> - 无需全局访问的专用服务</li>
+<li><strong>你正在创建可复用组件</strong> - 这些组件应能独立工作并使用自己的服务</li>
 
   </ul>
   <div class="docs-code">
@@ -754,7 +754,7 @@ graph TD
   </ul>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> If multiple directives on the same element provide the same token, one will win, but which one is undefined.</p>
+        <p><strong>注意：</strong>如果同一元素上的多个指令提供相同的 token，则其中一个会胜出，但具体是哪一个并不确定。</p>
       </div>
       
   <h3 id="route-providers">
@@ -763,9 +763,9 @@ graph TD
   <p>将路由级提供者用于：</p>
 
   <ul class="docs-list">
-    <li><strong>Feature-specific services</strong> - Services only needed for particular routes or feature modules</li>
-<li><strong>Lazy-loaded module dependencies</strong> - Services that should only load with specific features</li>
-<li><strong>Route-specific configuration</strong> - Settings that vary by application area</li>
+    <li><strong>功能特定服务</strong> - 仅特定路由或功能模块需要的服务</li>
+<li><strong>惰性加载模块依赖</strong> - 只应随特定功能加载的服务</li>
+<li><strong>路由特定配置</strong> - 因应用区域而异的设置</li>
 
   </ul>
   <div class="docs-code" header="routes.ts">
@@ -957,11 +957,11 @@ graph TD
   <p>提供者函数为库作者提供了多项优势：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Encapsulation</strong> - Internal tokens and implementation details remain private</li>
-<li><strong>Type safety</strong> - TypeScript ensures correct configuration at compile time</li>
-<li><strong>Flexibility</strong> - Easily compose features with <code>with*</code> pattern</li>
-<li><strong>Future-proofing</strong> - Internal implementation can change without breaking consumers</li>
-<li><strong>Consistency</strong> - Aligns with Angular's own patterns (<a href="/api/router/provideRouter"><code>provideRouter</code></a>, <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a>, etc.)</li>
+      <li><strong>封装</strong> - 内部 token 与实现细节保持私有</li>
+<li><strong>类型安全</strong> - TypeScript 在编译期确保配置正确</li>
+<li><strong>灵活性</strong> - 使用 <code>with*</code> 模式轻松组合功能</li>
+<li><strong>面向未来</strong> - 内部实现可以在不破坏使用方的情况下变更</li>
+<li><strong>一致性</strong> - 与 Angular 自身的模式保持一致（<a href="/api/router/provideRouter"><code>provideRouter</code></a>、<a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 等）</li>
 
     </ol>
     <p>此模式在 Angular 自己的库中被广泛使用，被视为需要提供可配置服务的库作者的最佳实践。</p>

@@ -16,8 +16,8 @@
   <h2 id="component-binding">
     <a href="#component-binding" class="docs-anchor" tabindex="-1" aria-label="Link to Component binding">组件绑定</a>
   </h2>
-  <p>In the example application, the <code>Banner</code> component presents static title text in the HTML template.</p>
-<p>After a few changes, the <code>Banner</code> component presents a dynamic title by binding to the component's <code>title</code> property like this.</p>
+  <p>在示例应用中，<code>Banner</code> 组件在 HTML 模板中呈现静态标题文本。</p>
+<p>经过几处修改后，<code>Banner</code> 组件通过如下方式绑定组件的 <code>title</code> 属性来呈现动态标题。</p>
 <div class="docs-code" header="banner.ts">
     <div class="docs-code-header"><h3>banner.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -65,7 +65,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expected</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> to</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> contain</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Test Tour of Heroes'.</span></span></code></pre>
   </div><p>当 Angular 执行<strong>变更检测</strong>时，绑定才会发生。</p>
 <p>在生产环境中，当 Angular 创建组件或用户输入击键时（例如），变更检测会自动启动。</p>
-<p>The <a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent</code></a> does not trigger change detection synchronously; a fact confirmed in the revised test:</p>
+<p><a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent</code></a> 不会同步触发变更检测；修改后的测试证实了这一点：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'no title in the DOM after createComponent()'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -75,8 +75,7 @@
   <h3 id="whenstable">
     <a href="#whenstable" class="docs-anchor" tabindex="-1" aria-label="Link to whenStable()"><code>whenStable()</code></a>
   </h3>
-  <p>You can tell the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> to wait for change detection to run with <code>await fixture.whenStable()</code>.
-Only then does the <code>&lt;h1&gt;</code> have the expected title.</p>
+  <p>你可以使用 <code>await fixture.whenStable()</code> 让 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 等待变更检测运行。只有在那之后，<code>&lt;h1&gt;</code> 才具有预期的标题。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should display original title'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -85,7 +84,7 @@ Only then does the <code>&lt;h1&gt;</code> have the expected title.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>延迟变更检测是故意的，而且很有用。
 它使测试人员有机会在 <em>Angular 初始化数据绑定并调用 <a href="guide/components/lifecycle">生命周期钩子</a> 之前</em> 检查和更改组件的状态。</p>
-<p>Here's another test that changes the component's <code>title</code> property <em>before</em> calling <code>fixture.whenStable()</code>.</p>
+<p>还有另一个测试：在调用 <code>fixture.whenStable()</code> <em>之前</em>更改组件的 <code>title</code> 属性。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should display a different test title'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -117,7 +116,7 @@ Only then does the <code>&lt;h1&gt;</code> have the expected title.</p>
 <p>但是，这里有一个重要的中间步骤。</p>
 <p>Angular 不知道您设置了输入元素的 <code>value</code> 属性。
 在您通过调用 <code>input</code> 事件触发元素的事件之前，它不会读取该属性。</p>
-<p>The following example of a component using the <a href="/api/common/TitleCasePipe"><code>TitleCasePipe</code></a> demonstrates the proper sequence.</p>
+<p>以下使用 <a href="/api/common/TitleCasePipe"><code>TitleCasePipe</code></a> 的组件示例演示了正确的顺序。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should convert hero name to Title Case'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -141,8 +140,7 @@ Only then does the <code>&lt;h1&gt;</code> have the expected title.</p>
     <a href="#component-with-a-dependency" class="docs-anchor" tabindex="-1" aria-label="Link to Component with a dependency">带有依赖项的组件</a>
   </h2>
   <p>组件通常具有服务依赖项。</p>
-<p>The <code>Welcome</code> component displays a welcome message to the logged-in user.
-It knows who the user is based on a property of the injected <code>UserAuthentication</code>:</p>
+<p><code>Welcome</code> 组件向已登录用户显示欢迎消息。它根据注入的 <code>UserAuthentication</code> 的一个属性来判断用户是谁：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -158,7 +156,7 @@ It knows who the user is based on a property of the injected <code>UserAuthentic
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userAuth.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isLoggedIn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `Welcome, ${</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">userAuth</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">user</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">().</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">name</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Please log in.'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>Welcome</code> component has decision logic that interacts with the service, logic that makes this component worth testing.</p>
+  </div><p><code>Welcome</code> 组件具有与服务交互的决策逻辑，正是这种逻辑使得该组件值得测试。</p>
 
   <h3 id="provide-service-test-doubles">
     <a href="#provide-service-test-doubles" class="docs-anchor" tabindex="-1" aria-label="Link to Provide service test doubles">提供服务测试替身</a>
@@ -171,7 +169,7 @@ These behaviors can be hard to intercept. Be aware that using test doubles makes
   <h3 id="get-injected-services">
     <a href="#get-injected-services" class="docs-anchor" tabindex="-1" aria-label="Link to Get injected services">获取注入的服务</a>
   </h3>
-  <p>The tests need access to the <code>UserAuthentication</code> injected into the <code>Welcome</code> component.</p>
+  <p>测试需要访问注入到 <code>Welcome</code> 组件中的 <code>UserAuthentication</code>。</p>
 <p>Angular 有一个分层的注入系统。
 可能存在多个级别的注入器，从由 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 创建的根注入器一直到组件树。</p>
 <p>获取注入服务的最安全的方法，也就是<strong>始终有效</strong>的方法，是从被测组件的注入器中获取。
@@ -189,7 +187,7 @@ These behaviors can be hard to intercept. Be aware that using test doubles makes
     <a href="#testbedinject" class="docs-anchor" tabindex="-1" aria-label="Link to TestBed.inject()"><code>TestBed.inject()</code></a>
   </h3>
   <p>这比使用 fixture 的 <code>DebugElement</code> 来检索服务更容易记住，也更简洁。</p>
-<p>In this test suite, the <em>only</em> provider of <code>UserAuthentication</code> is the root testing module, so it is safe to call <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject()</code></a> as follows:</p>
+<p>在此测试套件中，<code>UserAuthentication</code> 的<em>唯一</em>提供者是根测试模块，因此可以安全地按如下方式调用 <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject()</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">userAuth </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(UserAuthentication);</span></span></code></pre>
@@ -245,7 +243,7 @@ These behaviors can be hard to intercept. Be aware that using test doubles makes
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(content, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'not welcomed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).not.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toContain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Welcome'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(content, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'"log in"'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toMatch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">log in</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">i</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The first is a sanity test; it confirms that the <code>UserAuthentication</code> is called and working.</p>
+  </div><p>第一个是基本检查测试；它确认 <code>UserAuthentication</code> 被调用且正常工作。</p>
 
       <div class="docs-alert docs-alert-helpful">
         <p><strong>HELPFUL:</strong> The 2nd argument of <code>expect</code> (for example, <code>&#39;expected name&#39;</code>) is an optional failure label.
@@ -259,8 +257,7 @@ In a spec with multiple expectations, it can help clarify what went wrong and wh
   <h2 id="component-with-async-service">
     <a href="#component-with-async-service" class="docs-anchor" tabindex="-1" aria-label="Link to Component with async service">带有异步服务的组件</a>
   </h2>
-  <p>In this sample, the <code>About</code> component template hosts a <code>Twain</code> component.
-The <code>Twain</code> component displays Mark Twain quotes.</p>
+  <p>在此示例中，<code>About</code> 组件模板中承载了一个 <code>Twain</code> 组件。<code>Twain</code> 组件用于显示马克·吐温的名言。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"twain"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -275,7 +272,7 @@ The <code>Twain</code> component displays Mark Twain quotes.</p>
         <p>有用的提示：组件的 <code>quote</code> 属性的值通过一个 <a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a>。
 这意味着该属性返回一个 <code>Promise</code> 或一个 <code>Observable</code>。</p>
       </div>
-      <p>In this example, the <code>TwainQuotes.getQuote()</code> method tells you that the <code>quote</code> property returns an <code>Observable</code>.</p>
+      <p>在此示例中，<code>TwainQuotes.getQuote()</code> 方法告诉你 <code>quote</code> 属性返回的是 <code>Observable</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getQuote</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -288,23 +285,22 @@ The <code>Twain</code> component displays Mark Twain quotes.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>Twain</code> component gets quotes from an injected <code>TwainQuotes</code>.
-The component starts the returned <code>Observable</code> with a placeholder value (<code>&#39;...&#39;</code>), before the service can return its first quote.</p>
+  </div><p><code>Twain</code> 组件从注入的 <code>TwainQuotes</code> 中获取引文。在服务返回第一条引文之前，组件会用占位值（<code>&#39;...&#39;</code>）启动返回的 <code>Observable</code>。</p>
 <p><code>catchError</code> 拦截服务错误，准备一条错误消息，并在成功通道上返回占位符值。</p>
 <p>这些都是你想要测试的特性。</p>
 
   <h3 id="testing-by-mocking-http-requests-with-the-httptestingcontroller">
-    <a href="#testing-by-mocking-http-requests-with-the-httptestingcontroller" class="docs-anchor" tabindex="-1" aria-label="Link to Testing by mocking http requests with the HttpTestingController.">Testing by mocking http requests with the <code>HttpTestingController</code>.</a>
+    <a href="#testing-by-mocking-http-requests-with-the-httptestingcontroller" class="docs-anchor" tabindex="-1" aria-label="Link to Testing by mocking http requests with the HttpTestingController.">通过 <code>HttpTestingController</code> 模拟 http 请求进行测试。</a>
   </h3>
   <p>测试组件时，只有服务的公共 API 应重要。一般来说，测试本身不应调用远程服务器，而应模拟此类调用。</p>
-<p>In the case your async service relies on the <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> to load remote data, it is recommended to return mock responses at the HTTP level with the <a href="/api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a>.</p>
-<p>For more details on mocking the <a href="/api/common/http/HttpBackend"><code>HttpBackend</code></a>, refer to the <a href="guide/http/testing">dedicated guide</a>.</p>
+<p>如果你的异步服务依赖 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 来加载远程数据，建议在 HTTP 层使用 <a href="/api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a> 返回模拟响应。</p>
+<p>有关模拟 <a href="/api/common/http/HttpBackend"><code>HttpBackend</code></a> 的更多细节，请参阅<a href="guide/http/testing">专门指南</a>。</p>
 
   <h3 id="testing-by-providing-a-stubbed-implementation-of-a-service">
     <a href="#testing-by-providing-a-stubbed-implementation-of-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Testing by providing a stubbed implementation of a service.">通过提供服务桩实现进行测试。</a>
   </h3>
   <p>当无法在 http 级别模拟异步请求时，一种替代方法是利用 spy。</p>
-<p>The setup in this <code>app/twain/twain-quotes.spec.ts</code> shows one way to do that:</p>
+<p>此 <code>app/twain/twain-quotes.spec.ts</code> 中的设置展示了一种实现方式：</p>
 <div class="docs-code" header="twain.spec.ts">
     <div class="docs-code-header"><h3>twain.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TwainQuotesStub</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TwainQuotes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -333,14 +329,13 @@ The component starts the returned <code>Observable</code> with a placeholder val
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: TwainQuotes, useClass: TwainQuotesStub}],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The stub is designed in such a way that any component or service that injects it will receive the stubbed implementation.
-It means that any call to <code>getQuote</code> receives an observable with a test quote.</p>
-<p>Unlike the real <code>getQuote()</code> method, this spy bypasses the server and returns a synchronous observable whose value is available immediately.</p>
+  </div><p>该 stub 的设计方式是，任何注入它的组件或服务都会收到 stub 实现。这意味着对 <code>getQuote</code> 的任何调用都会收到一个带有测试引文的 observable。</p>
+<p>与真正的 <code>getQuote()</code> 方法不同，这个 spy 绕过服务器并返回一个同步 observable，其值立即可用。</p>
 
   <h3 id="async-test-with-a-vitest-fake-timers">
     <a href="#async-test-with-a-vitest-fake-timers" class="docs-anchor" tabindex="-1" aria-label="Link to Async test with a Vitest fake timers">使用 Vitest 假定时器进行异步测试</a>
   </h3>
-  <p>To mock async functions like <code>setTimeout</code> or <code>Promise</code>s, you can leverage Vitest fake timers to control whenever they fire.</p>
+  <p>要模拟 <code>setTimeout</code> 或 <code>Promise</code> 等异步函数，你可以利用 Vitest 假定时器来控制它们何时触发。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should display error when TwainQuotes service fails'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -413,21 +408,20 @@ It means that any call to <code>getQuote</code> receives an observable with a te
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  vi.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">useRealTimers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Notice that the quote element displays the placeholder value (<code>&#39;...&#39;</code>) on first rendering.
-The first quote hasn't arrived yet.</p>
+  </div><p>请注意，quote 元素在首次渲染时会显示占位值（<code>&#39;...&#39;</code>）。第一条名言尚未到达。</p>
 <p>然后你可以断言 quote 元素显示了预期的文本。</p>
 
   <h3 id="async-tests-with-zonejs-and-fakeasync">
     <a href="#async-tests-with-zonejs-and-fakeasync" class="docs-anchor" tabindex="-1" aria-label="Link to Async tests with zone.js and fakeAsync">Async tests with <code>zone.js</code> and <code>fakeAsync</code></a>
   </h3>
-  <p>The <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a> helper function is another mock clock that relies on patching asynchronous APIs with <code>zone.js</code>. It was commonly used in <code>zone.js</code> based applications for testing. The use of <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a> is no longer recommended.</p>
+  <p><a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a> 辅助函数是另一种模拟时钟，它依赖于使用 <code>zone.js</code> 修补异步 API。它曾在基于 <code>zone.js</code> 的应用中常用于测试。不再推荐使用 <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a>。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Prefer using native async testing strategies or other fake timers (also called mock clocks) like those from Vitest or Jasmine.</p>
+        <p><strong>提示：</strong>优先使用原生异步测试策略，或其他假定时器（也称为模拟时钟），例如 Vitest 或 Jasmine 提供的那些。</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a> requires <code>zone.js</code>. To use it with the Vitest test runner, add the <code>zone.js/plugins/vitest-patch</code> polyfill as described in <a href="guide/testing/migrating-to-vitest#zonejs-vitest-patch">the Vitest migration guide</a>.</p>
+        <p><strong>重要：</strong> <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a> 需要 <code>zone.js</code>。要在 Vitest 测试运行器中使用它，请按<a href="guide/testing/migrating-to-vitest#zonejs-vitest-patch">Vitest 迁移指南</a>中所述添加 <code>zone.js/plugins/vitest-patch</code> polyfill。</p>
       </div>
       
   <h2 id="component-with-inputs-and-outputs">
@@ -440,13 +434,13 @@ The first quote hasn't arrived yet.</p>
 <p>The <code>DashboardHero</code> component is a tiny example of a component in this role.
 It displays an individual hero provided by the <code>Dashboard</code> component.
 Clicking that hero tells the <code>Dashboard</code> component that the user has selected the hero.</p>
-<p>The <code>DashboardHero</code> component is embedded in the <code>Dashboard</code> component template like this:</p>
+<p><code>DashboardHero</code> 组件像这样嵌入到 <code>Dashboard</code> 组件模板中：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">hero</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> heroes; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hero) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">dashboard-hero</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"col-1-4"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [hero]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"hero"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (selected)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"gotoDetail($event)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>DashboardHero</code> component appears in an <code>@for</code> block, which sets each component's <code>hero</code> input property to the looping value and listens for the component's <code>selected</code> event.</p>
+  </div><p><code>DashboardHero</code> 组件出现在 <code>@for</code> 块中，该块会将每个组件的 <code>hero</code> 输入属性设置为循环值，并监听组件的 <code>selected</code> 事件。</p>
 <p>这是组件的完整定义：</p>
 <div class="docs-code">
     
@@ -471,12 +465,12 @@ Clicking that hero tells the <code>Dashboard</code> component that the user has 
 使用以下方法之一：</p>
 
   <ul class="docs-list">
-    <li>Test it as used by the <code>Dashboard</code> component</li>
+    <li>按照 <code>Dashboard</code> 组件使用它的方式进行测试</li>
 <li>作为独立组件进行测试</li>
-<li>Test it as used by a substitute for the <code>Dashboard</code> component</li>
+<li>按照 <code>Dashboard</code> 组件的替代品所使用的方式来测试它</li>
 
   </ul>
-  <p>The immediate goal is to test the <code>DashboardHero</code> component, not the <code>Dashboard</code> component, so, try the second and third options.</p>
+  <p>当前目标是测试 <code>DashboardHero</code> 组件，而不是 <code>Dashboard</code> 组件，因此请尝试第二个和第三个选项。</p>
 
   <h3 id="test-the-dashboardhero-component-standalone">
     <a href="#test-the-dashboardhero-component-standalone" class="docs-anchor" tabindex="-1" aria-label="Link to Test the DashboardHero component standalone">Test the <code>DashboardHero</code> component standalone</a>
@@ -507,7 +501,7 @@ Clicking that hero tells the <code>Dashboard</code> component that the user has 
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // wait for initial data binding</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">whenStable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Notice how the setup code assigns a test hero (<code>expectedHero</code>) to the component's <code>hero</code> property, emulating the way the <code>Dashboard</code> would set it using the property binding in its repeater.</p>
+  </div><p>注意 setup 代码如何将一个测试英雄（<code>expectedHero</code>）赋给组件的 <code>hero</code> 属性，模拟 <code>Dashboard</code> 在其重复器中使用属性绑定来设置它的方式。</p>
 <p>以下测试验证了英雄名称是否使用绑定传播到模板。</p>
 <div class="docs-code">
     
@@ -520,7 +514,7 @@ Clicking that hero tells the <code>Dashboard</code> component that the user has 
   <h3 id="clicking">
     <a href="#clicking" class="docs-anchor" tabindex="-1" aria-label="Link to Clicking">单击</a>
   </h3>
-  <p>Clicking the hero should raise a <code>selected</code> event that the host component (<code>Dashboard</code> presumably) can hear:</p>
+  <p>点击该英雄应触发一个 <code>selected</code> 事件，宿主组件（大概是 <code>Dashboard</code>）可以监听到它：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should raise selected event when clicked (triggerEventHandler)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -530,15 +524,14 @@ Clicking that hero tells the <code>Dashboard</code> component that the user has 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  heroDe.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">triggerEventHandler</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'click'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(selectedHero).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(expectedHero);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The component's <code>selected</code> property is an <a href="/api/core/OutputEmitterRef"><code>OutputEmitterRef</code></a>, whose <code>subscribe</code> method notifies subscribers synchronously.
-The test subscribes to it <em>explicitly</em> just as the host component does <em>implicitly</em>.</p>
+  </div><p>组件的 <code>selected</code> 属性是一个 <a href="/api/core/OutputEmitterRef"><code>OutputEmitterRef</code></a>，其 <code>subscribe</code> 方法会同步通知订阅者。测试<em>显式</em>订阅它，正如宿主组件<em>隐式</em>所做的那样。</p>
 <p>如果组件的行为符合预期，则单击英雄的元素应告知组件的 <code>selected</code> 属性发出 <code>hero</code> 对象。</p>
 <p>测试通过其对 <code>selected</code> 的订阅来检测该事件。</p>
 
   <h3 id="triggereventhandler">
     <a href="#triggereventhandler" class="docs-anchor" tabindex="-1" aria-label="Link to triggerEventHandler"><code>triggerEventHandler</code></a>
   </h3>
-  <p>The <code>heroDe</code> in the previous test is a <a href="/api/core/DebugElement"><code>DebugElement</code></a> that represents the hero <code>&lt;button&gt;</code>.</p>
+  <p>上一个测试中的 <code>heroDe</code> 是一个代表英雄 <code>&lt;button&gt;</code> 的 <a href="/api/core/DebugElement"><code>DebugElement</code></a>。</p>
 <p>It has Angular properties and methods that abstract interaction with the native element.
 This test calls the <a href="/api/core/DebugElement#triggerEventHandler"><code>DebugElement.triggerEventHandler</code></a> with the "click" event name.
 The "click" event binding responds by calling <code>DashboardHero.click()</code>.</p>
@@ -619,8 +612,7 @@ The "click" event binding responds by calling <code>DashboardHero.click()</code>
   <h2 id="component-inside-a-test-host">
     <a href="#component-inside-a-test-host" class="docs-anchor" tabindex="-1" aria-label="Link to Component inside a test host">测试宿主内部的组件</a>
   </h2>
-  <p>The previous tests played the role of the host <code>Dashboard</code> component themselves.
-But does the <code>DashboardHero</code> component work correctly when properly data-bound to a host component?</p>
+  <p>之前的测试自己扮演了宿主 <code>Dashboard</code> 组件的角色。但是，当 <code>DashboardHero</code> 组件被正确地数据绑定到一个宿主组件时，它能正常工作吗？</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -637,7 +629,7 @@ But does the <code>DashboardHero</code> component work correctly when properly d
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>测试宿主使用其测试英雄设置了组件的 <code>hero</code> 输入属性（Property）。
 它将其组件的 <code>selected</code> 事件绑定到其 <code>onSelected</code> 处理程序，该处理程序会在其 <code>selectedHero</code> 属性中记录所发出的英雄。</p>
-<p>Later, the tests will be able to check <code>selectedHero</code> to verify that the <code>DashboardHero.selected</code> event emitted the expected hero.</p>
+<p>稍后，测试将能够检查 <code>selectedHero</code>，以验证 <code>DashboardHero.selected</code> 事件发出了预期的英雄。</p>
 <p><code>test-host</code> 测试的建立过程与独立测试的建立过程类似：</p>
 <div class="docs-code">
     
@@ -652,11 +644,11 @@ But does the <code>DashboardHero</code> component work correctly when properly d
   </div><p>此测试模块配置显示了两个重要的区别：</p>
 
   <ul class="docs-list">
-    <li>It <em>creates</em> the <code>TestHost</code> component instead of the <code>DashboardHero</code></li>
-<li>The <code>TestHost</code> component sets the <code>DashboardHero.hero</code> with a binding</li>
+    <li>它会<em>创建</em> <code>TestHost</code> 组件，而不是 <code>DashboardHero</code></li>
+<li><code>TestHost</code> 组件通过绑定设置 <code>DashboardHero.hero</code></li>
 
   </ul>
-  <p>The <a href="/api/core/createComponent"><code>createComponent</code></a> returns a <code>fixture</code> that holds an instance of <code>TestHost</code> instead of an instance of <code>DashboardHero</code>.</p>
+  <p><a href="/api/core/createComponent"><code>createComponent</code></a> 返回的 <code>fixture</code> 持有的是 <code>TestHost</code> 的实例，而不是 <code>DashboardHero</code> 的实例。</p>
 <p>Creating the <code>TestHost</code> has the side effect of creating a <code>DashboardHero</code> because the latter appears within the template of the former.
 The query for the hero element (<code>heroEl</code>) still finds it in the test DOM, albeit at greater depth in the element tree than before.</p>
 <p>测试本身与独立版本几乎相同：</p>
@@ -672,8 +664,7 @@ The query for the hero element (<code>heroEl</code>) still finds it in the test 
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // selected hero should be the same data bound hero</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(testHost.selectedHero).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(testHost.hero);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Only the selected event test differs.
-It confirms that the selected <code>DashboardHero</code> hero really does find its way up through the event binding to the host component.</p>
+  </div><p>只有所选事件的测试不同。它确认所选的 <code>DashboardHero</code> 英雄确实通过事件绑定传递到了宿主组件。</p>
 
   <h2 id="routing-component">
     <a href="#routing-component" class="docs-anchor" tabindex="-1" aria-label="Link to Routing component">路由组件</a>
@@ -720,7 +711,7 @@ The <code>HeroDetail</code> is a <em>routed component</em> that is the destinati
 The <code>:id</code> is a route parameter whose value is the <code>id</code> of the hero to edit.</p>
 <p>The <a href="/api/router/Router"><code>路由器</code></a> matches that URL to a route to the <code>HeroDetail</code>.
 It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> object with the routing information and injects it into a new instance of the <code>HeroDetail</code>.</p>
-<p>Here are the services injected into <code>HeroDetail</code>:</p>
+<p>以下是注入到 <code>HeroDetail</code> 中的服务：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private heroDetailService </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(HeroDetailService);</span></span>
@@ -736,14 +727,14 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // get hero when `id` param changes</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.route.paramMap.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">pmap</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(pmap.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'id'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Tests can explore how the <code>HeroDetail</code> responds to different <code>id</code> parameter values by navigating to different routes.</p>
+  </div><p>测试可以通过导航到不同的路由来探索 <code>HeroDetail</code> 对不同 <code>id</code> 参数值的响应。</p>
 
   <h2 id="nested-component-tests">
     <a href="#nested-component-tests" class="docs-anchor" tabindex="-1" aria-label="Link to Nested component tests">嵌套组件测试</a>
   </h2>
   <p>组件模板通常具有嵌套组件，而这些嵌套组件的模板可能包含更多组件。</p>
 <p>组件树可能非常深，有时嵌套组件在测试树顶部的组件时不起作用。</p>
-<p>The <code>App</code> component, for example, displays a navigation bar with anchors and their <a href="/api/router/RouterLink"><code>RouterLink</code></a> directives.</p>
+<p>例如，<code>App</code> 组件会显示一个带有锚点及其 <a href="/api/router/RouterLink"><code>RouterLink</code></a> 指令的导航栏。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-banner</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -757,9 +748,9 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">router-outlet</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div><p>要验证链接而不进行导航，您不需要 <code>Router</code> 进行导航，也不需要 <code>&lt;router-outlet&gt;</code> 来标记 <code>Router</code> 插入<em>路由组件</em>的位置。</p>
-<p>The <code>Banner</code> and <code>Welcome</code> components (indicated by <code>&lt;app-banner&gt;</code> and <code>&lt;app-welcome&gt;</code>) are also irrelevant.</p>
-<p>Yet any test that creates the <code>App</code> component in the DOM also creates instances of these three components and, if you let that happen, you'll have to configure the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> to create them.</p>
-<p>If you neglect to declare them, the Angular compiler won't recognize the <code>&lt;app-banner&gt;</code>, <code>&lt;app-welcome&gt;</code>, and <code>&lt;router-outlet&gt;</code> tags in the <code>App</code> template and will throw an error.</p>
+<p><code>Banner</code> 和 <code>Welcome</code> 组件（由 <code>&lt;app-banner&gt;</code> 和 <code>&lt;app-welcome&gt;</code> 表示）同样无关紧要。</p>
+<p>然而，任何在 DOM 中创建 <code>App</code> 组件的测试也会创建这三个组件的实例，如果你任由其发生，就必须配置 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 来创建它们。</p>
+<p>如果你忽略了声明它们，Angular 编译器将无法识别 <code>App</code> 模板中的 <code>&lt;app-banner&gt;</code>、<code>&lt;app-welcome&gt;</code> 和 <code>&lt;router-outlet&gt;</code> 标签，并会抛出错误。</p>
 <p>如果你声明了真实的组件，你还必须声明<em>它们</em>的嵌套组件，并为树中<em>任何</em>组件中注入的<em>所有</em>服务提供支持。</p>
 <p>本节介绍两种最大限度减少建立过程的技术。
 单独或组合使用它们，以保持专注于测试主要组件。</p>
@@ -820,7 +811,7 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p><code>NO_ERRORS_SCHEMA</code> 会告知 Angular 编译器忽略无法识别的元素和属性。</p>
-<p>The compiler recognizes the <code>&lt;app-root&gt;</code> element and the <a href="/api/router/RouterLink"><code>routerLink</code></a> attribute because you declared a corresponding <code>App</code> component and <a href="/api/router/RouterLink"><code>RouterLink</code></a> in the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration.</p>
+<p>编译器能识别 <code>&lt;app-root&gt;</code> 元素和 <a href="/api/router/RouterLink"><code>routerLink</code></a> 属性，是因为你在 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 配置中声明了相应的 <code>App</code> 组件和 <a href="/api/router/RouterLink"><code>RouterLink</code></a>。</p>
 <p>但是当编译器遇到 <code>&lt;app-banner&gt;</code>、<code>&lt;app-welcome&gt;</code> 或 <code>&lt;router-outlet&gt;</code> 时，不会抛出错误。
 它只是将它们渲染为空标签，浏览器会忽略它们。</p>
 <p>你不再需要测试桩组件了。</p>
@@ -845,7 +836,7 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    set: {schemas: [</span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/core/NO_ERRORS_SCHEMA">NO_ERRORS_SCHEMA</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The Angular compiler creates the <code>BannerStub</code> for the <code>&lt;app-banner&gt;</code> element and applies the <a href="/api/router/RouterLink"><code>RouterLink</code></a> to the anchors with the <a href="/api/router/RouterLink"><code>routerLink</code></a> attribute, but it ignores the <code>&lt;app-welcome&gt;</code> and <code>&lt;router-outlet&gt;</code> tags.</p>
+  </div><p>Angular 编译器会为 <code>&lt;app-banner&gt;</code> 元素创建 <code>BannerStub</code>，并将 <a href="/api/router/RouterLink"><code>RouterLink</code></a> 应用到带有 <a href="/api/router/RouterLink"><code>routerLink</code></a> 属性的锚点上，但它会忽略 <code>&lt;app-welcome&gt;</code> 和 <code>&lt;router-outlet&gt;</code> 标签。</p>
 
   <h3 id="bydirective-and-injected-directives">
     <a href="#bydirective-and-injected-directives" class="docs-anchor" tabindex="-1" aria-label="Link to By.directive and injected directives"><code>By.directive</code> 和已注入的指令</a>
@@ -871,7 +862,7 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <li>每个 <code>DebugElement</code> 都暴露了一个依赖注入器，其中包含附着到该元素的指令的特定实例</li>
 
   </ul>
-  <p>The <code>App</code> component links to validate are as follows:</p>
+  <p>要验证的 <code>App</code> 组件链接如下：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">nav</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -903,7 +894,7 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
   <h2 id="use-a-page-object">
     <a href="#use-a-page-object" class="docs-anchor" tabindex="-1" aria-label="Link to Use a page object">使用 <code>page</code> 对象</a>
   </h2>
-  <p>The <code>HeroDetail</code> component is a simple view with a title, two hero fields, and two buttons.</p>
+  <p><code>HeroDetail</code> 组件是一个简单视图，包含一个标题、两个英雄字段和两个按钮。</p>
 <p>但即使在这种简单的形式中，也存在大量的模板复杂性。</p>
 <div class="docs-code">
     
@@ -976,7 +967,7 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  request.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"><a href="/api/core/testing/flush">flush</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(hero </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [hero] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> []);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> harness.fixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">whenStable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Here are a few more <code>HeroDetail</code> component tests to reinforce the point.</p>
+  </div><p>以下还有几个 <code>HeroDetail</code> 组件测试，用以强化这一观点。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"should display that hero's name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -1021,7 +1012,7 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
   <h2 id="override-component-providers">
     <a href="#override-component-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Override component providers">重写组件提供者</a>
   </h2>
-  <p>The <code>HeroDetail</code> provides its own <code>HeroDetailService</code>.</p>
+  <p><code>HeroDetail</code> 提供了自己的 <code>HeroDetailService</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -1085,8 +1076,7 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">overrideComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(HeroDetail, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  set: {providers: [{provide: HeroDetailService, useClass: HeroDetailServiceSpy}]},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>It takes two arguments: the component type to override (<code>HeroDetail</code>) and an override metadata object.
-The <a href="/guide/testing/utility-apis#testbed-class-summary">override metadata object</a> is a generic defined as follows:</p>
+  </div><p>它接受两个参数：要覆盖的组件类型（<code>HeroDetail</code>）和一个覆盖元数据对象。<a href="/guide/testing/utility-apis#testbed-class-summary">覆盖元数据对象</a>是一个泛型，定义如下：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/testing/MetadataOverride">MetadataOverride</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -1111,8 +1101,7 @@ The <a href="/guide/testing/utility-apis#testbed-class-summary">override metadat
   <p>此范例使用包含 <code>HeroDetailServiceSpy</code> 的新数组完全替换了组件的 <code>providers</code> 数组。</p>
 <p><code>HeroDetailServiceSpy</code> 是真实 <code>HeroDetailService</code> 的一个桩版本，它伪造了该服务的所有必要特性。
 它既不注入也不委托给底层的 <code>HeroService</code>，因此不需要为它提供测试替身。</p>
-<p>The related <code>HeroDetail</code> component tests will assert that methods of the <code>HeroDetailService</code> were called by spying on the service methods.
-Accordingly, the stub implements its methods as spies:</p>
+<p>相关的 <code>HeroDetail</code> 组件测试会通过对服务方法进行 spy 来断言 <code>HeroDetailService</code> 的方法已被调用。相应地，stub 将其方法实现为 spy：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {vi} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'vitest'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

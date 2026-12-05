@@ -14,14 +14,14 @@
     <p>数据解析器允许你在导航到路由之前获取数据，确保你的组件在渲染前就能获得所需的数据。这有助于避免加载状态的出现，并通过预加载关键数据来改善用户体验。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> If your application uses Angular Signals, consider using <a href="/guide/routing/data-fetching-with-resources">route resources</a> for reactive data fetching with <a href="/api/core/Resource"><code>Resource</code></a> APIs and built-in support for non-blocking data loading.</p>
+        <p><strong>提示：</strong> 如果你的应用使用 Angular Signals，可以考虑使用<a href="/guide/routing/data-fetching-with-resources">路由资源</a>，通过 <a href="/api/core/Resource"><code>Resource</code></a> API 进行响应式数据获取，并内置对非阻塞数据加载的支持。</p>
       </div>
       
   <h2 id="what-are-data-resolvers">
     <a href="#what-are-data-resolvers" class="docs-anchor" tabindex="-1" aria-label="Link to What are data resolvers?">什么是数据解析器？</a>
   </h2>
   <p>数据解析器是一个实现了 <a href="api/router/ResolveFn"></a><a href="/api/router/ResolveFn"><code>ResolveFn</code></a> 函数的服务。它在路由激活之前运行，可以从 API、数据库或其他来源获取数据。解析后的数据可以通过 <a href="api/router/ActivatedRoute"></a><a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> 提供给组件。</p>
-<p>Data resolvers have access to <a href="guide/di/defining-dependency-providers#route-providers">services provided at the route level</a> as well as route-specific information via the <code>route</code> argument.</p>
+<p>数据解析器可以访问<a href="guide/di/defining-dependency-providers#route-providers">在路由级别提供的服务</a>，以及通过 <code>route</code> 参数获取的路由特定信息。</p>
 
   <h2 id="why-use-data-resolvers">
     <a href="#why-use-data-resolvers" class="docs-anchor" tabindex="-1" aria-label="Link to Why use data resolvers?">为什么使用数据解析器？</a>
@@ -94,7 +94,7 @@
   <h3 id="using-activatedroute">
     <a href="#using-activatedroute" class="docs-anchor" tabindex="-1" aria-label="Link to Using ActivatedRoute">使用 ActivatedRoute</a>
   </h3>
-  <p>You can access the resolved data in a component by converting the <code>data</code> observable from the <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> into a signal using the <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> function:</p>
+  <p>你可以使用 <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> 函数将来自 <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> 的 <code>data</code> observable 转换为信号，从而在组件中访问已解析的数据：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -292,7 +292,7 @@
   <p>虽然数据解析器可以防止组件内的加载状态，但它们引入了不同的用户体验考虑：在解析器执行期间，导航会被阻塞。用户在点击链接和看到新路由之间可能会经历延迟，尤其是在网络请求缓慢的情况下。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> To avoid blocking navigation and render components immediately with skeleton or loading indicators, use <a href="/guide/routing/data-fetching-with-resources#blocking-and-non-blocking-resources">non-blocking route resources</a>.</p>
+        <p><strong>提示：</strong>为避免阻塞导航并立即使用骨架屏或加载指示器渲染组件，请使用<a href="/guide/routing/data-fetching-with-resources#blocking-and-non-blocking-resources">非阻塞路由资源</a>。</p>
       </div>
       
   <h3 id="providing-navigation-feedback">

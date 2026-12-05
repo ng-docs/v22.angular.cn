@@ -13,27 +13,27 @@
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Route resources are in <a href="reference/releases#developer-preview">developer preview</a>.</p>
+        <p><strong>重要：</strong>路由资源处于<a href="reference/releases#developer-preview">开发者预览</a>阶段。</p>
       </div>
-      <p>The Angular Router integrates with Angular signals through the <code>resources</code> route configuration. This allows you to fetch data reactively using <a href="/api/core/Resource"><code>Resource</code></a> APIs.</p>
+      <p>Angular 路由器通过 <code>resources</code> 路由配置与 Angular 信号集成。这允许你使用 <a href="/api/core/Resource"><code>Resource</code></a> API 以响应式方式获取数据。</p>
 
   <h2 id="why-use-route-resources">
     <a href="#why-use-route-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Why use route resources?">为什么使用路由资源？</a>
   </h2>
-  <p>Route resources offer several advantages over traditional <a href="/guide/routing/data-resolvers">data resolvers</a>:</p>
+  <p>路由资源相比传统的<a href="/guide/routing/data-resolvers">数据解析器</a>具有多项优势：</p>
 
   <ul class="docs-list">
-    <li><strong>Parallel execution</strong>: Route resources across all matched routes load concurrently instead of one route at a time.</li>
-<li><strong>Non-blocking data loading</strong>: Use <a href="/api/router/nonBlocking"><code>nonBlocking()</code></a> to activate the route immediately and render loading skeletons or UI states while data loads in the background.</li>
-<li><strong>Reload without renavigation</strong>: Call <code>.reload()</code> on individual resources or update signal parameters to refresh data without rerunning guards or rematching routes.</li>
-<li><strong>Reactive data fetching</strong>: Resources integrate directly with Angular signals, automatically re-evaluating when signal dependencies change and exposing reactive status signals like <code>isLoading()</code> and <code>error()</code>.</li>
+    <li><strong>并行执行</strong>：所有匹配路由上的路由资源会并发加载，而不是一次加载一个路由。</li>
+<li><strong>非阻塞数据加载</strong>：使用 <a href="/api/router/nonBlocking"><code>nonBlocking()</code></a> 立即激活路由，并在数据后台加载时渲染加载骨架屏或 UI 状态。</li>
+<li><strong>无需重新导航即可重新加载</strong>：对单个资源调用 <code>.reload()</code>，或更新 signal 参数，以在不重新运行守卫或重新匹配路由的情况下刷新数据。</li>
+<li><strong>响应式数据获取</strong>：资源直接与 Angular 信号集成，在信号依赖项变化时自动重新求值，并暴露响应式状态信号，如 <code>isLoading()</code> 和 <code>error()</code>。</li>
 
   </ul>
   
   <h2 id="enabling-route-resources">
     <a href="#enabling-route-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling route resources">Enabling route resources</a>
   </h2>
-  <p>To enable route resources, provide <a href="/api/router/withRouterResources"><code>withRouterResources()</code></a> to your router configuration:</p>
+  <p>要启用路由资源，请向路由配置提供 <a href="/api/router/withRouterResources"><code>withRouterResources()</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/withComponentInputBinding">withComponentInputBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/withRouterResources">withRouterResources</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -44,13 +44,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Enable <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a> so the router can bind resolved resources directly to component inputs.</p>
+        <p><strong>提示：</strong>启用 <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a>，让路由器可以将解析后的资源直接绑定到组件输入。</p>
       </div>
       
   <h2 id="defining-route-resources">
     <a href="#defining-route-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Defining route resources">Defining route resources</a>
   </h2>
-  <p>You define resources on a route with the <code>resources</code> function. The function runs in an injection context, so you can use <code>inject()</code> to access services, API clients, or stores directly inside the route definition.</p>
+  <p>你使用 <code>resources</code> 函数在路由上定义资源。该函数在注入上下文中运行，因此你可以使用 <code>inject()</code> 直接在路由定义中访问服务、API 客户端或 store。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -84,18 +84,18 @@
   <h3 id="the-resourcecontext-object">
     <a href="#the-resourcecontext-object" class="docs-anchor" tabindex="-1" aria-label="Link to The ResourceContext object">The <code>ResourceContext</code> object</a>
   </h3>
-  <p>The <code>resources</code> function receives a <a href="/api/router/ResourceContext"><code>ResourceContext</code></a> that provides:</p>
+  <p><code>resources</code> 函数接收一个 <a href="/api/router/ResourceContext"><code>ResourceContext</code></a>，它提供：</p>
 
   <ul class="docs-list">
-    <li>Route signals: <code>params</code>, <code>queryParams</code>, <code>fragment</code>, and <code>data</code>.</li>
-<li><code>resources</code>: a signal of the resources inherited from ancestor routes. See <a href="#resource-inheritance">Resource inheritance</a>.</li>
+    <li>路由 signal：<code>params</code>、<code>queryParams</code>、<code>fragment</code> 和 <code>data</code>。</li>
+<li><code>resources</code>：从祖先路由继承而来的资源的信号。参见 <a href="#resource-inheritance">资源继承</a>。</li>
 
   </ul>
   
   <h3 id="supported-resource-implementations">
     <a href="#supported-resource-implementations" class="docs-anchor" tabindex="-1" aria-label="Link to Supported resource implementations">Supported resource implementations</a>
   </h3>
-  <p>The <code>resources</code> function can return any Angular <a href="/api/core/Resource"><code>Resource</code></a> implementation, such as <a href="/api/core/resource"><code>resource()</code></a>, <a href="/api/core/rxjs-interop/rxResource"><code>rxResource()</code></a>, or a custom resource.</p>
+  <p><code>resources</code> 函数可以返回任何 Angular <a href="/api/core/Resource"><code>Resource</code></a> 实现，例如 <a href="/api/core/resource"><code>resource()</code></a>、<a href="/api/core/rxjs-interop/rxResource"><code>rxResource()</code></a> 或自定义资源。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -115,9 +115,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> uses the <code>stream</code> property instead of <code>loader</code> to accept a function that returns an Observable.</p>
+        <p><strong>注意：</strong><a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> 使用 <code>stream</code> 属性而不是 <code>loader</code> 来接收返回 Observable 的函数。</p>
       </div>
-      <p>The <code>resources</code> function can also be <code>async</code> and return a <code>Promise</code> if you need to perform asynchronous setup or dynamic imports before configuring resources:</p>
+      <p>如果需要在配置资源之前执行异步设置或动态导入，<code>resources</code> 函数也可以是 <code>async</code> 并返回 <code>Promise</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">resources</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">ctx</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -135,7 +135,7 @@
   <h2 id="fine-grained-change-tracking-with-signals">
     <a href="#fine-grained-change-tracking-with-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Fine-grained change tracking with signals">Fine-grained change tracking with signals</a>
   </h2>
-  <p>A resource tracks the signals that its <code>params</code> function reads. Read the exact value you need so that the resource refetches only when that value changes:</p>
+  <p>资源会跟踪其 <code>params</code> 函数读取的信号。只读取你需要的精确值，以便资源仅在该值变化时才重新获取：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">resources</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">ctx</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ({</span></span>
@@ -145,7 +145,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loader</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">category</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fetchProducts</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(category),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span></code></pre>
-  </div><p>A navigation that changes an unrelated query parameter, such as <code>?sort=desc</code> or <code>?page=2</code>, leaves <code>category</code> unchanged, so the resource does not refetch.</p>
+  </div><p>更改不相关查询参数（例如 <code>?sort=desc</code> 或 <code>?page=2</code>）的导航会使 <code>category</code> 保持不变，因此资源不会重新获取。</p>
 
       <div class="docs-alert docs-alert-tip">
         <p><strong>TIP:</strong> Read specific properties, such as <code>ctx.params()[&#39;id&#39;]</code>, instead of returning an entire parameters object, such as <code>ctx.params()</code>. The router creates a new object on every navigation, so returning the whole object refetches the resource even when the individual values are unchanged.</p>
@@ -203,14 +203,14 @@ gantt
         <tr>
 <td align="left"><code>ctx.resources()</code> inside a <code>resources</code> function</td>
 <td align="left">仅祖先资源</td>
-<td align="left">The raw resources returned by ancestor <code>resources</code> functions. Their state is always live.</td>
+<td align="left">由祖先 <code>resources</code> 函数返回的原始资源。其状态始终是实时的。</td>
 <td align="left">从祖先资源链接资源</td>
 </tr>
 <tr>
 <td align="left"><a href="/api/router/ActivatedRoute#resources"><code>ActivatedRoute.resources</code></a> and <a href="/api/router/ActivatedRouteSnapshot#resources"><code>ActivatedRouteSnapshot.resources</code></a></td>
 <td align="left">The route's own resources and ancestor resources</td>
 <td align="left">由路由器管理的只读资源。在导航待定期间，其状态被冻结。</td>
-<td align="left">Read data or call <code>reload()</code> from a component, directive, or guard</td>
+<td align="left">从组件、指令或守卫中读取数据或调用 <code>reload()</code></td>
 </tr>
 
       </tbody>
@@ -221,7 +221,7 @@ gantt
   <h3 id="binding-inherited-resources-to-component-inputs">
     <a href="#binding-inherited-resources-to-component-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Binding inherited resources to component inputs">Binding inherited resources to component inputs</a>
   </h3>
-  <p>With <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a>, the router binds both inherited resources and the route's own resources to matching component inputs:</p>
+  <p>使用 <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a> 时，路由器会将继承的资源以及路由自身的资源都绑定到匹配的组件输入：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -276,7 +276,7 @@ gantt
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> When the router binds route state to component inputs, resource names take precedence over route <code>data</code> (including resolved values), path parameters, and query parameters.</p>
+        <p><strong>注意：</strong> 当路由器将路由状态绑定到组件输入时，资源名称的优先级高于路由 <code>data</code>（包括已解析的值）、路径参数和查询参数。</p>
       </div>
       
   <h3 id="chaining-a-resource-off-an-ancestor-resource">
@@ -323,14 +323,14 @@ gantt
       </div>
       
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Because <code>ctx.resources()</code> is typed as a record of <code>Resource&lt;unknown&gt;</code>, cast the inherited resource to its value type (such as <code>as Resource&lt;User&gt;</code>) when reading it.</p>
+        <p><strong>注意：</strong> 由于 <code>ctx.resources()</code> 的类型是 <code>Resource&lt;unknown&gt;</code> 的记录，在读取继承的资源时，请将其转换为它的值类型（例如 <code>as Resource&lt;User&gt;</code>）。</p>
       </div>
       <p><code>chain()</code> also propagates the state of the ancestor resource. If the ancestor errors, the chained resource errors with a <a href="/api/core/ResourceDependencyError"><code>ResourceDependencyError</code></a>, and the router cancels the navigation when that chained resource is blocking. If the ancestor is <code>idle</code>, the chained resource becomes <code>idle</code>.</p>
 
   <h2 id="blocking-and-non-blocking-resources">
     <a href="#blocking-and-non-blocking-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Blocking and non-blocking resources">Blocking and non-blocking resources</a>
   </h2>
-  <p>By default, every resource returned from <code>resources</code> is blocking: the router waits until the data is fully loaded before it activates the route and the component.</p>
+  <p>默认情况下，从 <code>resources</code> 返回的每个资源都是阻塞的：路由器会等到数据完全加载后才激活路由和组件。</p>
 <p>For a blocking resource, the router binds the resolved value to the component input, so the input type is <code>T</code> instead of <code>Resource&lt;T&gt;</code>. The component never observes a <code>loading</code> state because the router blocks navigation until the resource loads, and it never observes an <code>error</code> state because the router cancels the navigation when the resource errors.</p>
 <p>To handle loading states in the UI instead, wrap the resource in <a href="/api/router/nonBlocking"><code>nonBlocking()</code></a>. The router activates the component immediately and binds the full <code>Resource&lt;T&gt;</code> object to the component input, which gives you access to <code>isLoading()</code>, <code>error()</code>, and the other resource signals.</p>
 <div class="docs-code">
@@ -368,13 +368,13 @@ gantt
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> If a blocking resource errors, the router cancels the navigation and emits a <a href="/api/router/NavigationError"><code>NavigationError</code></a> event. A resource wrapped in <a href="/api/router/nonBlocking"><code>nonBlocking()</code></a> completes the navigation and exposes the failure through its <code>error()</code> signal.</p>
+        <p><strong>注意：</strong>如果阻塞型资源出错，路由器会取消导航并发出 <a href="/api/router/NavigationError"><code>NavigationError</code></a> 事件。包裹在 <a href="/api/router/nonBlocking"><code>nonBlocking()</code></a> 中的资源会完成导航，并通过其 <code>error()</code> 信号暴露失败。</p>
       </div>
       
   <h3 id="redirecting-from-a-resource">
     <a href="#redirecting-from-a-resource" class="docs-anchor" tabindex="-1" aria-label="Link to Redirecting from a resource">Redirecting from a resource</a>
   </h3>
-  <p>If a blocking resource needs to redirect the user (for example, if an item is not found), throw a <a href="/api/router/RedirectCommand"><code>RedirectCommand</code></a> inside the resource loader. The router cancels the current navigation and redirects to the specified URL:</p>
+  <p>如果阻塞型资源需要重定向用户（例如，如果未找到某项），请在资源加载器中抛出 <a href="/api/router/RedirectCommand"><code>RedirectCommand</code></a>。路由器会取消当前导航并重定向到指定的 URL：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -406,15 +406,15 @@ gantt
   <h2 id="reloading-resources-without-renavigation">
     <a href="#reloading-resources-without-renavigation" class="docs-anchor" tabindex="-1" aria-label="Link to Reloading resources without renavigation">Reloading resources without renavigation</a>
   </h2>
-  <p>With data resolvers, refetching data requires a route navigation (for example, navigating with <code>onSameUrlNavigation: &#39;reload&#39;</code>), which rematches routes and reruns guards and resolvers.</p>
+  <p>使用数据解析器时，重新获取数据需要一次路由导航（例如，使用 <code>onSameUrlNavigation: &#39;reload&#39;</code> 导航），这会重新匹配路由并重新运行守卫和解析器。</p>
 <p>路由资源支持两种就地刷新数据的方式：</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>Programmatic reload</strong>: Call <code>.reload()</code> on the <a href="/api/core/Resource"><code>Resource</code></a> instance.</li>
-<li><strong>Reactive reload</strong>: Update a signal that the resource's <code>params</code> function reads, such as an application filter or state signal, which reruns the loader.</li>
+      <li><strong>以编程方式重新加载</strong>：在 <a href="/api/core/Resource"><code>Resource</code></a> 实例上调用 <code>.reload()</code>。</li>
+<li><strong>响应式重新加载</strong>：更新资源的 <code>params</code> 函数读取的信号（例如应用程序过滤器或状态信号），从而重新运行加载器。</li>
 
     </ol>
-    <p>Because the router binds only the value of a blocking resource to a component input, read the <a href="/api/core/Resource"><code>Resource</code></a> instance from <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> or <a href="/api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> when you need to call <code>.reload()</code> or inspect status signals:</p>
+    <p>由于路由器只会将阻塞型资源的值绑定到组件输入，因此当你需要调用 <code>.reload()</code> 或检查状态信号时，请从 <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> 或 <a href="/api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> 读取 <a href="/api/core/Resource"><code>Resource</code></a> 实例：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -439,7 +439,7 @@ gantt
   <h2 id="transitional-states-during-pending-navigations">
     <a href="#transitional-states-during-pending-navigations" class="docs-anchor" tabindex="-1" aria-label="Link to Transitional states during pending navigations">Transitional states during pending navigations</a>
   </h2>
-  <p>While a navigation is pending, the router freezes the resources that it exposes on <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a>, which masks intermediate <code>loading</code> and <code>reloading</code> states.</p>
+  <p>当导航正在进行时，路由器会冻结它在 <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> 上公开的资源，从而隐藏中间的 <code>loading</code> 和 <code>reloading</code> 状态。</p>
 <p>If you navigate from <code>/user/1</code> to <code>/user/2</code> and the router reuses the <code>UserProfile</code> component, the component keeps rendering the data from <code>/user/1</code> until <code>/user/2</code> resolves. The router then unfreezes the resources and the UI transitions directly to the new data with no loading flash.</p>
 <p>The router exposes these resources as read-only, even when the <code>resources</code> function returns a writable resource such as <a href="/api/core/resource"><code>resource()</code></a>. You can read the resource signals and call <code>reload()</code>, but not <code>set()</code> or <code>update()</code>. A <code>reload()</code> call during an active navigation or during rollback recovery returns <code>false</code> so that it cannot interrupt the router's transition tracking.</p>
 

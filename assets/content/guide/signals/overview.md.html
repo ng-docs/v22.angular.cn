@@ -206,7 +206,7 @@
   <h4 id="converting-writable-signals-to-readonly">
     <a href="#converting-writable-signals-to-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Converting writable signals to readonly">Converting writable signals to readonly</a>
   </h4>
-  <p><a href="/api/core/WritableSignal"><code>WritableSignal</code></a> provides an <code>asReadonly()</code> method that returns a readonly version of the signal. This is useful when you want to expose a signal's value to consumers without allowing them to modify it directly:</p>
+  <p><a href="/api/core/WritableSignal"><code>WritableSignal</code></a> 提供了 <code>asReadonly()</code> 方法，它返回信号的只读版本。当你希望向消费者暴露信号的值而不允许他们直接修改它时，这很有用：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -231,10 +231,10 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.state.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">increment</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The readonly signal reflects any changes made to the original writable signal, but cannot be modified using <code>set()</code> or <code>update()</code> methods.</p>
+  </div><p>只读信号会反映对原始可写信号所做的任何更改，但无法使用 <code>set()</code> 或 <code>update()</code> 方法修改。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The readonly signals do <strong>not</strong> have any built-in mechanism that would prevent deep-mutation of their value.</p>
+        <p><strong>重要：</strong>只读信号<strong>没有</strong>任何内置机制来阻止对其值进行深度变更。</p>
       </div>
       
   <h3 id="computed-signals">
@@ -285,7 +285,7 @@
   <h2 id="reactive-contexts">
     <a href="#reactive-contexts" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive contexts">响应式上下文</a>
   </h2>
-  <p>A <strong>reactive context</strong> is a runtime state where Angular monitors signal reads to establish a dependency. The code reading the signal is the <em>consumer</em>, and the signal being read is the <em>producer</em>.</p>
+  <p><strong>响应式上下文</strong>是一种运行时状态，Angular 在其中监视信号读取以建立依赖关系。读取信号的代码是<em>消费者</em>，被读取的信号是<em>生产者</em>。</p>
 <p>Angular 在以下情况下会自动进入响应式上下文：</p>
 
   <ul class="docs-list">
@@ -293,10 +293,10 @@
 <li>Evaluating a <a href="/api/core/computed"><code>computed</code></a> signal.</li>
 <li>Evaluating a <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>.</li>
 <li>Evaluating a <a href="/api/core/resource"><code>resource</code></a>'s params function.</li>
-<li>Rendering a component template (including bindings in the <a href="guide/components/host-elements#binding-to-the-host-element">host property</a>).</li>
+<li>渲染组件模板（包括<a href="guide/components/host-elements#binding-to-the-host-element">宿主属性</a>中的绑定）。</li>
 
   </ul>
-  <p>During these operations, Angular creates a <em>live</em> connection. If a tracked signal changes, Angular will <em>eventually</em> re-run the consumer.</p>
+  <p>在这些操作期间，Angular 会创建一个<em>实时</em>连接。如果被跟踪的信号发生变化，Angular <em>最终</em>会重新运行消费者。</p>
 
   <h3 id="asserts-the-reactive-context">
     <a href="#asserts-the-reactive-context" class="docs-anchor" tabindex="-1" aria-label="Link to Asserts the reactive context">断言响应式上下文</a>
@@ -351,7 +351,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Reactive context is lost here - theme() won't be tracked</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`User: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">data</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">name</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}, Theme: ${</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">theme</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">()</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>To ensure all signal reads are tracked, read signals before the <code>await</code>. This includes passing them as arguments to the awaited function, since arguments are evaluated synchronously:</p>
+  </div><p>为确保所有 signal 读取都被跟踪，请在 <code>await</code> 之前读取 signal。这包括将它们作为参数传递给被 await 的函数，因为参数是同步求值的：</p>
 <div class="docs-code docs-code-prefer">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -369,8 +369,7 @@
   <h2 id="advanced-derivations">
     <a href="#advanced-derivations" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced derivations">高级派生</a>
   </h2>
-  <p>While <a href="/api/core/computed"><code>computed</code></a> handles simple readonly derivations, you might find yourself needing a writable state that is dependent on other signals.
-For more information see the <a href="/guide/signals/linked-signal">Dependent state with linkedSignal</a> guide.</p>
+  <p>虽然 <a href="/api/core/computed"><code>computed</code></a> 处理简单的只读派生，但你可能会发现自己需要一个依赖于其他信号的可写状态。有关更多信息，请参阅<a href="/guide/signals/linked-signal">使用 linkedSignal 的依赖状态</a>指南。</p>
 <p>All signal APIs are synchronous— <a href="/api/core/signal"><code>signal</code></a>, <a href="/api/core/computed"><code>computed</code></a>, <code>input</code>, etc. However, applications often need to deal with data that is available asynchronously. A <a href="/api/core/Resource"><code>Resource</code></a> gives you a way to incorporate async data into your application's signal-based code and still allow you to access its data synchronously. For more information see the <a href="/guide/signals/resource">使用资源实现异步响应性</a> guide.</p>
 
   <h2 id="executing-side-effects-on-non-reactive-apis">
@@ -411,7 +410,7 @@ For more information see the <a href="/guide/signals/linked-signal">Dependent st
   <h3 id="type-checking-signals">
     <a href="#type-checking-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Type checking signals">类型检查信号</a>
   </h3>
-  <p>You can use <a href="/api/core/isSignal"><code>isSignal</code></a> to check if a value is a <a href="/api/core/Signal"><code>Signal</code></a>:</p>
+  <p>可以使用 <a href="/api/core/isSignal"><code>isSignal</code></a> 检查某个值是否为 <a href="/api/core/Signal"><code>Signal</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> count</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -420,7 +419,7 @@ For more information see the <a href="/guide/signals/linked-signal">Dependent st
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/isSignal">isSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(count); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// true</span></span>
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/isSignal">isSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(doubled); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// true</span></span>
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/isSignal">isSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">42</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// false</span></span></code></pre>
-  </div><p>To specifically check if a signal is writable, use <a href="/api/core/isWritableSignal"><code>isWritableSignal</code></a>:</p>
+  </div><p>要专门检查信号是否可写，请使用 <a href="/api/core/isWritableSignal"><code>isWritableSignal</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> count</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>

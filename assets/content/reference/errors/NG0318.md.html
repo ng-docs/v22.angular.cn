@@ -11,11 +11,8 @@
     </a>
   </div>
     </header>
-    <p>Angular detected a value with an unsupported type in a style property binding. This can occur in
-an individual binding such as <code>[style.width]</code> or in a property of a <code>[style]</code> map.</p>
-<p>Style property values accept strings, numbers, style <a href="/api/platform-browser/SafeValue"><code>SafeValue</code></a> objects, <code>null</code>, and <code>undefined</code>.
-Other values, including <a href="/api/platform-browser/SafeValue"><code>SafeValue</code></a> objects created for a non-style security context, produce this
-warning in development mode.</p>
+    <p>Angular 在样式属性绑定中检测到不支持类型的值。这可能发生在单个绑定（如 <code>[style.width]</code>）中，也可能发生在 <code>[style]</code> 映射的某个属性中。</p>
+<p>样式属性值接受字符串、数字、样式 <a href="/api/platform-browser/SafeValue"><code>SafeValue</code></a> 对象、<code>null</code> 和 <code>undefined</code>。其他值（包括为非样式安全上下文创建的 <a href="/api/platform-browser/SafeValue"><code>SafeValue</code></a> 对象）会在开发模式下产生此警告。</p>
 <p>例如，以下绑定传递的是布尔值而非 CSS 值：</p>
 <div class="docs-code">
     
@@ -24,11 +21,9 @@ warning in development mode.</p>
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>Use the property name and value in the error message to locate the binding. Convert the value to a
-valid CSS string or number, or use <code>null</code> or <code>undefined</code> to remove the style.</p>
-<p>When using a unit suffix such as <code>[style.width.px]</code>, bind the numeric portion of the value:</p>
+  <p>使用错误消息中的属性名和值来定位绑定。将该值转换为有效的 CSS 字符串或数字，或使用 <code>null</code> 或 <code>undefined</code> 来移除该样式。</p>
+<p>使用 <code>[style.width.px]</code> 之类的单位后缀时，请绑定值的数值部分：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.width.px]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"width"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Do not pass a <a href="/api/platform-browser/SafeValue"><code>SafeValue</code></a> created for another security context, such as trusted HTML, to a style
-property binding.</p>
+  </div><p>不要将为其他安全上下文创建的 <a href="/api/platform-browser/SafeValue"><code>SafeValue</code></a>（例如受信任的 HTML）传给样式属性绑定。</p>

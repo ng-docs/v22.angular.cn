@@ -23,13 +23,13 @@
   </h2>
   <p><code>@switch</code> 控制块显示的内容是由与条件表达式匹配的 case 语句选择的。条件表达式的值会使用 <code>===</code> 操作符与 case 表达式进行比较。</p>
 <p><code>@default</code> 控制块是可选的，可以省略。如果没有 <code>@case</code> 匹配表达式，并且没有 <code>@default</code> 控制块，则不会显示任何内容。</p>
-<p>You can specify multiple conditions for a single block by having consecutive <code>@case(...)</code> statements.</p>
+<p>通过连续写多个 <code>@case(...)</code> 语句，可以为单个块指定多个条件。</p>
 <p><strong><code>@switch</code> 没有 fallthrough 行为</strong>，因此你不需要等效于 <code>break</code> 或 <code>return</code> 语句的写法。</p>
 
   <h3 id="exhaustive-type-checking">
     <a href="#exhaustive-type-checking" class="docs-anchor" tabindex="-1" aria-label="Link to Exhaustive type checking">详尽类型检查</a>
   </h3>
-  <p><code>@switch</code> supports exhaustive type checking, allowing Angular to verify at compile time that all possible values of a union type are handled.</p>
+  <p><code>@switch</code> 支持穷尽式类型检查，允许 Angular 在编译时验证联合类型的所有可能值都已被处理。</p>
 <p>By using <code>@default never;</code>, you explicitly declare that no remaining cases should exist. If the union type is later extended and a new case is not covered by an @case, Angular’s template type checker will report an error, helping you catch missing branches early.</p>
 
       <div class="docs-alert docs-alert-note">

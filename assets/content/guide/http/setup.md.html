@@ -11,18 +11,18 @@
     </a>
   </div>
     </header>
-    <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> is available for injection by default in Angular v21 and later.</p>
+    <p>在 Angular v21 及更高版本中，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 默认可供注入。</p>
 
   <h2 id="providing-httpclient-through-dependency-injection">
     <a href="#providing-httpclient-through-dependency-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Providing HttpClient through dependency injection">通过依赖注入提供 <code>HttpClient</code></a>
   </h2>
-  <p>You can use the <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> helper function to configure the default HTTP feature set or add features in the application <code>providers</code> in <code>app.config.ts</code>.</p>
+  <p>你可以使用 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 辅助函数在 <code>app.config.ts</code> 的应用程序 <code>providers</code> 中配置默认 HTTP 特性集或添加特性。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* add features here, such as withInterceptors(...) */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>If your app is using NgModule-based bootstrap instead, you can include <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> in the providers of your app's NgModule to configure the default HTTP feature set or add features:</p>
+  </div><p>如果你的应用改为使用基于 NgModule 的引导方式，可以将 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 添加到应用 NgModule 的 providers 中，以配置默认的 HTTP 功能集或添加功能：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -42,7 +42,7 @@
   <h2 id="configuring-features-of-httpclient">
     <a href="#configuring-features-of-httpclient" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring features of HttpClient">配置 <code>HttpClient</code> 的特性</a>
   </h2>
-  <p><a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> accepts a list of optional feature configurations to enable or configure different aspects of the client. This section details the optional features and their usage.</p>
+  <p><a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 接受一组可选的功能配置，以启用或配置客户端的各个方面。本节详细介绍这些可选功能及其用法。</p>
 
   <h3 id="withxhr">
     <a href="#withxhr" class="docs-anchor" tabindex="-1" aria-label="Link to withXhr"><code>withXhr</code></a>
@@ -52,11 +52,11 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/withXhr">withXhr</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>By default, <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> uses the <a href="https://developer.mozilla.org/docs/Web/API/Fetch_API" target="_blank"><code>fetch</code></a> API to make requests. The <a href="/api/common/http/withXhr"><code>withXhr</code></a> feature switches the client to use the <a href="https://developer.mozilla.org/docs/Web/API/XMLHttpRequest" target="_blank"><code>XMLHttpRequest</code></a> API instead.</p>
+  </div><p>默认情况下，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 使用 <a href="https://developer.mozilla.org/docs/Web/API/Fetch_API" target="_blank"><code>fetch</code></a> API 发起请求。<a href="/api/common/http/withXhr"><code>withXhr</code></a> 特性会将客户端切换为使用 <a href="https://developer.mozilla.org/docs/Web/API/XMLHttpRequest" target="_blank"><code>XMLHttpRequest</code></a> API。</p>
 <p><code>fetch</code> 是一个更现代的 API，在一些不支持 <code>XMLHttpRequest</code> 的环境中可用。它确实有一些限制，例如不生成上传进度事件。</p>
 
     <div class="docs-callout docs-callout-critical">
-      <h3>Do not use <a href="/api/common/http/withXhr"><code>withXhr</code></a> in server-side rendering (SSR) environments</h3>
+      <h3>不要在服务端渲染（SSR）环境中使用 <a href="/api/common/http/withXhr"><code>withXhr</code></a></h3>
       <p>XHR support on the server is <strong>deprecated</strong> and is intended to be removed in Angular 23. The underlying <code>xhr2</code> library does not safely handle redirects: it can forward <code>Authorization</code> headers on cross-origin redirects and is susceptible to denial-of-service (DoS) via redirect loops. For SSR applications, use the default <code>fetch</code> backend instead.</p>
 
     </div>
@@ -91,7 +91,7 @@
   
     <div class="docs-callout docs-callout-critical">
       <h3>JSONP is deprecated</h3>
-      <p><a href="/api/common/http/withJsonpSupport"><code>withJsonpSupport</code></a>, <a href="/api/common/http/HttpClientJsonpModule"><code>HttpClientJsonpModule</code></a>, and the <code>.jsonp()</code> method on <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> are deprecated because JSONP can cause cross-site scripting (XSS) vulnerabilities. Use standard HTTP requests with <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a> instead.</p>
+      <p><a href="/api/common/http/withJsonpSupport"><code>withJsonpSupport</code></a>、<a href="/api/common/http/HttpClientJsonpModule"><code>HttpClientJsonpModule</code></a> 以及 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 上的 <code>.jsonp()</code> 方法已被弃用，因为 JSONP 可能导致跨站脚本 (XSS) 漏洞。请改用带有 <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a> 的标准 HTTP 请求。</p>
 
     </div>
     <p>包含 <a href="/api/common/http/withJsonpSupport"><code>withJsonpSupport</code></a> 会启用 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 上的 <code>.jsonp()</code> 方法，该方法通过 <a href="https://en.wikipedia.org/wiki/JSONP" target="_blank">JSONP 约定</a>发起 GET 请求，用于跨域加载数据。</p>
@@ -103,7 +103,7 @@
   <h3 id="withxsrfconfiguration">
     <a href="#withxsrfconfiguration" class="docs-anchor" tabindex="-1" aria-label="Link to withXsrfConfiguration(...)"><code>withXsrfConfiguration(...)</code></a>
   </h3>
-  <p>Including this option allows customization of <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>'s built-in XSRF security functionality. See the <a href="best-practices/security">security guide</a> for more information.</p>
+  <p>包含此选项可自定义 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 内置的 XSRF 安全功能。有关更多信息，请参阅<a href="best-practices/security">安全指南</a>。</p>
 
   <h3 id="withnoxsrfprotection">
     <a href="#withnoxsrfprotection" class="docs-anchor" tabindex="-1" aria-label="Link to withNoXsrfProtection()"><code>withNoXsrfProtection()</code></a>
@@ -148,7 +148,7 @@
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> <a href="/api/common/http/HttpClientModule"><code>HttpClientModule</code></a> and <a href="/api/common/http/HttpClientXsrfModule"><code>HttpClientXsrfModule</code></a> are also deprecated. Use <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> with the corresponding features instead.</p>
+        <p><strong>注意：</strong><a href="/api/common/http/HttpClientModule"><code>HttpClientModule</code></a> 和 <a href="/api/common/http/HttpClientXsrfModule"><code>HttpClientXsrfModule</code></a> 同样已弃用。请改用带相应特性的 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a>。</p>
       </div>
       
     <div class="docs-callout docs-callout-important">

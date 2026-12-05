@@ -13,12 +13,12 @@
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Router error boundaries are in <a href="reference/releases#developer-preview">developer preview</a>.</p>
+        <p><strong>重要：</strong>路由错误边界处于<a href="reference/releases#developer-preview">开发者预览</a>阶段。</p>
       </div>
       <p>When building web applications, runtime errors can occur during component initialization, data loading, or rendering. Angular Router allows you to isolate these failures to individual routes using <strong>error boundaries</strong>, preventing a single failing component from crashing the entire application shell.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> This guide covers error handling at the route level. For catching errors within specific sections of a component's template, refer to the <a href="/guide/templates/error-boundaries">template <code>@boundary</code> block guide</a>.</p>
+        <p><strong>注意：</strong> 本指南介绍路由层面的错误处理。关于在组件模板的特定区域捕获错误，请参阅<a href="/guide/templates/error-boundaries">模板 <code>@boundary</code> 块指南</a>。</p>
       </div>
       
   <h2 id="what-are-router-error-boundaries">
@@ -30,7 +30,7 @@
   <h2 id="configure-an-error-component">
     <a href="#configure-an-error-component" class="docs-anchor" tabindex="-1" aria-label="Link to Configure an error component">Configure an error component</a>
   </h2>
-  <p>To display a custom fallback UI when a route fails, add the <code>errorComponent</code> property to your route definition:</p>
+  <p>要在路由失败时显示自定义回退 UI，请将 <code>errorComponent</code> 属性添加到路由定义中：</p>
 <div class="docs-code" header="app.routes.ts">
     <div class="docs-code-header"><h3>app.routes.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -44,14 +44,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    errorComponent: ProductErrorFallback,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>When you navigate to <code>/products/123</code>, if <code>ProductDetails</code> throws an error during creation or rendering, Angular Router instantiates <code>ProductErrorFallback</code> inside the <code>&lt;router-outlet&gt;</code> instead.</p>
+  </div><p>当你导航到 <code>/products/123</code> 时，如果 <code>ProductDetails</code> 在创建或渲染期间抛出错误，Angular Router 会改为在 <code>&lt;router-outlet&gt;</code> 内实例化 <code>ProductErrorFallback</code>。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> <code>errorComponent</code> only takes effect after you enable error boundaries. See <a href="#global-error-boundary-configuration">全局错误边界配置</a>.</p>
       </div>
       
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Unlike route components which can be lazily loaded using <code>loadComponent</code>, the <code>errorComponent</code> must be eagerly loaded in your route configuration.</p>
+        <p><strong>注意：</strong>与可以使用 <code>loadComponent</code> 延迟加载的路由组件不同，<code>errorComponent</code> 必须在路由配置中立即加载。</p>
       </div>
       <hr>
 
@@ -63,7 +63,7 @@
   <h3 id="access-error-details-with-an-input">
     <a href="#access-error-details-with-an-input" class="docs-anchor" tabindex="-1" aria-label="Link to Access error details with an input">Access error details with an input</a>
   </h3>
-  <p>You can accept the caught error object by declaring an <code>error</code> input:</p>
+  <p>你可以通过声明一个 <code>error</code> 输入来接收捕获的错误对象：</p>
 <div class="docs-code" header="product-error-fallback.ts">
     <div class="docs-code-header"><h3>product-error-fallback.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -92,7 +92,7 @@
   <h2 id="route-parameter-and-data-binding">
     <a href="#route-parameter-and-data-binding" class="docs-anchor" tabindex="-1" aria-label="Link to Route parameter and data binding">Route parameter and data binding</a>
   </h2>
-  <p>When using <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a>, Angular Router binds route parameters and static data to inputs on the <code>errorComponent</code> as well. This allows you to display contextual information in your error UI:</p>
+  <p>使用 <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a> 时，Angular Router 也会将路由参数和静态数据绑定到 <code>errorComponent</code> 上的输入。这使你可以在错误 UI 中显示上下文信息：</p>
 <div class="docs-code" header="product-error-fallback.ts">
     <div class="docs-code-header"><h3>product-error-fallback.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -114,7 +114,7 @@
   <h2 id="global-error-boundary-configuration">
     <a href="#global-error-boundary-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Global error boundary configuration">全局错误边界配置</a>
   </h2>
-  <p>Enable router error boundaries for your application with the <a href="/api/router/withErrorBoundaries"><code>withErrorBoundaries</code></a> feature in <a href="/api/router/provideRouter"><code>provideRouter</code></a>. Without it, a route's <code>errorComponent</code> is ignored:</p>
+  <p>使用 <a href="/api/router/provideRouter"><code>provideRouter</code></a> 中的 <a href="/api/router/withErrorBoundaries"><code>withErrorBoundaries</code></a> 特性为你的应用程序启用路由器错误边界。没有它，路由的 <code>errorComponent</code> 会被忽略：</p>
 <div class="docs-code" header="app.config.ts">
     <div class="docs-code-header"><h3>app.config.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -159,7 +159,7 @@
         <tr>
 <td><code>defaultErrorComponent</code></td>
 <td><code>Type&lt;unknown&gt;</code></td>
-<td>Default fallback component to render when a route without its own <code>errorComponent</code> throws an error.</td>
+<td>当没有自带 <code>errorComponent</code> 的路由抛出错误时，默认渲染的备用组件。</td>
 </tr>
 <tr>
 <td><code>onError</code></td>
@@ -175,7 +175,7 @@
   <h2 id="redirecting-with-redirectcommand">
     <a href="#redirecting-with-redirectcommand" class="docs-anchor" tabindex="-1" aria-label="Link to Redirecting with RedirectCommand">Redirecting with <code>RedirectCommand</code></a>
   </h2>
-  <p>When an authentication failure or data condition requires navigating to another page, components and route resources can throw a <a href="/api/router/RedirectCommand"><code>RedirectCommand</code></a>:</p>
+  <p>当身份验证失败或数据条件要求导航到其他页面时，组件和路由资源可以抛出 <a href="/api/router/RedirectCommand"><code>RedirectCommand</code></a>：</p>
 <div class="docs-code" header="user-profile.ts">
     <div class="docs-code-header"><h3>user-profile.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -202,19 +202,19 @@
   </div><p>When a <a href="/api/router/RedirectCommand"><code>RedirectCommand</code></a> is thrown:</p>
 
   <ul class="docs-list">
-    <li><a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> catches the command and initiates navigation to the specified redirect destination.</li>
+    <li><a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> 捕获该命令，并启动到指定重定向目标的路由导航。</li>
 <li>错误组件（如果已配置）在过渡期间渲染。</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> If a <a href="/api/router/RedirectCommand"><code>RedirectCommand</code></a> is thrown and no <code>errorComponent</code> is configured, the router initiates the navigation and intentionally swallows the error to prevent it from being logged as a crash by the global <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>.</p>
+        <p><strong>注意：</strong>如果抛出了 <a href="/api/router/RedirectCommand"><code>RedirectCommand</code></a> 且未配置 <code>errorComponent</code>，路由器会启动导航并有意吞掉该错误，以防止它被全局 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 记录为崩溃。</p>
       </div>
       
   <h2 id="error-boundary-scope-vs-navigation-errors">
     <a href="#error-boundary-scope-vs-navigation-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Error boundary scope vs. navigation errors">Error boundary scope vs. navigation errors</a>
   </h2>
-  <p>It is helpful to understand the distinction between <strong>view-layer errors</strong> and <strong>navigation pipeline errors</strong>:</p>
+  <p>理解<strong>视图层错误</strong>与<strong>导航流水线错误</strong>之间的区别会很有帮助：</p>
 
   <ul class="docs-list">
     <li><strong>View-layer errors (Error boundaries)</strong>: Occur inside component constructors, dependency injection, lifecycle hooks (<code>ngOnInit</code>), template expressions, and component <a href="/api/core/resource"><code>resource()</code></a> loaders. These are caught by <a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> and display the <code>errorComponent</code>.</li>

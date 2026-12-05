@@ -31,13 +31,13 @@
   <h2 id="defining-a-typed-field-config">
     <a href="#defining-a-typed-field-config" class="docs-anchor" tabindex="-1" aria-label="Link to Defining a typed field config">Defining a typed field config</a>
   </h2>
-  <p>When you want to render fields from runtime configuration, start with a TypeScript type that captures the shape of each field. A discriminated union by <code>kind</code> lets each variant declare its own validation options:</p>
+  <p>当你希望从运行时配置渲染字段时，首先定义一个 TypeScript 类型，用于描述每个字段的形状。按 <code>kind</code> 区分的可辨识联合让每个变体可以声明自己的校验选项：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  |</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">kind</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'text'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">label</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">required</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  |</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">kind</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'number'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">label</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">required</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">min</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">max</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>Every variant has a name, label, and optional <code>required</code> flag. Number fields additionally accept <code>min</code> and <code>max</code> bounds. Add new variants by adding new <code>kind</code> branches.</p>
+  </div><p>每个变体都有一个名称、标签和可选的 <code>required</code> 标志。数字字段还额外接受 <code>min</code> 和 <code>max</code> 边界。通过添加新的 <code>kind</code> 分支来新增变体。</p>
 <p>具体配置可能如下所示：</p>
 <div class="docs-code">
     
@@ -45,7 +45,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {kind: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'text'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'fullName'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, label: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Full Name'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {kind: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'number'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'age'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, label: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Age'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, min: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">18</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, max: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">120</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>In practice this <code>FieldConfig[]</code> typically arrives from your backend, an admin panel, or a CMS. For brevity, the examples below use an in-component literal.</p>
+  </div><p>在实践中，这个 <code>FieldConfig[]</code> 通常来自后端、管理面板或 CMS。为简洁起见，下面的示例使用组件内字面量。</p>
 
   <h2 id="building-the-model-from-config">
     <a href="#building-the-model-from-config" class="docs-anchor" tabindex="-1" aria-label="Link to Building the model from config">Building the model from config</a>
@@ -60,7 +60,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> initial;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The model uses <code>Record&lt;string, string | number | null&gt;</code> because the keys are not known ahead of time.</p>
+  </div><p>该模型使用 <code>Record&lt;string, string | number | null&gt;</code>，因为键无法事先预知。</p>
 <p>In addition, numeric fields initialize to <code>null</code> rather than <code>0</code> so an empty field reads as empty. With <code>0</code>, <a href="api/forms/signals/required"><code>required()</code></a> would treat the field as already filled, and any <a href="api/forms/signals/min"><code>min()</code></a> constraint above zero would flag the field invalid before the user enters anything.</p>
 
   <h2 id="building-the-schema-from-config">
@@ -88,7 +88,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The discriminated union narrows <code>config</code> inside each branch, so <code>config.min</code> and <code>config.max</code> are typed correctly when <code>config.kind === &#39;number&#39;</code>.</p>
+  </div><p>可辨识联合在每个分支内收窄 <code>config</code>，因此当 <code>config.kind === &#39;number&#39;</code> 时，<code>config.min</code> 和 <code>config.max</code> 的类型正确。</p>
 
   <h2 id="expressing-conditional-rules-in-config">
     <a href="#expressing-conditional-rules-in-config" class="docs-anchor" tabindex="-1" aria-label="Link to Expressing conditional rules in config">Expressing conditional rules in config</a>
@@ -109,7 +109,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">      max</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">      when</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> WhenCondition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    };</span></span></code></pre>
-  </div><p>Update <code>buildSchema()</code> to translate <code>when</code> into an <a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a> call. Shared rule application logic moves into a small closure so the conditional and unconditional branches both call the same function:</p>
+  </div><p>更新 <code>buildSchema()</code>，将 <code>when</code> 转换为 <a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a> 调用。共享的规则应用逻辑移入一个小闭包，以便条件分支和无条件分支都调用同一个函数：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/applyWhen">applyWhen</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, min, max, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/SchemaFn">SchemaFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/SchemaPath">SchemaPath</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -137,7 +137,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>When <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a>'s condition is true, the rules inside activate. When the condition becomes false, the rules deactivate and the field's validation state clears. Because the condition function reads through <code>valueOf(rootPath[field])</code>, the form re-evaluates the gate every time the referenced field changes.</p>
-<p>A config that uses <code>when</code> looks like this:</p>
+<p>使用 <code>when</code> 的配置如下所示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> addressConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
@@ -150,15 +150,15 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    when: {field: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'country'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, equals: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'US'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>The <code>stateCode</code> field only requires a value when <code>country</code> is <code>&#39;US&#39;</code>. Users entering any other country can leave <code>stateCode</code> blank without blocking submission.</p>
+  </div><p>仅当 <code>country</code> 为 <code>&#39;US&#39;</code> 时，<code>stateCode</code> 字段才需要值。输入任何其他国家/地区的用户可以留空 <code>stateCode</code> 而不阻止提交。</p>
 <p>For more complex conditions (multiple fields, ranges, or non-equality checks), extend <code>WhenCondition</code> with additional discriminators (such as <code>in: string[]</code> or <code>notEquals: string | number</code>) and translate each variant inside <code>buildSchema()</code>. The principle is the same: the config carries the data, <code>buildSchema()</code> translates it to <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> calls.</p>
-<p>To gate visibility instead of validation, follow the same pattern using <a href="api/forms/signals/hidden"><code>hidden()</code></a> on the field path. See <a href="guide/forms/signals/form-logic#configuring-hidden-state-on-fields">Configuring <code>hidden()</code> state on fields</a> for details.</p>
+<p>要以可见性而非验证作为条件，请在字段路径上使用 <a href="api/forms/signals/hidden"><code>hidden()</code></a> 遵循同样的模式。详情请参阅<a href="guide/forms/signals/form-logic#configuring-hidden-state-on-fields">在字段上配置 <code>hidden()</code> 状态</a>。</p>
 
   <h2 id="expressing-repeating-fields-in-config">
     <a href="#expressing-repeating-fields-in-config" class="docs-anchor" tabindex="-1" aria-label="Link to Expressing repeating fields in config">Expressing repeating fields in config</a>
   </h2>
   <p>Some configurations need fields that grow and shrink at runtime, like a list of phone numbers, tags, or invoice line items. Add an <code>array</code> kind to the config and translate it to <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> so per-item rules apply uniformly as items come and go.</p>
-<p>Extend <code>FieldConfig</code> with an <code>array</code> variant. This example uses arrays of strings; the same approach scales to arrays of objects by replacing the item shape with a record:</p>
+<p>用一个 <code>array</code> 变体扩展 <code>FieldConfig</code>。此示例使用字符串数组；通过将条目形状替换为记录，同样的方法可扩展到对象数组：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span></span>
@@ -173,7 +173,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">      when</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> WhenCondition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  |</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">kind</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'array'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">label</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">itemRequired</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">when</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> WhenCondition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>Update <code>buildModel()</code> to initialize array fields with an empty array. The model widens to include <code>string[]</code>:</p>
+  </div><p>更新 <code>buildModel()</code>，用一个空数组初始化数组字段。模型会拓宽为包含 <code>string[]</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> buildModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">configs</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[])</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Record</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[]&gt; {</span></span>
@@ -233,7 +233,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>The casts inside each branch are deliberate escape hatches: you're trading the compiler's structural guarantee for a runtime invariant the surrounding <code>kind</code> check enforces. Each cast is scoped to a <code>kind</code> block, so the assumption stays local and straightforward to audit.</p>
-<p>A config that uses the <code>array</code> kind looks like this:</p>
+<p>使用 <code>array</code> 类型的配置如下所示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> contactConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
@@ -302,7 +302,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">aliceField</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().phone); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '555-0001' (Alice's number)</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(contactForm[</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().phone); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '555-0002' (Bob, now at index 0)</span></span></code></pre>
   </div><p>只要被引用的项仍在数组中，这种标识跟踪就能在排序、重新排序或筛选时防止错误。即使数组顺序变化，存储的字段引用仍然有效；移除被引用的项本身会使持有的引用成为孤立引用。</p>
-<p>For arrays of primitives (the <code>phoneNumbers</code> example above), Signal Forms tracks items positionally instead: index 0 always refers to whatever value is currently at position 0.</p>
+<p>对于基本类型数组（上面的 <code>phoneNumbers</code> 示例），Signal Forms 改为按位置跟踪项：索引 0 始终指向当前位置 0 上的任何值。</p>
 <p>Identity here is by JavaScript object reference, not by a logical id like a database key. If you replace the array with freshly-deserialized objects (for example, after a server reload), field state doesn't follow the logical item even when each item's <code>id</code> is unchanged. The guarantee covers in-memory operations like sorting, reordering, and filtering, not data refresh.</p>
 
   <h2 id="validating-the-config">
@@ -311,10 +311,10 @@
   <p>来自外部来源的配置在构建表单前需要验证。不可信 JSON 中可能隐藏多种失败模式：</p>
 
   <ul class="docs-list">
-    <li>Duplicate <code>name</code> values overwrite earlier model entries and break the <code>track config.name</code> expression in the template.</li>
-<li>A <code>when</code> clause that names a non-existent field fails at runtime when the condition first evaluates.</li>
-<li>A <code>when</code> clause that compares against an <code>array</code> field has no defined equality semantics.</li>
-<li>A <code>when.equals</code> value whose type doesn't match the referenced field's kind silently never matches, hiding the conditional behavior as if the rule were never active.</li>
+    <li>重复的 <code>name</code> 值会覆盖先前的模型条目，并破坏模板中的 <code>track config.name</code> 表达式。</li>
+<li>指定了不存在字段的 <code>when</code> 子句会在条件首次求值时于运行时失败。</li>
+<li>与 <code>array</code> 字段进行比较的 <code>when</code> 子句没有定义的相等语义。</li>
+<li>如果 <code>when.equals</code> 值的类型与所引用字段的 kind 不匹配，它会静默地永不匹配，从而隐藏条件行为，就如同该规则从未生效一样。</li>
 
   </ul>
   <p>在边界处捕获所有四种情况：</p>
@@ -358,7 +358,7 @@
   <h2 id="rendering-the-form-dynamically">
     <a href="#rendering-the-form-dynamically" class="docs-anchor" tabindex="-1" aria-label="Link to Rendering the form dynamically">Rendering the form dynamically</a>
   </h2>
-  <p>In the component, use <code>@for</code> to iterate the configs and <code>@switch</code> on <code>kind</code> to pick the right input control:</p>
+  <p>在组件中，使用 <code>@for</code> 遍历这些配置，并对 <code>kind</code> 使用 <code>@switch</code> 来选择正确的输入控件：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -464,11 +464,11 @@
     <p>有关详细的 API 文档，请参阅：</p>
 
   <ul class="docs-list">
-    <li><a href="api/forms/signals/form"><code>form()</code></a> - Create a form from a model signal</li>
-<li><a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a> - Apply a schema conditionally based on reactive state</li>
-<li><a href="api/forms/signals/applyEach"><code>applyEach()</code></a> - Apply a schema to each item in an array field</li>
-<li><a href="api/forms/signals/FieldTree"><code>FieldTree</code></a> - Navigable tree of fields exposed by <a href="/api/forms/signals/form"><code>form()</code></a></li>
-<li><a href="api/forms/signals/SchemaFn"><code>SchemaFn</code></a> - Type signature for schema functions</li>
+    <li><a href="api/forms/signals/form"><code>form()</code></a> - 从模型信号创建表单</li>
+<li><a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a> - 根据响应式状态有条件地应用 schema</li>
+<li><a href="api/forms/signals/applyEach"><code>applyEach()</code></a> - 将 schema 应用于数组字段中的每一项</li>
+<li><a href="api/forms/signals/FieldTree"><code>FieldTree</code></a> - 由 <a href="/api/forms/signals/form"><code>form()</code></a> 暴露的可导航字段树</li>
+<li><a href="api/forms/signals/SchemaFn"><code>SchemaFn</code></a> - schema 函数的类型签名</li>
 
   </ul>
   

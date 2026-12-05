@@ -34,7 +34,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">lib-card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">lib-header</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;…&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">lib-header</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">lib-card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>In a likely implementation, the <code>&lt;lib-card&gt;</code> component uses <a href="/api/core/contentChild"><code>contentChild</code></a> or <a href="/api/core/contentChildren"><code>contentChildren</code></a> to get <code>&lt;lib-header&gt;</code> and <code>&lt;lib-body&gt;</code>, as in the following:</p>
+  </div><p>在一种可能的实现中，<code>&lt;lib-card&gt;</code> 组件使用 <a href="/api/core/contentChild"><code>contentChild</code></a> 或 <a href="/api/core/contentChildren"><code>contentChildren</code></a> 获取 <code>&lt;lib-header&gt;</code> 和 <code>&lt;lib-body&gt;</code>，如下所示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -60,8 +60,8 @@ This is because <code>LibCard</code> actually contains two references to the <co
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readonly header </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LibHeader);</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li>One of these references is in the <em>type position</em>-- that is, it specifies <code>LibHeader</code> as a type: <code>readonly header: Signal&lt;LibHeader|undefined&gt;</code>.</li>
-<li>The other reference is in the <em>value position</em>-- that is, <code>LibHeader</code> is the value passed into the <a href="/api/core/contentChild"><code>contentChild</code></a> function: <code>contentChild(LibHeader)</code>.</li>
+    <li>其中一个引用位于<em>类型位置</em>——也就是说，它将 <code>LibHeader</code> 指定为类型：<code>readonly header: Signal&lt;LibHeader|undefined&gt;</code>。</li>
+<li>另一个引用位于<em>值位置</em>——也就是说，<code>LibHeader</code> 是传入 <a href="/api/core/contentChild"><code>contentChild</code></a> 函数的值：<code>contentChild(LibHeader)</code>。</li>
 
   </ul>
   <p>编译器以不同的方式处理这些位置的令牌引用：</p>
@@ -83,10 +83,10 @@ If <code>LibHeader</code> 's code, template, and styles combine to become too la
 
   <ul class="docs-list">
     <li>该令牌在<a href="guide/components/queries#content-queries">内容查询</a>的值位置中使用。</li>
-<li>The token is used with the <code>inject</code> function.</li>
+<li>该令牌与 <code>inject</code> 函数一起使用。</li>
 
   </ul>
-  <p>In the following example, both uses of the <code>CustomOther</code> token cause retention of <code>CustomOther</code>, preventing it from being tree-shaken when it is not used:</p>
+  <p>在以下示例中，<code>CustomOther</code> token 的两次使用都会导致保留 <code>CustomOther</code>，从而在未使用时防止其被 tree-shaking 移除：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -107,7 +107,7 @@ The token is now in a value position, which causes the tree-shaker to keep the r
   </h2>
   <p>轻量级注入令牌设计模式包括使用小型抽象类作为注入令牌，并在稍后阶段提供实际的实现。
 抽象类被保留，不进行摇树优化，但是它很小，并且对应用大小没有实质性影响。</p>
-<p>The following example shows how this works for the <code>LibHeader</code>:</p>
+<p>以下示例展示了这对 <code>LibHeader</code> 是如何工作的：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">abstract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeaderToken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
@@ -130,14 +130,13 @@ The token is now in a value position, which causes the tree-shaker to keep the r
 This lets full tree-shaking of <code>LibHeader</code> take place.
 The <code>LibHeaderToken</code> is retained, but it is only a class declaration, with no concrete implementation.
 It is small and does not materially impact the application size when retained after compilation.</p>
-<p>Instead, <code>LibHeader</code> itself implements the abstract <code>LibHeaderToken</code> class.
-You can safely use that token as the provider in the component definition, allowing Angular to correctly inject the concrete type.</p>
+<p>相反，<code>LibHeader</code> 本身实现了抽象类 <code>LibHeaderToken</code>。你可以安全地将该 token 用作组件定义中的 provider，从而让 Angular 正确注入具体类型。</p>
 <p>总而言之，轻量级注入令牌模式包括以下内容：</p>
 
     <ol class="docs-ordered-list">
       <li>一个轻量级注入令牌，它表示为一个抽象类。</li>
 <li>一个实现抽象类的组件定义。</li>
-<li>Injection of the lightweight pattern, using <a href="/api/core/contentChild"><code>contentChild</code></a> or <a href="/api/core/contentChildren"><code>contentChildren</code></a>.</li>
+<li>轻量模式的注入，使用 <a href="/api/core/contentChild"><code>contentChild</code></a> 或 <a href="/api/core/contentChildren"><code>contentChildren</code></a>。</li>
 <li>轻量级注入令牌实现中的提供者，它将轻量级注入令牌与实现相关联。</li>
 
     </ol>
@@ -149,8 +148,7 @@ You can safely use that token as the provider in the component definition, allow
 该令牌现在是一个抽象类。由于可注入组件实现了该类，因此你还必须在抽象轻量级注入令牌类中声明一个抽象方法。
 该方法的实现及其所有代码开销都位于可以进行摇树优化的可注入组件中。
 如果子组件存在，这使父组件可以以类型安全的方式与子组件通信。</p>
-<p>For example, the <code>LibCard</code> now queries <code>LibHeaderToken</code> rather than <code>LibHeader</code>.
-The following example shows how the pattern lets <code>LibCard</code> communicate with the <code>LibHeader</code> without actually referring to <code>LibHeader</code>:</p>
+<p>例如，<code>LibCard</code> 现在查询的是 <code>LibHeaderToken</code> 而不是 <code>LibHeader</code>。以下示例展示了该模式如何让 <code>LibCard</code> 与 <code>LibHeader</code> 通信，而无需实际引用 <code>LibHeader</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">abstract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeaderToken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>

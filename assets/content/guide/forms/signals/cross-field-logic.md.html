@@ -13,12 +13,12 @@
     </header>
     <p><strong>跨字段逻辑</strong> is necessary when any rule, validation, or behavior of one field depends on another field's value or state.</p>
 <p>Signal forms provide a <strong>field context</strong> to every rule function. The field context provides access to the current field's value and state, and lets you read other fields in the form using <code>valueOf()</code>, <code>stateOf()</code>, and <code>fieldTreeOf()</code>.</p>
-<p>This guide covers the field context API in depth and shows common cross-field patterns. For single-field validation, see the <a href="/guide/forms/signals/validation">Validation guide</a>.</p>
+<p>本指南深入介绍字段上下文 API，并展示常见的跨字段模式。关于单字段验证，请参阅<a href="/guide/forms/signals/validation">验证指南</a>。</p>
 
   <h2 id="understanding-the-field-context">
     <a href="#understanding-the-field-context" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding the field context">理解字段上下文</a>
   </h2>
-  <p>Every rule function in signal forms receives a <strong>field context</strong> parameter, which is an object that describes the current field and provides access to the rest of the form.</p>
+  <p>signal 表单中的每个规则函数都会接收一个<strong>字段上下文</strong>参数，它是一个描述当前字段并允许访问表单其余部分的对象。</p>
 <p>你可以访问当前字段的三个属性：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -83,7 +83,7 @@
       </tbody>
     </table>
   </div>
-  <p>Here is an example of using <code>value</code> and <code>valueOf()</code> to validate that the current field (end date) comes after the start date in the form:</p>
+  <p>以下示例使用 <code>value</code> 和 <code>valueOf()</code> 来校验表单中当前字段（结束日期）是否晚于开始日期：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -111,7 +111,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <code>fieldContext</code> parameter is typically destructured to pull out only what the rule needs. The remaining examples in this guide use this pattern.</p>
+        <p><strong>注意：</strong><code>fieldContext</code> 参数通常会被解构，以仅提取规则需要的内容。本指南中其余示例均使用此模式。</p>
       </div>
       
   <h2 id="cross-field-validation-patterns">
@@ -153,7 +153,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Both rules make use of <code>valueOf()</code> to read the other field. Because each rule is reactive, changing either date re-evaluates both validations automatically.</p>
+  </div><p>两个规则都利用 <code>valueOf()</code> 读取另一个字段。由于每个规则都是响应式的，更改任一日期都会自动重新计算两个验证。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> When a rule involves multiple fields, you need to decide where the error belongs: on a specific field, on multiple fields, or on the parent. In general, place the error where the user would most likely go to fix the problem.</p>
@@ -183,12 +183,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>The <code>when</code> option receives the same field context as any other rule function, so <code>valueOf</code> works the same way. When the user switches back to <code>&#39;personal&#39;</code>, the condition re-evaluates and the requirement — along with its error — clears automatically.</p>
-<p>Using <a href="/api/forms/signals/required"><code>required()</code></a> with <code>when</code> instead of a manual <a href="/api/forms/signals/validate"><code>validate()</code></a> check also adds proper required metadata to the field, which enables accessibility features like marking the field as required for screen readers.</p>
+<p>将 <a href="/api/forms/signals/required"><code>required()</code></a> 与 <code>when</code> 一起使用，而不是手动进行 <a href="/api/forms/signals/validate"><code>validate()</code></a> 检查，还会向字段添加正确的必填元数据，从而启用诸如为屏幕阅读器将字段标记为必填的无障碍功能。</p>
 
   <h3 id="validating-based-on-another-fields-state">
     <a href="#validating-based-on-another-fields-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validating based on another field's state">Validating based on another field's state</a>
   </h3>
-  <p>The examples so far use <code>valueOf()</code> to read another field's value. Sometimes your logic depends on another field's <em>state</em> instead — whether it's valid, touched, or dirty. Use <code>stateOf()</code> for this.</p>
+  <p>到目前为止的示例使用 <code>valueOf()</code> 读取另一个字段的值。有时你的逻辑依赖于另一个字段的<em>状态</em>——它是否有效、是否被触碰或是否脏。此时请使用 <code>stateOf()</code>。</p>
 <p>例如，确认密码字段只应在用户与密码字段交互后才检查匹配。如果用户尚未触碰密码，就在确认字段标记不匹配为时过早：</p>
 <div class="docs-code">
     
@@ -272,12 +272,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>The validator runs on the parent field (the row), reads all cell values, counts duplicates, and returns an error for each cell that contains a repeated number. The <code>fieldTree</code> property on each error tells Angular exactly which cell should show the error. Without <code>fieldTree</code>, the errors would apply to the row itself — not where the user needs to see them.</p>
-<p>Because <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> can return an array of errors, a single validator can flag multiple cells at once. Each error includes a <code>fieldTree</code> pointing to its target, so Angular routes the errors to the correct fields.</p>
+<p>由于 <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> 可以返回错误数组，单个校验器可以同时标记多个单元格。每个错误都包含一个指向其目标的 <code>fieldTree</code>，因此 Angular 会将错误路由到正确的字段。</p>
 
   <h3 id="when-to-use-validatetree-vs-validate">
     <a href="#when-to-use-validatetree-vs-validate" class="docs-anchor" tabindex="-1" aria-label="Link to When to use validateTree vs validate">When to use validateTree vs validate</a>
   </h3>
-  <p>Prefer <a href="/api/forms/signals/validate"><code>validate()</code></a> with <code>valueOf()</code> when the error belongs on the field being validated — even if the rule reads from other fields. Reach for <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> when:</p>
+  <p>当错误属于正在验证的字段时（即使该规则读取其他字段），优先使用带 <code>valueOf()</code> 的 <a href="/api/forms/signals/validate"><code>validate()</code></a>。在以下情况使用 <a href="/api/forms/signals/validateTree"><code>validateTree</code></a>：</p>
 
   <ul class="docs-list">
     <li>验证逻辑本质上是关于一组字段，而非任何单个字段</li>
@@ -286,7 +286,7 @@
   </ul>
   
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> For an introduction to <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> and its return type, see the <a href="/guide/forms/signals/validation">Validation guide</a>.</p>
+        <p><strong>提示：</strong>要了解 <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> 及其返回类型的介绍，请参阅<a href="/guide/forms/signals/validation">验证指南</a>。</p>
       </div>
       
   <h2 id="next-steps">

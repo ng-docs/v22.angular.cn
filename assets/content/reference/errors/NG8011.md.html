@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>An element or <code>&lt;ng-template&gt;</code> inside a control flow block would be projected into a specific <code>&lt;ng-content&gt;</code> slot, but isn't because the block has more than one root node.</p>
+    <p>控制流块内的元素或 <code>&lt;ng-template&gt;</code> 本应被投影到特定的 <code>&lt;ng-content&gt;</code> 插槽中，但由于该块具有不止一个根节点而未能投影。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -52,7 +52,7 @@ When the block has more than one root node, Angular can't use the element to cho
 <p>要解决该错误，请选择以下方法之一：</p>
 
   <ul class="docs-list">
-    <li><p><strong>Wrap the content in an <code>&lt;ng-container&gt;</code> that uses <a href="guide/components/content-projection#aliasing-content-for-projection"><code>ngProjectAs</code></a></strong> to match the selector of the slot. Everything inside the container is projected into that slot.</p>
+    <li><p><strong>将内容包裹在使用了 <a href="guide/components/content-projection#aliasing-content-for-projection"><code>ngProjectAs</code></a> 的 <code>&lt;ng-container&gt;</code> 中</strong>，以匹配插槽的选择器。容器内的所有内容都会投影到该插槽中。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -72,7 +72,7 @@ When the block has more than one root node, Angular can't use the element to cho
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  showTitle</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div></li>
-<li><p><strong>Split the content across multiple blocks</strong>, so that each one has a single projectable node at its root.</p>
+<li><p><strong>将内容拆分到多个块中</strong>，使每个块的根节点只有一个可投影节点。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

@@ -65,7 +65,7 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/RouterLink">routerLink</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"['user', currentUserId]"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Current User&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>In addition, Angular routing allows you to specify whether you want the path to be relative to the current URL or to the root domain based on whether the relative path is prefixed with a forward slash (<code>/</code>) or not.</p>
+  </div><p>此外，Angular 路由允许你根据相对路径是否以正斜杠（<code>/</code>）为前缀，指定路径是相对于当前 URL 还是相对于根域。</p>
 <p>例如，如果用户在 <code>example.com/settings</code> 上，以下是针对各种场景定义不同相对路径的方法：</p>
 <div class="docs-code">
     
@@ -159,7 +159,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// From: /team/123/users/456</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Result: /team/123/settings</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.router.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">navigate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'../../settings'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], {relativeTo: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.route});</span></span></code></pre>
-  </div><p>When using <code>relativeTo</code>, never prefix the first command with <code>/</code>. A leading <code>/</code> makes the navigation absolute and ignores <code>relativeTo</code> entirely.</p>
+  </div><p>使用 <code>relativeTo</code> 时，切勿在第一个命令前加 <code>/</code>。前导 <code>/</code> 会使导航变为绝对导航，并完全忽略 <code>relativeTo</code>。</p>
 <div class="docs-code docs-code-prefer">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// From: /team/123/users/456</span></span>
@@ -208,21 +208,21 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">router.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">navigateByUrl</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/not-found'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {browserUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/products/missing-item'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Angular navigates to and renders the <code>/not-found</code> route, but the browser address bar shows <code>/products/missing-item</code>.</p>
+  </div><p>Angular 会导航到并渲染 <code>/not-found</code> 路由，但浏览器地址栏显示的是 <code>/products/missing-item</code>。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> <code>browserUrl</code> only affects what appears in the browser's address bar.</p>
+        <p><strong>注意：</strong> <code>browserUrl</code> 仅影响浏览器地址栏中显示的内容。</p>
       </div>
       
   <h2 id="customizing-the-browser-url-with-routerlink">
     <a href="#customizing-the-browser-url-with-routerlink" class="docs-anchor" tabindex="-1" aria-label="Link to Customizing the browser URL with RouterLink">Customizing the browser URL with RouterLink</a>
   </h2>
-  <p>The <a href="/api/router/RouterLink"><code>RouterLink</code></a> directive also supports a <code>browserUrl</code> input, which lets you control the URL displayed in the browser's address bar when a link is clicked, independently of the route Angular navigates to.</p>
+  <p><a href="/api/router/RouterLink"><code>RouterLink</code></a> 指令还支持 <code>browserUrl</code> 输入，它让你可以独立于 Angular 导航到的路由，控制点击链接时浏览器地址栏中显示的 URL。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Navigates to /dashboard, but the address bar shows /home --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/RouterLink">routerLink</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"['/dashboard']"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [browserUrl]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"'/home'"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Go to Dashboard&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>You can also bind a <a href="/api/router/UrlTree"><code>UrlTree</code></a> for more dynamic use cases:</p>
+  </div><p>你也可以绑定 <a href="/api/router/UrlTree"><code>UrlTree</code></a> 以实现更动态的用例：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -253,7 +253,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Switches tabs without scrolling back to the top of the page --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/RouterLink">routerLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/products/42"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [queryParams]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{tab: 'reviews'}"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> scroll</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"manual"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Reviews&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>With <code>scroll=&quot;manual&quot;</code>, the router does not scroll for that navigation. The default, <code>&#39;after-transition&#39;</code>, scrolls according to the router's scrolling configuration.</p>
+  </div><p>使用 <code>scroll=&quot;manual&quot;</code> 时，路由器不会为那次导航滚动。默认值 <code>&#39;after-transition&#39;</code> 则根据路由器的滚动配置进行滚动。</p>
 <p>相同的选项也适用于编程式导航：</p>
 <div class="docs-code">
     

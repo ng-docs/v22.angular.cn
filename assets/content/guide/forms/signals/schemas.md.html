@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>Signal Forms uses a two-layer architecture to separate <em>how your form is structured</em> from <em>how it behaves at runtime</em>.</p>
+    <p>Signal Forms 采用两层架构，将<em>表单如何构建</em>与<em>表单在运行时如何表现</em>分离开来。</p>
 <p>When you pass a schema function to <a href="/api/forms/signals/form"><code>form()</code></a>, that function <em>runs once</em> during form creation. Its job is to set up the form's logic tree by declaring which fields have validation, which fields are disabled, and which fields depend on other fields. This is the <strong>structural layer</strong> of your form.</p>
 <p>Inside a schema function, you call rule functions such as <a href="/api/forms/signals/disabled"><code>disabled()</code></a> and <a href="/api/forms/signals/validate"><code>validate()</code></a>. These rule functions accept reactive logic that recomputes whenever the signals they reference change. Conditional rules like <a href="/api/forms/signals/disabled"><code>disabled()</code></a> and <a href="/api/forms/signals/required"><code>required()</code></a> accept optional configuration, including a <code>when</code> function that activates the rule. Together, these form the <strong>behavioral layer</strong> of your form during runtime.</p>
 <div class="docs-code">
@@ -37,7 +37,7 @@
   <h2 id="create-reusable-schemas-with-schema">
     <a href="#create-reusable-schemas-with-schema" class="docs-anchor" tabindex="-1" aria-label="Link to Create reusable schemas with schema()">Create reusable schemas with <code>schema()</code></a>
   </h2>
-  <p>When multiple forms share the same rules for a common data shape, you can use the <a href="/api/forms/signals/schema"><code>schema()</code></a> function to extract those rules into a reusable schema.</p>
+  <p>当多个表单针对共同的数据结构共享相同的规则时，你可以使用 <a href="/api/forms/signals/schema"><code>schema()</code></a> 函数将这些规则提取为可复用的 schema。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/schema">schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, minLength} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -48,7 +48,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  minLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(name.first, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  minLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(name.last, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The <a href="/api/forms/signals/schema"><code>schema()</code></a> function wraps a function and converts it into a reusable <code>Schema&lt;T&gt;</code> object. Like any schema function, it <em>runs once</em> per form, but the object itself can be shared across as many forms as you need.</p>
+  </div><p><a href="/api/forms/signals/schema"><code>schema()</code></a> 函数包装一个函数，并将其转换为可复用的 <code>Schema&lt;T&gt;</code> 对象。与任何 schema 函数一样，它<em>每个表单运行一次</em>，但该对象本身可以根据需要在任意多个表单之间共享。</p>
 
       <div class="docs-alert docs-alert-tip">
         <p><strong>TIP:</strong> If rules only appear in one place, an inline schema function works just as well. Use <a href="/api/forms/signals/schema"><code>schema()</code></a> when you want to reuse the same schema across multiple forms or apply the same schema to multiple paths. Reusable <a href="/api/forms/signals/Schema"><code>Schema</code></a> objects are cached per form compilation.</p>
@@ -57,7 +57,7 @@
   <h3 id="using-the-schema-with-apply">
     <a href="#using-the-schema-with-apply" class="docs-anchor" tabindex="-1" aria-label="Link to Using the schema with apply()">Using the schema with <code>apply()</code></a>
   </h3>
-  <p>You can apply a reusable schema to a specific path in a form by using the <a href="/api/forms/signals/apply"><code>apply()</code></a> function. When you call <a href="/api/forms/signals/apply"><code>apply()</code></a>, the schema receives a scoped path that only sees the fields within that sub-path:</p>
+  <p>你可以使用 <a href="/api/forms/signals/apply"><code>apply()</code></a> 函数将可复用的 schema 应用于表单中的特定路径。当你调用 <a href="/api/forms/signals/apply"><code>apply()</code></a> 时，schema 会收到一个仅能看到该子路径内字段的作用域路径：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/apply">apply</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, form} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -75,14 +75,14 @@
   </h2>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <a href="guide/forms/signals/form-logic">Adding form logic guide</a> introduced <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> for conditional rules with inline logic. This section covers how to compose <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> with reusable schemas.</p>
+        <p><strong>注意：</strong><a href="guide/forms/signals/form-logic">添加表单逻辑指南</a>介绍了用于带内联逻辑的条件规则的 <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a>。本节介绍如何将 <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> 与可复用的 schema 组合使用。</p>
       </div>
       <p>某些规则只应在特定条件下应用。例如，邮政编码字段可能仅在所选国家为美国时才需要验证。</p>
-<p>The <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> function applies a schema conditionally based on reactive state. It accepts three arguments:</p>
+<p><a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> 函数根据响应式状态有条件地应用 schema。它接受三个参数：</p>
 
     <ol class="docs-ordered-list">
       <li>要应用模式的路径</li>
-<li>A reactive logic function that returns <code>true</code> when the schema should be active</li>
+<li>一个响应式逻辑函数，当 schema 应处于活动状态时返回 <code>true</code></li>
 <li>包含条件规则的模式或模式函数</li>
 
     </ol>
@@ -101,13 +101,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>The logic function receives a <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a>, which provides access to <code>value</code>, <code>valueOf</code>, <code>stateOf</code>, and other reactive helpers. Because it's reactive, the condition is re-evaluated whenever the signals it reads change. When the condition becomes <code>false</code>, the rules inside the schema deactivate. When it becomes <code>true</code> again, they reactivate.</p>
-<p>The schema itself is still structural — the schema function runs once during form creation. The condition controls whether those rules are <em>active</em>, not whether they <em>exist</em>.</p>
+<p>schema 本身仍然是结构性的——schema 函数在表单创建时运行一次。该条件控制这些规则是否<em>生效</em>，而不是它们是否<em>存在</em>。</p>
 <p>在条件模式中，使用传递给该模式函数的作用域路径参数。来自外部模式的路径在嵌套模式内无效。</p>
 
   <h3 id="combining-applywhen-with-reusable-schemas">
     <a href="#combining-applywhen-with-reusable-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Combining applyWhen() with reusable schemas">Combining <code>applyWhen()</code> with reusable schemas</a>
   </h3>
-  <p>Since <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> accepts a <a href="/api/forms/signals/Schema"><code>Schema</code></a> object, you can pair it with <a href="/api/forms/signals/schema"><code>schema()</code></a> to conditionally apply reusable schemas:</p>
+  <p>由于 <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> 接受 <a href="/api/forms/signals/Schema"><code>Schema</code></a> 对象，你可以将其与 <a href="/api/forms/signals/schema"><code>schema()</code></a> 搭配使用，以有条件地应用可复用的 schema：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> usZipCodeSchema</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/schema">schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;{</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">zipCode</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}&gt;((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">address</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -141,7 +141,7 @@
   <h2 id="type-narrowing-with-applywhenvalue">
     <a href="#type-narrowing-with-applywhenvalue" class="docs-anchor" tabindex="-1" aria-label="Link to Type-narrowing with applyWhenValue()">Type-narrowing with <code>applyWhenValue()</code></a>
   </h2>
-  <p>The <a href="/api/forms/signals/applyWhenValue"><code>applyWhenValue()</code></a> function simplifies conditions that only need to check the field's value. Instead of receiving a <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a>, the condition function receives the field's raw value directly.</p>
+  <p><a href="/api/forms/signals/applyWhenValue"><code>applyWhenValue()</code></a> 函数简化了只需检查字段值的条件。条件函数接收的是字段的原始值，而不是 <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a>。</p>
 <div class="docs-code" header="applyWhen — logic function receives FieldContext">
     <div class="docs-code-header"><h3>applyWhen — logic function receives FieldContext</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/applyWhen">applyWhen</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.payment, ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().type </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'credit-card'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, creditCardSchema);</span></span></code></pre>
@@ -195,7 +195,7 @@
   <h2 id="array-items-with-applyeach">
     <a href="#array-items-with-applyeach" class="docs-anchor" tabindex="-1" aria-label="Link to Array items with applyEach()">Array items with <code>applyEach()</code></a>
   </h2>
-  <p>When a form contains an array of objects, you often need the same rules applied to every item. The <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> function applies a schema to each item in an array field, regardless of how many items exist.</p>
+  <p>当表单包含对象数组时，你通常需要对每一项应用相同的规则。<a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> 函数将 schema 应用于数组字段中的每一项，无论存在多少项。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/applyEach">applyEach</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, min} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -210,12 +210,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    min</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(item.quantity, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The schema function passed to <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> receives a <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> scoped to a single array item. Rules declared inside apply to every item in the array, including items added after form creation.</p>
+  </div><p>传递给 <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> 的 schema 函数接收一个限定到单个数组项的 <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a>。在其中声明的规则会应用于数组中的每一项，包括表单创建后添加的项。</p>
 
   <h3 id="combining-applyeach-with-reusable-schemas">
     <a href="#combining-applyeach-with-reusable-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Combining applyEach() with reusable schemas">Combining <code>applyEach()</code> with reusable schemas</a>
   </h3>
-  <p>Since <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> accepts a <a href="/api/forms/signals/Schema"><code>Schema</code></a> object, you can extract item-level rules into a reusable schema and share them across forms:</p>
+  <p>由于 <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> 接受 <a href="/api/forms/signals/Schema"><code>Schema</code></a> 对象，你可以将条目级规则提取为可复用 schema，并在多个表单之间共享：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> lineItemSchema</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/schema">schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">LineItem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">item</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -234,7 +234,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> For more on validating array items, including custom error messages per field, see the <a href="guide/forms/signals/validation">Validation guide</a>.</p>
+        <p><strong>提示：</strong>有关校验数组项的更多内容（包括为每个字段自定义错误消息），请参阅<a href="guide/forms/signals/validation">校验指南</a>。</p>
       </div>
       
   <h2 id="next-steps">
@@ -244,7 +244,7 @@
 
   <ul class="docs-list">
     <li><a href="guide/forms/signals/form-logic">添加表单逻辑</a> - Learn how to add conditional logic, dynamic behavior, and metadata to your forms</li>
-<li><a href="guide/forms/signals/validation">Validation</a> - Learn about validation rules and error handling</li>
+<li><a href="guide/forms/signals/validation">验证</a> - 了解验证规则和错误处理</li>
 <li><a href="guide/forms/signals/async-operations">异步操作</a> - Learn how to handle form submission and async validation</li>
 
   </ul>

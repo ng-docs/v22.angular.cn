@@ -232,7 +232,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span></code></pre>
-  </div><p>Alternatively, pass an instance of <a href="/api/common/http/HttpHeaders"><code>HttpHeaders</code></a> if you need more control over the construction of headers.</p>
+  </div><p>如果你需要对请求头的构造有更多控制，可以改为传入 <a href="/api/common/http/HttpHeaders"><code>HttpHeaders</code></a> 实例。</p>
 
       <div class="docs-alert docs-alert-important">
         <p>要访问完整的响应，请将 <code>observe</code> 选项设置为 <code>'response'</code>：</p>
@@ -272,7 +272,7 @@
     <a href="#receiving-raw-progress-events" class="docs-anchor" tabindex="-1" aria-label="Link to Receiving raw progress events">API</a>
   </h2>
   <p>In addition to the response body or response object, <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> can also return a stream of raw <em>events</em> corresponding to specific moments in the request lifecycle. These events include when the request is sent, when the response header is returned, and when the body is complete. These events can also include <em>progress events</em> that report upload and download status for large request or response bodies.</p>
-<p>Progress events are disabled by default (as they have a performance cost) but can be enabled with the <code>reportUploadProgress</code> and <code>reportDownloadProgress</code> options.</p>
+<p>进度事件默认是禁用的（因为它们有性能开销），但可以通过 <code>reportUploadProgress</code> 和 <code>reportDownloadProgress</code> 选项启用。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> The default fetch backend of <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> does not support <em>upload</em> progress events and throws an error if you set <code>reportUploadProgress</code>. If your app needs upload progress events, configure <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> with <a href="/api/common/http/withXhr"><code>withXhr()</code></a> in <code>provideHttpClient(...)</code>.</p>
@@ -385,7 +385,7 @@
   <h2 id="advanced-fetch-options">
     <a href="#advanced-fetch-options" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced fetch options">以下选项在使用 fetch 后端时提供对请求行为的细粒度控制。</a>
   </h2>
-  <p>Angular's <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> supports advanced fetch API options that can improve performance and user experience. These options are available when using the fetch backend, which is the default.</p>
+  <p>Angular 的 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 支持可提升性能和用户体验的高级 fetch API 选项。这些选项在使用 fetch 后端时可用，而该后端是默认后端。</p>
 
   <h3 id="fetch-options">
     <a href="#fetch-options" class="docs-anchor" tabindex="-1" aria-label="Link to Fetch options"><code>keepalive</code> 选项允许请求的生存期超过发起它的页面。这对于需要即使在用户离开页面后也能完成的分析或日志记录请求特别有用。</a>
@@ -524,7 +524,7 @@
   </ul>
   
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> In the browser, use <code>mode: &#39;same-origin&#39;</code> for sensitive requests that should never go cross-origin.</p>
+        <p><strong>提示：</strong>在浏览器中，对于绝不应跨源的敏感请求，请使用 <code>mode: &#39;same-origin&#39;</code>。</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
@@ -711,19 +711,19 @@
   </div><p>The <code>referrerPolicy</code> option accepts:</p>
 
   <ul class="docs-list">
-    <li><code>&#39;no-referrer&#39;</code> Never send the <code>Referer</code> header.</li>
-<li><code>&#39;no-referrer-when-downgrade&#39;</code> Sends the referrer for same-origin and secure (HTTPS→HTTPS) requests, but omits it when navigating from a secure to a less secure origin (HTTPS→HTTP).</li>
-<li><code>&#39;origin&#39;</code> Sends only the origin (scheme, host, port) of the referrer, omitting path and query information.</li>
-<li><code>&#39;origin-when-cross-origin&#39;</code> Sends the full URL for same-origin requests, but only the origin for cross-origin requests.</li>
-<li><code>&#39;same-origin&#39;</code> Sends the full URL for same-origin requests and no referrer for cross-origin requests.</li>
-<li><code>&#39;strict-origin&#39;</code> Sends only the origin, and only if the protocol security level is not downgraded (e.g., HTTPS→HTTPS). Omits the referrer on downgrade.</li>
-<li><code>&#39;strict-origin-when-cross-origin&#39;</code> Default browser behavior. Sends the full URL for same-origin requests, the origin for cross-origin requests when not downgraded, and omits the referrer on downgrade.</li>
-<li><code>&#39;unsafe-url&#39;</code> Always sends the full URL (including path and query). This can expose sensitive data and should be used with caution.</li>
+    <li><code>&#39;no-referrer&#39;</code> 从不发送 <code>Referer</code> 头。</li>
+<li><code>&#39;no-referrer-when-downgrade&#39;</code> 对同源请求和安全请求（HTTPS→HTTPS）发送 referrer，但在从安全源导航到较不安全的源（HTTPS→HTTP）时省略它。</li>
+<li><code>&#39;origin&#39;</code> 只发送 referrer 的源（协议、主机、端口），省略路径和查询信息。</li>
+<li><code>&#39;origin-when-cross-origin&#39;</code> 对同源请求发送完整 URL，但对跨源请求只发送源（origin）。</li>
+<li><code>&#39;same-origin&#39;</code> 对同源请求发送完整 URL，对跨源请求不发送 referrer。</li>
+<li><code>&#39;strict-origin&#39;</code> 仅发送来源（origin），且仅在协议安全级别未降级时发送（例如 HTTPS→HTTPS）。降级时省略 referrer。</li>
+<li><code>&#39;strict-origin-when-cross-origin&#39;</code> 浏览器默认行为。对于同源请求发送完整 URL，对于未降级的跨源请求发送源，并在降级时省略 referrer。</li>
+<li><code>&#39;unsafe-url&#39;</code> 始终发送完整 URL（包括路径和查询）。这可能泄露敏感数据，应谨慎使用。</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Prefer conservative values such as <code>&#39;no-referrer&#39;</code>, <code>&#39;origin&#39;</code>, or <code>&#39;strict-origin-when-cross-origin&#39;</code> for privacy-sensitive requests.</p>
+        <p><strong>提示：</strong>对于隐私敏感的请求，优先使用 <code>&#39;no-referrer&#39;</code>、<code>&#39;origin&#39;</code> 或 <code>&#39;strict-origin-when-cross-origin&#39;</code> 等保守值。</p>
       </div>
       
   <h4 id="integrity">
@@ -789,7 +789,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`/api/user/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Within a component, you can combine <code>@if</code> with the <code>async</code> pipe to render the UI for the data only after it's finished loading:</p>
+  </div><p>在组件内，你可以将 <code>@if</code> 与 <code>async</code> 管道结合使用，仅在数据加载完成后才渲染对应的 UI：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/AsyncPipe">AsyncPipe</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

@@ -27,8 +27,7 @@ APF 是 Angular 专用规范，用于 npm 包的结构和格式，所有第一�
   </h2>
   <p>在当今的 JavaScript 生态中，开发者以多种不同方式、使用多种不同工具链（webpack、Rollup、Rolldown、esbuild 等）来使用包。这些工具可能理解并需要不同的输入——有些工具可能能处理最新的 ES 语言版本，而其他工具可能受益于直接使用较旧的 ES 版本。</p>
 <p>Angular 发布格式支持所有常用的开发工具和工作流程，并强调优化，从而减小应用负载大小或加快开发迭代周期（构建时间）。</p>
-<p>Developers can rely on the Angular CLI to produce packages in the Angular Package Format.
-See the <a href="tools/libraries/creating-libraries">Creating Libraries</a> guide for more details.</p>
+<p>开发者可以依靠 Angular CLI 生成 Angular 包格式的包。有关更多详细信息，请参阅<a href="tools/libraries/creating-libraries">创建库</a>指南。</p>
 
   <h2 id="file-layout">
     <a href="#file-layout" class="docs-anchor" tabindex="-1" aria-label="Link to File layout">文件布局</a>
@@ -213,7 +212,7 @@ See the <a href="tools/libraries/creating-libraries">Creating Libraries</a> guid
     <a href="#resolution-of-secondary-entry-points" class="docs-anchor" tabindex="-1" aria-label="Link to Resolution of secondary entry points">辅助入口点的求解</a>
   </h4>
   <p>Module resolvers resolve secondary entry points using the <code>"exports"</code> field in the package's <code>package.json</code> file.</p>
-<p>To learn how to configure secondary entry points in a library, see <a href="tools/libraries/creating-libraries#entry-points">Entry points</a>.</p>
+<p>要了解如何在库中配置次级入口点，请参阅<a href="tools/libraries/creating-libraries#entry-points">入口点</a>。</p>
 
   <h3 id="readmemd">
     <a href="#readmemd" class="docs-anchor" tabindex="-1" aria-label="Link to README.md">README.md</a>
@@ -258,7 +257,7 @@ See the <a href="tools/libraries/creating-libraries">Creating Libraries</a> guid
 <p>The abbreviated name, FESM, pronounced <em>phe-som</em>, can be followed by a number such as FESM2022.
 The number refers to the language level of the JavaScript inside the module.
 Accordingly a FESM2022 file is ESM+ES2022 and includes import/export statements and ES2022 source code.</p>
-<p>When building with the Angular CLI (<code>@angular/build:library</code>), the builder compiles your library with <code>ngc</code> and uses Rolldown to bundle each entry point directly into flattened ES2022 modules in the <code>fesm2022/</code> directory.</p>
+<p>使用 Angular CLI（<code>@angular/build:library</code>）构建时，builder 会使用 <code>ngc</code> 编译你的库，并使用 Rolldown 将每个入口点直接打包成 <code>fesm2022/</code> 目录中的扁平 ES2022 模块。</p>
 
   <h3 id="sideeffects-flag">
     <a href="#sideeffects-flag" class="docs-anchor" tabindex="-1" aria-label="Link to &quot;sideEffects&quot; flag">“sideEffects”标记</a>
@@ -279,11 +278,11 @@ Accordingly a FESM2022 file is ESM+ES2022 and includes import/export statements 
 Angular CLI 在应用构建时将捆绑包降级到所有目标浏览器都支持的语言级别。</p>
 
   <h3 id="flattening-of-type-definitions-dts-bundling">
-    <a href="#flattening-of-type-definitions-dts-bundling" class="docs-anchor" tabindex="-1" aria-label="Link to Flattening of Type Definitions (.d.ts bundling)">Flattening of Type Definitions (<code>.d.ts</code> bundling)</a>
+    <a href="#flattening-of-type-definitions-dts-bundling" class="docs-anchor" tabindex="-1" aria-label="Link to Flattening of Type Definitions (.d.ts bundling)">类型定义的扁平化（<code>.d.ts</code> 打包）</a>
   </h3>
   <p>从 APF v8 开始，建议捆绑 TypeScript 定义。
 类型定义的捆绑可以显着加快用户的编译速度，尤其是在你的库中有很多单独的 <code>.ts</code> 源文件的情况下。</p>
-<p>Angular uses <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a> to flatten <code>.d.ts</code> files (using <code>rolldown</code>, similar to how FESM files are created).</p>
+<p>Angular 使用 <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a> 来展平 <code>.d.ts</code> 文件（使用 <code>rolldown</code>，与创建 FESM 文件的方式类似）。</p>
 <p>Using rolldown for <code>.d.ts</code> bundling is beneficial as it supports code splitting between entry-points.
 For example, consider you have multiple entrypoints relying on the same shared type, a shared <code>.d.ts</code> file would be created along with the larger flattened <code>.d.ts</code> files.
 This is desirable and avoids duplication of types.</p>
@@ -418,4 +417,4 @@ This is a global optimization performed at the application level using tools lik
   <h3 id="flattened-type-definitions">
     <a href="#flattened-type-definitions" class="docs-anchor" tabindex="-1" aria-label="Link to Flattened type definitions">扁平化类型定义</a>
   </h3>
-  <p>The bundled TypeScript definitions generated using tools like <a href="https://api-extractor.com" target="_blank">API Extractor</a> or <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a>.</p>
+  <p>使用 <a href="https://api-extractor.com" target="_blank">API Extractor</a> 或 <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a> 等工具打包生成的 TypeScript 定义。</p>

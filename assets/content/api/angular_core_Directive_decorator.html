@@ -35,14 +35,13 @@
     <li><code>element-name</code>: Select by element name.</li>
 <li><code>.class</code>: Select by class name.</li>
 <li><code>[attribute]</code>: Select by attribute name.</li>
-<li><code>[attribute=value]</code>: Select by attribute name and value.</li>
-<li><code>:not(sub_selector)</code>: Select only if the element does not match the <code>sub_selector</code>.</li>
-<li><code>selector1, selector2</code>: Select if either <code>selector1</code> or <code>selector2</code> matches.</li>
+<li><code>[attribute=value]</code>：按属性名和值进行选择。</li>
+<li><code>:not(sub_selector)</code>：仅当元素不匹配 <code>sub_selector</code> 时选择。</li>
+<li><code>selector1, selector2</code>：如果 <code>selector1</code> 或 <code>selector2</code> 任一匹配则选中。</li>
 
   </ul>
   <p>Angular 只允许指令应用于不跨越元素边界的 CSS 选择器。</p>
-<p>For the following template HTML, a directive with an <code>input[type=text]</code> selector,
-would be instantiated only on the <code>&lt;input type=&quot;text&quot;&gt;</code> element.</p>
+<p>对于以下模板 HTML，带有 <code>input[type=text]</code> 选择器的指令只会在 <code>&lt;input type=&quot;text&quot;&gt;</code> 元素上实例化。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -50,9 +49,7 @@ would be instantiated only on the <code>&lt;input type=&quot;text&quot;&gt;</cod
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"radio"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div></div></p></div></div></div><div id="inputs" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>inputs</h3><div><code>(string | { name: string; alias?: string | undefined; required?: boolean | undefined; transform?: ((value: any) => any) | undefined; })[] | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>枚举指令的数据绑定输入属性集</p>
-<p>Angular automatically updates input properties during change detection.
-The <code>inputs</code> property accepts either strings or object literals that configure the directive
-properties that should be exposed as inputs.</p>
+<p>Angular 会在变更检测期间自动更新输入属性。<code>inputs</code> 属性接受字符串或对象字面量，用于配置应作为输入暴露的指令属性。</p>
 <p>When an object literal is passed in, the <code>name</code> property indicates which property on the
 class the input should write to, while the <code>alias</code> determines the name under
 which the input will be available in template bindings. The <code>required</code> property indicates that
@@ -63,35 +60,29 @@ directive is used.</p>
 to, while the <code>alias</code> determines the name under which the input will be available in
 template bindings. String-based input definitions are assumed to be optional.</p></div></p></div></div></div><div id="outputs" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>outputs</h3><div><code>string[] | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>枚举事件绑定输出属性集。</p>
 <p>当输出属性发出事件时，会调用模板中附加到该事件的事件处理程序。</p>
-<p>The <code>outputs</code> property defines a set of <code>directiveProperty</code> to <code>alias</code>
-configuration:</p>
+<p><code>outputs</code> 属性定义了一组 <code>directiveProperty</code> 到 <code>alias</code> 的配置：</p>
 
   <ul class="docs-list">
-    <li><code>directiveProperty</code> specifies the component property that emits events.</li>
-<li><code>alias</code> specifies the DOM property the event handler is attached to.</li>
+    <li><code>directiveProperty</code> 指定发出事件的组件属性。</li>
+<li><code>alias</code> 指定事件处理器所附加到的 DOM 属性。</li>
 
   </ul></div></p></div></div></div><div id="providers" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>providers</h3><div><code><a href="/api/core/Provider">Provider</a>[] | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>使用一个映射到依赖项提供者的令牌来配置此指令或组件的注入器。</p></div></p></div></div></div><div id="exportAs" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>exportAs</h3><div><code>string | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>定义可在模板中用于将指令赋给变量的名称。</p></div></p></div></div></div><div id="queries" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>queries</h3><div><code>{ [key: string]: any; } | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>配置将被注入到指令中的查询。</p>
-<p>Content queries are set before the <code>ngAfterContentInit</code> callback is called.
-View queries are set before the <code>ngAfterViewInit</code> callback is called.</p></div></p></div></div></div><div id="host" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>host</h3><div><code>{ [key: string]: string; } | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>使用一组键值对将类属性映射到宿主元素的属性、特性和事件绑定。</p>
+<p>内容查询在调用 <code>ngAfterContentInit</code> 回调之前设置。视图查询在调用 <code>ngAfterViewInit</code> 回调之前设置。</p></div></p></div></div></div><div id="host" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>host</h3><div><code>{ [key: string]: string; } | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>使用一组键值对将类属性映射到宿主元素的属性、特性和事件绑定。</p>
 <p>Angular 在变更检测期间会自动检查宿主属性绑定。如果绑定发生变化，Angular 会更新指令的宿主元素。</p>
 <p>当键是宿主元素的属性时，属性值会传播到指定的 DOM 属性。</p>
 <p>当键是 DOM 中的静态特性时，特性值会传播到宿主元素中的指定属性。</p>
 <p>对于事件处理：</p>
 
   <ul class="docs-list">
-    <li><p>The key is the DOM event that the directive listens to.
- The global target names that can be used to prefix an event name are
-<code>document:</code>, <code>window:</code> and <code>body:</code>.</p>
+    <li><p>键是指令监听的 DOM 事件。可用于为事件名添加前缀的全局目标名称有 <code>document:</code>、<code>window:</code> 和 <code>body:</code>。</p>
 </li>
-<li><p>The value is the statement to execute when the event occurs. If the
-statement evaluates to <code>false</code>, then <code>preventDefault</code> is applied on the DOM
-event. A handler method can refer to the <code>$event</code> local variable.</p>
+<li><p>该值是事件发生时执行的语句。如果该语句求值为 <code>false</code>，则会在 DOM 事件上应用 <code>preventDefault</code>。处理函数方法可以引用 <code>$event</code> 局部变量。</p>
 </li>
 
   </ul></div></p></div></div></div><div id="jit" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>jit</h3><div><code>true | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>When present, this directive/component is ignored by the AOT compiler.
 It remains in distributed code, and the JIT compiler attempts to compile it
 at run time, in the browser.
-To ensure the correct behavior, the app must import <code>@angular/compiler</code>.</p></div></p></div></div></div><div id="standalone" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>standalone</h3><div><code>boolean | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>Set <code>standalone</code> to <code>false</code> if you want to import the directive into an NgModule.</p></div></p></div></div></div><div id="hostDirectives" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>hostDirectives</h3><div><code>(<a href="/api/core/Type">Type</a>&lt;unknown> | { directive: <a href="/api/core/Type">Type</a>&lt;unknown>; inputs?: string[] | undefined; outputs?: string[] | undefined; })[] | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>Standalone directives that should be applied to the host whenever the directive is matched.
+To ensure the correct behavior, the app must import <code>@angular/compiler</code>.</p></div></p></div></div></div><div id="standalone" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>standalone</h3><div><code>boolean | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>如果你想将该指令导入 NgModule，请将 <code>standalone</code> 设置为 <code>false</code>。</p></div></p></div></div></div><div id="hostDirectives" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3>hostDirectives</h3><div><code>(<a href="/api/core/Type">Type</a>&lt;unknown> | { directive: <a href="/api/core/Type">Type</a>&lt;unknown>; inputs?: string[] | undefined; outputs?: string[] | undefined; })[] | undefined</code></div></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><p><div><p>Standalone directives that should be applied to the host whenever the directive is matched.
 By default, none of the inputs or outputs of the host directives will be available on the host,
 unless they are specified in the <code>inputs</code> or <code>outputs</code> properties.</p>
 <p>You can additionally alias inputs and outputs by putting a colon and the alias after the

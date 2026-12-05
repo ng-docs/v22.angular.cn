@@ -12,20 +12,20 @@
   </div>
     </header>
     <p>当 Angular 在水合期间找不到节点时，生产构建会显示此错误。Angular 遵循它在服务器端渲染期间保存的路径，但该路径上的某个节点缺失。这意味着浏览器中的 DOM 与服务器返回的 HTML 不同。</p>
-<p>Production builds don't include error messages, so you see only the code <code>NG0509</code>. Development builds show the same problem as <a href="errors/NG0502">error NG0502</a>, and the message tells you the host node and the path.</p>
+<p>生产构建不包含错误消息，因此你只会看到代码 <code>NG0509</code>。开发构建会将同样的问题显示为 <a href="errors/NG0502">错误 NG0502</a>，并且消息会告诉你宿主节点和路径。</p>
 
   <h2 id="common-causes">
     <a href="#common-causes" class="docs-anchor" tabindex="-1" aria-label="Link to Common causes">常见原因</a>
   </h2>
-  <p>The causes are the same as for <a href="errors/NG0500">error NG0500</a>. Also check for changes from outside your application, for example from a CDN feature or a browser extension. Read <a href="guide/hydration#cdns-and-browser-extensions">CDNs and browser extensions</a> in the hydration guide.</p>
+  <p>原因与<a href="errors/NG0500">错误 NG0500</a>相同。还要检查来自应用外部的更改，例如来自 CDN 功能或浏览器扩展的更改。请阅读水合指南中的<a href="guide/hydration#cdns-and-browser-extensions">CDN 和浏览器扩展</a>。</p>
 
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
   
   <ul class="docs-list">
-    <li>If you can see the problem in a development build, use that build. The <code>NG0502</code> message tells you the host node and the path.</li>
-<li>Compare the HTML from production with the HTML from your local server. If you see <code>__cf_email__</code> elements, or if comment nodes are missing, a CDN feature is probably the cause.</li>
+    <li>如果你能在开发构建中看到该问题，请使用该构建。<code>NG0502</code> 消息会告诉你宿主节点和路径。</li>
+<li>将生产环境的 HTML 与你本地服务器的 HTML 进行比较。如果你看到 <code>__cf_email__</code> 元素，或注释节点缺失，很可能是 CDN 特性导致的。</li>
 <li>在没有扩展的浏览器配置文件中打开页面。如果错误消失，则说明某个扩展正在更改页面。</li>
 
   </ul>

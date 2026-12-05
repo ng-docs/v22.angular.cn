@@ -84,10 +84,10 @@
   <h3 id="streaming-resources">
     <a href="#streaming-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Streaming resources">Streaming resources</a>
   </h3>
-  <p>Some asynchronous data sources produce multiple values over time instead of returning a single result. Examples include WebSockets, Server-Sent Events (SSE), and Firestore <code>onSnapshot</code> listeners.</p>
-<p>Use <code>stream</code> for these continuously updating data sources. Unlike <code>loader</code>, which resolves once for each request, <code>stream</code> returns a signal whose value can continue to update as new data becomes available.</p>
-<p>Use <code>loader</code> for one-time asynchronous operations, such as fetching data from an HTTP endpoint.</p>
-<p>In this example, <code>userUpdates</code> simulates an external source such as a WebSocket or SSE connection.</p>
+  <p>某些异步数据源会随时间产生多个值，而不是返回单个结果。示例包括 WebSocket、Server-Sent Events (SSE) 和 Firestore <code>onSnapshot</code> 监听器。</p>
+<p>对于这些持续更新的数据源，请使用 <code>stream</code>。与每次请求只解析一次的 <code>loader</code> 不同，<code>stream</code> 返回一个信号，其值可以随着新数据可用而继续更新。</p>
+<p>将 <code>loader</code> 用于一次性异步操作，例如从 HTTP 端点获取数据。</p>
+<p>在这个示例中，<code>userUpdates</code> 模拟了诸如 WebSocket 或 SSE 连接之类的外部数据源。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> userUpdates</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({value: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Alice'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
@@ -205,7 +205,7 @@
 <tr>
 <td><code>'reloading'</code></td>
 <td align="left">先前的值</td>
-<td>The loader is running as a result of calling the resource's <code>reload</code> method.</td>
+<td>加载器因调用资源的 <code>reload</code> 方法而运行。</td>
 </tr>
 <tr>
 <td><code>'resolved'</code></td>
@@ -237,7 +237,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  loader</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fetchUser</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(params),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  id: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'user-unique-id'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The <code>id</code> value must be unique within your application and identical on the server and the client so that Angular can match the cached entry to the resource that requested it.</p>
+  </div><p><code>id</code> 值在你的应用中必须唯一，并且在服务器和客户端上必须一致，以便 Angular 能将缓存条目与请求它的资源匹配。</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> Because the cached value is serialized into the page's HTML, avoid setting <code>id</code> on resources that load data specific to the user who triggered the server-side render, especially if the rendered HTML can be cached or shared between users.</p>
@@ -246,7 +246,7 @@
   <h2 id="chaining-resources">
     <a href="#chaining-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining resources">链接资源</a>
   </h2>
-  <p>Sometimes one resource depends on the result of another. You can express this dependency using the <code>chain</code> function available in the <code>params</code> context object.</p>
+  <p>有时一个资源依赖另一个资源的结果。你可以使用 <code>params</code> 上下文对象中提供的 <code>chain</code> 函数来表达这种依赖关系。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -260,13 +260,13 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">chain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> chain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(userResource)?.companyId,</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  loader</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">companyId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fetchCompany</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(companyId),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Here <code>companyResource</code> depends on the user's <code>companyId</code>, which is only known once <code>userResource</code> has loaded. <code>chain(userResource)</code> reads the value of <code>userResource</code> and automatically propagates its status to <code>companyResource</code>:</p>
+  </div><p>这里 <code>companyResource</code> 依赖于用户的 <code>companyId</code>，而该值只有在 <code>userResource</code> 加载完成后才知道。<code>chain(userResource)</code> 会读取 <code>userResource</code> 的值，并自动将其状态传播到 <code>companyResource</code>：</p>
 
   <ul class="docs-list">
-    <li>If <code>userResource</code> is <strong>idle</strong>, <code>companyResource</code> also becomes <code>idle</code>.</li>
-<li>If <code>userResource</code> is <strong>loading</strong> or <strong>reloading</strong>, <code>companyResource</code> enters the <code>loading</code> state and its loader does not run. Note that during <code>reloading</code>, <code>chain</code> does not return the previously resolved value.</li>
-<li>If <code>userResource</code> is in an <strong>error</strong> state, <code>companyResource</code> also enters the <code>error</code> state.</li>
-<li>If <code>userResource</code> is <strong>resolved</strong> or <strong>local</strong>, <code>chain</code> returns its current value, which <code>companyResource</code> then uses as its params.</li>
+    <li>如果 <code>userResource</code> 处于 <strong>idle</strong> 状态，<code>companyResource</code> 也会变为 <code>idle</code>。</li>
+<li>如果 <code>userResource</code> 处于<strong>加载</strong>或<strong>重新加载</strong>状态，<code>companyResource</code> 会进入 <code>loading</code> 状态，并且其加载器不会运行。请注意，在 <code>reloading</code> 期间，<code>chain</code> 不会返回先前解析的值。</li>
+<li>如果 <code>userResource</code> 处于<strong>错误</strong>状态，<code>companyResource</code> 也会进入 <code>error</code> 状态。</li>
+<li>如果 <code>userResource</code> 处于<strong>已解析</strong>或<strong>本地</strong>状态，<code>chain</code> 会返回其当前值，<code>companyResource</code> 随后将该值用作其 params。</li>
 
   </ul>
   <p>When <code>chain</code> propagates a status from <code>userResource</code> (<code>idle</code>, <code>loading</code>, <code>reloading</code>, or <code>error</code>), the params function does not continue. When <code>userResource</code> is <code>resolved</code> or <code>local</code>, <code>chain</code> returns its value, which can itself be <code>undefined</code>. The example handles this with <code>chain(userResource)?.companyId</code>, so an <code>undefined</code> value results in <code>undefined</code> params and <code>companyResource</code> becomes <code>idle</code>.</p>
@@ -278,7 +278,7 @@
   <h3 id="chaining-vs-reading-resource-values-directly">
     <a href="#chaining-vs-reading-resource-values-directly" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining vs. reading resource values directly">Chaining vs. reading resource values directly</a>
   </h3>
-  <p>You might be tempted to read a resource's value directly inside <code>params</code>:</p>
+  <p>你可能会想在 <code>params</code> 中直接读取资源的值：</p>
 <div class="docs-code docs-code-avoid" header="reads value() directly without status propagation">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>reads value() directly without status propagation</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> companyResource</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -289,7 +289,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  loader</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fetchCompany</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(params.companyId),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>While this works, returning <code>undefined</code> from <code>params</code> makes the resource go <code>idle</code> rather than reflecting the actual state of the upstream resource. Using <code>chain</code> is preferred because it correctly mirrors <code>loading</code> and <code>error</code> states.</p>
-<p>Reach for <code>chain</code> only when the downstream resource performs its own async work that depends on the upstream value. If you only need to derive a value synchronously from a resource, use <a href="/api/core/computed"><code>computed</code></a> instead.</p>
+<p>仅当下游资源执行依赖于上游值的自身异步工作时，才使用 <code>chain</code>。如果你只需要从资源同步派生一个值，请改用 <a href="/api/core/computed"><code>computed</code></a>。</p>
 
   <h2 id="reactive-data-fetching-with-httpresource">
     <a href="#reactive-data-fetching-with-httpresource" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive data fetching with httpResource">使用 <code>httpResource</code> 进行响应式数据获取</a>
@@ -299,7 +299,7 @@
   <h2 id="resource-composition-with-snapshots">
     <a href="#resource-composition-with-snapshots" class="docs-anchor" tabindex="-1" aria-label="Link to Resource composition with snapshots">使用快照组合资源</a>
   </h2>
-  <p>A <a href="/api/core/ResourceSnapshot"><code>ResourceSnapshot</code></a> is a structured representation of a resource's current state. Every resource has a <code>snapshot</code> property that provides a signal of its current state.</p>
+  <p><a href="/api/core/ResourceSnapshot"><code>ResourceSnapshot</code></a> 是资源当前状态的结构化表示。每个资源都有一个 <code>snapshot</code> 属性，提供其当前状态的 signal。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> userId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> getUserId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
@@ -310,16 +310,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> userSnapshot</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> userResource.snapshot;</span></span></code></pre>
-  </div><p>Each snapshot contains a <code>status</code> and either a <code>value</code> or an <code>error</code>.</p>
+  </div><p>每个快照包含一个 <code>status</code>，以及一个 <code>value</code> 或一个 <code>error</code>。</p>
 
   <h3 id="composing-resources-with-snapshots">
     <a href="#composing-resources-with-snapshots" class="docs-anchor" tabindex="-1" aria-label="Link to Composing resources with snapshots">使用快照组合资源</a>
   </h3>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> <a href="/api/core/resourceFromSnapshots"><code>resourceFromSnapshots</code></a> is <a href="reference/releases#experimental">experimental</a>. It's ready for you to try, but it might change before it is stable.</p>
+        <p><strong>重要：</strong><a href="/api/core/resourceFromSnapshots"><code>resourceFromSnapshots</code></a> 属于<a href="reference/releases#experimental">实验性</a>功能。你可以试用，但在稳定之前它可能发生变化。</p>
       </div>
-      <p>You can create new resources from snapshots using <a href="/api/core/resourceFromSnapshots"><code>resourceFromSnapshots</code></a>. This enables composition with signal APIs like <a href="/api/core/computed"><code>computed</code></a> and <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> to transform resource behavior.</p>
+      <p>你可以使用 <a href="/api/core/resourceFromSnapshots"><code>resourceFromSnapshots</code></a> 从快照创建新资源。这使其能够与 <a href="/api/core/computed"><code>computed</code></a> 和 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 等 signal API 组合，以转换资源行为。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
