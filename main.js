@@ -207,49 +207,49 @@ import {
 // src/content/reference/errors/routes.json
 var require_routes = __commonJS({
   "src/content/reference/errors/routes.json"(exports, module) {
-    module.exports = [{ label: "NG0100: Expression Changed After Checked", path: "errors/NG0100", contentPath: "reference/errors/NG0100" }, { label: "NG01002: Missing Control Value", path: "errors/NG01002", contentPath: "reference/errors/NG01002" }, { label: "NG01055: Missing control for `formControlName`", path: "errors/NG01055", contentPath: "reference/errors/NG01055" }, { label: "NG01101: Wrong Async Validator Return Type", path: "errors/NG01101", contentPath: "reference/errors/NG01101" }, { label: "NG01203: Missing value accessor", path: "errors/NG01203", contentPath: "reference/errors/NG01203" }, { label: "NG01354: NgModel in child component cannot reach parent form", path: "errors/NG01354", contentPath: "reference/errors/NG01354" }, { label: "NG01902: Orphan field in signal forms", path: "errors/NG01902", contentPath: "reference/errors/NG01902" }, { label: "NG0200: Circular Dependency in DI", path: "errors/NG0200", contentPath: "reference/errors/NG0200" }, { label: "NG0201: No Provider Found", path: "errors/NG0201", contentPath: "reference/errors/NG0201" }, { label: "NG0203: `inject()` must be called from an injection context", path: "errors/NG0203", contentPath: "reference/errors/NG0203" }, { label: "NG0204: Invalid Injection Token", path: "errors/NG0204", contentPath: "reference/errors/NG0204" }, { label: "NG0205: Injector has already been destroyed", path: "errors/NG0205", contentPath: "reference/errors/NG0205" }, { label: "NG0207: EnvironmentProviders in wrong context", path: "errors/NG0207", contentPath: "reference/errors/NG0207" }, { label: "NG0209: Invalid multi provider", path: "errors/NG0209", contentPath: "reference/errors/NG0209" }, { label: "NG02200: Missing Iterable Differ", path: "errors/NG02200", contentPath: "reference/errors/NG02200" }, { label: "NG02800: JSONP support in HttpClient configuration", path: "errors/NG02800", contentPath: "reference/errors/NG02800" }, { label: "NG02802: Headers not transferred by HttpTransferCache", path: "errors/NG02802", contentPath: "reference/errors/NG02802" }, { label: "NG02825: Fetch response body exceeds the configured limit", path: "errors/NG02825", contentPath: "reference/errors/NG02825" }, { label: "NG0300: Selector Collision", path: "errors/NG0300", contentPath: "reference/errors/NG0300" }, { label: "NG0301: Export Not Found", path: "errors/NG0301", contentPath: "reference/errors/NG0301" }, { label: "NG0302: Pipe Not Found", path: "errors/NG0302", contentPath: "reference/errors/NG0302" }, { label: "NG0318: Invalid style property binding value", path: "errors/NG0318", contentPath: "reference/errors/NG0318" }, { label: "NG0401: Missing Platform", path: "errors/NG0401", contentPath: "reference/errors/NG0401" }, { label: "NG0403: Bootstrapped NgModule doesn't specify which component to initialize", path: "errors/NG0403", contentPath: "reference/errors/NG0403" }, { label: "NG0500: Hydration Node Mismatch", path: "errors/NG0500", contentPath: "reference/errors/NG0500" }, { label: "NG05000: Hydration with unsupported Zone.js instance", path: "errors/NG05000", contentPath: "reference/errors/NG05000" }, { label: "NG0501: Hydration Missing Siblings", path: "errors/NG0501", contentPath: "reference/errors/NG0501" }, { label: "NG0502: Hydration Missing Node", path: "errors/NG0502", contentPath: "reference/errors/NG0502" }, { label: "NG0503: Hydration Unsupported Projection of DOM Nodes", path: "errors/NG0503", contentPath: "reference/errors/NG0503" }, { label: "NG0504: Skip hydration flag is applied to an invalid node", path: "errors/NG0504", contentPath: "reference/errors/NG0504" }, { label: "NG0505: No hydration info in server response", path: "errors/NG0505", contentPath: "reference/errors/NG0505" }, { label: "NG0506: Application remains unstable", path: "errors/NG0506", contentPath: "reference/errors/NG0506" }, { label: "NG0507: HTML content was altered after server-side rendering", path: "errors/NG0507", contentPath: "reference/errors/NG0507" }, { label: "NG0509: Hydration Missing Node on Path", path: "errors/NG0509", contentPath: "reference/errors/NG0509" }, { label: "NG05101: No event manager plugin found for event", path: "errors/NG05101", contentPath: "reference/errors/NG05101" }, { label: "NG05102: Unsupported event target", path: "errors/NG05102", contentPath: "reference/errors/NG05102" }, { label: "NG05104: Root element was not found", path: "errors/NG05104", contentPath: "reference/errors/NG05104" }, { label: "NG05106: Insertion reference node not found", path: "errors/NG05106", contentPath: "reference/errors/NG05106" }, { label: "NG0512: Hydration Missing Text", path: "errors/NG0512", contentPath: "reference/errors/NG0512" }, { label: "NG05201: Unsafe resource URL passed to DomSanitizer", path: "errors/NG05201", contentPath: "reference/errors/NG05201" }, { label: "NG05703: Suspicious URL Origin Change", path: "errors/NG05703", contentPath: "reference/errors/NG05703" }, { label: "NG0600: Signal write in a disallowed context", path: "errors/NG0600", contentPath: "reference/errors/NG0600" }, { label: "NG0602: Disallowed function call inside reactive context", path: "errors/NG0602", contentPath: "reference/errors/NG0602" }, { label: "NG0750: @defer dependencies failed to load", path: "errors/NG0750", contentPath: "reference/errors/NG0750" }, { label: "NG0751: @defer behavior when HMR is enabled", path: "errors/NG0751", contentPath: "reference/errors/NG0751" }, { label: "NG0904: Unsafe value used in a resource URL context", path: "errors/NG0904", contentPath: "reference/errors/NG0904" }, { label: "NG0910: Unsafe bindings on an element", path: "errors/NG0910", contentPath: "reference/errors/NG0910" }, { label: "NG0912: Component ID generation collision", path: "errors/NG0912", contentPath: "reference/errors/NG0912" }, { label: "NG0913: Runtime Performance Warnings", path: "errors/NG0913", contentPath: "reference/errors/NG0913" }, { label: "NG0919: Circular Dependency Detected", path: "errors/NG0919", contentPath: "reference/errors/NG0919" }, { label: "NG0950: Required input is accessed before a value is set.", path: "errors/NG0950", contentPath: "reference/errors/NG0950" }, { label: "NG0951: Child query result is required but no value is available.", path: "errors/NG0951", contentPath: "reference/errors/NG0951" }, { label: "NG0955: Track expression resulted in duplicated keys for a given collection.", path: "errors/NG0955", contentPath: "reference/errors/NG0955" }, { label: "NG0956: Tracking expression caused re-creation of the DOM structure.", path: "errors/NG0956", contentPath: "reference/errors/NG0956" }, { label: "NG0957: Collection used in @for is not iterable", path: "errors/NG0957", contentPath: "reference/errors/NG0957" }, { label: "NG0991: Resource completed before producing a value", path: "errors/NG0991", contentPath: "reference/errors/NG0991" }, { label: "NG1001: Argument Not Literal", path: "errors/NG1001", contentPath: "reference/errors/NG1001" }, { label: "NG2003: Missing Token", path: "errors/NG2003", contentPath: "reference/errors/NG2003" }, { label: "NG2009: Invalid Shadow DOM selector", path: "errors/NG2009", contentPath: "reference/errors/NG2009" }, { label: "NG3003: Import Cycle Detected", path: "errors/NG3003", contentPath: "reference/errors/NG3003" }, { label: "NG6100: NgModule.id Set to module.id anti-pattern", path: "errors/NG6100", contentPath: "reference/errors/NG6100" }, { label: "NG8001: Invalid Element", path: "errors/NG8001", contentPath: "reference/errors/NG8001" }, { label: "NG8002: Invalid Attribute", path: "errors/NG8002", contentPath: "reference/errors/NG8002" }, { label: "NG8003: Missing Reference Target", path: "errors/NG8003", contentPath: "reference/errors/NG8003" }, { label: "NG8011: Control flow preventing content projection", path: "errors/NG8011", contentPath: "reference/errors/NG8011" }, { label: "NG8022: Unsupported binding on a form field", path: "errors/NG8022", contentPath: "reference/errors/NG8022" }, { label: "NG8023: Multiple Components Match Same Element", path: "errors/NG8023", contentPath: "reference/errors/NG8023" }, { label: "NG8024: Conflicting Host Directive Binding", path: "errors/NG8024", contentPath: "reference/errors/NG8024" }];
+    module.exports = [{ label: "NG0100：检查后表达式已更改", path: "errors/NG0100", contentPath: "reference/errors/NG0100" }, { label: "NG01002：缺少控件值", path: "errors/NG01002", contentPath: "reference/errors/NG01002" }, { label: "NG01055：`formControlName` 缺少控件", path: "errors/NG01055", contentPath: "reference/errors/NG01055" }, { label: "NG01101：异步验证器返回类型错误", path: "errors/NG01101", contentPath: "reference/errors/NG01101" }, { label: "NG01203：缺少值访问器", path: "errors/NG01203", contentPath: "reference/errors/NG01203" }, { label: "NG01354：子组件中的 NgModel 无法访问父表单", path: "errors/NG01354", contentPath: "reference/errors/NG01354" }, { label: "NG01902：signal 表单中的孤立字段", path: "errors/NG01902", contentPath: "reference/errors/NG01902" }, { label: "NG0200：DI 中的循环依赖", path: "errors/NG0200", contentPath: "reference/errors/NG0200" }, { label: "NG0201：未找到提供者", path: "errors/NG0201", contentPath: "reference/errors/NG0201" }, { label: "NG0203：`inject()` 必须在注入上下文中调用", path: "errors/NG0203", contentPath: "reference/errors/NG0203" }, { label: "NG0204：无效的注入令牌", path: "errors/NG0204", contentPath: "reference/errors/NG0204" }, { label: "NG0205：注入器已被销毁", path: "errors/NG0205", contentPath: "reference/errors/NG0205" }, { label: "NG0207：EnvironmentProviders 用在错误的上下文中", path: "errors/NG0207", contentPath: "reference/errors/NG0207" }, { label: "NG0209：无效的多提供者", path: "errors/NG0209", contentPath: "reference/errors/NG0209" }, { label: "NG02200：缺少可迭代差异器", path: "errors/NG02200", contentPath: "reference/errors/NG02200" }, { label: "NG02800：HttpClient 配置中的 JSONP 支持", path: "errors/NG02800", contentPath: "reference/errors/NG02800" }, { label: "NG02802：HttpTransferCache 未传输头", path: "errors/NG02802", contentPath: "reference/errors/NG02802" }, { label: "NG02825：Fetch 响应体超过配置的限制", path: "errors/NG02825", contentPath: "reference/errors/NG02825" }, { label: "NG0300：选择器冲突", path: "errors/NG0300", contentPath: "reference/errors/NG0300" }, { label: "NG0301：未找到导出", path: "errors/NG0301", contentPath: "reference/errors/NG0301" }, { label: "NG0302：未找到管道", path: "errors/NG0302", contentPath: "reference/errors/NG0302" }, { label: "NG0318：无效的样式属性绑定值", path: "errors/NG0318", contentPath: "reference/errors/NG0318" }, { label: "NG0401：缺少平台", path: "errors/NG0401", contentPath: "reference/errors/NG0401" }, { label: "NG0403：引导的 NgModule 未指定要初始化的组件", path: "errors/NG0403", contentPath: "reference/errors/NG0403" }, { label: "NG0500：水合节点不匹配", path: "errors/NG0500", contentPath: "reference/errors/NG0500" }, { label: "NG05000：使用不支持的 Zone.js 实例进行水合", path: "errors/NG05000", contentPath: "reference/errors/NG05000" }, { label: "NG0501：水合缺少同级节点", path: "errors/NG0501", contentPath: "reference/errors/NG0501" }, { label: "NG0502：水合缺少节点", path: "errors/NG0502", contentPath: "reference/errors/NG0502" }, { label: "NG0503：水合不支持 DOM 节点投影", path: "errors/NG0503", contentPath: "reference/errors/NG0503" }, { label: "NG0504：跳过水合标志应用于无效节点", path: "errors/NG0504", contentPath: "reference/errors/NG0504" }, { label: "NG0505：服务器响应中没有水合信息", path: "errors/NG0505", contentPath: "reference/errors/NG0505" }, { label: "NG0506：应用保持不稳定", path: "errors/NG0506", contentPath: "reference/errors/NG0506" }, { label: "NG0507：服务器端渲染后 HTML 内容被修改", path: "errors/NG0507", contentPath: "reference/errors/NG0507" }, { label: "NG0509：路径上缺少水合节点", path: "errors/NG0509", contentPath: "reference/errors/NG0509" }, { label: "NG05101：未找到事件的 事件管理器插件", path: "errors/NG05101", contentPath: "reference/errors/NG05101" }, { label: "NG05102：不支持的事件目标", path: "errors/NG05102", contentPath: "reference/errors/NG05102" }, { label: "NG05104：未找到根元素", path: "errors/NG05104", contentPath: "reference/errors/NG05104" }, { label: "NG05106：未找到插入参考节点", path: "errors/NG05106", contentPath: "reference/errors/NG05106" }, { label: "NG0512：水合缺少文本", path: "errors/NG0512", contentPath: "reference/errors/NG0512" }, { label: "NG05201：传递给 DomSanitizer 的不安全资源 URL", path: "errors/NG05201", contentPath: "reference/errors/NG05201" }, { label: "NG05703：可疑的 URL 源更改", path: "errors/NG05703", contentPath: "reference/errors/NG05703" }, { label: "NG0600：在不允许的上下文中写入信号", path: "errors/NG0600", contentPath: "reference/errors/NG0600" }, { label: "NG0602：在响应式上下文中不允许的函数调用", path: "errors/NG0602", contentPath: "reference/errors/NG0602" }, { label: "NG0750：@defer 依赖项加载失败", path: "errors/NG0750", contentPath: "reference/errors/NG0750" }, { label: "NG0751：启用 HMR 时的 @defer 行为", path: "errors/NG0751", contentPath: "reference/errors/NG0751" }, { label: "NG0904：在资源 URL 上下文中使用了不安全的值", path: "errors/NG0904", contentPath: "reference/errors/NG0904" }, { label: "NG0910：元素上的不安全绑定", path: "errors/NG0910", contentPath: "reference/errors/NG0910" }, { label: "NG0912：组件 ID 生成冲突", path: "errors/NG0912", contentPath: "reference/errors/NG0912" }, { label: "NG0913：运行时性能警告", path: "errors/NG0913", contentPath: "reference/errors/NG0913" }, { label: "NG0919：检测到循环依赖", path: "errors/NG0919", contentPath: "reference/errors/NG0919" }, { label: "NG0950：在设置值之前访问了必填输入。", path: "errors/NG0950", contentPath: "reference/errors/NG0950" }, { label: "NG0951：子查询结果必需但没有可用的值。", path: "errors/NG0951", contentPath: "reference/errors/NG0951" }, { label: "NG0955：track 表达式导致给定集合中出现重复键。", path: "errors/NG0955", contentPath: "reference/errors/NG0955" }, { label: "NG0956：跟踪表达式导致 DOM 结构被重建。", path: "errors/NG0956", contentPath: "reference/errors/NG0956" }, { label: "NG0957：@for 中使用的集合不可迭代", path: "errors/NG0957", contentPath: "reference/errors/NG0957" }, { label: "NG0991：资源在产生值之前已完成", path: "errors/NG0991", contentPath: "reference/errors/NG0991" }, { label: "NG1001：参数不是字面量", path: "errors/NG1001", contentPath: "reference/errors/NG1001" }, { label: "NG2003：缺少令牌", path: "errors/NG2003", contentPath: "reference/errors/NG2003" }, { label: "NG2009：无效的 Shadow DOM 选择器", path: "errors/NG2009", contentPath: "reference/errors/NG2009" }, { label: "NG3003：检测到导入循环", path: "errors/NG3003", contentPath: "reference/errors/NG3003" }, { label: "NG6100：将 NgModule.id 设置为 module.id 的反模式", path: "errors/NG6100", contentPath: "reference/errors/NG6100" }, { label: "NG8001：无效的元素", path: "errors/NG8001", contentPath: "reference/errors/NG8001" }, { label: "NG8002：无效的特性", path: "errors/NG8002", contentPath: "reference/errors/NG8002" }, { label: "NG8003：缺少引用目标", path: "errors/NG8003", contentPath: "reference/errors/NG8003" }, { label: "NG8011：控制流阻止内容投影", path: "errors/NG8011", contentPath: "reference/errors/NG8011" }, { label: "NG8022：表单字段上不支持的绑定", path: "errors/NG8022", contentPath: "reference/errors/NG8022" }, { label: "NG8023：多个组件匹配同一元素", path: "errors/NG8023", contentPath: "reference/errors/NG8023" }, { label: "NG8024：宿主指令绑定冲突", path: "errors/NG8024", contentPath: "reference/errors/NG8024" }];
   }
 });
 
 // src/content/reference/extended-diagnostics/routes.json
 var require_routes2 = __commonJS({
   "src/content/reference/extended-diagnostics/routes.json"(exports, module) {
-    module.exports = [{ label: "NG8021: Defer Trigger Misconfiguration", path: "extended-diagnostics/NG8021", contentPath: "reference/extended-diagnostics/NG8021" }, { label: "NG8101: Invalid Banana-in-Box", path: "extended-diagnostics/NG8101", contentPath: "reference/extended-diagnostics/NG8101" }, { label: "NG8102: Nullish coalescing not nullable", path: "extended-diagnostics/NG8102", contentPath: "reference/extended-diagnostics/NG8102" }, { label: "NG8103: Missing control flow directive", path: "extended-diagnostics/NG8103", contentPath: "reference/extended-diagnostics/NG8103" }, { label: "NG8104: Text attribute not binding", path: "extended-diagnostics/NG8104", contentPath: "reference/extended-diagnostics/NG8104" }, { label: "NG8105: Missing `let` keyword in an `*ngFor` expression", path: "extended-diagnostics/NG8105", contentPath: "reference/extended-diagnostics/NG8105" }, { label: "NG8106: Suffix not supported", path: "extended-diagnostics/NG8106", contentPath: "reference/extended-diagnostics/NG8106" }, { label: "NG8107: Optional chain not nullable", path: "extended-diagnostics/NG8107", contentPath: "reference/extended-diagnostics/NG8107" }, { label: "NG8108: `ngSkipHydration` should be a static attribute", path: "extended-diagnostics/NG8108", contentPath: "reference/extended-diagnostics/NG8108" }, { label: "NG8109: Signals must be invoked in template interpolations.", path: "extended-diagnostics/NG8109", contentPath: "reference/extended-diagnostics/NG8109" }, { label: "NG8111: Functions should be invoked in event bindings.", path: "extended-diagnostics/NG8111", contentPath: "reference/extended-diagnostics/NG8111" }, { label: "NG8112: Unused `@let` declaration", path: "extended-diagnostics/NG8112", contentPath: "reference/extended-diagnostics/NG8112" }, { label: "NG8113: Unused Standalone Imports", path: "extended-diagnostics/NG8113", contentPath: "reference/extended-diagnostics/NG8113" }, { label: "NG8114: Unparenthesized Nullish Coalescing", path: "extended-diagnostics/NG8114", contentPath: "reference/extended-diagnostics/NG8114" }, { label: "NG8115: Uninvoked Track Function", path: "extended-diagnostics/NG8115", contentPath: "reference/extended-diagnostics/NG8115" }, { label: "NG8116: Missing structural directive", path: "extended-diagnostics/NG8116", contentPath: "reference/extended-diagnostics/NG8116" }, { label: "NG8117: Functions should be invoked in text interpolation.", path: "extended-diagnostics/NG8117", contentPath: "reference/extended-diagnostics/NG8117" }, { label: "NG8119: Numeric CSS property requires a unit", path: "extended-diagnostics/NG8119", contentPath: "reference/extended-diagnostics/NG8119" }];
+    module.exports = [{ label: "NG8021：延迟触发器配置错误", path: "extended-diagnostics/NG8021", contentPath: "reference/extended-diagnostics/NG8021" }, { label: "NG8101：无效的双向绑定语法", path: "extended-diagnostics/NG8101", contentPath: "reference/extended-diagnostics/NG8101" }, { label: "NG8102：空值合并运算符不可为空", path: "extended-diagnostics/NG8102", contentPath: "reference/extended-diagnostics/NG8102" }, { label: "NG8103：缺少控制流指令", path: "extended-diagnostics/NG8103", contentPath: "reference/extended-diagnostics/NG8103" }, { label: "NG8104：文本特性不是绑定", path: "extended-diagnostics/NG8104", contentPath: "reference/extended-diagnostics/NG8104" }, { label: "NG8105：`*ngFor` 表达式中缺少 `let` 关键字", path: "extended-diagnostics/NG8105", contentPath: "reference/extended-diagnostics/NG8105" }, { label: "NG8106：不支持后缀", path: "extended-diagnostics/NG8106", contentPath: "reference/extended-diagnostics/NG8106" }, { label: "NG8107：可选链不可为空", path: "extended-diagnostics/NG8107", contentPath: "reference/extended-diagnostics/NG8107" }, { label: "NG8108：`ngSkipHydration` 应是静态特性", path: "extended-diagnostics/NG8108", contentPath: "reference/extended-diagnostics/NG8108" }, { label: "NG8109：信号必须在模板插值中调用。", path: "extended-diagnostics/NG8109", contentPath: "reference/extended-diagnostics/NG8109" }, { label: "NG8111：函数应在事件绑定中调用。", path: "extended-diagnostics/NG8111", contentPath: "reference/extended-diagnostics/NG8111" }, { label: "NG8112：未使用的 `@let` 声明", path: "extended-diagnostics/NG8112", contentPath: "reference/extended-diagnostics/NG8112" }, { label: "NG8113：未使用的独立导入", path: "extended-diagnostics/NG8113", contentPath: "reference/extended-diagnostics/NG8113" }, { label: "NG8114：未加括号的空值合并", path: "extended-diagnostics/NG8114", contentPath: "reference/extended-diagnostics/NG8114" }, { label: "NG8115：未调用的 track 函数", path: "extended-diagnostics/NG8115", contentPath: "reference/extended-diagnostics/NG8115" }, { label: "NG8116：缺少结构型指令", path: "extended-diagnostics/NG8116", contentPath: "reference/extended-diagnostics/NG8116" }, { label: "NG8117：函数应在文本插值中调用。", path: "extended-diagnostics/NG8117", contentPath: "reference/extended-diagnostics/NG8117" }, { label: "NG8119：数值 CSS 属性需要单位", path: "extended-diagnostics/NG8119", contentPath: "reference/extended-diagnostics/NG8119" }];
   }
 });
 
 // src/content/tutorials/first-app/first-app/routes.json
 var require_routes3 = __commonJS({
   "src/content/tutorials/first-app/first-app/routes.json"(exports, module) {
-    module.exports = { path: "tutorials/first-app", label: "Your first Angular app", contentPath: "tutorials/first-app/intro/README", tutorialData: { step: 0, title: "Your first Angular app", type: "editor", nextStep: "tutorials/first-app/01-hello-world", restrictedMode: true }, children: [{ label: "Hello world!", path: "tutorials/first-app/01-hello-world", contentPath: "tutorials/first-app/steps/01-hello-world/README", tutorialData: { title: "Hello world!", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/first-app/02-Home" } }, { label: "Create home component", path: "tutorials/first-app/02-Home", contentPath: "tutorials/first-app/steps/02-Home/README", tutorialData: { title: "Create home component", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/first-app/01-hello-world", nextStep: "tutorials/first-app/03-HousingLocation" } }, { label: "Create housing location component", path: "tutorials/first-app/03-HousingLocation", contentPath: "tutorials/first-app/steps/03-HousingLocation/README", tutorialData: { title: "Create housing location component", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/first-app/02-Home", nextStep: "tutorials/first-app/04-interfaces" } }, { label: "Create an interface", path: "tutorials/first-app/04-interfaces", contentPath: "tutorials/first-app/steps/04-interfaces/README", tutorialData: { title: "Create an interface", type: "editor", step: 4, restrictedMode: true, previousStep: "tutorials/first-app/03-HousingLocation", nextStep: "tutorials/first-app/05-inputs" } }, { label: "Add inputs to components", path: "tutorials/first-app/05-inputs", contentPath: "tutorials/first-app/steps/05-inputs/README", tutorialData: { title: "Add inputs to components", type: "editor", step: 5, restrictedMode: true, previousStep: "tutorials/first-app/04-interfaces", nextStep: "tutorials/first-app/06-property-binding" } }, { label: "Add property binding to components", path: "tutorials/first-app/06-property-binding", contentPath: "tutorials/first-app/steps/06-property-binding/README", tutorialData: { title: "Add property binding to components", type: "editor", step: 6, restrictedMode: true, previousStep: "tutorials/first-app/05-inputs", nextStep: "tutorials/first-app/07-dynamic-template-values" } }, { label: "Add dynamic values to templates", path: "tutorials/first-app/07-dynamic-template-values", contentPath: "tutorials/first-app/steps/07-dynamic-template-values/README", tutorialData: { title: "Add dynamic values to templates", type: "editor", step: 7, restrictedMode: true, previousStep: "tutorials/first-app/06-property-binding", nextStep: "tutorials/first-app/08-ngFor" } }, { label: "Use the `@for` block in templates", path: "tutorials/first-app/08-ngFor", contentPath: "tutorials/first-app/steps/08-ngFor/README", tutorialData: { title: "Use the `@for` block in templates", type: "editor", step: 8, restrictedMode: true, previousStep: "tutorials/first-app/07-dynamic-template-values", nextStep: "tutorials/first-app/09-services" } }, { label: "Angular services", path: "tutorials/first-app/09-services", contentPath: "tutorials/first-app/steps/09-services/README", tutorialData: { title: "Angular services", type: "editor", step: 9, restrictedMode: true, previousStep: "tutorials/first-app/08-ngFor", nextStep: "tutorials/first-app/10-routing" } }, { label: "Add routing", path: "tutorials/first-app/10-routing", contentPath: "tutorials/first-app/steps/10-routing/README", tutorialData: { title: "Add routing", type: "local", step: 10, restrictedMode: true, previousStep: "tutorials/first-app/09-services", nextStep: "tutorials/first-app/11-details-page" } }, { label: "Customize the details page", path: "tutorials/first-app/11-details-page", contentPath: "tutorials/first-app/steps/11-details-page/README", tutorialData: { title: "Customize the details page", type: "local", step: 11, restrictedMode: true, previousStep: "tutorials/first-app/10-routing", nextStep: "tutorials/first-app/12-forms" } }, { label: "Integrate Angular forms", path: "tutorials/first-app/12-forms", contentPath: "tutorials/first-app/steps/12-forms/README", tutorialData: { title: "Integrate Angular forms", type: "local", step: 12, restrictedMode: true, previousStep: "tutorials/first-app/11-details-page", nextStep: "tutorials/first-app/13-search" } }, { label: "Add search functionality", path: "tutorials/first-app/13-search", contentPath: "tutorials/first-app/steps/13-search/README", tutorialData: { title: "Add search functionality", type: "local", step: 13, restrictedMode: true, previousStep: "tutorials/first-app/12-forms", nextStep: "tutorials/first-app/14-http" } }, { label: "Add HTTP communication", path: "tutorials/first-app/14-http", contentPath: "tutorials/first-app/steps/14-http/README", tutorialData: { title: "Add HTTP communication", type: "local", step: 14, restrictedMode: true, previousStep: "tutorials/first-app/13-search" } }] };
+    module.exports = { path: "tutorials/first-app", label: "你的第一个 Angular 应用", contentPath: "tutorials/first-app/intro/README", tutorialData: { step: 0, title: "你的第一个 Angular 应用", type: "editor", nextStep: "tutorials/first-app/01-hello-world", restrictedMode: true }, children: [{ label: "Hello world！", path: "tutorials/first-app/01-hello-world", contentPath: "tutorials/first-app/steps/01-hello-world/README", tutorialData: { title: "Hello world！", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/first-app/02-Home" } }, { label: "创建主页组件", path: "tutorials/first-app/02-Home", contentPath: "tutorials/first-app/steps/02-Home/README", tutorialData: { title: "创建主页组件", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/first-app/01-hello-world", nextStep: "tutorials/first-app/03-HousingLocation" } }, { label: "创建房屋位置组件", path: "tutorials/first-app/03-HousingLocation", contentPath: "tutorials/first-app/steps/03-HousingLocation/README", tutorialData: { title: "创建房屋位置组件", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/first-app/02-Home", nextStep: "tutorials/first-app/04-interfaces" } }, { label: "创建接口", path: "tutorials/first-app/04-interfaces", contentPath: "tutorials/first-app/steps/04-interfaces/README", tutorialData: { title: "创建接口", type: "editor", step: 4, restrictedMode: true, previousStep: "tutorials/first-app/03-HousingLocation", nextStep: "tutorials/first-app/05-inputs" } }, { label: "向组件添加输入", path: "tutorials/first-app/05-inputs", contentPath: "tutorials/first-app/steps/05-inputs/README", tutorialData: { title: "向组件添加输入", type: "editor", step: 5, restrictedMode: true, previousStep: "tutorials/first-app/04-interfaces", nextStep: "tutorials/first-app/06-property-binding" } }, { label: "向组件添加属性绑定", path: "tutorials/first-app/06-property-binding", contentPath: "tutorials/first-app/steps/06-property-binding/README", tutorialData: { title: "向组件添加属性绑定", type: "editor", step: 6, restrictedMode: true, previousStep: "tutorials/first-app/05-inputs", nextStep: "tutorials/first-app/07-dynamic-template-values" } }, { label: "向模板添加动态值", path: "tutorials/first-app/07-dynamic-template-values", contentPath: "tutorials/first-app/steps/07-dynamic-template-values/README", tutorialData: { title: "向模板添加动态值", type: "editor", step: 7, restrictedMode: true, previousStep: "tutorials/first-app/06-property-binding", nextStep: "tutorials/first-app/08-ngFor" } }, { label: "在模板中使用 `@for` 块", path: "tutorials/first-app/08-ngFor", contentPath: "tutorials/first-app/steps/08-ngFor/README", tutorialData: { title: "在模板中使用 `@for` 块", type: "editor", step: 8, restrictedMode: true, previousStep: "tutorials/first-app/07-dynamic-template-values", nextStep: "tutorials/first-app/09-services" } }, { label: "Angular 服务", path: "tutorials/first-app/09-services", contentPath: "tutorials/first-app/steps/09-services/README", tutorialData: { title: "Angular 服务", type: "editor", step: 9, restrictedMode: true, previousStep: "tutorials/first-app/08-ngFor", nextStep: "tutorials/first-app/10-routing" } }, { label: "添加路由", path: "tutorials/first-app/10-routing", contentPath: "tutorials/first-app/steps/10-routing/README", tutorialData: { title: "添加路由", type: "local", step: 10, restrictedMode: true, previousStep: "tutorials/first-app/09-services", nextStep: "tutorials/first-app/11-details-page" } }, { label: "自定义详情页", path: "tutorials/first-app/11-details-page", contentPath: "tutorials/first-app/steps/11-details-page/README", tutorialData: { title: "自定义详情页", type: "local", step: 11, restrictedMode: true, previousStep: "tutorials/first-app/10-routing", nextStep: "tutorials/first-app/12-forms" } }, { label: "集成 Angular 表单", path: "tutorials/first-app/12-forms", contentPath: "tutorials/first-app/steps/12-forms/README", tutorialData: { title: "集成 Angular 表单", type: "local", step: 12, restrictedMode: true, previousStep: "tutorials/first-app/11-details-page", nextStep: "tutorials/first-app/13-search" } }, { label: "添加搜索功能", path: "tutorials/first-app/13-search", contentPath: "tutorials/first-app/steps/13-search/README", tutorialData: { title: "添加搜索功能", type: "local", step: 13, restrictedMode: true, previousStep: "tutorials/first-app/12-forms", nextStep: "tutorials/first-app/14-http" } }, { label: "添加 HTTP 通信", path: "tutorials/first-app/14-http", contentPath: "tutorials/first-app/steps/14-http/README", tutorialData: { title: "添加 HTTP 通信", type: "local", step: 14, restrictedMode: true, previousStep: "tutorials/first-app/13-search" } }] };
   }
 });
 
 // src/content/tutorials/learn-angular/learn-angular/routes.json
 var require_routes4 = __commonJS({
   "src/content/tutorials/learn-angular/learn-angular/routes.json"(exports, module) {
-    module.exports = { path: "tutorials/learn-angular", label: "Learn Angular", contentPath: "tutorials/learn-angular/intro/README", tutorialData: { step: 0, title: "Learn Angular", type: "editor", nextStep: "tutorials/learn-angular/1-components-in-angular", restrictedMode: true }, children: [{ label: "Anatomy of a Component", path: "tutorials/learn-angular/1-components-in-angular", contentPath: "tutorials/learn-angular/steps/1-components-in-angular/README", tutorialData: { title: "Anatomy of a Component", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/learn-angular/2-updating-the-component-class" } }, { label: "Updating the component", path: "tutorials/learn-angular/2-updating-the-component-class", contentPath: "tutorials/learn-angular/steps/2-updating-the-component-class/README", tutorialData: { title: "Updating the component", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/learn-angular/1-components-in-angular", nextStep: "tutorials/learn-angular/3-composing-components" } }, { label: "Component composition", path: "tutorials/learn-angular/3-composing-components", contentPath: "tutorials/learn-angular/steps/3-composing-components/README", tutorialData: { title: "Component composition", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/learn-angular/2-updating-the-component-class", nextStep: "tutorials/learn-angular/4-control-flow-if" } }, { label: "Control flow in components - @if", path: "tutorials/learn-angular/4-control-flow-if", contentPath: "tutorials/learn-angular/steps/4-control-flow-if/README", tutorialData: { title: "Control flow in components - @if", type: "editor", step: 4, restrictedMode: true, previousStep: "tutorials/learn-angular/3-composing-components", nextStep: "tutorials/learn-angular/5-control-flow-for" } }, { label: "Control flow - @for", path: "tutorials/learn-angular/5-control-flow-for", contentPath: "tutorials/learn-angular/steps/5-control-flow-for/README", tutorialData: { title: "Control flow - @for", type: "editor", step: 5, restrictedMode: true, previousStep: "tutorials/learn-angular/4-control-flow-if", nextStep: "tutorials/learn-angular/6-property-binding" } }, { label: "Property Binding", path: "tutorials/learn-angular/6-property-binding", contentPath: "tutorials/learn-angular/steps/6-property-binding/README", tutorialData: { title: "Property Binding", type: "editor", step: 6, restrictedMode: true, previousStep: "tutorials/learn-angular/5-control-flow-for", nextStep: "tutorials/learn-angular/7-event-handling" } }, { label: "Event handling", path: "tutorials/learn-angular/7-event-handling", contentPath: "tutorials/learn-angular/steps/7-event-handling/README", tutorialData: { title: "Event handling", type: "editor", step: 7, restrictedMode: true, previousStep: "tutorials/learn-angular/6-property-binding", nextStep: "tutorials/learn-angular/8-input" } }, { label: "Component input properties", path: "tutorials/learn-angular/8-input", contentPath: "tutorials/learn-angular/steps/8-input/README", tutorialData: { title: "Component input properties", type: "editor", step: 8, restrictedMode: true, previousStep: "tutorials/learn-angular/7-event-handling", nextStep: "tutorials/learn-angular/9-output" } }, { label: "Component output properties", path: "tutorials/learn-angular/9-output", contentPath: "tutorials/learn-angular/steps/9-output/README", tutorialData: { title: "Component output properties", type: "editor", step: 9, restrictedMode: true, previousStep: "tutorials/learn-angular/8-input", nextStep: "tutorials/learn-angular/10-deferrable-views" } }, { label: "Deferrable views", path: "tutorials/learn-angular/10-deferrable-views", contentPath: "tutorials/learn-angular/steps/10-deferrable-views/README", tutorialData: { title: "Deferrable views", type: "editor", step: 10, restrictedMode: true, previousStep: "tutorials/learn-angular/9-output", nextStep: "tutorials/learn-angular/11-optimizing-images" } }, { label: "Optimizing images", path: "tutorials/learn-angular/11-optimizing-images", contentPath: "tutorials/learn-angular/steps/11-optimizing-images/README", tutorialData: { title: "Optimizing images", type: "editor", step: 11, restrictedMode: true, previousStep: "tutorials/learn-angular/10-deferrable-views", nextStep: "tutorials/learn-angular/12-enable-routing" } }, { label: "Enabling routing", path: "tutorials/learn-angular/12-enable-routing", contentPath: "tutorials/learn-angular/steps/12-enable-routing/README", tutorialData: { title: "Enabling routing", type: "editor", step: 12, restrictedMode: true, previousStep: "tutorials/learn-angular/11-optimizing-images", nextStep: "tutorials/learn-angular/13-define-a-route" } }, { label: "Define a route", path: "tutorials/learn-angular/13-define-a-route", contentPath: "tutorials/learn-angular/steps/13-define-a-route/README", tutorialData: { title: "Define a route", type: "editor", step: 13, restrictedMode: true, previousStep: "tutorials/learn-angular/12-enable-routing", nextStep: "tutorials/learn-angular/14-routerLink" } }, { label: "Link to a route with RouterLink", path: "tutorials/learn-angular/14-routerLink", contentPath: "tutorials/learn-angular/steps/14-routerLink/README", tutorialData: { title: "Link to a route with RouterLink", type: "editor", step: 14, restrictedMode: true, previousStep: "tutorials/learn-angular/13-define-a-route", nextStep: "tutorials/learn-angular/15-forms" } }, { label: "Forms", path: "tutorials/learn-angular/15-forms", contentPath: "tutorials/learn-angular/steps/15-forms/README", tutorialData: { title: "Forms", type: "editor", step: 15, restrictedMode: true, previousStep: "tutorials/learn-angular/14-routerLink", nextStep: "tutorials/learn-angular/16-form-control-values" } }, { label: "Getting form control values", path: "tutorials/learn-angular/16-form-control-values", contentPath: "tutorials/learn-angular/steps/16-form-control-values/README", tutorialData: { title: "Getting form control values", type: "editor", step: 16, restrictedMode: true, previousStep: "tutorials/learn-angular/15-forms", nextStep: "tutorials/learn-angular/17-reactive-forms" } }, { label: "Reactive forms", path: "tutorials/learn-angular/17-reactive-forms", contentPath: "tutorials/learn-angular/steps/17-reactive-forms/README", tutorialData: { title: "Reactive forms", type: "editor", step: 17, restrictedMode: true, previousStep: "tutorials/learn-angular/16-form-control-values", nextStep: "tutorials/learn-angular/18-forms-validation" } }, { label: "Validating forms", path: "tutorials/learn-angular/18-forms-validation", contentPath: "tutorials/learn-angular/steps/18-forms-validation/README", tutorialData: { title: "Validating forms", type: "editor", step: 18, restrictedMode: true, previousStep: "tutorials/learn-angular/17-reactive-forms", nextStep: "tutorials/learn-angular/19-creating-an-injectable-service" } }, { label: "Creating an injectable service", path: "tutorials/learn-angular/19-creating-an-injectable-service", contentPath: "tutorials/learn-angular/steps/19-creating-an-injectable-service/README", tutorialData: { title: "Creating an injectable service", type: "editor", step: 19, restrictedMode: true, previousStep: "tutorials/learn-angular/18-forms-validation", nextStep: "tutorials/learn-angular/20-inject-based-di" } }, { label: "Injecting a dependency", path: "tutorials/learn-angular/20-inject-based-di", contentPath: "tutorials/learn-angular/steps/20-inject-based-di/README", tutorialData: { title: "Injecting a dependency", type: "editor", step: 20, restrictedMode: true, previousStep: "tutorials/learn-angular/19-creating-an-injectable-service", nextStep: "tutorials/learn-angular/22-pipes" } }, { label: "Pipes", path: "tutorials/learn-angular/22-pipes", contentPath: "tutorials/learn-angular/steps/22-pipes/README", tutorialData: { title: "Pipes", type: "editor", step: 21, restrictedMode: true, previousStep: "tutorials/learn-angular/20-inject-based-di", nextStep: "tutorials/learn-angular/23-pipes-format-data" } }, { label: "Formatting data with pipes", path: "tutorials/learn-angular/23-pipes-format-data", contentPath: "tutorials/learn-angular/steps/23-pipes-format-data/README", tutorialData: { title: "Formatting data with pipes", type: "editor", step: 22, restrictedMode: true, previousStep: "tutorials/learn-angular/22-pipes", nextStep: "tutorials/learn-angular/24-create-a-pipe" } }, { label: "Create a pipe", path: "tutorials/learn-angular/24-create-a-pipe", contentPath: "tutorials/learn-angular/steps/24-create-a-pipe/README", tutorialData: { title: "Create a pipe", type: "editor", step: 23, restrictedMode: true, previousStep: "tutorials/learn-angular/23-pipes-format-data", nextStep: "tutorials/learn-angular/25-next-steps" } }, { label: "Next steps", path: "tutorials/learn-angular/25-next-steps", contentPath: "tutorials/learn-angular/steps/25-next-steps/README", tutorialData: { title: "Next steps", step: 24, restrictedMode: true, previousStep: "tutorials/learn-angular/24-create-a-pipe" } }] };
+    module.exports = { path: "tutorials/learn-angular", label: "学习 Angular", contentPath: "tutorials/learn-angular/intro/README", tutorialData: { step: 0, title: "学习 Angular", type: "editor", nextStep: "tutorials/learn-angular/1-components-in-angular", restrictedMode: true }, children: [{ label: "组件剖析", path: "tutorials/learn-angular/1-components-in-angular", contentPath: "tutorials/learn-angular/steps/1-components-in-angular/README", tutorialData: { title: "组件剖析", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/learn-angular/2-updating-the-component-class" } }, { label: "更新组件", path: "tutorials/learn-angular/2-updating-the-component-class", contentPath: "tutorials/learn-angular/steps/2-updating-the-component-class/README", tutorialData: { title: "更新组件", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/learn-angular/1-components-in-angular", nextStep: "tutorials/learn-angular/3-composing-components" } }, { label: "组件组合", path: "tutorials/learn-angular/3-composing-components", contentPath: "tutorials/learn-angular/steps/3-composing-components/README", tutorialData: { title: "组件组合", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/learn-angular/2-updating-the-component-class", nextStep: "tutorials/learn-angular/4-control-flow-if" } }, { label: "组件中的控制流 - @if", path: "tutorials/learn-angular/4-control-flow-if", contentPath: "tutorials/learn-angular/steps/4-control-flow-if/README", tutorialData: { title: "组件中的控制流 - @if", type: "editor", step: 4, restrictedMode: true, previousStep: "tutorials/learn-angular/3-composing-components", nextStep: "tutorials/learn-angular/5-control-flow-for" } }, { label: "控制流 - @for", path: "tutorials/learn-angular/5-control-flow-for", contentPath: "tutorials/learn-angular/steps/5-control-flow-for/README", tutorialData: { title: "控制流 - @for", type: "editor", step: 5, restrictedMode: true, previousStep: "tutorials/learn-angular/4-control-flow-if", nextStep: "tutorials/learn-angular/6-property-binding" } }, { label: "属性绑定", path: "tutorials/learn-angular/6-property-binding", contentPath: "tutorials/learn-angular/steps/6-property-binding/README", tutorialData: { title: "属性绑定", type: "editor", step: 6, restrictedMode: true, previousStep: "tutorials/learn-angular/5-control-flow-for", nextStep: "tutorials/learn-angular/7-event-handling" } }, { label: "事件处理", path: "tutorials/learn-angular/7-event-handling", contentPath: "tutorials/learn-angular/steps/7-event-handling/README", tutorialData: { title: "事件处理", type: "editor", step: 7, restrictedMode: true, previousStep: "tutorials/learn-angular/6-property-binding", nextStep: "tutorials/learn-angular/8-input" } }, { label: "组件输入属性", path: "tutorials/learn-angular/8-input", contentPath: "tutorials/learn-angular/steps/8-input/README", tutorialData: { title: "组件输入属性", type: "editor", step: 8, restrictedMode: true, previousStep: "tutorials/learn-angular/7-event-handling", nextStep: "tutorials/learn-angular/9-output" } }, { label: "组件输出属性", path: "tutorials/learn-angular/9-output", contentPath: "tutorials/learn-angular/steps/9-output/README", tutorialData: { title: "组件输出属性", type: "editor", step: 9, restrictedMode: true, previousStep: "tutorials/learn-angular/8-input", nextStep: "tutorials/learn-angular/10-deferrable-views" } }, { label: "可延迟视图", path: "tutorials/learn-angular/10-deferrable-views", contentPath: "tutorials/learn-angular/steps/10-deferrable-views/README", tutorialData: { title: "可延迟视图", type: "editor", step: 10, restrictedMode: true, previousStep: "tutorials/learn-angular/9-output", nextStep: "tutorials/learn-angular/11-optimizing-images" } }, { label: "优化图片", path: "tutorials/learn-angular/11-optimizing-images", contentPath: "tutorials/learn-angular/steps/11-optimizing-images/README", tutorialData: { title: "优化图片", type: "editor", step: 11, restrictedMode: true, previousStep: "tutorials/learn-angular/10-deferrable-views", nextStep: "tutorials/learn-angular/12-enable-routing" } }, { label: "启用路由", path: "tutorials/learn-angular/12-enable-routing", contentPath: "tutorials/learn-angular/steps/12-enable-routing/README", tutorialData: { title: "启用路由", type: "editor", step: 12, restrictedMode: true, previousStep: "tutorials/learn-angular/11-optimizing-images", nextStep: "tutorials/learn-angular/13-define-a-route" } }, { label: "定义路由", path: "tutorials/learn-angular/13-define-a-route", contentPath: "tutorials/learn-angular/steps/13-define-a-route/README", tutorialData: { title: "定义路由", type: "editor", step: 13, restrictedMode: true, previousStep: "tutorials/learn-angular/12-enable-routing", nextStep: "tutorials/learn-angular/14-routerLink" } }, { label: "使用 RouterLink 链接到路由", path: "tutorials/learn-angular/14-routerLink", contentPath: "tutorials/learn-angular/steps/14-routerLink/README", tutorialData: { title: "使用 RouterLink 链接到路由", type: "editor", step: 14, restrictedMode: true, previousStep: "tutorials/learn-angular/13-define-a-route", nextStep: "tutorials/learn-angular/15-forms" } }, { label: "表单", path: "tutorials/learn-angular/15-forms", contentPath: "tutorials/learn-angular/steps/15-forms/README", tutorialData: { title: "表单", type: "editor", step: 15, restrictedMode: true, previousStep: "tutorials/learn-angular/14-routerLink", nextStep: "tutorials/learn-angular/16-form-control-values" } }, { label: "获取表单控件值", path: "tutorials/learn-angular/16-form-control-values", contentPath: "tutorials/learn-angular/steps/16-form-control-values/README", tutorialData: { title: "获取表单控件值", type: "editor", step: 16, restrictedMode: true, previousStep: "tutorials/learn-angular/15-forms", nextStep: "tutorials/learn-angular/17-reactive-forms" } }, { label: "响应式表单", path: "tutorials/learn-angular/17-reactive-forms", contentPath: "tutorials/learn-angular/steps/17-reactive-forms/README", tutorialData: { title: "响应式表单", type: "editor", step: 17, restrictedMode: true, previousStep: "tutorials/learn-angular/16-form-control-values", nextStep: "tutorials/learn-angular/18-forms-validation" } }, { label: "验证表单", path: "tutorials/learn-angular/18-forms-validation", contentPath: "tutorials/learn-angular/steps/18-forms-validation/README", tutorialData: { title: "验证表单", type: "editor", step: 18, restrictedMode: true, previousStep: "tutorials/learn-angular/17-reactive-forms", nextStep: "tutorials/learn-angular/19-creating-an-injectable-service" } }, { label: "创建可注入服务", path: "tutorials/learn-angular/19-creating-an-injectable-service", contentPath: "tutorials/learn-angular/steps/19-creating-an-injectable-service/README", tutorialData: { title: "创建可注入服务", type: "editor", step: 19, restrictedMode: true, previousStep: "tutorials/learn-angular/18-forms-validation", nextStep: "tutorials/learn-angular/20-inject-based-di" } }, { label: "注入依赖项", path: "tutorials/learn-angular/20-inject-based-di", contentPath: "tutorials/learn-angular/steps/20-inject-based-di/README", tutorialData: { title: "注入依赖项", type: "editor", step: 20, restrictedMode: true, previousStep: "tutorials/learn-angular/19-creating-an-injectable-service", nextStep: "tutorials/learn-angular/22-pipes" } }, { label: "管道", path: "tutorials/learn-angular/22-pipes", contentPath: "tutorials/learn-angular/steps/22-pipes/README", tutorialData: { title: "管道", type: "editor", step: 21, restrictedMode: true, previousStep: "tutorials/learn-angular/20-inject-based-di", nextStep: "tutorials/learn-angular/23-pipes-format-data" } }, { label: "使用管道格式化数据", path: "tutorials/learn-angular/23-pipes-format-data", contentPath: "tutorials/learn-angular/steps/23-pipes-format-data/README", tutorialData: { title: "使用管道格式化数据", type: "editor", step: 22, restrictedMode: true, previousStep: "tutorials/learn-angular/22-pipes", nextStep: "tutorials/learn-angular/24-create-a-pipe" } }, { label: "创建管道", path: "tutorials/learn-angular/24-create-a-pipe", contentPath: "tutorials/learn-angular/steps/24-create-a-pipe/README", tutorialData: { title: "创建管道", type: "editor", step: 23, restrictedMode: true, previousStep: "tutorials/learn-angular/23-pipes-format-data", nextStep: "tutorials/learn-angular/25-next-steps" } }, { label: "后续步骤", path: "tutorials/learn-angular/25-next-steps", contentPath: "tutorials/learn-angular/steps/25-next-steps/README", tutorialData: { title: "后续步骤", step: 24, restrictedMode: true, previousStep: "tutorials/learn-angular/24-create-a-pipe" } }] };
   }
 });
 
 // src/content/tutorials/deferrable-views/deferrable-views/routes.json
 var require_routes5 = __commonJS({
   "src/content/tutorials/deferrable-views/deferrable-views/routes.json"(exports, module) {
-    module.exports = { path: "tutorials/deferrable-views", label: "Deferrable Views", contentPath: "tutorials/deferrable-views/intro/README", tutorialData: { step: 0, title: "Deferrable Views", type: "editor", nextStep: "tutorials/deferrable-views/1-what-are-deferrable-views", restrictedMode: true }, children: [{ label: "What are deferrable views", path: "tutorials/deferrable-views/1-what-are-deferrable-views", contentPath: "tutorials/deferrable-views/steps/1-what-are-deferrable-views/README", tutorialData: { title: "What are deferrable views", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/deferrable-views/2-loading-error-placeholder" } }, { label: "@loading, @error and @placeholder blocks", path: "tutorials/deferrable-views/2-loading-error-placeholder", contentPath: "tutorials/deferrable-views/steps/2-loading-error-placeholder/README", tutorialData: { title: "@loading, @error and @placeholder blocks", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/deferrable-views/1-what-are-deferrable-views", nextStep: "tutorials/deferrable-views/3-defer-triggers" } }, { label: "Defer triggers", path: "tutorials/deferrable-views/3-defer-triggers", contentPath: "tutorials/deferrable-views/steps/3-defer-triggers/README", tutorialData: { title: "Defer triggers", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/deferrable-views/2-loading-error-placeholder" } }] };
+    module.exports = { path: "tutorials/deferrable-views", label: "可延迟视图", contentPath: "tutorials/deferrable-views/intro/README", tutorialData: { step: 0, title: "可延迟视图", type: "editor", nextStep: "tutorials/deferrable-views/1-what-are-deferrable-views", restrictedMode: true }, children: [{ label: "什么是可延迟视图", path: "tutorials/deferrable-views/1-what-are-deferrable-views", contentPath: "tutorials/deferrable-views/steps/1-what-are-deferrable-views/README", tutorialData: { title: "什么是可延迟视图", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/deferrable-views/2-loading-error-placeholder" } }, { label: "@loading、@error 和 @placeholder 块", path: "tutorials/deferrable-views/2-loading-error-placeholder", contentPath: "tutorials/deferrable-views/steps/2-loading-error-placeholder/README", tutorialData: { title: "@loading、@error 和 @placeholder 块", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/deferrable-views/1-what-are-deferrable-views", nextStep: "tutorials/deferrable-views/3-defer-triggers" } }, { label: "延迟触发器", path: "tutorials/deferrable-views/3-defer-triggers", contentPath: "tutorials/deferrable-views/steps/3-defer-triggers/README", tutorialData: { title: "延迟触发器", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/deferrable-views/2-loading-error-placeholder" } }] };
   }
 });
 
 // src/content/tutorials/signals/signals/routes.json
 var require_routes6 = __commonJS({
   "src/content/tutorials/signals/signals/routes.json"(exports, module) {
-    module.exports = { path: "tutorials/signals", label: "Learn Angular signals", contentPath: "tutorials/signals/intro/README", tutorialData: { step: 0, title: "Learn Angular signals", type: "editor", nextStep: "tutorials/signals/1-creating-your-first-signal", restrictedMode: true }, children: [{ label: "Creating and updating your first signal", path: "tutorials/signals/1-creating-your-first-signal", contentPath: "tutorials/signals/steps/1-creating-your-first-signal/README", tutorialData: { title: "Creating and updating your first signal", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/signals/2-deriving-state-with-computed-signals" } }, { label: "Deriving state with computed signals", path: "tutorials/signals/2-deriving-state-with-computed-signals", contentPath: "tutorials/signals/steps/2-deriving-state-with-computed-signals/README", tutorialData: { title: "Deriving state with computed signals", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/signals/1-creating-your-first-signal", nextStep: "tutorials/signals/3-deriving-state-with-linked-signals" } }, { label: "Deriving state with linked signals", path: "tutorials/signals/3-deriving-state-with-linked-signals", contentPath: "tutorials/signals/steps/3-deriving-state-with-linked-signals/README", tutorialData: { title: "Deriving state with linked signals", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/signals/2-deriving-state-with-computed-signals", nextStep: "tutorials/signals/4-managing-async-data-with-signals" } }, { label: "Managing async data with signals using the Resources API", path: "tutorials/signals/4-managing-async-data-with-signals", contentPath: "tutorials/signals/steps/4-managing-async-data-with-signals/README", tutorialData: { title: "Managing async data with signals using the Resources API", type: "editor", step: 4, restrictedMode: true, previousStep: "tutorials/signals/3-deriving-state-with-linked-signals", nextStep: "tutorials/signals/5-component-communication-with-signals" } }, { label: "Passing data to components with input signals", path: "tutorials/signals/5-component-communication-with-signals", contentPath: "tutorials/signals/steps/5-component-communication-with-signals/README", tutorialData: { title: "Passing data to components with input signals", type: "editor", step: 5, restrictedMode: true, previousStep: "tutorials/signals/4-managing-async-data-with-signals", nextStep: "tutorials/signals/6-two-way-binding-with-model-signals" } }, { label: "Two-way binding with model signals", path: "tutorials/signals/6-two-way-binding-with-model-signals", contentPath: "tutorials/signals/steps/6-two-way-binding-with-model-signals/README", tutorialData: { title: "Two-way binding with model signals", type: "editor", step: 6, restrictedMode: true, previousStep: "tutorials/signals/5-component-communication-with-signals", nextStep: "tutorials/signals/7-using-signals-with-services" } }, { label: "Using signals with services", path: "tutorials/signals/7-using-signals-with-services", contentPath: "tutorials/signals/steps/7-using-signals-with-services/README", tutorialData: { title: "Using signals with services", type: "editor", step: 7, restrictedMode: true, previousStep: "tutorials/signals/6-two-way-binding-with-model-signals", nextStep: "tutorials/signals/8-using-signals-with-directives" } }, { label: "Using signals with directives", path: "tutorials/signals/8-using-signals-with-directives", contentPath: "tutorials/signals/steps/8-using-signals-with-directives/README", tutorialData: { title: "Using signals with directives", type: "editor", step: 8, restrictedMode: true, previousStep: "tutorials/signals/7-using-signals-with-services", nextStep: "tutorials/signals/9-query-child-elements-with-signal-queries" } }, { label: "Query child elements with signal queries", path: "tutorials/signals/9-query-child-elements-with-signal-queries", contentPath: "tutorials/signals/steps/9-query-child-elements-with-signal-queries/README", tutorialData: { title: "Query child elements with signal queries", type: "editor", step: 9, restrictedMode: true, previousStep: "tutorials/signals/8-using-signals-with-directives", nextStep: "tutorials/signals/10-reacting-to-signal-changes-with-effect" } }, { label: "Reacting to signal changes with effects", path: "tutorials/signals/10-reacting-to-signal-changes-with-effect", contentPath: "tutorials/signals/steps/10-reacting-to-signal-changes-with-effect/README", tutorialData: { title: "Reacting to signal changes with effects", type: "editor", step: 10, restrictedMode: true, previousStep: "tutorials/signals/9-query-child-elements-with-signal-queries", nextStep: "tutorials/signals/11-next-steps" } }, { label: "Next steps", path: "tutorials/signals/11-next-steps", contentPath: "tutorials/signals/steps/11-next-steps/README", tutorialData: { title: "Next steps", step: 11, restrictedMode: true, previousStep: "tutorials/signals/10-reacting-to-signal-changes-with-effect" } }] };
+    module.exports = { path: "tutorials/signals", label: "学习 Angular 信号", contentPath: "tutorials/signals/intro/README", tutorialData: { step: 0, title: "学习 Angular 信号", type: "editor", nextStep: "tutorials/signals/1-creating-your-first-signal", restrictedMode: true }, children: [{ label: "创建和更新你的第一个信号", path: "tutorials/signals/1-creating-your-first-signal", contentPath: "tutorials/signals/steps/1-creating-your-first-signal/README", tutorialData: { title: "创建和更新你的第一个信号", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/signals/2-deriving-state-with-computed-signals" } }, { label: "使用计算信号派生状态", path: "tutorials/signals/2-deriving-state-with-computed-signals", contentPath: "tutorials/signals/steps/2-deriving-state-with-computed-signals/README", tutorialData: { title: "使用计算信号派生状态", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/signals/1-creating-your-first-signal", nextStep: "tutorials/signals/3-deriving-state-with-linked-signals" } }, { label: "使用链接信号派生状态", path: "tutorials/signals/3-deriving-state-with-linked-signals", contentPath: "tutorials/signals/steps/3-deriving-state-with-linked-signals/README", tutorialData: { title: "使用链接信号派生状态", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/signals/2-deriving-state-with-computed-signals", nextStep: "tutorials/signals/4-managing-async-data-with-signals" } }, { label: "使用 Resources API 通过信号管理异步数据", path: "tutorials/signals/4-managing-async-data-with-signals", contentPath: "tutorials/signals/steps/4-managing-async-data-with-signals/README", tutorialData: { title: "使用 Resources API 通过信号管理异步数据", type: "editor", step: 4, restrictedMode: true, previousStep: "tutorials/signals/3-deriving-state-with-linked-signals", nextStep: "tutorials/signals/5-component-communication-with-signals" } }, { label: "使用输入信号向组件传递数据", path: "tutorials/signals/5-component-communication-with-signals", contentPath: "tutorials/signals/steps/5-component-communication-with-signals/README", tutorialData: { title: "使用输入信号向组件传递数据", type: "editor", step: 5, restrictedMode: true, previousStep: "tutorials/signals/4-managing-async-data-with-signals", nextStep: "tutorials/signals/6-two-way-binding-with-model-signals" } }, { label: "使用模型信号进行双向绑定", path: "tutorials/signals/6-two-way-binding-with-model-signals", contentPath: "tutorials/signals/steps/6-two-way-binding-with-model-signals/README", tutorialData: { title: "使用模型信号进行双向绑定", type: "editor", step: 6, restrictedMode: true, previousStep: "tutorials/signals/5-component-communication-with-signals", nextStep: "tutorials/signals/7-using-signals-with-services" } }, { label: "在服务中使用信号", path: "tutorials/signals/7-using-signals-with-services", contentPath: "tutorials/signals/steps/7-using-signals-with-services/README", tutorialData: { title: "在服务中使用信号", type: "editor", step: 7, restrictedMode: true, previousStep: "tutorials/signals/6-two-way-binding-with-model-signals", nextStep: "tutorials/signals/8-using-signals-with-directives" } }, { label: "在指令中使用信号", path: "tutorials/signals/8-using-signals-with-directives", contentPath: "tutorials/signals/steps/8-using-signals-with-directives/README", tutorialData: { title: "在指令中使用信号", type: "editor", step: 8, restrictedMode: true, previousStep: "tutorials/signals/7-using-signals-with-services", nextStep: "tutorials/signals/9-query-child-elements-with-signal-queries" } }, { label: "使用信号查询查询子元素", path: "tutorials/signals/9-query-child-elements-with-signal-queries", contentPath: "tutorials/signals/steps/9-query-child-elements-with-signal-queries/README", tutorialData: { title: "使用信号查询查询子元素", type: "editor", step: 9, restrictedMode: true, previousStep: "tutorials/signals/8-using-signals-with-directives", nextStep: "tutorials/signals/10-reacting-to-signal-changes-with-effect" } }, { label: "使用 effect 响应信号变化", path: "tutorials/signals/10-reacting-to-signal-changes-with-effect", contentPath: "tutorials/signals/steps/10-reacting-to-signal-changes-with-effect/README", tutorialData: { title: "使用 effect 响应信号变化", type: "editor", step: 10, restrictedMode: true, previousStep: "tutorials/signals/9-query-child-elements-with-signal-queries", nextStep: "tutorials/signals/11-next-steps" } }, { label: "后续步骤", path: "tutorials/signals/11-next-steps", contentPath: "tutorials/signals/steps/11-next-steps/README", tutorialData: { title: "后续步骤", step: 11, restrictedMode: true, previousStep: "tutorials/signals/10-reacting-to-signal-changes-with-effect" } }] };
   }
 });
 
 // src/content/tutorials/signal-forms/signal-forms/routes.json
 var require_routes7 = __commonJS({
   "src/content/tutorials/signal-forms/signal-forms/routes.json"(exports, module) {
-    module.exports = { path: "tutorials/signal-forms", label: "Learn Angular Signal Forms", contentPath: "tutorials/signal-forms/intro/README", tutorialData: { step: 0, title: "Learn Angular Signal Forms", type: "editor", nextStep: "tutorials/signal-forms/1-set-up-form-model", restrictedMode: true }, children: [{ label: "Set up the form model", path: "tutorials/signal-forms/1-set-up-form-model", contentPath: "tutorials/signal-forms/steps/1-set-up-form-model/README", tutorialData: { title: "Set up the form model", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/signal-forms/2-connect-form-template" } }, { label: "Connect your form to the template", path: "tutorials/signal-forms/2-connect-form-template", contentPath: "tutorials/signal-forms/steps/2-connect-form-template/README", tutorialData: { title: "Connect your form to the template", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/signal-forms/1-set-up-form-model", nextStep: "tutorials/signal-forms/3-add-validation" } }, { label: "Add validation to your form", path: "tutorials/signal-forms/3-add-validation", contentPath: "tutorials/signal-forms/steps/3-add-validation/README", tutorialData: { title: "Add validation to your form", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/signal-forms/2-connect-form-template", nextStep: "tutorials/signal-forms/4-display-errors" } }, { label: "Display validation errors", path: "tutorials/signal-forms/4-display-errors", contentPath: "tutorials/signal-forms/steps/4-display-errors/README", tutorialData: { title: "Display validation errors", type: "editor", step: 4, restrictedMode: true, previousStep: "tutorials/signal-forms/3-add-validation", nextStep: "tutorials/signal-forms/5-add-submission" } }, { label: "Add form submission", path: "tutorials/signal-forms/5-add-submission", contentPath: "tutorials/signal-forms/steps/5-add-submission/README", tutorialData: { title: "Add form submission", type: "editor", step: 5, restrictedMode: true, previousStep: "tutorials/signal-forms/4-display-errors", nextStep: "tutorials/signal-forms/6-next-steps" } }, { label: "Next steps", path: "tutorials/signal-forms/6-next-steps", contentPath: "tutorials/signal-forms/steps/6-next-steps/README", tutorialData: { title: "Next steps", type: "editor", step: 6, restrictedMode: true, previousStep: "tutorials/signal-forms/5-add-submission" } }] };
+    module.exports = { path: "tutorials/signal-forms", label: "学习 Angular Signal 表单", contentPath: "tutorials/signal-forms/intro/README", tutorialData: { step: 0, title: "学习 Angular Signal 表单", type: "editor", nextStep: "tutorials/signal-forms/1-set-up-form-model", restrictedMode: true }, children: [{ label: "设置表单模型", path: "tutorials/signal-forms/1-set-up-form-model", contentPath: "tutorials/signal-forms/steps/1-set-up-form-model/README", tutorialData: { title: "设置表单模型", type: "editor", step: 1, restrictedMode: true, nextStep: "tutorials/signal-forms/2-connect-form-template" } }, { label: "将表单连接到模板", path: "tutorials/signal-forms/2-connect-form-template", contentPath: "tutorials/signal-forms/steps/2-connect-form-template/README", tutorialData: { title: "将表单连接到模板", type: "editor", step: 2, restrictedMode: true, previousStep: "tutorials/signal-forms/1-set-up-form-model", nextStep: "tutorials/signal-forms/3-add-validation" } }, { label: "为表单添加验证", path: "tutorials/signal-forms/3-add-validation", contentPath: "tutorials/signal-forms/steps/3-add-validation/README", tutorialData: { title: "为表单添加验证", type: "editor", step: 3, restrictedMode: true, previousStep: "tutorials/signal-forms/2-connect-form-template", nextStep: "tutorials/signal-forms/4-display-errors" } }, { label: "显示验证错误", path: "tutorials/signal-forms/4-display-errors", contentPath: "tutorials/signal-forms/steps/4-display-errors/README", tutorialData: { title: "显示验证错误", type: "editor", step: 4, restrictedMode: true, previousStep: "tutorials/signal-forms/3-add-validation", nextStep: "tutorials/signal-forms/5-add-submission" } }, { label: "添加表单提交", path: "tutorials/signal-forms/5-add-submission", contentPath: "tutorials/signal-forms/steps/5-add-submission/README", tutorialData: { title: "添加表单提交", type: "editor", step: 5, restrictedMode: true, previousStep: "tutorials/signal-forms/4-display-errors", nextStep: "tutorials/signal-forms/6-next-steps" } }, { label: "后续步骤", path: "tutorials/signal-forms/6-next-steps", contentPath: "tutorials/signal-forms/steps/6-next-steps/README", tutorialData: { title: "后续步骤", type: "editor", step: 6, restrictedMode: true, previousStep: "tutorials/signal-forms/5-add-submission" } }] };
   }
 });
 
@@ -287,54 +287,54 @@ var require_navigation_entries = __commonJS({
     var manifest_json_1 = __importDefault(require_manifest());
     exports.DOCS_SUB_NAVIGATION_DATA = [
       {
-        label: "Introduction",
+        label: "介绍",
         children: [
           {
-            label: "What is Angular?",
+            label: "什么是 Angular？",
             path: "overview",
             contentPath: "introduction/what-is-angular"
           },
           {
-            label: "Installation",
+            label: "安装",
             path: "installation",
             contentPath: "introduction/installation"
           },
           {
-            label: "Essentials",
+            label: "基础",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "essentials",
                 contentPath: "introduction/essentials/overview"
               },
               {
-                label: "Composition with components",
+                label: "使用组件进行组合",
                 path: "essentials/components",
                 contentPath: "introduction/essentials/components"
               },
               {
-                label: "Reactivity with signals",
+                label: "使用信号实现响应式",
                 path: "essentials/signals",
                 contentPath: "introduction/essentials/signals"
               },
               {
-                label: "Dynamic interfaces with templates",
+                label: "使用模板构建动态界面",
                 path: "essentials/templates",
                 contentPath: "introduction/essentials/templates"
               },
               {
-                label: "Forms with signals",
+                label: "使用信号处理表单",
                 path: "essentials/signal-forms",
                 contentPath: "introduction/essentials/signal-forms",
                 status: "new"
               },
               {
-                label: "Modular design with dependency injection",
+                label: "使用依赖注入实现模块化设计",
                 path: "essentials/dependency-injection",
                 contentPath: "introduction/essentials/dependency-injection"
               },
               {
-                label: "Next Steps",
+                label: "后续步骤",
                 path: "essentials/next-steps",
                 contentPath: "introduction/essentials/next-steps"
               }
@@ -347,35 +347,35 @@ var require_navigation_entries = __commonJS({
         ]
       },
       {
-        label: "In-depth Guides",
+        label: "深入指南",
         children: [
           {
-            label: "Signals",
+            label: "信号",
             status: "updated",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/signals",
                 contentPath: "guide/signals/overview"
               },
               {
-                label: "Dependent state with linkedSignal",
+                label: "使用 linkedSignal 处理依赖状态",
                 path: "guide/signals/linked-signal",
                 contentPath: "guide/signals/linked-signal"
               },
               {
-                label: "Async reactivity with resources",
+                label: "使用资源实现异步响应式",
                 path: "guide/signals/resource",
                 contentPath: "guide/signals/resource"
               },
               {
-                label: "Debounced signals",
+                label: "防抖信号",
                 path: "guide/signals/debounced",
                 contentPath: "guide/signals/debounced",
                 status: "new"
               },
               {
-                label: "Side effects for non-reactives APIs",
+                label: "非响应式 API 的副作用",
                 path: "guide/signals/effect",
                 contentPath: "guide/signals/effect",
                 status: "new"
@@ -383,233 +383,233 @@ var require_navigation_entries = __commonJS({
             ]
           },
           {
-            label: "Components",
+            label: "组件",
             children: [
               {
-                label: "Anatomy of components",
+                label: "组件剖析",
                 path: "guide/components",
                 contentPath: "guide/components/anatomy-of-components"
               },
               {
-                label: "Selectors",
+                label: "选择器",
                 path: "guide/components/selectors",
                 contentPath: "guide/components/selectors"
               },
               {
-                label: "Styling",
+                label: "样式",
                 path: "guide/components/styling",
                 contentPath: "guide/components/styling"
               },
               {
-                label: "Accepting data with input properties",
+                label: "使用输入属性接收数据",
                 path: "guide/components/inputs",
                 contentPath: "guide/components/inputs"
               },
               {
-                label: "Custom events with outputs",
+                label: "使用 output 创建自定义事件",
                 path: "guide/components/outputs",
                 contentPath: "guide/components/outputs"
               },
               {
-                label: "Content projection with ng-content",
+                label: "使用 ng-content 进行内容投影",
                 path: "guide/components/content-projection",
                 contentPath: "guide/components/content-projection"
               },
               {
-                label: "Host elements",
+                label: "宿主元素",
                 path: "guide/components/host-elements",
                 contentPath: "guide/components/host-elements"
               },
               {
-                label: "Lifecycle",
+                label: "生命周期",
                 path: "guide/components/lifecycle",
                 contentPath: "guide/components/lifecycle"
               },
               {
-                label: "Referencing component children with queries",
+                label: "使用查询引用组件子项",
                 path: "guide/components/queries",
                 contentPath: "guide/components/queries"
               },
               {
-                label: "Using DOM APIs",
+                label: "使用 DOM API",
                 path: "guide/components/dom-apis",
                 contentPath: "guide/components/dom-apis"
               },
               {
-                label: "Inheritance",
+                label: "继承",
                 path: "guide/components/inheritance",
                 contentPath: "guide/components/inheritance"
               },
               {
-                label: "Programmatically rendering components",
+                label: "以编程方式渲染组件",
                 path: "guide/components/programmatic-rendering",
                 contentPath: "guide/components/programmatic-rendering"
               },
               {
-                label: "Advanced configuration",
+                label: "高级配置",
                 path: "guide/components/advanced-configuration",
                 contentPath: "guide/components/advanced-configuration"
               },
               {
-                label: "Custom Elements",
+                label: "自定义元素",
                 path: "guide/elements",
                 contentPath: "guide/elements"
               }
             ]
           },
           {
-            label: "Templates",
+            label: "模板",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/templates",
                 contentPath: "guide/templates/overview"
               },
               {
-                label: "Binding dynamic text, properties and attributes",
+                label: "绑定动态文本、属性和特性",
                 path: "guide/templates/binding",
                 contentPath: "guide/templates/binding"
               },
               {
-                label: "Adding event listeners",
+                label: "添加事件侦听器",
                 path: "guide/templates/event-listeners",
                 contentPath: "guide/templates/event-listeners"
               },
               {
-                label: "Two-way binding",
+                label: "双向绑定",
                 path: "guide/templates/two-way-binding",
                 contentPath: "guide/templates/two-way-binding"
               },
               {
-                label: "Control flow",
+                label: "控制流",
                 path: "guide/templates/control-flow",
                 contentPath: "guide/templates/control-flow"
               },
               {
-                label: "Pipes",
+                label: "管道",
                 path: "guide/templates/pipes",
                 contentPath: "guide/templates/pipes"
               },
               {
-                label: "Slotting child content with ng-content",
+                label: "使用 ng-content 插入子内容",
                 path: "guide/templates/ng-content",
                 contentPath: "guide/templates/ng-content"
               },
               {
-                label: "Create template fragments with ng-template",
+                label: "使用 ng-template 创建模板片段",
                 path: "guide/templates/ng-template",
                 contentPath: "guide/templates/ng-template"
               },
               {
-                label: "Grouping elements with ng-container",
+                label: "使用 ng-container 对元素分组",
                 path: "guide/templates/ng-container",
                 contentPath: "guide/templates/ng-container"
               },
               {
-                label: "Variables in templates",
+                label: "模板中的变量",
                 path: "guide/templates/variables",
                 contentPath: "guide/templates/variables"
               },
               {
-                label: "Deferred loading with @defer",
+                label: "使用 @defer 延迟加载",
                 path: "guide/templates/defer",
                 contentPath: "guide/templates/defer"
               },
               {
-                label: "Error boundaries with @boundary",
+                label: "使用 @boundary 的错误边界",
                 path: "guide/templates/error-boundaries",
                 contentPath: "guide/templates/error-boundaries",
                 status: "new"
               },
               {
-                label: "Expression syntax",
+                label: "表达式语法",
                 path: "guide/templates/expression-syntax",
                 contentPath: "guide/templates/expression-syntax"
               },
               {
-                label: "Whitespace in templates",
+                label: "模板中的空白",
                 path: "guide/templates/whitespace",
                 contentPath: "guide/templates/whitespace"
               }
             ]
           },
           {
-            label: "Directives",
+            label: "指令",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/directives",
                 contentPath: "guide/directives/overview"
               },
               {
-                label: "Attribute directives",
+                label: "特性型指令",
                 path: "guide/directives/attribute-directives",
                 contentPath: "guide/directives/attribute-directives"
               },
               {
-                label: "Structural directives",
+                label: "结构型指令",
                 path: "guide/directives/structural-directives",
                 contentPath: "guide/directives/structural-directives"
               },
               {
-                label: "Directive composition API",
+                label: "指令组合 API",
                 path: "guide/directives/directive-composition-api",
                 contentPath: "guide/directives/directive-composition-api"
               },
               {
-                label: "Optimizing images with NgOptimizedImage",
+                label: "使用 NgOptimizedImage 优化图片",
                 path: "guide/image-optimization",
                 contentPath: "guide/image-optimization"
               }
             ]
           },
           {
-            label: "Dependency Injection",
+            label: "依赖注入",
             status: "updated",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/di",
                 contentPath: "guide/di/overview"
               },
               {
-                label: "Creating and using services",
+                label: "创建和使用服务",
                 path: "guide/di/creating-and-using-services",
                 contentPath: "guide/di/creating-and-using-services"
               },
               {
-                label: "Lazy loading services",
+                label: "惰性加载服务",
                 path: "guide/di/lazy-loading-services",
                 contentPath: "guide/di/lazy-loading-services",
                 status: "new"
               },
               {
-                label: "Defining dependency providers",
+                label: "定义依赖提供者",
                 path: "guide/di/defining-dependency-providers",
                 contentPath: "guide/di/defining-dependency-providers"
               },
               {
-                label: "Injection context",
+                label: "注入上下文",
                 path: "guide/di/dependency-injection-context",
                 contentPath: "guide/di/dependency-injection-context"
               },
               {
-                label: "Hierarchical injectors",
+                label: "分层注入器",
                 path: "guide/di/hierarchical-dependency-injection",
                 contentPath: "guide/di/hierarchical-dependency-injection"
               },
               {
-                label: "Optimizing injection tokens",
+                label: "优化注入令牌",
                 path: "guide/di/lightweight-injection-tokens",
                 contentPath: "guide/di/lightweight-injection-tokens"
               },
               {
-                label: "DI in action",
+                label: "DI 实践",
                 path: "guide/di/di-in-action",
                 contentPath: "guide/di/di-in-action"
               },
               {
-                label: "Debugging and troubleshooting DI",
+                label: "调试和排查 DI",
                 path: "guide/di/debugging-and-troubleshooting-di",
                 contentPath: "guide/di/debugging-and-troubleshooting-di",
                 status: "new"
@@ -617,110 +617,110 @@ var require_navigation_entries = __commonJS({
             ]
           },
           {
-            label: "Routing",
+            label: "路由",
             status: "updated",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/routing",
                 contentPath: "guide/routing/overview"
               },
               {
-                label: "Define routes",
+                label: "定义路由",
                 path: "guide/routing/define-routes",
                 contentPath: "guide/routing/define-routes"
               },
               {
-                label: "Route Loading Strategies",
+                label: "路由加载策略",
                 path: "guide/routing/loading-strategies",
                 contentPath: "guide/routing/loading-strategies"
               },
               {
-                label: "Show routes with Outlets",
+                label: "使用 Outlet 显示路由",
                 path: "guide/routing/show-routes-with-outlets",
                 contentPath: "guide/routing/show-routes-with-outlets"
               },
               {
-                label: "Navigate to routes",
+                label: "导航到路由",
                 path: "guide/routing/navigate-to-routes",
                 contentPath: "guide/routing/navigate-to-routes"
               },
               {
-                label: "Read route state",
+                label: "读取路由状态",
                 path: "guide/routing/read-route-state",
                 contentPath: "guide/routing/read-route-state"
               },
               {
-                label: "Redirecting routes",
+                label: "重定向路由",
                 path: "guide/routing/redirecting-routes",
                 contentPath: "guide/routing/redirecting-routes"
               },
               {
-                label: "Control route access with guards",
+                label: "使用守卫控制路由访问",
                 path: "guide/routing/route-guards",
                 contentPath: "guide/routing/route-guards"
               },
               {
-                label: "Route data resolvers",
+                label: "路由数据解析器",
                 path: "guide/routing/data-resolvers",
                 contentPath: "guide/routing/data-resolvers"
               },
               {
-                label: "Data fetching with resources",
+                label: "使用资源获取数据",
                 path: "guide/routing/data-fetching-with-resources",
                 contentPath: "guide/routing/data-fetching-with-resources",
                 status: "new"
               },
               {
-                label: "Error boundaries",
+                label: "错误边界",
                 path: "guide/routing/error-boundaries",
                 contentPath: "guide/routing/error-boundaries",
                 status: "new"
               },
               {
-                label: "Lifecycle and events",
+                label: "生命周期和事件",
                 path: "guide/routing/lifecycle-and-events",
                 contentPath: "guide/routing/lifecycle-and-events"
               },
               {
-                label: "Testing routing and navigation",
+                label: "测试路由和导航",
                 path: "guide/routing/testing",
                 contentPath: "guide/routing/testing"
               },
               {
-                label: "Other routing tasks",
+                label: "其他路由任务",
                 path: "guide/routing/common-router-tasks",
                 contentPath: "guide/routing/common-router-tasks"
               },
               {
-                label: "Creating custom route matches",
+                label: "创建自定义路由匹配",
                 path: "guide/routing/routing-with-urlmatcher",
                 contentPath: "guide/routing/routing-with-urlmatcher"
               },
               {
-                label: "Rendering strategies",
+                label: "渲染策略",
                 path: "guide/routing/rendering-strategies",
                 contentPath: "guide/routing/rendering-strategies"
               },
               {
-                label: "Customizing route behavior",
+                label: "自定义路由行为",
                 path: "guide/routing/customizing-route-behavior",
                 contentPath: "guide/routing/customizing-route-behavior"
               },
               {
-                label: "Router reference",
+                label: "路由器参考",
                 path: "guide/routing/router-reference",
                 contentPath: "guide/routing/router-reference"
               },
               {
-                label: "Route transition animations",
+                label: "路由过渡动画",
                 path: "guide/routing/route-transition-animations",
                 contentPath: "guide/routing/route-transition-animations"
               }
             ]
           },
           {
-            label: "Forms",
+            label: "表单",
             status: "updated",
             preserveOtherCategoryOrder: true,
             categoriesStatus: [
@@ -730,138 +730,138 @@ var require_navigation_entries = __commonJS({
             ],
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/forms",
                 contentPath: "guide/forms/overview"
               },
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/forms/signals/overview",
                 contentPath: "guide/forms/signals/overview",
                 category: "Signal Forms"
               },
               {
-                label: "Form models",
+                label: "表单模型",
                 path: "guide/forms/signals/models",
                 contentPath: "guide/forms/signals/models",
                 category: "Signal Forms"
               },
               {
-                label: "Form model design",
+                label: "表单模型设计",
                 path: "guide/forms/signals/model-design",
                 contentPath: "guide/forms/signals/designing-your-form-model",
                 category: "Signal Forms"
               },
               {
-                label: "Field state management",
+                label: "字段状态管理",
                 path: "guide/forms/signals/field-state-management",
                 contentPath: "guide/forms/signals/field-state-management",
                 category: "Signal Forms"
               },
               {
-                label: "Validation",
+                label: "验证",
                 path: "guide/forms/signals/validation",
                 contentPath: "guide/forms/signals/validation",
                 category: "Signal Forms"
               },
               {
-                label: "Form logic",
+                label: "表单逻辑",
                 path: "guide/forms/signals/form-logic",
                 contentPath: "guide/forms/signals/form-logic",
                 category: "Signal Forms"
               },
               {
-                label: "Cross-field logic",
+                label: "跨字段逻辑",
                 path: "guide/forms/signals/cross-field-logic",
                 contentPath: "guide/forms/signals/cross-field-logic",
                 category: "Signal Forms"
               },
               {
-                label: "Form submission",
+                label: "表单提交",
                 path: "guide/forms/signals/form-submission",
                 contentPath: "guide/forms/signals/form-submission",
                 category: "Signal Forms"
               },
               {
-                label: "Schemas",
+                label: "模式",
                 path: "guide/forms/signals/schemas",
                 contentPath: "guide/forms/signals/schemas",
                 category: "Signal Forms"
               },
               {
-                label: "Field metadata",
+                label: "字段元数据",
                 path: "guide/forms/signals/field-metadata",
                 contentPath: "guide/forms/signals/field-metadata",
                 category: "Signal Forms"
               },
               {
-                label: "Async operations",
+                label: "异步操作",
                 path: "guide/forms/signals/async-operations",
                 contentPath: "guide/forms/signals/async-operations",
                 category: "Signal Forms"
               },
               {
-                label: "Dynamic forms with JSON",
+                label: "使用 JSON 的动态表单",
                 path: "guide/forms/signals/dynamic-forms-with-json",
                 contentPath: "guide/forms/signals/dynamic-forms-with-json",
                 category: "Signal Forms"
               },
               {
-                label: "Custom controls",
+                label: "自定义控件",
                 path: "guide/forms/signals/custom-controls",
                 contentPath: "guide/forms/signals/custom-controls",
                 category: "Signal Forms"
               },
               {
-                label: "Testing",
+                label: "测试",
                 path: "guide/forms/signals/testing",
                 contentPath: "guide/forms/signals/testing",
                 category: "Signal Forms"
               },
               {
-                label: "Comparison with other form systems",
+                label: "与其他表单系统的比较",
                 path: "guide/forms/signals/comparison",
                 contentPath: "guide/forms/signals/comparison",
                 category: "Signal Forms"
               },
               {
-                label: "Migrating from Reactive Forms",
+                label: "从响应式表单迁移",
                 path: "guide/forms/signals/migration",
                 contentPath: "guide/forms/signals/migration",
                 category: "Signal Forms"
               },
               {
-                label: "Reactive forms",
+                label: "响应式表单",
                 path: "guide/forms/reactive-forms",
                 contentPath: "guide/forms/reactive-forms",
                 category: "Reactive Forms"
               },
               {
-                label: "Strictly typed reactive forms",
+                label: "严格类型的响应式表单",
                 path: "guide/forms/typed-forms",
                 contentPath: "guide/forms/typed-forms",
                 category: "Reactive Forms"
               },
               {
-                label: "Template-driven forms",
+                label: "模板驱动表单",
                 path: "guide/forms/template-driven-forms",
                 contentPath: "guide/forms/template-driven-forms",
                 category: "Template driven Forms"
               },
               {
-                label: "Validate form input",
+                label: "验证表单输入",
                 path: "guide/forms/form-validation",
                 contentPath: "guide/forms/form-validation",
                 category: "Reactive Forms"
               },
               {
-                label: "Validate form input",
+                label: "验证表单输入",
                 path: "guide/forms/form-validation",
                 contentPath: "guide/forms/form-validation",
                 category: "Template driven Forms"
               },
               {
-                label: "Building dynamic forms",
+                label: "构建动态表单",
                 path: "guide/forms/dynamic-forms",
                 contentPath: "guide/forms/dynamic-forms",
                 category: "Reactive Forms"
@@ -869,152 +869,152 @@ var require_navigation_entries = __commonJS({
             ]
           },
           {
-            label: "HTTP Client",
+            label: "HTTP 客户端",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/http",
                 contentPath: "guide/http/overview"
               },
               {
-                label: "Setting up HttpClient",
+                label: "设置 HttpClient",
                 path: "guide/http/setup",
                 contentPath: "guide/http/setup"
               },
               {
-                label: "Making requests",
+                label: "发出请求",
                 path: "guide/http/making-requests",
                 contentPath: "guide/http/making-requests"
               },
               {
-                label: "Reactive data fetching with httpResource",
+                label: "使用 httpResource 进行响应式数据获取",
                 path: "guide/http/http-resource",
                 contentPath: "guide/http/http-resource"
               },
               {
-                label: "Intercepting requests and responses",
+                label: "拦截请求和响应",
                 path: "guide/http/interceptors",
                 contentPath: "guide/http/interceptors"
               },
               {
-                label: "Testing",
+                label: "测试",
                 path: "guide/http/testing",
                 contentPath: "guide/http/testing"
               }
             ]
           },
           {
-            label: "Server-side & hybrid-rendering",
+            label: "服务器端与混合渲染",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/performance",
                 contentPath: "guide/performance/overview"
               },
               {
-                label: "Server-side and hybrid-rendering",
+                label: "服务器端与混合渲染",
                 path: "guide/ssr",
                 contentPath: "guide/ssr"
               },
               {
-                label: "Hydration",
+                label: "水合",
                 path: "guide/hydration",
                 contentPath: "guide/hydration"
               },
               {
-                label: "Incremental Hydration",
+                label: "增量水合",
                 path: "guide/incremental-hydration",
                 contentPath: "guide/incremental-hydration"
               }
             ]
           },
           {
-            label: "Testing",
+            label: "测试",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/testing",
                 contentPath: "guide/testing/overview"
               },
               {
-                label: "Basics of testing components",
+                label: "测试组件的基础",
                 path: "guide/testing/components-basics",
                 contentPath: "guide/testing/components-basics"
               },
               {
-                label: "Component testing scenarios",
+                label: "组件测试场景",
                 path: "guide/testing/components-scenarios",
                 contentPath: "guide/testing/components-scenarios"
               },
               {
-                label: "Testing services",
+                label: "测试服务",
                 path: "guide/testing/services",
                 contentPath: "guide/testing/services"
               },
               {
-                label: "Testing attribute directives",
+                label: "测试特性型指令",
                 path: "guide/testing/attribute-directives",
                 contentPath: "guide/testing/attribute-directives"
               },
               {
-                label: "Testing pipes",
+                label: "测试管道",
                 path: "guide/testing/pipes",
                 contentPath: "guide/testing/pipes"
               },
               {
-                label: "Testing routing and navigation",
+                label: "测试路由和导航",
                 path: "guide/routing/testing",
                 contentPath: "guide/routing/testing",
                 status: "new",
                 isCrossReferenced: true
               },
               {
-                label: "Debugging tests",
+                label: "调试测试",
                 path: "guide/testing/debugging",
                 contentPath: "guide/testing/debugging"
               },
               {
-                label: "Code coverage",
+                label: "代码覆盖率",
                 path: "guide/testing/code-coverage",
                 contentPath: "guide/testing/code-coverage"
               },
               {
-                label: "Testing utility APIs",
+                label: "测试实用 API",
                 path: "guide/testing/utility-apis",
                 contentPath: "guide/testing/utility-apis"
               },
               {
-                label: "Component harnesses overview",
+                label: "组件测试工具概览",
                 path: "guide/testing/component-harnesses-overview",
                 contentPath: "guide/testing/component-harnesses-overview"
               },
               {
-                label: "Using component harnesses in tests",
+                label: "在测试中使用组件测试工具",
                 path: "guide/testing/using-component-harnesses",
                 contentPath: "guide/testing/using-component-harnesses"
               },
               {
-                label: "Creating harnesses for your components",
+                label: "为组件创建测试工具",
                 path: "guide/testing/creating-component-harnesses",
                 contentPath: "guide/testing/creating-component-harnesses"
               },
               {
-                label: "Adding harness support for additional testing environments",
+                label: "为更多测试环境添加测试工具支持",
                 path: "guide/testing/component-harnesses-testing-environments",
                 contentPath: "guide/testing/component-harnesses-testing-environments"
               },
               {
-                label: "Migrating from Karma to Vitest",
+                label: "从 Karma 迁移到 Vitest",
                 path: "guide/testing/migrating-to-vitest",
                 contentPath: "guide/testing/migrating-to-vitest"
               },
               {
-                label: "Testing with Karma and Jasmine",
+                label: "使用 Karma 和 Jasmine 测试",
                 path: "guide/testing/karma",
                 contentPath: "guide/testing/karma"
               },
               {
-                label: "Zone.js Testing Utilities",
+                label: "Zone.js 测试实用工具",
                 path: "guide/testing/zone-js-testing-utilities",
                 contentPath: "guide/testing/zone-js-testing-utilities"
               }
@@ -1025,147 +1025,147 @@ var require_navigation_entries = __commonJS({
             status: "new",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/aria/overview",
                 contentPath: "guide/aria/overview"
               },
               {
-                label: "Accordion",
+                label: "手风琴",
                 path: "guide/aria/accordion",
                 contentPath: "guide/aria/accordion"
               },
               {
-                label: "Autocomplete",
+                label: "自动完成",
                 path: "guide/aria/autocomplete",
                 contentPath: "guide/aria/autocomplete"
               },
               {
-                label: "Combobox",
+                label: "组合框",
                 path: "guide/aria/combobox",
                 contentPath: "guide/aria/combobox"
               },
               {
-                label: "Grid",
+                label: "网格",
                 path: "guide/aria/grid",
                 contentPath: "guide/aria/grid"
               },
               {
-                label: "Listbox",
+                label: "列表框",
                 path: "guide/aria/listbox",
                 contentPath: "guide/aria/listbox"
               },
               {
-                label: "Menu",
+                label: "菜单",
                 path: "guide/aria/menu",
                 contentPath: "guide/aria/menu"
               },
               {
-                label: "Menubar",
+                label: "菜单栏",
                 path: "guide/aria/menubar",
                 contentPath: "guide/aria/menubar"
               },
               {
-                label: "Multiselect",
+                label: "多选",
                 path: "guide/aria/multiselect",
                 contentPath: "guide/aria/multiselect"
               },
               {
-                label: "Select",
+                label: "单选",
                 path: "guide/aria/select",
                 contentPath: "guide/aria/select"
               },
               {
-                label: "Tabs",
+                label: "选项卡",
                 path: "guide/aria/tabs",
                 contentPath: "guide/aria/tabs"
               },
               {
-                label: "Toolbar",
+                label: "工具栏",
                 path: "guide/aria/toolbar",
                 contentPath: "guide/aria/toolbar"
               },
               {
-                label: "Tree",
+                label: "树",
                 path: "guide/aria/tree",
                 contentPath: "guide/aria/tree"
               }
             ]
           },
           {
-            label: "Internationalization",
+            label: "国际化",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/i18n",
                 contentPath: "guide/i18n/overview"
               },
               {
-                label: "Add the localize package",
+                label: "添加 localize 包",
                 path: "guide/i18n/add-package",
                 contentPath: "guide/i18n/add-package"
               },
               {
-                label: "Refer to locales by ID",
+                label: "按 ID 引用语言环境",
                 path: "guide/i18n/locale-id",
                 contentPath: "guide/i18n/locale-id"
               },
               {
-                label: "Format data based on locale",
+                label: "根据语言环境格式化数据",
                 path: "guide/i18n/format-data-locale",
                 contentPath: "guide/i18n/format-data-locale"
               },
               {
-                label: "Prepare component for translation",
+                label: "为翻译准备组件",
                 path: "guide/i18n/prepare",
                 contentPath: "guide/i18n/prepare"
               },
               {
-                label: "Work with translation files",
+                label: "处理翻译文件",
                 path: "guide/i18n/translation-files",
                 contentPath: "guide/i18n/translation-files"
               },
               {
-                label: "Merge translations into the app",
+                label: "将翻译合并到应用",
                 path: "guide/i18n/merge",
                 contentPath: "guide/i18n/merge"
               },
               {
-                label: "Deploy multiple locales",
+                label: "部署多个语言环境",
                 path: "guide/i18n/deploy",
                 contentPath: "guide/i18n/deploy"
               },
               {
-                label: "Import global variants of the locale data",
+                label: "导入语言环境数据的全局变体",
                 path: "guide/i18n/import-global-variants",
                 contentPath: "guide/i18n/import-global-variants"
               },
               {
-                label: "Manage marked text with custom IDs",
+                label: "使用自定义 ID 管理标记文本",
                 path: "guide/i18n/manage-marked-text",
                 contentPath: "guide/i18n/manage-marked-text"
               },
               {
-                label: "Example Angular application",
+                label: "Angular 示例应用",
                 path: "guide/i18n/example",
                 contentPath: "guide/i18n/example"
               }
             ]
           },
           {
-            label: "Animations",
+            label: "动画",
             children: [
               {
-                label: "Enter and Leave animations",
+                label: "进入和离开动画",
                 path: "guide/animations",
                 contentPath: "guide/animations/enter-and-leave"
               },
               {
-                label: "Complex Animations with CSS",
+                label: "使用 CSS 的复杂动画",
                 path: "guide/animations/css",
                 contentPath: "guide/animations/css"
               },
               {
-                label: "Route transition animations",
+                label: "路由过渡动画",
                 path: "guide/routing/route-transition-animations",
                 contentPath: "guide/routing/route-transition-animations",
                 isCrossReferenced: true
@@ -1173,22 +1173,22 @@ var require_navigation_entries = __commonJS({
             ]
           },
           {
-            label: "Drag and drop",
+            label: "拖放",
             path: "guide/drag-drop",
             contentPath: "guide/drag-drop"
           }
         ]
       },
       {
-        label: "Build with AI",
+        label: "使用 AI 构建",
         children: [
           {
-            label: "Get Started",
+            label: "开始使用",
             path: "ai",
             contentPath: "ai/overview"
           },
           {
-            label: "LLM prompts and AI IDE setup",
+            label: "LLM 提示和 AI IDE 设置",
             path: "ai/develop-with-ai",
             contentPath: "ai/develop-with-ai"
           },
@@ -1199,17 +1199,17 @@ var require_navigation_entries = __commonJS({
             status: "new"
           },
           {
-            label: "Angular CLI MCP Server setup",
+            label: "Angular CLI MCP 服务器设置",
             path: "ai/mcp",
             contentPath: "ai/mcp-server-setup"
           },
           {
-            label: "Angular AI Tutor",
+            label: "Angular AI 导师",
             path: "ai/ai-tutor",
             contentPath: "ai/ai-tutor"
           },
           {
-            label: "Design Patterns",
+            label: "设计模式",
             path: "ai/design-patterns",
             contentPath: "ai/design-patterns"
           },
@@ -1222,108 +1222,108 @@ var require_navigation_entries = __commonJS({
         ]
       },
       {
-        label: "Developer Tools",
+        label: "开发工具",
         children: [
           {
             label: "Angular CLI",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "tools/cli",
                 contentPath: "tools/cli/overview"
               },
               {
-                label: "Local set-up",
+                label: "本地设置",
                 path: "tools/cli/setup-local",
                 contentPath: "tools/cli/setup-local"
               },
               {
-                label: "Building Angular apps",
+                label: "构建 Angular 应用",
                 path: "tools/cli/build",
                 contentPath: "tools/cli/build"
               },
               {
-                label: "Serving Angular apps for development",
+                label: "为开发提供 Angular 应用",
                 path: "tools/cli/serve",
                 contentPath: "tools/cli/serve"
               },
               {
-                label: "Deployment",
+                label: "部署",
                 path: "tools/cli/deployment",
                 contentPath: "tools/cli/deployment"
               },
               {
-                label: "End-to-End Testing",
+                label: "端到端测试",
                 path: "tools/cli/end-to-end",
                 contentPath: "tools/cli/end-to-end"
               },
               {
-                label: "Migrating to new build system",
+                label: "迁移到新的构建系统",
                 path: "tools/cli/build-system-migration",
                 contentPath: "tools/cli/build-system-migration"
               },
               {
-                label: "Build environments",
+                label: "构建环境",
                 path: "tools/cli/environments",
                 contentPath: "tools/cli/environments"
               },
               {
-                label: "Angular CLI builders",
+                label: "Angular CLI 构建器",
                 path: "tools/cli/cli-builder",
                 contentPath: "tools/cli/cli-builder"
               },
               {
-                label: "Generating code using schematics",
+                label: "使用原理图生成代码",
                 path: "tools/cli/schematics",
                 contentPath: "tools/cli/schematics"
               },
               {
-                label: "Authoring schematics",
+                label: "编写原理图",
                 path: "tools/cli/schematics-authoring",
                 contentPath: "tools/cli/schematics-authoring"
               },
               {
-                label: "Schematics for libraries",
+                label: "库的原理图",
                 path: "tools/cli/schematics-for-libraries",
                 contentPath: "tools/cli/schematics-for-libraries"
               },
               {
-                label: "Template type checking",
+                label: "模板类型检查",
                 path: "tools/cli/template-typecheck",
                 contentPath: "tools/cli/template-typecheck"
               },
               {
-                label: "Ahead-of-time (AOT) compilation",
+                label: "预编译（AOT）",
                 path: "tools/cli/aot-compiler",
                 contentPath: "tools/cli/aot-compiler"
               },
               {
-                label: "AOT metadata errors",
+                label: "AOT 元数据错误",
                 path: "tools/cli/aot-metadata-errors",
                 contentPath: "tools/cli/aot-metadata-errors"
               }
             ]
           },
           {
-            label: "Libraries",
+            label: "库",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "tools/libraries",
                 contentPath: "tools/libraries/overview"
               },
               {
-                label: "Creating Libraries",
+                label: "创建库",
                 path: "tools/libraries/creating-libraries",
                 contentPath: "tools/libraries/creating-libraries"
               },
               {
-                label: "Using Libraries",
+                label: "使用库",
                 path: "tools/libraries/using-libraries",
                 contentPath: "tools/libraries/using-libraries"
               },
               {
-                label: "Angular Package Format",
+                label: "Angular 包格式",
                 path: "tools/libraries/angular-package-format",
                 contentPath: "tools/libraries/angular-package-format"
               }
@@ -1333,141 +1333,141 @@ var require_navigation_entries = __commonJS({
             label: "DevTools",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "tools/devtools",
                 contentPath: "tools/devtools/overview"
               },
               {
-                label: "Components",
+                label: "组件",
                 path: "tools/devtools/component",
                 contentPath: "tools/devtools/component"
               },
               {
-                label: "Profiler",
+                label: "性能分析器",
                 path: "tools/devtools/profiler",
                 contentPath: "tools/devtools/profiler"
               },
               {
-                label: "Injectors",
+                label: "注入器",
                 path: "tools/devtools/injectors",
                 contentPath: "tools/devtools/injectors"
               },
               {
-                label: "Signals",
+                label: "信号",
                 path: "tools/devtools/signals",
                 contentPath: "tools/devtools/signals"
               },
               {
-                label: "Router Tree",
+                label: "路由树",
                 path: "tools/devtools/router",
                 contentPath: "tools/devtools/router"
               }
             ]
           },
           {
-            label: "Language Service",
+            label: "语言服务",
             path: "tools/language-service",
             contentPath: "tools/language-service"
           }
         ]
       },
       {
-        label: "Best Practices",
+        label: "最佳实践",
         children: [
           {
-            label: "Style Guide",
+            label: "风格指南",
             path: "style-guide",
             contentPath: "best-practices/style-guide"
           },
           {
-            label: "Security",
+            label: "安全",
             path: "best-practices/security",
             contentPath: "guide/security"
             // Have not refactored due to build issues
           },
           {
-            label: "Accessibility",
+            label: "无障碍",
             path: "best-practices/a11y",
             contentPath: "best-practices/a11y"
           },
           {
-            label: "Unhandled errors in Angular",
+            label: "Angular 中未处理的错误",
             path: "best-practices/error-handling",
             contentPath: "best-practices/error-handling"
           },
           {
-            label: "Performance",
+            label: "性能",
             preserveOtherCategoryOrder: true,
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "best-practices/performance",
                 contentPath: "best-practices/performance/overview"
               },
               // Loading Performance
               {
-                label: "Lazy-loaded routes",
+                label: "惰性加载的路由",
                 path: "best-practices/performance/lazy-loaded-routes",
                 contentPath: "guide/routing/loading-strategies",
                 category: "Loading Performance"
               },
               {
-                label: "Deferred loading with @defer",
+                label: "使用 @defer 延迟加载",
                 path: "best-practices/performance/defer",
                 contentPath: "guide/templates/defer",
                 category: "Loading Performance"
               },
               {
-                label: "Lazy loading services",
+                label: "惰性加载服务",
                 path: "best-practices/performance/lazy-loading-services",
                 contentPath: "guide/di/lazy-loading-services",
                 category: "Loading Performance"
               },
               {
-                label: "Image optimization",
+                label: "图片优化",
                 path: "best-practices/performance/image-optimization",
                 contentPath: "guide/image-optimization",
                 category: "Loading Performance"
               },
               {
-                label: "Server-side rendering",
+                label: "服务器端渲染",
                 path: "best-practices/performance/ssr",
                 contentPath: "guide/ssr",
                 category: "Loading Performance"
               },
               // Runtime Performance
               {
-                label: "Overview",
+                label: "概览",
                 path: "best-practices/runtime-performance",
                 contentPath: "best-practices/runtime-performance/overview",
                 category: "Runtime Performance"
               },
               {
-                label: "Zoneless",
+                label: "无 Zone",
                 path: "guide/zoneless",
                 contentPath: "guide/zoneless",
                 category: "Runtime Performance"
               },
               {
-                label: "Slow computations",
+                label: "缓慢的计算",
                 path: "best-practices/slow-computations",
                 contentPath: "best-practices/runtime-performance/slow-computations",
                 category: "Runtime Performance"
               },
               {
-                label: "Skipping component subtrees",
+                label: "跳过组件子树",
                 path: "best-practices/skipping-subtrees",
                 contentPath: "best-practices/runtime-performance/skipping-subtrees",
                 category: "Runtime Performance"
               },
               {
-                label: "Zone pollution",
+                label: "Zone 污染",
                 path: "best-practices/zone-pollution",
                 contentPath: "best-practices/runtime-performance/zone-pollution",
                 category: "Runtime Performance"
               },
               {
-                label: "Chrome DevTools profiling",
+                label: "Chrome DevTools 性能分析",
                 path: "best-practices/profiling-with-chrome-devtools",
                 contentPath: "best-practices/runtime-performance/profiling-with-chrome-devtools",
                 category: "Runtime Performance"
@@ -1475,14 +1475,14 @@ var require_navigation_entries = __commonJS({
             ]
           },
           {
-            label: "Keeping up-to-date",
+            label: "保持最新",
             path: "update",
             contentPath: "best-practices/update"
           }
         ]
       },
       {
-        label: "Developer Events",
+        label: "开发者活动",
         children: [
           {
             label: "Angular v22 Release",
@@ -1491,14 +1491,14 @@ var require_navigation_entries = __commonJS({
             status: "new"
           },
           {
-            label: "Angular v21 Release",
+            label: "Angular v21 发布",
             path: "events/v21",
             contentPath: "events/v21"
           }
         ]
       },
       {
-        label: "Extended Ecosystem",
+        label: "扩展生态系统",
         children: [
           {
             label: "NgModules",
@@ -1506,107 +1506,107 @@ var require_navigation_entries = __commonJS({
             contentPath: "guide/ngmodules/overview"
           },
           {
-            label: "Legacy Animations",
+            label: "旧版动画",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "guide/legacy-animations",
                 contentPath: "guide/animations/overview"
               },
               {
-                label: "Transition and Triggers",
+                label: "过渡和触发器",
                 path: "guide/legacy-animations/transition-and-triggers",
                 contentPath: "guide/animations/transition-and-triggers"
               },
               {
-                label: "Complex Sequences",
+                label: "复杂序列",
                 path: "guide/legacy-animations/complex-sequences",
                 contentPath: "guide/animations/complex-sequences"
               },
               {
-                label: "Reusable Animations",
+                label: "可复用动画",
                 path: "guide/legacy-animations/reusable-animations",
                 contentPath: "guide/animations/reusable-animations"
               },
               {
-                label: "Migrating to Native CSS Animations",
+                label: "迁移到原生 CSS 动画",
                 path: "guide/animations/migration",
                 contentPath: "guide/animations/migration"
               }
             ]
           },
           {
-            label: "Using RxJS with Angular",
+            label: "在 Angular 中使用 RxJS",
             children: [
               {
-                label: "Signals interop",
+                label: "信号互操作",
                 path: "ecosystem/rxjs-interop",
                 contentPath: "ecosystem/rxjs-interop/signals-interop"
               },
               {
-                label: "Component output interop",
+                label: "组件输出互操作",
                 path: "ecosystem/rxjs-interop/output-interop",
                 contentPath: "ecosystem/rxjs-interop/output-interop"
               },
               {
-                label: "Unsubscribing with takeUntilDestroyed",
+                label: "使用 takeUntilDestroyed 取消订阅",
                 path: "ecosystem/rxjs-interop/take-until-destroyed",
                 contentPath: "ecosystem/rxjs-interop/take-until-destroyed"
               }
             ]
           },
           {
-            label: "Service Workers & PWAs",
+            label: "Service Worker 与 PWA",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "ecosystem/service-workers",
                 contentPath: "ecosystem/service-workers/overview"
               },
               {
-                label: "Getting started",
+                label: "开始使用",
                 path: "ecosystem/service-workers/getting-started",
                 contentPath: "ecosystem/service-workers/getting-started"
               },
               {
-                label: "Custom service worker scripts",
+                label: "自定义 Service Worker 脚本",
                 path: "ecosystem/service-workers/custom-service-worker-scripts",
                 contentPath: "ecosystem/service-workers/custom-service-worker-scripts"
               },
               {
-                label: "Configuration file",
+                label: "配置文件",
                 path: "ecosystem/service-workers/config",
                 contentPath: "ecosystem/service-workers/config"
               },
               {
-                label: "Communicating with the service worker",
+                label: "与 Service Worker 通信",
                 path: "ecosystem/service-workers/communications",
                 contentPath: "ecosystem/service-workers/communications"
               },
               {
-                label: "Push notifications",
+                label: "推送通知",
                 path: "ecosystem/service-workers/push-notifications",
                 contentPath: "ecosystem/service-workers/push-notifications"
               },
               {
-                label: "Service worker devops",
+                label: "Service Worker DevOps",
                 path: "ecosystem/service-workers/devops",
                 contentPath: "ecosystem/service-workers/devops"
               },
               {
-                label: "App shell pattern",
+                label: "应用外壳模式",
                 path: "ecosystem/service-workers/app-shell",
                 contentPath: "ecosystem/service-workers/app-shell"
               }
             ]
           },
           {
-            label: "Web workers",
+            label: "Web Worker",
             path: "ecosystem/web-workers",
             contentPath: "ecosystem/web-workers"
           },
           {
-            label: "Custom build pipeline",
+            label: "自定义构建管道",
             path: "ecosystem/custom-build-pipeline",
             contentPath: "ecosystem/custom-build-pipeline"
           },
@@ -1628,7 +1628,7 @@ var require_navigation_entries = __commonJS({
             path: "https://github.com/google-pay/google-pay-button#angular"
           },
           {
-            label: "YouTube player",
+            label: "YouTube 播放器",
             path: "https://github.com/angular/components/blob/main/src/youtube-player/README.md"
           },
           {
@@ -1643,10 +1643,10 @@ var require_navigation_entries = __commonJS({
       },
       ...(0, core_1.isDevMode)() ? [
         {
-          label: "Adev Dev Guide",
+          label: "Adev 开发指南",
           children: [
             {
-              label: "Kitchen Sink",
+              label: "大杂烩",
               path: "kitchen-sink",
               contentPath: "kitchen-sink"
             }
@@ -1663,35 +1663,35 @@ var require_navigation_entries = __commonJS({
       {
         path: "tutorials",
         contentPath: "tutorials/home",
-        label: "Tutorials"
+        label: "教程"
       }
     ];
     exports.REFERENCE_SUB_NAVIGATION_DATA = [
       {
-        label: "Roadmap",
+        label: "路线图",
         path: "roadmap",
         contentPath: "reference/roadmap"
       },
       {
-        label: "Get involved",
+        label: "参与其中",
         path: "https://github.com/angular/angular/blob/main/CONTRIBUTING.md"
       },
       {
-        label: "API Reference",
+        label: "API 参考",
         preserveOtherCategoryOrder: true,
         children: [
           {
-            label: "Overview",
+            label: "概览",
             path: "api"
           },
           ...getApiNavigationItems()
         ]
       },
       {
-        label: "CLI Reference",
+        label: "CLI 参考",
         children: [
           {
-            label: "Overview",
+            label: "概览",
             path: "cli",
             contentPath: "reference/cli"
           },
@@ -1703,7 +1703,7 @@ var require_navigation_entries = __commonJS({
             label: "ng analytics",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "cli/analytics"
               },
               {
@@ -1732,7 +1732,7 @@ var require_navigation_entries = __commonJS({
             label: "ng cache",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "cli/cache"
               },
               {
@@ -1757,7 +1757,7 @@ var require_navigation_entries = __commonJS({
             label: "ng completion",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "cli/completion"
               },
               {
@@ -1786,7 +1786,7 @@ var require_navigation_entries = __commonJS({
             label: "ng generate",
             children: [
               {
-                label: "Overview",
+                label: "概览",
                 path: "cli/generate"
               },
               {
@@ -1902,10 +1902,10 @@ var require_navigation_entries = __commonJS({
         ]
       },
       {
-        label: "Error Encyclopedia",
+        label: "错误百科",
         children: [
           {
-            label: "Overview",
+            label: "概览",
             path: "errors",
             contentPath: "reference/errors/overview"
           },
@@ -1913,10 +1913,10 @@ var require_navigation_entries = __commonJS({
         ]
       },
       {
-        label: "Extended Diagnostics",
+        label: "扩展诊断",
         children: [
           {
-            label: "Overview",
+            label: "概览",
             path: "extended-diagnostics",
             contentPath: "reference/extended-diagnostics/overview"
           },
@@ -1924,114 +1924,114 @@ var require_navigation_entries = __commonJS({
         ]
       },
       {
-        label: "Versioning and releases",
+        label: "版本控制与发布",
         path: "reference/releases",
         contentPath: "reference/releases"
       },
       {
-        label: "Version compatibility",
+        label: "版本兼容性",
         path: "reference/versions",
         contentPath: "reference/versions"
       },
       {
-        label: "Update guide",
+        label: "更新指南",
         path: "update-guide"
       },
       {
-        label: "Configurations",
+        label: "配置",
         children: [
           {
-            label: "File structure",
+            label: "文件结构",
             path: "reference/configs/file-structure",
             contentPath: "reference/configs/file-structure"
           },
           {
-            label: "Workspace configuration",
+            label: "工作区配置",
             path: "reference/configs/workspace-config",
             contentPath: "reference/configs/workspace-config"
           },
           {
-            label: "Angular compiler options",
+            label: "Angular 编译器选项",
             path: "reference/configs/angular-compiler-options",
             contentPath: "reference/configs/angular-compiler-options"
           },
           {
-            label: "npm dependencies",
+            label: "npm 依赖",
             path: "reference/configs/npm-packages",
             contentPath: "reference/configs/npm-packages"
           }
         ]
       },
       {
-        label: "Migrations",
+        label: "迁移",
         children: [
           {
-            label: "Overview",
+            label: "概览",
             path: "reference/migrations",
             contentPath: "reference/migrations/overview"
           },
           {
-            label: "Standalone",
+            label: "独立组件",
             path: "reference/migrations/standalone",
             contentPath: "reference/migrations/standalone"
           },
           {
-            label: "Control Flow Syntax",
+            label: "控制流语法",
             path: "reference/migrations/control-flow",
             contentPath: "reference/migrations/control-flow"
           },
           {
-            label: "inject() Function",
+            label: "inject() 函数",
             path: "reference/migrations/inject-function",
             contentPath: "reference/migrations/inject-function"
           },
           {
-            label: "Lazy-loaded routes",
+            label: "惰性加载的路由",
             path: "reference/migrations/route-lazy-loading",
             contentPath: "reference/migrations/route-lazy-loading"
           },
           {
-            label: "Signal inputs",
+            label: "信号输入",
             path: "reference/migrations/signal-inputs",
             contentPath: "reference/migrations/signal-inputs"
           },
           {
-            label: "Outputs",
+            label: "输出",
             path: "reference/migrations/outputs",
             contentPath: "reference/migrations/outputs"
           },
           {
-            label: "Signal queries",
+            label: "信号查询",
             path: "reference/migrations/signal-queries",
             contentPath: "reference/migrations/signal-queries"
           },
           {
-            label: "Clean up unused imports",
+            label: "清理未使用的导入",
             path: "reference/migrations/cleanup-unused-imports",
             contentPath: "reference/migrations/cleanup-unused-imports"
           },
           {
-            label: "Self-closing tags",
+            label: "自闭合标签",
             path: "reference/migrations/self-closing-tags",
             contentPath: "reference/migrations/self-closing-tags"
           },
           {
-            label: "NgClass to Class",
+            label: "从 NgClass 迁移到 Class",
             path: "reference/migrations/ngclass-to-class",
             contentPath: "reference/migrations/ngclass-to-class"
           },
           {
-            label: "NgStyle to Style",
+            label: "从 NgStyle 迁移到 Style",
             path: "reference/migrations/ngstyle-to-style",
             contentPath: "reference/migrations/ngstyle-to-style"
           },
           {
-            label: "Router Testing Module Migration",
+            label: "RouterTestingModule 迁移",
             path: "reference/migrations/router-testing-module-migration",
             contentPath: "reference/migrations/router-testing-module-migration"
           },
           {
-            label: "CommonModule to Standalone",
+            label: "从 CommonModule 迁移到独立组件",
             path: "reference/migrations/common-to-standalone",
             contentPath: "reference/migrations/common-to-standalone"
           },
@@ -2045,12 +2045,12 @@ var require_navigation_entries = __commonJS({
     ];
     exports.FOOTER_NAVIGATION_DATA = [
       {
-        label: "Press Kit",
+        label: "媒体资料",
         path: "press-kit",
         contentPath: "reference/press-kit"
       },
       {
-        label: "License",
+        label: "许可证",
         path: "license",
         contentPath: "reference/license"
       }
@@ -2985,7 +2985,7 @@ var updateGuidePageRoute = __spreadValues({
   path: referenceNavigationItems.find((r) => r.path === DEFAULT_PAGES.UPDATE).path,
   loadComponent: () => import("./chunk-OJF24TH7.js"),
   data: __spreadProps(__spreadValues({}, commonReferenceRouteData), {
-    label: "Update guide"
+    label: "更新指南"
   })
 }, false ? { \u0275entryName: "src/app/features/update/update.component.ts" } : {});
 var cliReferencePageRoutes = mapNavigationItemsToRoutes(referenceNavigationItems.filter((r) => r.path?.startsWith(`${PAGE_PREFIX.CLI}/`)), __spreadValues({
@@ -3033,7 +3033,7 @@ var routes = [
       __spreadValues({
         path: "",
         loadComponent: () => import("./chunk-ZBU3ZRFY.js"),
-        data: { label: "Home" }
+        data: { label: "首页" }
       }, false ? { \u0275entryName: "src/app/features/home/home.component.ts" } : {}),
       {
         path: PAGE_PREFIX.DOCS,
@@ -3046,7 +3046,7 @@ var routes = [
       __spreadValues({
         path: PAGE_PREFIX.PLAYGROUND,
         loadComponent: () => import("./chunk-W2XQ43SJ.js"),
-        data: __spreadProps(__spreadValues({}, commonTutorialRouteData), { label: "Playground" })
+        data: __spreadProps(__spreadValues({}, commonTutorialRouteData), { label: "演练场" })
       }, false ? { \u0275entryName: "src/app/features/playground/playground.component.ts" } : {}),
       ...SUB_NAVIGATION_ROUTES,
       ...API_REFERENCE_ROUTES,
@@ -3059,7 +3059,7 @@ var routes = [
   __spreadValues({
     path: "**",
     loadComponent: () => import("./chunk-MBHSZXGN.js").then((m) => m.NotFound),
-    data: { label: "Page not found" }
+    data: { label: "页面未找到" }
   }, false ? { \u0275entryName: "src/app/features/not-found/not-found.ts" } : {})
 ];
 
