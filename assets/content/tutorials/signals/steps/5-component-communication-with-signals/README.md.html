@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    f="/tutorials/signals/4-managing-async-data-with-signals">使用信号管理异步数据</a>，那么让我们来探索 Angular 基于信号的 <code>input()</code> API，用于将数据从父组件传递到子组件，使组件数据流更具响应性和效率。如果您熟悉其他框架中的组件 props，那么 inputs 的概念是相同的。</p>
+    </header>
+    <p>既然您已经学习了<a href="/tutorials/signals/4-managing-async-data-with-signals">使用信号管理异步数据</a>，那么让我们来探索 Angular 基于信号的 <code>input()</code> API，用于将数据从父组件传递到子组件，使组件数据流更具响应性和效率。如果您熟悉其他框架中的组件 props，那么 inputs 的概念是相同的。</p>
 <p>在此活动中，您将向产品卡片组件添加信号输入，并了解父组件数据如何响应式地向下流动。</p>
 <hr />
     <ol class="docs-steps">
@@ -22,22 +23,28 @@
     <a href="#add-signal-inputs-to-productcard" class="docs-anchor" tabindex="-1" aria-label="Link to Add signal inputs to ProductCard">向 ProductCard 添加信号输入</a>
   </h3>
   
-      <p>Add signal <a href="/api/core/input"><code>input()</code></a> functions to receive data in the <code>product-card</code> component.</p>
+      <p>添加信号 <code>input()</code> 函数以在 <code>product-card</code> 组件中接收数据。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add imports for signal inputs</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add these signal inputs</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">name </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">price </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">available </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>Notice how <a href="/api/core/input"><code>input.required()</code></a> creates an input that must be provided, while <a href="/api/core/input"><code>input()</code></a> with a default value is optional.</p>
+  </div><p>请注意 <code>input.required()</code> 如何创建一个必须提供的输入，而带有默认值的 <code>input()</code> 是可选的。</p>
 
-    r" tabindex="-1" aria-label="Link to Connect inputs to the template">将输入连接到模板</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="connect-inputs-to-the-template">
+    <a href="#connect-inputs-to-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Connect inputs to the template">将输入连接到模板</a>
   </h3>
   
-      <p>Update the template in <code>product-card</code> to display the signal input values.</p>
+      <p>更新 <code>product-card</code> 中的模板以显示信号输入值。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"product-card"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -54,11 +61,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>输入信号在模板中的工作方式与常规信号一样——像调用函数一样调用它们来访问其值。</p>
 
-    d-inputs">
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="connect-parent-signals-to-child-inputs">
     <a href="#connect-parent-signals-to-child-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Connect parent signals to child inputs">将父信号连接到子输入</a>
   </h3>
   
-      <p>Update the <code>product-card</code> usage in <code>app.ts</code> to pass dynamic signal values instead of static ones.</p>
+      <p>更新 <code>app.ts</code> 中 <code>product-card</code> 的用法，以传递动态信号值而不是静态值。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Change from static values: --&gt;</span></span>
@@ -66,12 +78,18 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- To dynamic signals: --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">product-card</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [name]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"productName()"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [price]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"productPrice()"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [available]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"productAvailable()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>The square brackets <code>[]</code> create property bindings that pass the current signal values to the child.</p>
+  </div><p>方括号 <code>[]</code> 创建属性绑定，将当前信号值传递给子组件。</p>
 
-    ctive-updates" class="docs-anchor" tabindex="-1" aria-label="Link to Test reactive updates">测试响应式更新</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="test-reactive-updates">
+    <a href="#test-reactive-updates" class="docs-anchor" tabindex="-1" aria-label="Link to Test reactive updates">测试响应式更新</a>
   </h3>
   
-      <p>Add methods in <code>app.ts</code> to update the parent signals and see how the child component reacts automatically.</p>
+      <p>在 <code>app.ts</code> 中添加方法来更新父信号，看看子组件如何自动响应。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateProduct</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -86,12 +104,18 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Add controls to test reactivity --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"controls"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"updateProduct()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Update Product </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Data">数据</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"updateProduct()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Update Product </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Data">Data</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"toggleAvailability()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Toggle Availability&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>当父信号发生变化时，子组件会自动接收并显示新值！</p>
 
-    /code> 从父组件接收数据</li>
+    </li>
+    
+    </ol>
+    <p>太棒了！您已经了解了信号输入的工作原理：</p>
+
+  <ul class="docs-list">
+    <li><strong>信号输入</strong> - 使用 <code>input()</code> 和 <code>input.required()</code> 从父组件接收数据</li>
 <li><strong>响应式更新</strong> - 当父信号值更改时，子组件会自动更新</li>
 <li><strong>类型安全</strong> - 信号输入提供完整的 TypeScript 类型检查</li>
 <li><strong>默认值</strong> - 可选输入可以具有默认值，而必需输入必须提供</li>

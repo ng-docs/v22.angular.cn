@@ -13,7 +13,9 @@
     </header>
     <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> is available for injection by default in Angular v21 and later.</p>
 
-  <h2 id="providing-httpclient-through-dependency-injection">通过依赖注入提供 <code>HttpClient</code></h2>
+  <h2 id="providing-httpclient-through-dependency-injection">
+    <a href="#providing-httpclient-through-dependency-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Providing HttpClient through dependency injection">通过依赖注入提供 <code>HttpClient</code></a>
+  </h2>
   <p>You can use the <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> helper function to configure the default HTTP feature set or add features in the application <code>providers</code> in <code>app.config.ts</code>.</p>
 <div class="docs-code">
     
@@ -37,7 +39,9 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // This service can now make HTTP requests via `this.http`.</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h2 id="configuring-features-of-httpclient">配置 <code>HttpClient</code> 的特性</h2>
+  <h2 id="configuring-features-of-httpclient">
+    <a href="#configuring-features-of-httpclient" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring features of HttpClient">配置 <code>HttpClient</code> 的特性</a>
+  </h2>
   <p><a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> accepts a list of optional feature configurations to enable or configure different aspects of the client. This section details the optional features and their usage.</p>
 
   <h3 id="withxhr">
@@ -57,17 +61,23 @@
 
     </div>
     
-  <h3 id="withinterceptors">withInterceptors(...)</h3>
+  <h3 id="withinterceptors">
+    <a href="#withinterceptors" class="docs-anchor" tabindex="-1" aria-label="Link to withInterceptors(...)"><code>withInterceptors(...)</code></a>
+  </h3>
   <p><a href="/api/common/http/withInterceptors"><code>withInterceptors</code></a> 配置将处理通过 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 发起的请求的拦截器函数集。有关更多信息，请参阅 <a href="guide/http/interceptors">拦截器指南</a>。</p>
 
-  <h3 id="withinterceptorsfromdi">withInterceptorsFromDi()</h3>
+  <h3 id="withinterceptorsfromdi">
+    <a href="#withinterceptorsfromdi" class="docs-anchor" tabindex="-1" aria-label="Link to withInterceptorsFromDi()"><code>withInterceptorsFromDi()</code></a>
+  </h3>
   <p><a href="/api/common/http/withInterceptorsFromDi"><code>withInterceptorsFromDi</code></a> 在 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 配置中包含了旧式的基于类的拦截器。有关更多信息，请参阅 <a href="guide/http/interceptors">拦截器指南</a>。</p>
 
       <div class="docs-alert docs-alert-helpful">
         <p><strong>有帮助：</strong> 函数式拦截器（通过 <a href="/api/common/http/withInterceptors"><code>withInterceptors</code></a>）具有更可预测的排序，我们推荐使用它们而不是基于 DI 的拦截器。</p>
       </div>
       
-  <h3 id="withrequestsmadeviaparent">withRequestsMadeViaParent()</h3>
+  <h3 id="withrequestsmadeviaparent">
+    <a href="#withrequestsmadeviaparent" class="docs-anchor" tabindex="-1" aria-label="Link to withRequestsMadeViaParent()"><code>withRequestsMadeViaParent()</code></a>
+  </h3>
   <p>默认情况下，当你在给定注入器中使用 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 配置 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 时，此配置将覆盖父注入器中可能存在的任何 <code>HttpClient</code> 配置。</p>
 <p>When you add <a href="/api/common/http/withRequestsMadeViaParent"><code>withRequestsMadeViaParent()</code></a>, <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> is configured to instead pass requests up to the <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> instance in the parent injector, once they've passed through any configured interceptors at this level. This is useful if you want to <em>add</em> interceptors in a child injector while still sending the request through the parent injector's interceptors.</p>
 
@@ -75,7 +85,9 @@
         <p><strong>关键：</strong>你必须在当前注入器之上配置一个 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 实例，否则此选项无效，当你尝试使用它时会遇到运行时错误。</p>
       </div>
       
-  <h3 id="withjsonpsupport">withJsonpSupport()</h3>
+  <h3 id="withjsonpsupport">
+    <a href="#withjsonpsupport" class="docs-anchor" tabindex="-1" aria-label="Link to withJsonpSupport()"><code>withJsonpSupport()</code></a>
+  </h3>
   
     <div class="docs-callout docs-callout-critical">
       <h3>JSONP is deprecated</h3>
@@ -88,13 +100,19 @@
         <p><strong>提示：</strong> 如果可能，请优先使用 <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a> 而不是 JSONP 来发出跨域请求。</p>
       </div>
       
-  <h3 id="withxsrfconfiguration">withXsrfConfiguration(...)</h3>
+  <h3 id="withxsrfconfiguration">
+    <a href="#withxsrfconfiguration" class="docs-anchor" tabindex="-1" aria-label="Link to withXsrfConfiguration(...)"><code>withXsrfConfiguration(...)</code></a>
+  </h3>
   <p>Including this option allows customization of <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>'s built-in XSRF security functionality. See the <a href="best-practices/security">security guide</a> for more information.</p>
 
-  <h3 id="withnoxsrfprotection">withNoXsrfProtection()</h3>
+  <h3 id="withnoxsrfprotection">
+    <a href="#withnoxsrfprotection" class="docs-anchor" tabindex="-1" aria-label="Link to withNoXsrfProtection()"><code>withNoXsrfProtection()</code></a>
+  </h3>
   <p>包含此选项将禁用 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 内置的 XSRF 安全功能。有关更多信息，请参阅 <a href="best-practices/security">安全指南</a>。</p>
 
-  <h2 id="httpclientmodule-based-configuration">基于 <code>HttpClientModule</code> 的配置</h2>
+  <h2 id="httpclientmodule-based-configuration">
+    <a href="#httpclientmodule-based-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to HttpClientModule-based configuration">基于 <code>HttpClientModule</code> 的配置</a>
+  </h2>
   <p>一些应用可能使用基于 NgModules 的旧版 API 来配置 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>。</p>
 <p>下表列出了 <code>@angular/common/http</code> 中可用的 NgModule 以及它们与上述提供者配置函数的关系。</p>
 

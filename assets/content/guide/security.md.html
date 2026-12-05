@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    der>
+    </header>
     <p>本主题介绍了 Angular 内置的针对常见 Web 应用漏洞和攻击（如跨站脚本攻击）的保护。
 它不涵盖应用级别的安全性，例如身份验证和授权。</p>
 <p>有关下面描述的攻击和缓解措施的更多信息，请参阅 <a href="https://www.owasp.org/index.php/Category:OWASP_Guide_Project" target="_blank">开放 Web 应用安全项目 (OWASP) 指南</a>。</p>
@@ -107,7 +107,7 @@
   </h3>
   <p>以下模板绑定了 <code>htmlSnippet</code> 的值。一次是通过将其插值到元素的内容中，另一次是通过将其绑定到元素的 <code>innerHTML</code> 属性：</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/inner-html-binding.component.html" header="inner-html-binding.component.html">
-    <div class="docs-code-header"><h3>src/app/inner-html-binding.component.html</h3></div>
+    <div class="docs-code-header"><h3>inner-html-binding.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Binding">Binding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> innerHTML&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Bound value:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"e2e-inner-html-interpolated"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ htmlSnippet }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -118,7 +118,7 @@
 请注意，将攻击者可能控制的值绑定到 <code>innerHTML</code> 通常会导致 XSS 漏洞。
 例如，可以按以下方式运行 JavaScript：</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/inner-html-binding.component.ts" header="inner-html-binding.component.ts (class)">
-    <div class="docs-code-header"><h3>src/app/inner-html-binding.component.ts (类)</h3></div>
+    <div class="docs-code-header"><h3>inner-html-binding.component.ts (class)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> InnerHtmlBindingComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // For example, a user/attacker-controlled value from a URL.</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  htmlSnippet</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Template &lt;script&gt;alert("0wned")&lt;/script&gt; &lt;b&gt;Syntax&lt;/b&gt;'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -157,7 +157,7 @@
   <p>请记住，值是否安全取决于上下文，因此请为你的预期值用途选择正确的上下文。
 假设以下模板需要将 URL 绑定到 <code>javascript:alert(...)</code> 调用：</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/bypass-security.component.html" header="bypass-security.component.html (URL)">
-    <div class="docs-code-header"><h3>src/app/bypass-security.component.html (URL)</h3></div>
+    <div class="docs-code-header"><h3>bypass-security.component.html (URL)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;An untrusted URL:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"e2e-dangerous-url"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [href]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"dangerousUrl"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Click me&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;A trusted URL:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -165,7 +165,7 @@
   </div><p>通常，Angular 会自动对 URL 进行无害化处理，禁用危险代码，并在开发模式下，将此操作记录到控制台。
 为了防止这种情况，请使用 <code>bypassSecurityTrustUrl</code> 调用将 URL 值标记为受信任的 URL：</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/bypass-security.component.ts" header="bypass-security.component.ts (trust-url)">
-    <div class="docs-code-header"><h3>src/app/bypass-security.component.ts (trust-url)</h3></div>
+    <div class="docs-code-header"><h3>bypass-security.component.ts (trust-url)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private sanitizer </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/DomSanitizer">DomSanitizer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // javascript: URLs are dangerous if attacker controlled.</span></span>
@@ -178,7 +178,7 @@
 <code>&lt;iframe src&gt;</code> 属性是资源 URL 安全上下文，因为不受信任的来源可能会偷偷放入文件下载，而毫无戒心的用户可能会运行这些文件。
 为了防止这种情况，请调用组件上的方法来构造受信任的视频 URL，这将使 Angular 允许绑定到 <code>&lt;iframe src&gt;</code> 中：</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/bypass-security.component.html" header="bypass-security.component.html (iframe)">
-    <div class="docs-code-header"><h3>src/app/bypass-security.component.html (iframe)</h3></div>
+    <div class="docs-code-header"><h3>bypass-security.component.html (iframe)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Resource">Resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> URL:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Showing: {{ dangerousVideoUrl }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Trusted:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -198,7 +198,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  title</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"unTrusted video url"</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">iframe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><div class="docs-code" path="adev/src/content/examples/security/src/app/bypass-security.component.ts" header="bypass-security.component.ts (trust-video-url)">
-    <div class="docs-code-header"><h3>src/app/bypass-security.component.ts (trust-video-url)</h3></div>
+    <div class="docs-code-header"><h3>bypass-security.component.ts (trust-video-url)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateVideoUrl</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(id: string) {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Appending an ID to a YouTube URL is safe.</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Always make sure to construct SafeValue objects as</span></span>
@@ -267,15 +267,16 @@ You can set the nonce for Angular in one of the following ways:</p>
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>default-src &#39;self&#39;;</code></td>
+<td align="left"><code>style-src 'self' 'nonce-randomNonceGoesHere';</code></td>
 <td align="left">允许页面从同一来源 (<code>'self'</code>) 加载全局样式，以及 Angular 使用 <code>nonce-randomNonceGoesHere</code> 插入的样式。</td>
 </tr>
 <tr>
-<td align="left"><code>style-src &#39;self&#39; &#39;nonce-randomNonceGoesHere&#39;;</code></td>
+<td align="left"><code>script-src 'self' 'nonce-randomNonceGoesHere';</code></td>
 <td align="left">允许页面从同一来源 (<code>'self'</code>) 加载 JavaScript，以及 Angular CLI 使用 <code>nonce-randomNonceGoesHere</code> 插入的脚本。仅当使用关键 CSS 内联时才需要这样做。</td>
 </tr>
 <tr>
-<td align="left"><code>script-src &#39;self&#39; &#39;nonce-randomNonceGoesHere&#39;;</code></td>
+<td align="left"><code>Angular 本身仅需要这些设置即可正常运行。
+随着项目的增长，你可能需要扩展 CSP 设置以适应特定于你的应用的额外特性。</code></td>
 <td align="left">Allows the page to load JavaScript from the same origin (<code>&#39;self&#39;</code>) and scripts inserted by the Angular CLI with the <code>nonce-randomNonceGoesHere</code>. Required only when you enable critical CSS inlining or subresource integrity (which injects an import map to validate dynamically imported chunks), both of which add inline scripts to <code>index.html</code>.</td>
 </tr>
 
@@ -364,19 +365,19 @@ For example, if your build avoids inline scripts, configure your host to send th
 <td align="left">Angular CLI 打捆器在创建惰性代码块文件时使用此策略。</td>
 </tr>
 <tr>
-<td align="left"><code>angular#bundler</code></td>
+<td align="left"><code>angular#unsafe-bypass</code></td>
 <td align="left">对于使用 Angular 的 <a href="api/platform-browser/DomSanitizer">DomSanitizer</a> 中任何绕过安全性的方法（例如 <code>bypassSecurityTrustHtml</code>）的应用，将使用此策略。任何使用这些方法的应用都必须启用此策略。</td>
 </tr>
 <tr>
-<td align="left"><code>angular#unsafe-bypass</code></td>
+<td align="left"><code>angular#unsafe-jit</code></td>
 <td align="left">此策略由 <a href="api/core/Compiler">即时 (JiT) 编译器</a> 使用。如果你的应用直接与 JiT 编译器交互，或者正在使用 <a href="api/platform-browser-dynamic/platformBrowserDynamic">platform browser dynamic</a> 在 JiT 模式下运行，则必须启用此策略。</td>
 </tr>
 <tr>
-<td align="left"><code>angular#unsafe-jit</code></td>
+<td align="left"><code>angular#unsafe-upgrade</code></td>
 <td align="left">此策略由 <a href="api/upgrade/static/UpgradeModule">@angular/upgrade</a> 包使用。如果你的应用是 AngularJS 混合应用，则必须启用此策略。</td>
 </tr>
 <tr>
-<td align="left"><code>angular#unsafe-upgrade</code></td>
+<td align="left"><code>你应该在以下位置配置受信任类型的 HTTP 标头：</code></td>
 <td align="left">生产环境服务基础设施</td>
 </tr>
 
@@ -461,7 +462,9 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
 <p><code>HttpClient</code> XSRF/CSRF 安全性</p>
 <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 支持一种用于防止 XSRF 攻击的<a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery#Cookie-to-header_token" target="_blank">通用机制</a>。在执行 HTTP 请求时，拦截器会从 Cookie 中读取一个令牌（默认是 <code>XSRF-TOKEN</code>），并将其设置为 HTTP 标头 <code>X-XSRF-TOKEN</code>。由于只有在您的域上运行的代码才能读取 Cookie，因此后端可以确信该 HTTP 请求来自您的客户端应用程序，而不是来自攻击者。</p>
 
-  <h3 id="httpclient-xsrf-csrf-security">默认情况下，拦截器会在所有修改请求（例如 <code>POST</code>）上，向相对 URL 发送此标头，但不会在 GET/HEAD 请求或带有绝对 URL 的请求上发送。</h3>
+  <h3 id="httpclient-xsrf-csrf-security">
+    <a href="#httpclient-xsrf-csrf-security" class="docs-anchor" tabindex="-1" aria-label="Link to HttpClient XSRF/CSRF security">默认情况下，拦截器会在所有修改请求（例如 <code>POST</code>）上，向相对 URL 发送此标头，但不会在 GET/HEAD 请求或带有绝对 URL 的请求上发送。</a>
+  </h3>
   <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 支持一种 <a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery#Cookie-to-header_token" target="_blank">常用机制</a> 来防止 XSRF 攻击。在执行 HTTP 请求时，拦截器会从 cookie 中读取一个令牌（默认是 <code>XSRF-TOKEN</code>），并将其设置为 HTTP 标头 <code>X-XSRF-TOKEN</code>。由于只有在你域上运行的代码才能读取 cookie，因此后端可以确定该 HTTP 请求来自你的客户端应用程序，而不是来自攻击者。</p>
 <p>默认情况下，拦截器会在所有发送到相对 URL 的变更请求（例如 <code>POST</code>）上发送此标头，但不会在 GET/HEAD 请求或带有绝对 URL 的请求上发送。</p>
 

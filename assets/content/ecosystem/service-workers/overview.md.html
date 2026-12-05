@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    er>
+    </header>
     
       <div class="docs-alert docs-alert-important">
         <p><strong>重要提示：</strong> Angular Service Worker 是一个基本的缓存工具，用于简单的离线支持，功能集有限。除安全修复外，我们不接受任何新功能。有关更高级的缓存和离线功能，我们建议直接探索原生浏览器 API。</p>
@@ -39,7 +39,23 @@
   <ul class="docs-list">
     <li><p>缓存应用就像安装原生应用。
   应用作为一个单元进行缓存，所有文件一起更新。</p>
-内容的哈希值。
+</li>
+<li><p>正在运行的应用继续使用所有文件的相同版本运行。
+  它不会突然开始接收来自较新版本的缓存文件，这些文件很可能不兼容。</p>
+</li>
+<li><p>当用户刷新应用时，他们会看到最新的完全缓存的版本。
+  新选项卡加载最新的缓存代码。</p>
+</li>
+<li><p>更新在后台发生，在更改发布后相对较快。
+  在安装并准备好更新之前，将提供应用的先前版本。</p>
+</li>
+<li><p>Service Worker 在可能的情况下节省带宽。
+  仅当资源已更改时才下载。</p>
+</li>
+
+  </ul>
+  <p>为了支持这些行为，Angular Service Worker 从服务器加载一个<em>清单</em>文件。
+该文件名为 <code>ngsw.json</code>（不要与 <a href="https://developer.mozilla.org/docs/Web/Manifest" target="_blank">Web 应用清单</a>混淆），描述了要缓存的资源，并包括每个文件内容的哈希值。
 当部署应用的更新时，清单的内容会更改，从而通知 Service Worker 应下载并缓存新版本的应用。
 此清单是从 CLI 生成的名为 <code>ngsw-config.json</code> 的配置文件生成的。</p>
 <p>安装 Angular Service Worker 与<a href="ecosystem/service-workers/getting-started#adding-a-service-worker-to-your-project">运行 Angular CLI 命令</a>一样简单。

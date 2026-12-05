@@ -1,8 +1,8 @@
-<div class="docs-api"><header class="docs-reference-header"><span class="docs-reference-category">@angular/localize/init</span><div class="docs-reference-title"><div><h1>$localize</h1><div class="docs-api-item-label type-constant full">constant</div><div class="docs-api-item-label type-stable full">stable</div></div><a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/blob/main/packages/localize/src/localize/src/localize.ts#L150-L165" title="View source" aria-label="View source"><i role="presentation" aria-hidden="true" class="material-symbols-outlined">code</i></a></div><section class="docs-reference-description"><p>标记要本地化的模板字面量字符串。</p></section>-section"><h2 id="api" class="docs-reference-section-heading"><a class="docs-anchor" href="#api" aria-label="Link to API section" tabindex="-1">API</a></h2><div class=" docs-code"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0">
+<div class="docs-api"><header class="docs-reference-header"><span class="docs-reference-category">@angular/localize/init</span><div class="docs-reference-title"><div><h1>$localize</h1><div class="docs-api-item-label type-constant full">constant</div><div class="docs-api-item-label type-stable full">stable</div></div><a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/blob/main/packages/localize/src/localize/src/localize.ts#L150-L165" title="查看源码" aria-label="查看源码"><i role="presentation" aria-hidden="true" class="material-symbols-outlined">code</i></a></div><section class="docs-reference-description"><p>标记要本地化的模板字面量字符串。</p></section></header><div class="docs-reference-section docs-reference-api-section"><h2 id="api" class="docs-reference-section-heading"><a class="docs-anchor" href="#api" aria-label="Link to API section" tabindex="-1">API</a></h2><div class=" docs-code"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0">
     <code>
       <span class="line "><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/localize/init/$localize">$localize</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LocalizeFn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
     </code>
-    </pre></div></div><div class="docs-reference-section"><h2 id="description" class="docs-reference-section-heading"><a class="docs-anchor" href="#description" aria-label="Link to Description section" tabindex="-1">描述</a></h2><div><p>标记要本地化的模板字面量字符串。</p>
+    </pre></div></div><div class="docs-reference-section"><h2 id="description" class="docs-reference-section-heading"><a class="docs-anchor" href="#description" aria-label="Link to 描述 section" tabindex="-1">描述</a></h2><div><p>标记要本地化的模板字面量字符串。</p>
 <p>例如：</p>
 <div class="docs-code">
     
@@ -55,4 +55,11 @@ template; it cannot be introduced only by a translation.</p>
 <p>有三种场景：</p>
 
   <ul class="docs-list">
-    <li><strong>编译时内联</strong>：<a href="/api/localize/init/$localize"><code>$localize</code></a> 标记在编译时由转译器转换，移除该标记并将模板字面量字符串替换为转译工具提供的翻译集合中的翻译字面量字符串。
+    <li><p><strong>编译时内联</strong>：<a href="/api/localize/init/$localize"><code>$localize</code></a> 标记在编译时由转译器转换，移除该标记并将模板字面量字符串替换为转译工具提供的翻译集合中的翻译字面量字符串。</p>
+</li>
+<li><p><strong>运行时求值</strong>：<a href="/api/localize/init/$localize"><code>$localize</code></a> 标记是一个运行时函数，它使用运行时加载的翻译集合中的字符串替换和重新排序模板字面量字符串的各个部分（静态字符串和表达式）。</p>
+</li>
+<li><p><strong>直通求值</strong>：<a href="/api/localize/init/$localize"><code>$localize</code></a> 标记是一个运行时函数，它仅对原始模板字面量字符串进行求值，而不对各个部分应用任何翻译。此版本用于开发期间或不需要翻译本地化模板字面量时。</p>
+</li>
+
+  </ul></div></div></div>

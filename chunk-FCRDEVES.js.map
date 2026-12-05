@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/accessibility/src/app/app.component.ts",
+    "src/content/examples/accessibility/src/app/app.component.html"
+  ],
+  "sourcesContent": [
+    "import {Component} from '@angular/core';\nimport {ExampleProgressbarComponent} from './progress-bar.component';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: './app.component.html',\n  styleUrls: ['./app.component.css'],\n  imports: [ExampleProgressbarComponent],\n})\nexport class AppComponent {\n  progress = 0;\n\n  setProgress($event: Event) {\n    this.progress = +($event.target as HTMLInputElement).value;\n  }\n}\n",
+    "<h1>Accessibility Example</h1>\n<!-- #docregion template -->\n<label for=\"progress-value\">\n  Enter an example progress value\n  <input\n    id=\"progress-value\"\n    type=\"number\"\n    min=\"0\"\n    max=\"100\"\n    [value]=\"progress\"\n    (input)=\"setProgress($event)\"\n  />\n</label>\n\n<!-- The user of the progressbar sets an aria-label to communicate what the progress means. -->\n<app-example-progressbar [value]=\"progress\" aria-label=\"Example of a progress bar\" />\n<!-- #enddocregion template -->\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;AAAA;;AASM,IAAO,eAAP,MAAO,cAAY;EACvB,WAAW;EAEX,YAAY,QAAa;AACvB,SAAK,WAAW,CAAE,OAAO,OAA4B;EACvD;;qCALW,eAAY;EAAA;yEAAZ,eAAY,WAAA,CAAA,CAAA,UAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,OAAA,gBAAA,GAAA,CAAA,MAAA,kBAAA,QAAA,UAAA,OAAA,KAAA,OAAA,OAAA,GAAA,SAAA,OAAA,GAAA,CAAA,cAAA,6BAAA,GAAA,OAAA,CAAA,GAAA,UAAA,SAAA,sBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACTzB,MAAA,yBAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,uBAAA;AAAqB,MAAA,uBAAA;AAEzB,MAAA,yBAAA,GAAA,SAAA,CAAA;AACE,MAAA,iBAAA,GAAA,mCAAA;AACA,MAAA,yBAAA,GAAA,SAAA,CAAA;AAME,MAAA,qBAAA,SAAA,SAAA,6CAAA,QAAA;AAAA,eAAS,IAAA,YAAA,MAAA;MAAmB,CAAA;AAN9B,MAAA,uBAAA,EAOE;AAIJ,MAAA,oBAAA,GAAA,2BAAA,CAAA;;;AANI,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,SAAA,IAAA,QAAA;AAMqB,MAAA,oBAAA;AAAA,MAAA,qBAAA,SAAA,IAAA,QAAA;;oBDRb,2BAA2B,GAAA,QAAA,CAAA,iDAAA,EAAA,CAAA;;;sEAE1B,cAAY,CAAA;UANxB;uBACW,YAAU,SAGX,CAAC,2BAA2B,GAAC,UAAA,2fAAA,QAAA,CAAA,qHAAA,EAAA,CAAA;;;;6EAE3B,cAAY,EAAA,WAAA,gBAAA,UAAA,+DAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "993ffe3c-42e3-51c1-b045-4d02f1e6c093"
+}

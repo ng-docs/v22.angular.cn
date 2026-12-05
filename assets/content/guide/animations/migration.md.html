@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    >@angular/animations</code> 包在 v20.2 版本起已弃用，该版本还引入了新的 <code>animate.enter</code> 和 <code>animate.leave</code> 特性，用于为您的应用程序添加动画。使用这些新特性，您可以将所有基于 <code>@angular/animations</code> 的动画替换为纯 CSS 或 JS 动画库。从应用程序中移除 <code>@angular/animations</code> 可以显著减小 JavaScript 包的大小。原生 CSS 动画通常提供更优越的性能，因为它们可以利用硬件加速。本指南将引导您完成将代码从 <code>@angular/animations</code> 重构为原生 CSS 动画的过程。</p>
+    </header>
+    <p><code>@angular/animations</code> 包在 v20.2 版本起已弃用，该版本还引入了新的 <code>animate.enter</code> 和 <code>animate.leave</code> 特性，用于为您的应用程序添加动画。使用这些新特性，您可以将所有基于 <code>@angular/animations</code> 的动画替换为纯 CSS 或 JS 动画库。从应用程序中移除 <code>@angular/animations</code> 可以显著减小 JavaScript 包的大小。原生 CSS 动画通常提供更优越的性能，因为它们可以利用硬件加速。本指南将引导您完成将代码从 <code>@angular/animations</code> 重构为原生 CSS 动画的过程。</p>
 
   <h2 id="how-to-write-animations-in-native-css">
     <a href="#how-to-write-animations-in-native-css" class="docs-anchor" tabindex="-1" aria-label="Link to How to write animations in native CSS">如何在原生 CSS 中编写动画</a>
@@ -28,7 +29,7 @@
     <a href="#with-animations-package" class="docs-anchor" tabindex="-1" aria-label="Link to With Animations Package">使用动画包</a>
   </h4>
   <div class="docs-code" path="adev/src/content/examples/animations/src/app/animations.1.ts" header="animations.ts">
-    <div class="docs-code-header"><h3>src/app/animations.ts</h3></div>
+    <div class="docs-code-header"><h3>animations.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> sharedAnimation</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> animation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    height: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -42,7 +43,7 @@
     <a href="#with-native-css" class="docs-anchor" tabindex="-1" aria-label="Link to With Native CSS">使用原生 CSS</a>
   </h4>
   <div class="docs-code" path="adev/src/content/examples/animations/src/app/animations.css" header="animations.css">
-    <div class="docs-code-header"><h3>src/app/animations.css</h3></div>
+    <div class="docs-code-header"><h3>animations.css</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@keyframes</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> sharedAnimation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  to</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -85,7 +86,7 @@
     <a href="#animating-state-and-styles-with-native-css" class="docs-anchor" tabindex="-1" aria-label="Link to With Native CSS">使用原生 CSS</a>
   </h4>
   <div class="docs-code" path="adev/src/content/examples/animations/src/app/animations.css" header="animations.css">
-    <div class="docs-code-header"><h3>src/app/animations.css</h3></div>
+    <div class="docs-code-header"><h3>animations.css</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.open</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'200px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  opacity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -108,7 +109,7 @@
   <p>animations 包的 <code>animate()</code> 函数允许提供时序，如持续时间、延迟和缓动。这可以通过 CSS 中的多个 CSS 属性或简写属性原生完成。</p>
 <p>在 CSS 中为关键帧动画指定 <code>animation-duration</code>、<code>animation-delay</code> 和 <code>animation-timing-function</code>，或者使用 <a href="/api/animations/animation"><code>animation</code></a> 简写属性。</p>
 <div class="docs-code" path="adev/src/content/examples/animations/src/app/animations.css" header="animations.css">
-    <div class="docs-code-header"><h3>src/app/animations.css</h3></div>
+    <div class="docs-code-header"><h3>animations.css</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.example-element</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  animation-duration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">s</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  animation-delay</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -120,7 +121,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>同样，对于不使用 <a href="/api/animations/keyframes"><code>@keyframes</code></a> 的动画，你可以使用 <code>transition-duration</code>、<code>transition-delay</code> 和 <code>transition-timing-function</code> 以及 <a href="/api/animations/transition"><code>transition</code></a> 简写属性。</p>
 <div class="docs-code" path="adev/src/content/examples/animations/src/app/animations.css" header="animations.css">
-    <div class="docs-code-header"><h3>src/app/animations.css</h3></div>
+    <div class="docs-code-header"><h3>animations.css</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.example-element</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition-duration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">s</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition-delay</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -869,7 +870,9 @@
   </div><p>将此类应用于元素会阻止该元素上的任何动画触发。你也可以选择将此范围限定到你的整个 DOM 或 DOM 的某个部分来强制执行此行为。但是，这会阻止动画事件触发。如果你正在等待元素移除的动画事件，此解决方案将不起作用。一种变通方法是将持续时间设置为 1 毫秒。</p>
 
     <ol class="docs-ordered-list" start="2">
-      <li>使用 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"><code>prefers-reduced-motion</code></a> 媒体查询，确保为偏好较少动画的用户不播放任何动画。ally</p>
+      <li><p>使用 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"><code>prefers-reduced-motion</code></a> 媒体查询，确保为偏好较少动画的用户不播放任何动画。</p>
+</li>
+<li><p>Prevent adding animation classes programmatically</p>
 </li>
 
     </ol>
@@ -897,7 +900,9 @@
   <p>在动画包中，你可以使用 <a href="/api/animations/query"><code>query()</code></a> 函数通过 CSS 类名来定位特定元素，类似于 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector"><code>document.querySelector()</code></a>。在原生 CSS 动画的世界中，这是不必要的。相反，你可以使用你的 CSS 选择器来定位子类并应用任何所需的 <code>transform</code> 或 <a href="/api/animations/animation"><code>animation</code></a>。</p>
 <p>要在模板中切换子节点的类，你可以使用类和样式绑定在正确的位置添加动画。</p>
 
-  <h3 id="stagger">stagger()</h3>
+  <h3 id="stagger">
+    <a href="#stagger" class="docs-anchor" tabindex="-1" aria-label="Link to Stagger()">Stagger()</a>
+  </h3>
   <p><a href="/api/animations/stagger"><code>stagger()</code></a> 函数允许你通过指定时间来延迟列表中每个项目的动画，以创建级联效果。你可以通过使用 <code>animation-delay</code> 或 <code>transition-delay</code> 在原生 CSS 中复制此行为。下面是该 CSS 可能的样子示例。</p>
 
   <h4 id="stagger-with-animations-package">

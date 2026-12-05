@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/aria/grid/src/pill-list/basic/app/app.ts",
+    "src/content/examples/aria/grid/src/pill-list/basic/app/app.html"
+  ],
+  "sourcesContent": [
+    "import {Component, signal} from '@angular/core';\nimport {Grid, GridRow, GridCell, GridCellWidget} from '@angular/aria/grid';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: 'app.html',\n  styleUrl: 'app.css',\n  imports: [Grid, GridRow, GridCell, GridCellWidget],\n})\nexport class App {\n  tags = signal(['Unleash', 'Your', 'Creativity', 'With', 'Angular', 'Aria']);\n\n  removeTag(index: number) {\n    this.tags.update((tags) => [...tags.slice(0, index), ...tags.slice(index + 1)]);\n  }\n}\n",
+    "<div ngGrid colWrap=\"continuous\" class=\"basic-pill-list\">\n  @for (tag of tags(); track $index) {\n    <div ngGridRow>\n      <span ngGridCell>#{{ tag }}</span>\n      <span ngGridCell>\n        <button\n          ngGridCellWidget\n          aria-label=\"remove tag\"\n          class=\"material-symbols-outlined\"\n          (click)=\"removeTag($index)\"\n          translate=\"no\"\n        >\n          close\n        </button>\n      </span>\n    </div>\n  }\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;;;ACEI,IAAA,yBAAA,GAAA,OAAA,CAAA,EAAe,GAAA,QAAA,CAAA;AACI,IAAA,iBAAA,CAAA;AAAU,IAAA,uBAAA;AAC3B,IAAA,yBAAA,GAAA,QAAA,CAAA,EAAiB,GAAA,UAAA,CAAA;AAKb,IAAA,qBAAA,SAAA,SAAA,6CAAA;AAAA,YAAA,YAAA,wBAAA,GAAA,EAAA;AAAA,YAAA,SAAA,wBAAA;AAAA,aAAA,sBAAS,OAAA,UAAA,SAAA,CAAiB;IAAA,CAAA;AAG1B,IAAA,iBAAA,GAAA,SAAA;AACF,IAAA,uBAAA,EAAS,EACJ;;;;AAXU,IAAA,oBAAA,CAAA;AAAA,IAAA,6BAAA,KAAA,MAAA;;;ADMjB,IAAO,MAAP,MAAO,KAAG;EACd,OAAO;IAAO,CAAC,WAAW,QAAQ,cAAc,QAAQ,WAAW,MAAM;;;;;;EAEzE,UAAU,OAAa;AACrB,SAAK,KAAK,OAAO,CAAC,SAAS,CAAC,GAAG,KAAK,MAAM,GAAG,KAAK,GAAG,GAAG,KAAK,MAAM,QAAQ,CAAC,CAAC,CAAC;EAChF;;qCALW,MAAG;EAAA;yEAAH,MAAG,WAAA,CAAA,CAAA,UAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,UAAA,IAAA,WAAA,cAAA,GAAA,iBAAA,GAAA,CAAA,aAAA,EAAA,GAAA,CAAA,cAAA,EAAA,GAAA,CAAA,oBAAA,IAAA,cAAA,cAAA,aAAA,MAAA,GAAA,6BAAA,GAAA,OAAA,CAAA,GAAA,UAAA,SAAA,aAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACThB,MAAA,yBAAA,GAAA,OAAA,CAAA;AACE,MAAA,2BAAA,GAAA,oBAAA,GAAA,GAAA,OAAA,GAAA,gCAAA;AAgBF,MAAA,uBAAA;;;AAhBE,MAAA,oBAAA;AAAA,MAAA,qBAAA,IAAA,KAAA,CAAM;;oBDMI,MAAM,SAAS,UAAU,cAAc,GAAA,QAAA,CAAA,6hDAAA,EAAA,CAAA;;;sEAEtC,KAAG,CAAA;UANf;uBACW,YAAU,SAGX,CAAC,MAAM,SAAS,UAAU,cAAc,GAAC,UAAA,odAAA,QAAA,CAAA,m4CAAA,EAAA,CAAA;;;;6EAEvC,KAAG,EAAA,WAAA,OAAA,UAAA,iEAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "dc27b553-eded-522b-abe2-805fb635fa7a"
+}

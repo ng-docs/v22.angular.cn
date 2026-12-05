@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    学会了<a href="/tutorials/signals/9-query-child-elements-with-signal-queries">如何使用信号查询来查询子元素</a>，现在让我们来探索如何使用 effect 来响应信号变化。Effect 是当其依赖项发生变化时自动运行的函数，非常适合用于日志记录、DOM 操作或 API 调用等副作用。</p>
+    </header>
+    <p>既然你已经学会了<a href="/tutorials/signals/9-query-child-elements-with-signal-queries">如何使用信号查询来查询子元素</a>，现在让我们来探索如何使用 effect 来响应信号变化。Effect 是当其依赖项发生变化时自动运行的函数，非常适合用于日志记录、DOM 操作或 API 调用等副作用。</p>
 <p><strong>重要提示：Effect 应该是你最后考虑的 API。</strong>对于派生值，请始终优先使用 <code>computed()</code>；对于可以派生和手动设置的值，请优先使用 <code>linkedSignal()</code>。如果你发现自己使用 effect 将数据从一个信号复制到另一个信号，这表明你应该将你的事实之源（source-of-truth）移到更高层，并改用 <code>computed()</code> 或 <code>linkedSignal()</code>。Effect 最适合将信号状态同步到命令式、非信号 API。</p>
 <p>在此活动中，你将学习如何为响应信号变化的合法副作用恰当地使用 <code>effect()</code> 函数。</p>
 <hr /><p>你有一个已经设置好信号的主题管理器应用。现在你将添加 effects 来自动响应信号变化。</p>
@@ -24,14 +25,20 @@
     <a href="#import-effect-function" class="docs-anchor" tabindex="-1" aria-label="Link to Import effect function">导入 effect 函数</a>
   </h3>
   
-      <p>Add <a href="/api/core/effect"><code>effect</code></a> to your existing imports.</p>
+      <p>将 <code>effect</code> 添加到你现有的导入中。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add effect to existing imports</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>The <a href="/api/core/effect"><code>effect</code></a> function creates a reactive side effect that runs automatically when any signals it reads change.</p>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p><code>effect</code> 函数创建一个响应式的副作用，当它读取的任何信号发生变化时，该副作用会自动运行。</p>
 
-    "#create-an-effect-for-local-storage" class="docs-anchor" tabindex="-1" aria-label="Link to Create an effect for local storage">为本地存储创建一个 effect</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-an-effect-for-local-storage">
+    <a href="#create-an-effect-for-local-storage" class="docs-anchor" tabindex="-1" aria-label="Link to Create an effect for local storage">为本地存储创建一个 effect</a>
   </h3>
   
       <p>添加一个 effect，当主题更改时自动将其保存到本地存储。</p>
@@ -46,7 +53,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>此 effect 在主题信号更改时运行，自动持久化用户的偏好设置。</p>
 
-    ctivity">
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-an-effect-for-logging-user-activity">
     <a href="#create-an-effect-for-logging-user-activity" class="docs-anchor" tabindex="-1" aria-label="Link to Create an effect for logging user activity">创建一个用于记录用户活动的 effect</a>
   </h3>
   
@@ -65,7 +77,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>此 effect 展示了 effects 如何读取多个信号并对其中任何信号的变化做出反应。</p>
 
-    eate-an-effect-with-cleanup">
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-an-effect-with-cleanup">
     <a href="#create-an-effect-with-cleanup" class="docs-anchor" tabindex="-1" aria-label="Link to Create an effect with cleanup">创建一个带清理功能的 effect</a>
   </h3>
   
@@ -90,7 +107,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>This effect reads no signals while it runs, because <code>this.theme()</code> is only called later inside the <code>setInterval</code> callback. It runs once and never re-runs, so the cleanup only happens when the component is destroyed, for example when the preview reloads.</p>
 
-    er" aria-hidden="true"></span>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="test-the-effects">
     <a href="#test-the-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Test the effects">测试 effects</a>
@@ -100,13 +120,18 @@
 
   <ul class="docs-list">
     <li><strong>Toggle Theme</strong> - See localStorage saves</li>
-<li><strong>Login/Logout</strong> - See user activity logging</li>
-<li><strong>Watch Timer</strong> - See periodic theme logging every 5 seconds</li>
+<li><strong>登录/登出</strong> - 查看用户活动日志</li>
+<li><strong>观察计时器</strong> - 查看每 5 秒一次的周期性主题日志</li>
 
   </ul>
   <p>Effects run once when the component is created, so some of these logs appear before you click anything. After that, they run again whenever the signals they read change.</p>
 
-    ist">
+    </li>
+    
+    </ol>
+    <p>太棒了！你现在已经学会了如何将 effects 与信号一起使用。需要记住的关键概念：</p>
+
+  <ul class="docs-list">
     <li><strong>Effects 是响应式的</strong>：当它们读取的任何信号发生变化时，它们会自动运行</li>
 <li><strong>仅用于副作用</strong>：非常适合日志记录、DOM 操作、API 调用以及同步到命令式 API</li>
 <li><strong>清理</strong>：使用 <code>onCleanup</code> 回调来清理计时器或订阅等资源</li>

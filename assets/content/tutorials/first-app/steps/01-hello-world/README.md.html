@@ -58,16 +58,21 @@ When working in the browser playground, you do not need to <code>ng serve</code>
       <p>Start by clicking the "Download" icon in the top right pane of the code editor. This will download a <code>.zip</code> file containing the source code for this tutorial. Open this in your local Terminal and IDE then move on to testing the default app.</p>
 <p>在本教程的任何步骤中，你都可以单击此图标来下载该步骤的源码并从那里开始。</p>
 
-      <h3 id="test-the-default-app">
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="test-the-default-app">
     <a href="#test-the-default-app" class="docs-anchor" tabindex="-1" aria-label="Link to Test the default app">测试默认应用</a>
   </h3>
   
       <p>在此步骤中，下载默认起始应用后，你将构建默认的 Angular 应用。
 这确认你的开发环境具备继续本教程所需的条件。</p>
-<p>In the <strong>Terminal</strong> pane of your IDE:</p>
+<p>在 IDE 的 <strong>终端</strong> 窗格中：</p>
 
     <ol class="docs-ordered-list">
-      <li><p>In your project directory, navigate to the <code>first-app</code> directory.</p>
+      <li><p>在你的项目目录中，导航到 <code>first-app</code> 目录。</p>
 </li>
 <li><p>运行此命令以安装运行应用所需的依赖项。</p>
 <div class="docs-code shell">
@@ -80,34 +85,50 @@ When working in the browser playground, you do not need to <code>ng serve</code>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> serve</span></span></code></pre>
   </div><p>应用应该可以成功构建，且不报错。</p>
 </li>
-<li><p>In a web browser on your development computer, open <code>http://localhost:4200</code>.</p>
+<li><p>在开发计算机的 Web 浏览器中，打开 <code>http://localhost:4200</code>。</p>
 </li>
 <li><p>确认默认网站出现在浏览器中。</p>
 </li>
-<li><p>You can leave <code>ng serve</code> running as you complete the next steps.</p>
+<li><p>在完成后续步骤时，你可以保持 <code>ng serve</code> 运行。</p>
 </li>
 
     </ol>
     
-    s (<code>/src</code>).</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="review-the-files-in-the-project">
+    <a href="#review-the-files-in-the-project" class="docs-anchor" tabindex="-1" aria-label="Link to Review the files in the project">审阅项目中的文件</a>
+  </h3>
+  
+      <p>在此步骤中，你将了解构成默认 Angular 应用的文件。</p>
+<p>在 IDE 的 <strong>资源管理器</strong> 窗格中：</p>
 
     <ol class="docs-ordered-list">
-      <li><code>index.html</code> is the app's top level HTML template.</li>
-<li><code>styles.css</code> is the app's top level style sheet.</li>
-<li><code>main.ts</code> is where the app starts running.</li>
-<li><code>favicon.ico</code> is the app's icon, just as you would find in any web site.</li>
+      <li>在你的项目目录中，导航到 <code>first-app</code> 目录。</li>
+<li>Open the <code>src</code> directory to see these files.
+    <ol class="docs-ordered-list">
+      <li><p><code>index.html</code> 是应用的顶层 HTML 模板。</p>
+
+    <ol class="docs-ordered-list">
+      <li><code>styles.css</code> 是应用的顶层样式表。</li>
+<li><code>main.ts</code> 是应用开始运行的地方。</li>
+<li><code>favicon.ico</code> 是应用的图标，就像你在任何网站中找到的那样。</li>
+<li><code>app.ts</code> 是描述 <code>app-root</code> 组件的源文件。
+ 这是应用中的顶层 Angular 组件。组件是 Angular 应用的基本构建块。
+ 组件描述包括组件的代码、HTML 模板和样式，这些可以在此文件中或在单独的文件中进行描述。</li>
 
     </ol>
     </li>
-<li><p>In the file explorer, find the Angular app's component files (<code>/app</code>).</p>
+<li><p>在本应用中，样式位于单独的文件中，而组件的代码和 HTML 模板则位于此文件中。</p>
 
     <ol class="docs-ordered-list">
-      <li><p><code>app.ts</code> is the source file that describes the <code>app-root</code> component.
-This is the top-level Angular component in the app. A component is the basic building block of an Angular application.
-The component description includes the component's code, HTML template, and styles, which can be described in this file, or in separate files.</p>
+      <li><p><code>app.css</code> 是此组件的样式表。</p>
 <p>新组件会添加到此目录中。</p>
 </li>
-<li><p><code>app.css</code> is the style sheet for this component.</p>
+<li><p>在文件资源管理器中，找到图像目录 (<code>/assets</code>)，其中包含应用使用的图像。</p>
 </li>
 <li><p><code>.angular</code> 包含构建 Angular 应用所需的文件。</p>
 </li>
@@ -119,11 +140,11 @@ The component description includes the component's code, HTML template, and styl
 <li><p>In the file explorer, find the files and directories that an Angular app needs to build and run. They are not files that you normally interact with.</p>
 
     <ol class="docs-ordered-list">
-      <li><code>.angular</code> has files required to build the Angular app.</li>
-<li><code>.node_modules</code> has the node.js packages that the app uses.</li>
-<li><code>angular.json</code> describes the Angular app to the app building tools.</li>
-<li><code>package.json</code> is used by <code>npm</code> (the node package manager) to run the finished app.</li>
-<li><code>tsconfig.*</code> are the files that describe the app's configuration to the TypeScript compiler.</li>
+      <li><code>angular.json</code> 向应用构建工具描述 Angular 应用。</li>
+<li><code>tsconfig.*</code> 是向 TypeScript 编译器描述应用配置的文件。</li>
+<li>审阅构成 Angular 应用项目的文件后，继续下一步。</li>
+<li>创建 <code>Hello World</code></li>
+<li>在此步骤中，你将更新 Angular 项目文件以更改显示的内容。</li>
 
     </ol>
     </li>
@@ -134,7 +155,30 @@ The component description includes the component's code, HTML template, and styl
     </ol>
     <p>在你的 IDE 中：</p>
 
-    shiki-dark:#E1E4E8">&lt;!</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">doctype</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> html</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-hello-world">
+    <a href="#create-hello-world" class="docs-anchor" tabindex="-1" aria-label="Link to Create Hello World">打开 <code>first-app/src/index.html</code>。
+ 注意：此步骤和下一步仅适用于你的本地环境！</a>
+  </h3>
+  
+      <p>在 <code>index.html</code> 中，将 <code>&lt;title&gt;</code> 元素替换为以下代码以更新应用的标题。</p>
+<p>在 src/index.html 中替换</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>然后，保存你刚刚对 <code>index.html</code> 所做的更改。</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p>接下来，打开 <code>first-app/src/app/app.ts</code>。</p>
+      </div>
+      </li>
+<li><p>在 <code>app.ts</code> 的 <a href="/api/core/Component"><code>@Component</code></a> 定义中，将 <code>template</code> 行替换为以下代码，以更改应用组件中的文本。</p>
+<div class="docs-code" path="adev/src/content/tutorials/first-app/steps/02-Home/src/index.html" visiblelines="5" header="Replace in src/index.html">
+    <div class="docs-code-header"><h3>Replace in src/index.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;!</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">doctype</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> html</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">html</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> lang</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"en"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">head</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">meta</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> charset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"utf-8"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -151,16 +195,16 @@ The component description includes the component's code, HTML template, and styl
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">body</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">html</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Then, save the changes you just made to <code>index.html</code>.</p>
+  </div><p>在 <code>app.ts</code> 的 <code>App</code> 类定义中，将 <code>title</code> 行替换为以下代码，以更改组件标题。</p>
 </li>
-<li><p>Next, open <code>first-app/src/app/app.ts</code>.</p>
+<li><p>在 src/app/app.ts 中替换</p>
 </li>
-<li><p>In <code>app.ts</code>, in the <a href="/api/core/Component"><code>@Component</code></a> definition, replace the <code>template</code> line with this code to change the text in the app component.</p>
+<li><p>然后，保存你对 <code>app.ts</code> 所做的更改。</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/02-Home/src/app/app.ts" visiblelines="6" header="Replace in src/app/app.ts">
-    <div class="docs-code-header"><h3>如果你在步骤 1 中停止了 <code>ng serve</code> 命令，在你的 IDE 的 <strong>Terminal</strong> 窗口中，再次运行 <code>ng serve</code>。</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Replace in src/app/app.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello world!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -170,12 +214,12 @@ The component description includes the component's code, HTML template, and styl
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  title</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'homes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div></li>
-<li><p>In <code>app.ts</code>, in the <code>App</code> class definition, replace the <code>title</code> line with this code to change the component title.</p>
+<li><p>打开你的浏览器并导航到 <code>localhost:4200</code>，确认应用能够成功构建并且在应用标题中显示 <em>Homes</em>，在应用正文中显示 <em>Hello world</em>：</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/02-Home/src/app/app.ts" visiblelines="10" header="Replace in src/app/app.ts">
-    <div class="docs-code-header"><h3>如果你在步骤 1 中停止了 <code>ng serve</code> 命令，在你的 IDE 的 <strong>Terminal</strong> 窗口中，再次运行 <code>ng serve</code>。</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Replace in src/app/app.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">` &lt;h1&gt;Hello world!&lt;/h1&gt; `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -184,13 +228,35 @@ The component description includes the component's code, HTML template, and styl
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  title</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'homes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Then, save the changes you made to <code>app.ts</code>.</p>
+  </div><p>要了解关于本课程中涵盖主题的更多信息，请访问：</p>
 </li>
-<li><p>If you stopped the <code>ng serve</code> command from step 1, in the <strong>Terminal</strong> window of your IDE, run <code>ng serve</code> again.</p>
+<li><p>Angular 组件</p>
 </li>
-<li><p>Open your browser and navigate to <code>localhost:4200</code> and confirm that the app builds without error and displays <em>Homes</em> in the title and <em>Hello world</em> in the body of your app:</p>
+<li><p>使用 Angular CLI 创建应用</p>
 <img alt="browser frame of page displaying the text 'Hello World'" src="assets/images/tutorials/first-app/homes-app-lesson-01-browser.png"></li>
 
     </ol>
     
+    </li>
+    
+    </ol>
+    
+      <div class="docs-alert docs-alert-summary">
+        <p><strong>SUMMARY:</strong> In this lesson, you updated a default Angular app to display <em>Hello world</em>.
+In the process, you learned about the <code>ng serve</code> command to serve your app locally for testing.</p>
+      </div>
+      <p>有关本课程涵盖主题的更多信息，请访问：</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/components">
+      Angular Components
+    </a>
+    
+    <a class="docs-pill" href="tools/cli">
+      Creating applications with the Angular CLI
+    </a>
+    
+
+    </nav>
     

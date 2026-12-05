@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    >结构型指令是应用于 <code>&lt;ng-template&gt;</code> 元素的指令，它们有条件地或重复地渲染 <code>&lt;ng-template&gt;</code> 的内容。</p>
+    </header>
+    <p>结构型指令是应用于 <code>&lt;ng-template&gt;</code> 元素的指令，它们有条件地或重复地渲染 <code>&lt;ng-template&gt;</code> 的内容。</p>
 <p>For everyday conditional and repeated rendering, use Angular's built-in <a href="guide/templates/control-flow">control flow blocks</a> (<code>@if</code>, <code>@for</code>, and <code>@switch</code>). Write a structural directive when you need reusable rendering behavior that control flow doesn't cover, such as gating content behind a permission check or providing a template with data from an external source.</p>
 
   <h2 id="example-use-case">
@@ -175,7 +176,7 @@
       <tbody>
         <tr>
 <td align="left"><code>prefix</code> 和不带修饰的 <code>expression</code></td>
-<td align="left"><code>[prefix]=&quot;expression&quot;</code></td>
+<td align="left"><code>[prefix]="expression"</code></td>
 </tr>
 <tr>
 <td align="left"><code>keyExp</code></td>
@@ -183,7 +184,7 @@
 </tr>
 <tr>
 <td align="left"><code>let local</code></td>
-<td align="left"><code>let-local=&quot;export&quot;</code></td>
+<td align="left"><code>let-local="export"</code></td>
 </tr>
 
       </tbody>
@@ -206,24 +207,24 @@
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>*myDir=&quot;let item of [1,2,3]&quot;</code></td>
-<td align="left"><code>&lt;ng-template myDir let-item [myDirOf]=&quot;[1, 2, 3]&quot;&gt;</code></td>
+<td align="left"><code>*myDir="let item of [1,2,3]"</code></td>
+<td align="left"><code>&lt;ng-template myDir let-item [myDirOf]="[1, 2, 3]"&gt;</code></td>
 </tr>
 <tr>
-<td align="left"><code>*myDir=&quot;let item of [1,2,3] as items; trackBy: myTrack; index as i&quot;</code></td>
-<td align="left"><code>&lt;ng-template myDir let-item [myDirOf]=&quot;[1,2,3]&quot; let-items=&quot;myDirOf&quot; [myDirTrackBy]=&quot;myTrack&quot; let-i=&quot;index&quot;&gt;</code></td>
+<td align="left"><code>*myDir="let item of [1,2,3] as items; trackBy: myTrack; index as i"</code></td>
+<td align="left"><code>&lt;ng-template myDir let-item [myDirOf]="[1,2,3]" let-items="myDirOf" [myDirTrackBy]="myTrack" let-i="index"&gt;</code></td>
 </tr>
 <tr>
 <td align="left"><code>*ngComponentOutlet=&quot;componentClass&quot;</code></td>
-<td align="left"><code>&lt;ng-template [ngComponentOutlet]=&quot;componentClass&quot;&gt;</code></td>
+<td align="left"><code>&lt;ng-template [ngComponentOutlet]="componentClass"&gt;</code></td>
 </tr>
 <tr>
 <td align="left"><code>*ngComponentOutlet=&quot;componentClass; inputs: myInputs&quot;</code></td>
-<td align="left"><code>&lt;ng-template [ngComponentOutlet]=&quot;componentClass&quot; [ngComponentOutletInputs]=&quot;myInputs&quot;&gt;</code></td>
+<td align="left"><code>&lt;ng-template [ngComponentOutlet]="componentClass" [ngComponentOutletInputs]="myInputs"&gt;</code></td>
 </tr>
 <tr>
-<td align="left"><code>*myDir=&quot;exp as value&quot;</code></td>
-<td align="left"><code>&lt;ng-template [myDir]=&quot;exp&quot; let-value=&quot;myDir&quot;&gt;</code></td>
+<td align="left"><code>*myDir="exp as value"</code></td>
+<td align="left"><code>&lt;ng-template [myDir]="exp" let-value="myDir"&gt;</code></td>
 </tr>
 
       </tbody>

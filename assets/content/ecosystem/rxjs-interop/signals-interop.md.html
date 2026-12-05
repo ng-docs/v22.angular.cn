@@ -10,9 +10,12 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    r/core/rxjs-interop</code> 包提供了帮助您集成 RxJS 和 Angular Signals 的 API。</p>
+    </header>
+    <p><code>@angular/core/rxjs-interop</code> 包提供了帮助您集成 RxJS 和 Angular Signals 的 API。</p>
 
-  <h2 id="create-a-signal-from-an-rxjs-observable-with-tosignal">使用 <code>toSignal</code> 从 RxJs 可观察者创建一个 Signal</h2>
+  <h2 id="create-a-signal-from-an-rxjs-observable-with-tosignal">
+    <a href="#create-a-signal-from-an-rxjs-observable-with-tosignal" class="docs-anchor" tabindex="-1" aria-label="Link to Create a signal from an RxJS Observable with toSignal">Create a signal from an RxJS Observable with <code>toSignal</code></a>
+  </h2>
   <p>使用 <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> 函数来创建一个跟踪 Observable 值的 Signal。它的行为类似于模板中的 <code>async</code> pipe，但更灵活，并且可以在应用程序的任何地方使用。</p>
 <div class="docs-code">
     
@@ -46,13 +49,19 @@
   </h3>
   <p>Observable 在订阅时可能不会同步产生值，但 Signal 始终需要一个当前值。有几种方法可以处理 <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> Signal 的“初始”值。</p>
 
-  <h4 id="the-initialvalue-option"><code>initialValue</code> 选项</h4>
+  <h4 id="the-initialvalue-option">
+    <a href="#the-initialvalue-option" class="docs-anchor" tabindex="-1" aria-label="Link to The initialValue option"><code>initialValue</code> 选项</a>
+  </h4>
   <p>如上面的范例所示，你可以使用 <code>initialValue</code> 选项指定 signal 在 Observable 首次发出之前应返回的值。</p>
 
-  <h4 id="undefined-initial-values"><code>undefined</code> 初始值</h4>
+  <h4 id="undefined-initial-values">
+    <a href="#undefined-initial-values" class="docs-anchor" tabindex="-1" aria-label="Link to undefined initial values"><code>undefined</code> 初始值</a>
+  </h4>
   <p>如果你不提供 <code>initialValue</code>，则生成的 signal 将返回 <code>undefined</code>，直到 Observable 发出值。这类似于 <code>async</code> 管道返回 <code>null</code> 的行为。</p>
 
-  <h4 id="the-requiresync-option"><code>requireSync</code> 选项</h4>
+  <h4 id="the-requiresync-option">
+    <a href="#the-requiresync-option" class="docs-anchor" tabindex="-1" aria-label="Link to The requireSync option"><code>requireSync</code> 选项</a>
+  </h4>
   <p>某些 Observable 保证同步发出值，例如 <code>BehaviorSubject</code>。在这些情况下，你可以指定 <code>requireSync: true</code> 选项。</p>
 <p>When <code>requireSync</code> is <code>true</code>, <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> enforces that the Observable emits synchronously on subscription. This guarantees that the signal always has a value, and no <code>undefined</code> type or initial value is required.</p>
 
@@ -92,7 +101,9 @@
   <p>使用 <a href="/api/core/rxjs-interop/toObservable"><code>toObservable</code></a> 工具来创建一个跟踪 Signal 值的 <code>Observable</code>。Signal 的值通过一个 <a href="/api/core/effect"><code>effect</code></a> 进行监控，该 effect 在值更改时将其发出到 Observable。</p>
 <p>随着 <a href="/api/animations/query"><code>query</code></a> Signal 的变化，<code>query$</code> Observable 会发出最新的查询并触发新的 HTTP 请求。</p>
 
-  <h2 id="create-an-rxjs-observable-from-a-signal-with-toobservable">toObservable</h2>
+  <h2 id="create-an-rxjs-observable-from-a-signal-with-toobservable">
+    <a href="#create-an-rxjs-observable-from-a-signal-with-toobservable" class="docs-anchor" tabindex="-1" aria-label="Link to Create an RxJS Observable from a signal with toObservable">注入上下文</a>
+  </h2>
   <p><a href="/api/core/rxjs-interop/toObservable"><code>toObservable</code></a> 默认需要在<a href="guide/di/dependency-injection-context">注入上下文</a>中运行，例如在组件或服务的构造期间。如果注入上下文不可用，您可以手动指定要使用的<a href="/api/core/Injector"><code>Injector</code></a>。</p>
 <div class="docs-code">
     
@@ -114,7 +125,9 @@
   </h3>
   <p>与 Observable 不同，Signal 从不提供同步的更改通知。即使您多次更新 Signal 的值，<a href="/api/core/rxjs-interop/toObservable"><code>toObservable</code></a> 也只会在 Signal 稳定后发出该值。</p>
 
-  <h3 id="timing-of-toobservable">在这里，只会记录最后一个值 (3)。</h3>
+  <h3 id="timing-of-toobservable">
+    <a href="#timing-of-toobservable" class="docs-anchor" tabindex="-1" aria-label="Link to Timing of toObservable">在这里，只会记录最后一个值 (3)。</a>
+  </h3>
   <p>使用 <code>rxResource</code> 处理异步数据</p>
 <p><strong>重要提示：</strong> <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> 处于<a href="reference/releases#experimental">实验阶段</a>。您可以尝试使用它，但在稳定之前可能会发生更改。</p>
 <div class="docs-code">
@@ -127,7 +140,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">mySignal.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div><p>Angular 的 <a href="/guide/signals/resource"></a><a href="/api/core/resource"><code>resource</code></a> 函数为您提供了一种将异步数据整合到应用程序基于 Signal 的代码中的方法。在此模式的基础上，<a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> 允许您定义一个资源，该资源的来源是根据 RxJS <code>Observable</code> 定义的。<code>rxResource</code> 不接受 <code>loader</code> 函数，而是接受一个接受 RxJS <code>Observable</code> 的 <code>stream</code> 函数。</p>
 
-  <h2 id="using-rxresource-for-async-data"><code>stream</code> 属性接受一个 RxJS <code>Observable</code> 的工厂函数。此工厂函数会接收资源的 <code>params</code> 值并返回一个 <code>Observable</code>。每次 <code>params</code> 计算产生新值时，资源都会调用此工厂函数。有关传递给工厂函数的参数的更多详细信息，请参阅<a href="/guide/signals/resource#resource-loaders">资源加载器</a>。</h2>
+  <h2 id="using-rxresource-for-async-data">
+    <a href="#using-rxresource-for-async-data" class="docs-anchor" tabindex="-1" aria-label="Link to Using rxResource for async data"><code>stream</code> 属性接受一个 RxJS <code>Observable</code> 的工厂函数。此工厂函数会接收资源的 <code>params</code> 值并返回一个 <code>Observable</code>。每次 <code>params</code> 计算产生新值时，资源都会调用此工厂函数。有关传递给工厂函数的参数的更多详细信息，请参阅<a href="/guide/signals/resource#resource-loaders">资源加载器</a>。</a>
+  </h2>
   <p>Angular's <a href="/guide/signals/resource"><code>resource</code> function</a> gives you a way to incorporate async data into your application's signal-based code. Building on top of this pattern, <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> lets you define a resource where the source of your data is defined in terms of an RxJS <code>Observable</code>. Instead of accepting a <code>loader</code> function, <a href="/api/core/rxjs-interop/rxResource"><code>rxResource</code></a> accepts a <code>stream</code> function that returns an RxJS <code>Observable</code>.</p>
 <div class="docs-code">
     

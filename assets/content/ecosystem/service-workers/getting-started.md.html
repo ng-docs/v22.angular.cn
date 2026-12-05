@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    档介绍如何在用 <a href="tools/cli">Angular CLI</a> 创建的项目中启用 Angular Service Worker 支持。然后通过一个范例展示 Service Worker 的实际应用，演示加载和基本缓存。</p>
+    </header>
+    <p>本文档介绍如何在用 <a href="tools/cli">Angular CLI</a> 创建的项目中启用 Angular Service Worker 支持。然后通过一个范例展示 Service Worker 的实际应用，演示加载和基本缓存。</p>
 
   <h2 id="adding-a-service-worker-to-your-project">
     <a href="#adding-a-service-worker-to-your-project" class="docs-anchor" tabindex="-1" aria-label="Link to Adding a service worker to your project">向你的项目添加 Service Worker</a>
@@ -115,12 +116,21 @@
     <ol class="docs-ordered-list">
       <li><p>如果你在隐身窗口中进行测试，请打开第二个空白标签页。
  这将在测试期间保持隐身状态和缓存状态处于活动状态。</p>
-ode>src/app/app.html</code> for editing.</p>
+</li>
+<li><p>关闭应用标签页，但不要关闭窗口。
+ 这也应该关闭开发者工具（Developer Tools）。</p>
+</li>
+<li><p>关闭 <code>http-server</code> (Ctrl-c)。</p>
+</li>
+<li><p>Open <code>src/app/app.html</code> for editing.</p>
 </li>
 <li><p>Change the text <code>Hello, {{ title() }}</code> to <code>Bienvenue à {{ title() }}!</code>.</p>
 </li>
 <li><p>再次构建并运行服务器：</p>
- <div class="docs-code shell">
+</li>
+
+    </ol>
+    <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npx</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> http-server</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -p</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 8080</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -c-1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> dist/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">project-nam</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">e</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/browser</span></span></code></pre>
@@ -131,19 +141,26 @@ ode>src/app/app.html</code> for editing.</p>
   <p>现在看看浏览器和 Service Worker 如何处理更新后的应用。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Open <a href="http://localhost:8080" target="_blank">http://localhost:8080</a> again in the same window.
-What happens?</p>
-<img alt="It still says Welcome to Service Workers!" src="assets/images/guide/service-worker/welcome-msg-en.png"><p>What went wrong?
-<em>Nothing, actually!</em>
-The Angular service worker is doing its job and serving the version of the application that it has <strong>installed</strong>, even though there is an update available.
-In the interest of speed, the service worker doesn't wait to check for updates before it serves the application that it has cached.</p>
-<p>Look at the <code>http-server</code> logs to see the service worker requesting <code>/ngsw.json</code>.</p>
+      <li><p>在同一窗口中再次打开 <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>。
+ 发生了什么？</p>
+<img alt="It still says Welcome to Service Workers!" src="assets/images/guide/service-worker/welcome-msg-en.png"><p>哪里出错了？
+ <em>实际上什么都没错！</em>
+ Angular Service Worker 正在执行其工作，并提供它已<strong>安装</strong>的应用版本，即使有可用的更新。
+ 为了速度，Service Worker 在提供其缓存的应用之前，不会等待检查更新。</p>
+<p>查看 <code>http-server</code> 日志，以查看 Service Worker 请求 <code>/ngsw.json</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>[2023-09-07T00:37:24.372Z]  "GET /ngsw.json?ngsw-cache-bust=0.9365263935102124" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36"</span></span></code></pre>
   </div><p>这是 Service Worker 检查更新的方式。</p>
-reloaded, the service worker switches to the latest version.</p>
-ndex="-1" aria-label="Link to Service worker configuration">register</a>
+</li>
+<li><p>刷新页面。</p>
+<img alt="The text has changed to say Bienvenue à app!" src="assets/images/guide/service-worker/welcome-msg-fr.png"><p>Service Worker <em>在后台</em>安装了你应用的更新版本，并且下次页面加载或重新加载时，Service Worker 会切换到最新版本。</p>
+</li>
+
+    </ol>
+    
+  <h2 id="service-worker-configuration">
+    <a href="#service-worker-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Service worker configuration">register</a>
   </h2>
   <p>Angular 服务 Worker 通过 <a href="/api/service-worker/SwRegistrationOptions"><code>SwRegistrationOptions</code></a> 接口支持全面的配置选项，可对注册行为、缓存和脚本执行进行精细控制。</p>
 

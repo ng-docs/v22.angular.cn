@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    讨了常见的组件测试用例。</p>
+    </header>
+    <p>本指南探讨了常见的组件测试用例。</p>
 
   <h2 id="component-binding">
     <a href="#component-binding" class="docs-anchor" tabindex="-1" aria-label="Link to Component binding">组件绑定</a>
@@ -31,7 +32,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>尽管这很简单，但你还是决定添加一个测试，以确认组件实际上在你认为应该在的位置显示了正确的内容。</p>
 
-  <h3 id="query-for-the-h1">查询 <code>&lt;h1&gt;</code></h3>
+  <h3 id="query-for-the-h1">
+    <a href="#query-for-the-h1" class="docs-anchor" tabindex="-1" aria-label="Link to Query for the &lt;h1&gt;">查询 <code>&lt;h1&gt;</code></a>
+  </h3>
   <p>你将编写一系列测试，以检查包裹着 <em>title</em> 属性插值绑定的 <code>&lt;h1&gt;</code> 元素的值。</p>
 <p>你更新了 <code>beforeEach</code> 以使用标准的 HTML <code>querySelector</code> 查找该元素，并将其赋值给 <code>h1</code> 变量。</p>
 <div class="docs-code" header="banner.component.spec.ts">
@@ -46,7 +49,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  h1 </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.nativeElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'h1'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
-  <h3 id="createcomponent-does-not-bind-data"><code>createComponent()</code> 不绑定数据</h3>
+  <h3 id="createcomponent-does-not-bind-data">
+    <a href="#createcomponent-does-not-bind-data" class="docs-anchor" tabindex="-1" aria-label="Link to createComponent() does not bind data"><code>createComponent()</code> 不绑定数据</a>
+  </h3>
   <p>对于你的第一个测试，你希望看到屏幕显示默认的 <code>title</code>。
 你的直觉是编写一个立即检查 <code>&lt;h1&gt;</code> 的测试，就像这样：</p>
 <div class="docs-code">
@@ -105,7 +110,9 @@ Only then does the <code>&lt;h1&gt;</code> have the expected title.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
-  <h3 id="change-an-input-value-with-dispatchevent">使用 <code>dispatchEvent()</code> 更改输入值</h3>
+  <h3 id="change-an-input-value-with-dispatchevent">
+    <a href="#change-an-input-value-with-dispatchevent" class="docs-anchor" tabindex="-1" aria-label="Link to Change an input value with dispatchEvent()">使用 <code>dispatchEvent()</code> 更改输入值</a>
+  </h3>
   <p>要模拟用户输入，请找到输入元素并设置其 <code>value</code> 属性（Property）。</p>
 <p>但是，这里有一个重要的中间步骤。</p>
 <p>Angular 不知道您设置了输入元素的 <code>value</code> 属性。
@@ -178,7 +185,9 @@ These behaviors can be hard to intercept. Be aware that using test doubles makes
         <p>有用的提示：这通常不是必需的。服务通常在根或 TestBed 覆盖中提供，并且可以通过 <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject()</code></a> 更轻松地检索（见下文）。</p>
       </div>
       
-  <h3 id="testbedinject">TestBed.inject()</h3>
+  <h3 id="testbedinject">
+    <a href="#testbedinject" class="docs-anchor" tabindex="-1" aria-label="Link to TestBed.inject()"><code>TestBed.inject()</code></a>
+  </h3>
   <p>这比使用 fixture 的 <code>DebugElement</code> 来检索服务更容易记住，也更简洁。</p>
 <p>In this test suite, the <em>only</em> provider of <code>UserAuthentication</code> is the root testing module, so it is safe to call <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject()</code></a> as follows:</p>
 <div class="docs-code">
@@ -294,7 +303,7 @@ They should emulate such calls.</p>
 <p>For more details on mocking the <a href="/api/common/http/HttpBackend"><code>HttpBackend</code></a>, refer to the <a href="guide/http/testing">dedicated guide</a>.</p>
 
   <h3 id="testing-by-providing-a-stubbed-implementation-of-a-service">
-    <a href="#testing-by-providing-a-stubbed-implementation-of-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Testing by providing a stubbed implementation of a service.">Testing by providing a stubbed implementation of a service.</a>
+    <a href="#testing-by-providing-a-stubbed-implementation-of-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Testing by providing a stubbed implementation of a service.">通过提供服务桩实现进行测试。</a>
   </h3>
   <p>When mocking async request at the http level isn't possible, an alternative is to leverage spies.</p>
 <p>The setup in this <code>app/twain/twain-quotes.spec.ts</code> shows one way to do that:</p>
@@ -563,7 +572,9 @@ The "click" event binding responds by calling <code>DashboardHero.click()</code>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(selectedHero).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(expectedHero);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
-  <h3 id="click-helper"><code>click()</code> 辅助函数</h3>
+  <h3 id="click-helper">
+    <a href="#click-helper" class="docs-anchor" tabindex="-1" aria-label="Link to click() helper"><code>click()</code> 辅助函数</a>
+  </h3>
   <p>点击按钮、锚点或任意 HTML 元素都是常见的测试任务。</p>
 <p>为了保持一致性和直观性，可以把<em>点击触发</em>过程封装在一个辅助函数中，比如下面的 <code>click()</code> 函数：</p>
 <div class="docs-code">
@@ -838,7 +849,9 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>The Angular compiler creates the <code>BannerStub</code> for the <code>&lt;app-banner&gt;</code> element and applies the <a href="/api/router/RouterLink"><code>RouterLink</code></a> to the anchors with the <a href="/api/router/RouterLink"><code>routerLink</code></a> attribute, but it ignores the <code>&lt;app-welcome&gt;</code> and <code>&lt;router-outlet&gt;</code> tags.</p>
 
-  <h3 id="bydirective-and-injected-directives"><code>By.directive</code> 和已注入的指令</h3>
+  <h3 id="bydirective-and-injected-directives">
+    <a href="#bydirective-and-injected-directives" class="docs-anchor" tabindex="-1" aria-label="Link to By.directive and injected directives"><code>By.directive</code> 和已注入的指令</a>
+  </h3>
   <p>稍多一些的设置会触发初始数据绑定，并获取对导航链接的引用：</p>
 <div class="docs-code">
     
@@ -889,7 +902,9 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Router">Router</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).url).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/heroes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
-  <h2 id="use-a-page-object">使用 <code>page</code> 对象</h2>
+  <h2 id="use-a-page-object">
+    <a href="#use-a-page-object" class="docs-anchor" tabindex="-1" aria-label="Link to Use a page object">使用 <code>page</code> 对象</a>
+  </h2>
   <p>The <code>HeroDetail</code> component is a simple view with a title, two hero fields, and two buttons.</p>
 <p>但即使在这种简单的形式中，也存在大量的模板复杂性。</p>
 <div class="docs-code">
@@ -1063,7 +1078,9 @@ It creates an <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>请注意，<code>TestBed.configureTestingModule</code> 不再提供伪造的 <code>HeroService</code>，因为它<a href="#spy-stub">不需要</a>。</p>
 
-  <h3 id="the-overridecomponent-method"><code>overrideComponent</code> 方法</h3>
+  <h3 id="the-overridecomponent-method">
+    <a href="#the-overridecomponent-method" class="docs-anchor" tabindex="-1" aria-label="Link to The overrideComponent method"><code>overrideComponent</code> 方法</a>
+  </h3>
   <p>注意看 <code>overrideComponent</code> 方法。</p>
 <div class="docs-code">
     
@@ -1090,7 +1107,9 @@ The <a href="/guide/testing/utility-apis#testbed-class-summary">override metadat
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">providers</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> any[];</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">…</span></span></code></pre>
   </div>
-  <h3 id="provide-a-spy-stub-herodetailservicespy">提供一个<em>测试间谍桩</em> (<code>HeroDetailServiceSpy</code>)</h3>
+  <h3 id="provide-a-spy-stub-herodetailservicespy">
+    <a href="#provide-a-spy-stub-herodetailservicespy" class="docs-anchor" tabindex="-1" aria-label="Link to Provide a spy stub (HeroDetailServiceSpy)">提供一个<em>测试间谍桩</em> (<code>HeroDetailServiceSpy</code>)</a>
+  </h3>
   <p>此范例使用包含 <code>HeroDetailServiceSpy</code> 的新数组完全替换了组件的 <code>providers</code> 数组。</p>
 <p><code>HeroDetailServiceSpy</code> 是真实 <code>HeroDetailService</code> 的一个桩版本，它伪造了该服务的所有必要特性。
 它既不注入也不委托给底层的 <code>HeroService</code>，因此不需要为它提供测试替身。</p>

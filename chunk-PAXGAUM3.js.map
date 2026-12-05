@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/drag-drop/src/sort-predicate/app/app.ts",
+    "src/content/examples/drag-drop/src/sort-predicate/app/app.html"
+  ],
+  "sourcesContent": [
+    "import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';\nimport {Component} from '@angular/core';\n\n/**\n * @title Drag&Drop sort predicate\n */\n@Component({\n  selector: 'cdk-drag-drop-sort-predicate-example',\n  templateUrl: 'app.html',\n  styleUrl: 'app.css',\n  imports: [CdkDropList, CdkDrag],\n})\nexport class CdkDragDropSortPredicateExample {\n  numbers = [1, 2, 3, 4, 5, 6, 7, 8];\n\n  drop(event: CdkDragDrop<unknown>) {\n    moveItemInArray(this.numbers, event.previousIndex, event.currentIndex);\n  }\n\n  /**\n   * Predicate function that only allows even numbers to be\n   * sorted into even indices and odd numbers at odd indices.\n   */\n  sortPredicate(index: number, item: CdkDrag<number>) {\n    return (index + 1) % 2 === item.data % 2;\n  }\n}\n",
+    "<div\n  cdkDropList\n  class=\"example-list\"\n  (cdkDropListDropped)=\"drop($event)\"\n  [cdkDropListSortPredicate]=\"sortPredicate\"\n>\n  @for (number of numbers; track number) {\n    <div class=\"example-box\" [cdkDragData]=\"number\" cdkDrag>{{ number }}</div>\n  }\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;AACA;;;;ACMI,IAAA,yBAAA,GAAA,OAAA,CAAA;AAAwD,IAAA,iBAAA,CAAA;AAAY,IAAA,uBAAA;;;;AAA3C,IAAA,qBAAA,eAAA,SAAA;AAA+B,IAAA,oBAAA;AAAA,IAAA,4BAAA,SAAA;;;ADKtD,IAAO,kCAAP,MAAO,iCAA+B;EAC1C,UAAU,CAAC,GAAG,GAAG,GAAG,GAAG,GAAG,GAAG,GAAG,CAAC;EAEjC,KAAK,OAA2B;AAC9B,oBAAgB,KAAK,SAAS,MAAM,eAAe,MAAM,YAAY;EACvE;;;;;EAMA,cAAc,OAAe,MAAqB;AAChD,YAAQ,QAAQ,KAAK,MAAM,KAAK,OAAO;EACzC;;qCAbW,kCAA+B;EAAA;yEAA/B,kCAA+B,WAAA,CAAA,CAAA,sCAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,eAAA,IAAA,GAAA,gBAAA,GAAA,sBAAA,0BAAA,GAAA,CAAA,WAAA,IAAA,GAAA,eAAA,GAAA,aAAA,CAAA,GAAA,UAAA,SAAA,yCAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACZ5C,MAAA,yBAAA,GAAA,OAAA,CAAA;AAGE,MAAA,qBAAA,sBAAA,SAAA,2EAAA,QAAA;AAAA,eAAsB,IAAA,KAAA,MAAA;MAAY,CAAA;AAGlC,MAAA,2BAAA,GAAA,gDAAA,GAAA,GAAA,OAAA,GAAA,mCAAA;AAGF,MAAA,uBAAA;;;AALE,MAAA,qBAAA,4BAAA,IAAA,aAAA;AAEA,MAAA,oBAAA;AAAA,MAAA,qBAAA,IAAA,OAAA;;oBDIU,aAAa,OAAO,GAAA,QAAA,CAAA,itCAAA,EAAA,CAAA;;;sEAEnB,iCAA+B,CAAA;UAN3C;uBACW,wCAAsC,SAGvC,CAAC,aAAa,OAAO,GAAC,UAAA,kRAAA,QAAA,CAAA,4nCAAA,EAAA,CAAA;;;;6EAEpB,iCAA+B,EAAA,WAAA,mCAAA,UAAA,gEAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "ea09f45d-1768-5e73-8926-072aef155a5b"
+}

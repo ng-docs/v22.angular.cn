@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-        <p><code>HttpClient</code> 提供了对应不同 HTTP 动词的方法，用于发起请求以加载数据或在服务器上应用更改。每个方法都会返回一个 RxJS <code>Observable</code>，订阅该 Observable 后会发送请求，并在服务器响应时发出结果。</p>
+    </header>
+    <p><code>HttpClient</code> 提供了对应不同 HTTP 动词的方法，用于发起请求以加载数据或在服务器上应用更改。每个方法都会返回一个 RxJS <code>Observable</code>，订阅该 Observable 后会发送请求，并在服务器响应时发出结果。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>注意：</strong> 由 <code>HttpClient</code> 创建的 <code>Observable</code> 可以被订阅任意次数，并且每次订阅都会发起一个新的后端请求。</p>
@@ -46,7 +47,7 @@
     <table>
       <thead>
         <tr>
-<th><code>responseType</code> 值</th>
+<th><strong><code>responseType</code> 值</strong></th>
 <th><strong>返回的响应类型</strong></th>
 </tr>
 
@@ -57,15 +58,15 @@
 <td>给定泛型类型的 JSON 数据</td>
 </tr>
 <tr>
-<td><code>&#39;text&#39;</code></td>
+<td><code>'text'</code></td>
 <td>字符串数据</td>
 </tr>
 <tr>
-<td><code>&#39;arraybuffer&#39;</code></td>
+<td><code>'arraybuffer'</code></td>
 <td><a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank"><code>ArrayBuffer</code></a>，其中包含原始响应字节</td>
 </tr>
 <tr>
-<td><code>&#39;blob&#39;</code></td>
+<td><code>'blob'</code></td>
 <td><a href="https://developer.mozilla.org/docs/Web/API/Blob" target="_blank"><code>Blob</code></a> 实例</td>
 </tr>
 
@@ -102,7 +103,7 @@
     <table>
       <thead>
         <tr>
-<th><code>body</code> 类型</th>
+<th><strong><code>body</code> 类型</strong></th>
 <th><strong>序列化为</strong></th>
 </tr>
 
@@ -121,7 +122,7 @@
 <td>来自缓冲区的原始数据</td>
 </tr>
 <tr>
-<td>Blob</td>
+<td><a href="https://developer.mozilla.org/docs/Web/API/Blob" target="_blank"><code>Blob</code></a></td>
 <td>具有 <code>Blob</code> 内容类型的原始数据</td>
 </tr>
 <tr>
@@ -307,34 +308,34 @@
     <table>
       <thead>
         <tr>
-<th>请求已调度到服务器</th>
+<th><strong>请求已调度到服务器</strong></th>
 <th><strong>HttpEventType.UploadProgress</strong></th>
 </tr>
 
       </thead>
       <tbody>
         <tr>
-<td><a href="/api/common/http/HttpEventType#Sent"><code>HttpEventType.Sent</code></a></td>
+<td><a href="/api/common/http/HttpEventType#Sent"><code>一个 <a href="/api/common/http/HttpUploadProgressEvent"><code>HttpUploadProgressEvent</code></a>，报告上传请求正文的进度</code></a></td>
 <td>HttpEventType.ResponseHeader</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#UploadProgress"><code>HttpEventType.UploadProgress</code></a></td>
+<td><a href="/api/common/http/HttpEventType#UploadProgress"><code>已接收到响应头，包括状态和标头</code></a></td>
 <td>HttpEventType.DownloadProgress</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#ResponseHeader"><code>HttpEventType.ResponseHeader</code></a></td>
+<td><a href="/api/common/http/HttpEventType#ResponseHeader"><code>一个 <a href="/api/common/http/HttpDownloadProgressEvent"><code>HttpDownloadProgressEvent</code></a>，报告下载响应正文的进度</code></a></td>
 <td>HttpEventType.Response</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#DownloadProgress"><code>HttpEventType.DownloadProgress</code></a></td>
+<td><a href="/api/common/http/HttpEventType#DownloadProgress"><code>已接收到整个响应，包括响应主体</code></a></td>
 <td>HttpEventType.User</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#Response"><code>HttpEventType.Response</code></a></td>
+<td><a href="/api/common/http/HttpEventType#Response"><code>来自 Http 拦截机制的自定义事件。</code></a></td>
 <td>处理请求失败</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#User"><code>HttpEventType.User</code></a></td>
+<td><a href="/api/common/http/HttpEventType#User"><code>HTTP 请求可能失败的三种方式：</code></a></td>
 <td>来自 HTTP 拦截器的自定义事件。</td>
 </tr>
 
@@ -753,7 +754,9 @@
         <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 生成的是 RxJS 所称的“冷”<code>Observable</code>，这意味着在订阅 <code>Observable</code> 之前不会发生实际的请求。只有那时，请求才会被实际分派到服务器。多次订阅同一个 <code>Observable</code> 会触发多个后端请求。每次订阅都是独立的。</p>
       </div>
       
-  <h2 id="http-observables"><strong>提示：</strong>您可以将 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> <code>Observable</code>s 视为实际服务器请求的<em>蓝图</em>。</h2>
+  <h2 id="http-observables">
+    <a href="#http-observables" class="docs-anchor" tabindex="-1" aria-label="Link to HTTP Observables">HTTP <code>Observable</code>s</a>
+  </h2>
   <p>一旦订阅，取消订阅将中止正在进行的请求。如果 <code>Observable</code> 是通过 <code>async</code> 管道订阅的，这将非常有用，因为它会在用户离开当前页面时自动取消请求。此外，如果将 <code>Observable</code> 与 RxJS 组合器（如 <code>switchMap</code>）一起使用，则此取消将清除任何过时的请求。</p>
 <p>响应返回后，来自 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 的 <code>Observable</code> 通常会完成（尽管拦截器可能会影响这一点）。</p>
 

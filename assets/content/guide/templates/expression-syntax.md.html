@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-      <p>Angular 表达式基于 JavaScript，但在一些关键方面有所不同。本指南将介绍 Angular 表达式和标准 JavaScript 之间的异同。</p>
+    </header>
+    <p>Angular 表达式基于 JavaScript，但在一些关键方面有所不同。本指南将介绍 Angular 表达式和标准 JavaScript 之间的异同。</p>
 
   <h2 id="value-literals">
     <a href="#value-literals" class="docs-anchor" tabindex="-1" aria-label="Link to Value literals">字面量值</a>
@@ -45,11 +46,11 @@
 </tr>
 <tr>
 <td>对象</td>
-<td><code>{name: &#39;Alice&#39;}</code></td>
+<td><code>{name: 'Alice'}</code></td>
 </tr>
 <tr>
 <td>数组</td>
-<td><code>[&#39;Onion&#39;, &#39;Cheese&#39;, &#39;Garlic&#39;]</code></td>
+<td><code>['Onion', 'Cheese', 'Garlic']</code></td>
 </tr>
 <tr>
 <td>null</td>
@@ -162,7 +163,7 @@
 </tr>
 <tr>
 <td>||</td>
-<td><code>a &gt; b ? true : false</code></td>
+<td><code>非（逻辑非）</code></td>
 </tr>
 <tr>
 <td>!</td>
@@ -178,7 +179,7 @@
 </tr>
 <tr>
 <td>-x</td>
-<td><code>possiblyNullValue ?? &#39;default&#39;</code></td>
+<td><code>一元加</code></td>
 </tr>
 <tr>
 <td>+y</td>
@@ -186,15 +187,15 @@
 </tr>
 <tr>
 <td>person['name']</td>
-<td><code>-x</code></td>
+<td><code>赋值</code></td>
 </tr>
 <tr>
 <td>a = b</td>
-<td><code>+y</code></td>
+<td><code>加法赋值</code></td>
 </tr>
 <tr>
 <td>a += b</td>
-<td><code>person[&#39;name&#39;]</code></td>
+<td><code>减法赋值</code></td>
 </tr>
 <tr>
 <td>typeof</td>
@@ -210,11 +211,11 @@
 </tr>
 <tr>
 <td>instanceof</td>
-<td><code>car instanceof Automobile</code></td>
+<td><code>在引用组件类成员时，总是隐含 <code>this</code>。但是，如果模板声明了一个与成员同名的 <a href="guide/templates/variables">模板变量</a>，该变量就会覆盖该成员。你可以通过显式使用 <code>this.</code> 来明确引用此类成员。这在创建覆盖类成员的 <code>@let</code> 声明时可能很有用，例如用于信号窄化目的。</code></td>
 </tr>
 <tr>
 <td>a -= b</td>
-<td><code>a = b</code></td>
+<td><code>乘法赋值</code></td>
 </tr>
 <tr>
 <td>Increment</td>
@@ -226,39 +227,39 @@
 </tr>
 <tr>
 <td>a *= b</td>
-<td><code>a += b</code></td>
+<td><code>除法赋值</code></td>
 </tr>
 <tr>
 <td>a /= b</td>
-<td><code>a -= b</code></td>
+<td><code>求余赋值</code></td>
 </tr>
 <tr>
 <td>a %= b</td>
-<td><code>a *= b</code></td>
+<td><code>幂赋值</code></td>
 </tr>
 <tr>
 <td>a **= b</td>
-<td><code>a /= b</code></td>
+<td><code>逻辑与赋值</code></td>
 </tr>
 <tr>
 <td>a &amp;&amp;= b</td>
-<td><code>a %= b</code></td>
+<td><code>逻辑或赋值</code></td>
 </tr>
 <tr>
 <td>a ||= b</td>
-<td><code>a **= b</code></td>
+<td><code>空值合并赋值</code></td>
 </tr>
 <tr>
 <td>a ??= b</td>
-<td><code>a &amp;&amp;= b</code></td>
+<td><code>此外，Angular 表达式还支持以下非标准操作符：</code></td>
 </tr>
 <tr>
 <td>操作符</td>
-<td><code>a ||= b</code></td>
+<td><code>范例</code></td>
 </tr>
 <tr>
 <td>管道</td>
-<td><code>a ??= b</code></td>
+<td><code>{{ total | currency }}</code></td>
 </tr>
 <tr>
 <td>Spread in object literals</td>
@@ -299,15 +300,15 @@
       <tbody>
         <tr>
 <td><a href="/guide/templates/pipes">管道</a></td>
-<td><code>{{ total | currency }}</code></td>
+<td><code><strong>注意：</strong> Angular 的可选链行为与标准 JavaScript 版本不同，如果可选链运算符的左侧是 <code>null</code> 或 <code>undefined</code>，它将返回 <code>null</code> 而不是 <code>undefined</code>。</code></td>
 </tr>
 <tr>
 <td>不支持的操作符</td>
-<td><code>someObj.someProp?.nestedProp</code></td>
+<td><code>操作符</code></td>
 </tr>
 <tr>
 <td>范例</td>
-<td><code>someObj!.someProp</code></td>
+<td><code>所有位运算符</code></td>
 </tr>
 
       </tbody>
@@ -349,19 +350,19 @@ Since Angular 22, the optional chaining operator behavior in Angular expressions
 </tr>
 <tr>
 <td>x = (x++, x)</td>
-<td><code>const { name } = person</code></td>
+<td><code>instanceof</code></td>
 </tr>
 <tr>
 <td>car instanceof Automobile</td>
-<td><code>const [firstItem] = items</code></td>
+<td><code>new</code></td>
 </tr>
 <tr>
 <td>new Car()</td>
-<td><code>x = (x++, x)</code></td>
+<td><code>表达式的词法上下文</code></td>
 </tr>
 <tr>
 <td>new</td>
-<td><code>new Car()</code></td>
+<td><code>一般来说，Angular 表达式不支持对象声明。这包括但不限于：</code></td>
 </tr>
 
       </tbody>
@@ -395,7 +396,7 @@ Since Angular 22, the optional chaining operator behavior in Angular expressions
 </tr>
 <tr>
 <td>函数</td>
-<td><code>function myCustomFunction() { }</code></td>
+<td><code>事件监听器语句</code></td>
 </tr>
 <tr>
 <td>带块体的箭头函数</td>

@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    r>
+    </header>
     <p><em>Angular Element</em> 是打包为<em>自定义元素</em>（也称为 Web Components）的 Angular 组件，自定义元素是一种以框架无关的方式定义新的 HTML 元素的 Web 标准。</p>
 <p><a href="https://developer.mozilla.org/docs/Web/Web_Components/Using_custom_elements" target="_blank">自定义元素</a>是 Web 平台的一项特性，在 Angular 支持的所有浏览器上均可用。
 自定义元素扩展了 HTML，允许你定义一个标签，其内容由 JavaScript 代码创建和控制。
@@ -78,9 +78,16 @@ It transforms the property names to make them compatible with custom elements, w
 The resulting attribute names use dash-separated lowercase.
 For example, for a component with <code>inputProp = input(&#39;&#39;, {alias: &#39;myInputProp&#39;})</code>, the corresponding custom element defines an attribute <code>my-input-prop</code>.</p>
 </li>
-<li>组件的输出会作为 HTML <a href="https://developer.mozilla.org/docs/Web/API/CustomEvent" target="_blank">自定义事件</a>进行分派，自定义事件的名称与输出名称匹配。
+<li><p>组件的输出会作为 HTML <a href="https://developer.mozilla.org/docs/Web/API/CustomEvent" target="_blank">自定义事件</a>进行分派，自定义事件的名称与输出名称匹配。
   例如，对于一个具有 <code>valueChanged = output()</code> 的组件，相应的自定义元素会分派名为 "valueChanged" 的事件，并且发出的数据存储在事件的 <code>detail</code> 属性上。
-  如果你提供了别名，则会使用该别名；例如，<code>clicks = output&lt;string&gt;({alias: 'myClick'});</code> 会导致分派名为 "myClick" 的事件。xample-a-popup-service" class="docs-anchor" tabindex="-1" aria-label="Link to Example: A Popup Service">范例：弹出服务</a>
+  如果你提供了别名，则会使用该别名；例如，<code>clicks = output&lt;string&gt;({alias: 'myClick'});</code> 会导致分派名为 "myClick" 的事件。</p>
+</li>
+
+  </ul>
+  <p>有关更多信息，请参阅 Web Component 文档，了解 <a href="https://developer.mozilla.org/docs/Web/Guide/Events/Creating_and_triggering_events#Creating_custom_events" target="_blank">创建自定义事件</a>。</p>
+
+  <h2 id="example-a-popup-service">
+    <a href="#example-a-popup-service" class="docs-anchor" tabindex="-1" aria-label="Link to Example: A Popup Service">范例：弹出服务</a>
   </h2>
   <p>To add a component to an application at runtime, you can <a href="guide/components/programmatic-rendering">render it programmatically</a> with the <a href="/api/core/createComponent"><code>createComponent</code></a> API.
 With this approach, you are responsible for the surrounding infrastructure: attaching the component's host view to the <a href="/api/core/ApplicationRef"><code>ApplicationRef</code></a> so that change detection runs, setting its inputs, subscribing to its outputs, and detaching and cleaning up the view when the component is removed.</p>

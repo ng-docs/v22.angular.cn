@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-     signal APIs are synchronous— <a href="/api/core/signal"><code>signal</code></a>, <a href="/api/core/computed"><code>computed</code></a>, <code>input</code>, etc. However, applications often need to deal with data that is available asynchronously. A <a href="/api/core/Resource"><code>Resource</code></a> gives you a way to incorporate async data into your application's signal-based code and still allow you to access its data synchronously.</p>
+    </header>
+    <p>All signal APIs are synchronous— <a href="/api/core/signal"><code>signal</code></a>, <a href="/api/core/computed"><code>computed</code></a>, <code>input</code>, etc. However, applications often need to deal with data that is available asynchronously. A <a href="/api/core/Resource"><code>Resource</code></a> gives you a way to incorporate async data into your application's signal-based code and still allow you to access its data synchronously.</p>
 <p>您可以使用 <a href="/api/core/Resource"><code>Resource</code></a> 来执行任何类型的异步操作，但 <a href="/api/core/Resource"><code>Resource</code></a> 最常见的用例是从服务器获取数据。以下示例创建一个资源来获取一些用户数据。</p>
 <p>创建 <a href="/api/core/Resource"><code>Resource</code></a> 最简单的方法是使用 <a href="/api/core/resource"><code>resource</code></a> 函数。</p>
 <div class="docs-code">
@@ -187,32 +188,32 @@
       </thead>
       <tbody>
         <tr>
-<td><code>&#39;idle&#39;</code></td>
+<td><code>'idle'</code></td>
 <td align="left"><code>undefined</code></td>
 <td>资源没有有效的请求，并且加载器尚未运行。</td>
 </tr>
 <tr>
-<td><code>&#39;error&#39;</code></td>
+<td><code>'error'</code></td>
 <td align="left">Throws an error</td>
 <td>加载器遇到错误。</td>
 </tr>
 <tr>
-<td><code>&#39;loading&#39;</code></td>
+<td><code>'loading'</code></td>
 <td align="left"><code>undefined</code></td>
 <td>由于 <code>params</code> 值发生更改，加载器正在运行。</td>
 </tr>
 <tr>
-<td><code>&#39;reloading&#39;</code></td>
+<td><code>'reloading'</code></td>
 <td align="left">先前的值</td>
 <td>The loader is running as a result of calling the resource's <code>reload</code> method.</td>
 </tr>
 <tr>
-<td><code>&#39;resolved&#39;</code></td>
+<td><code>'resolved'</code></td>
 <td align="left">已求解的值</td>
 <td>加载器已完成。</td>
 </tr>
 <tr>
-<td><code>&#39;local&#39;</code></td>
+<td><code>'local'</code></td>
 <td align="left">本地设置的值</td>
 <td>资源的值已通过 <code>.set()</code> 或 <code>.update()</code> 在本地设置</td>
 </tr>
@@ -243,7 +244,7 @@
       </div>
       
   <h2 id="chaining-resources">
-    <a href="#chaining-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining resources">Chaining resources</a>
+    <a href="#chaining-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining resources">链接资源</a>
   </h2>
   <p>Sometimes one resource depends on the result of another. You can express this dependency using the <code>chain</code> function available in the <code>params</code> context object.</p>
 <div class="docs-code">
@@ -290,7 +291,9 @@
   </div><p>While this works, returning <code>undefined</code> from <code>params</code> makes the resource go <code>idle</code> rather than reflecting the actual state of the upstream resource. Using <code>chain</code> is preferred because it correctly mirrors <code>loading</code> and <code>error</code> states.</p>
 <p>Reach for <code>chain</code> only when the downstream resource performs its own async work that depends on the upstream value. If you only need to derive a value synchronously from a resource, use <a href="/api/core/computed"><code>computed</code></a> instead.</p>
 
-  <h2 id="reactive-data-fetching-with-httpresource">使用 <a href="/api/common/http/httpResource"><code>httpResource</code></a> 进行响应式数据获取</h2>
+  <h2 id="reactive-data-fetching-with-httpresource">
+    <a href="#reactive-data-fetching-with-httpresource" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive data fetching with httpResource">使用 <code>httpResource</code> 进行响应式数据获取</a>
+  </h2>
   <p><code>httpResource</code> 是 <code>HttpClient</code> 的封装器，可将请求状态和响应作为信号提供给您。它通过 Angular HTTP 堆栈（包括拦截器）发出 HTTP 请求。</p>
 
   <h2 id="resource-composition-with-snapshots">

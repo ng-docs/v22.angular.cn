@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    
+    </header>
     <p>Angular 应用主要由组件及其 HTML 模板组成。
 由于浏览器无法直接理解 Angular 提供的组件和模板，因此 Angular 应用需要一个编译过程才能在浏览器中运行。</p>
 <p>Angular 预先编译 (AoT) 编译器在构建阶段<em>在</em>浏览器下载并运行该代码<em>之前</em>，将你的 Angular HTML 和 TypeScript 代码转换为高效的 JavaScript 代码。
@@ -203,11 +203,11 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
 </tr>
 <tr>
 <td align="left">字面量数组</td>
-<td align="left"><code>[&#39;cherries&#39;, &#39;flour&#39;, &#39;sugar&#39;]</code></td>
+<td align="left"><code>['cherries', 'flour', 'sugar']</code></td>
 </tr>
 <tr>
 <td align="left">字面量数组中的展开</td>
-<td align="left"><code>[&#39;apples&#39;, &#39;flour&#39;, …]</code></td>
+<td align="left"><code>['apples', 'flour', …]</code></td>
 </tr>
 <tr>
 <td align="left">调用</td>
@@ -227,15 +227,15 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
 </tr>
 <tr>
 <td align="left">标识引用</td>
-<td align="left"><a href="/api/core/Component"><code>Component</code></a></td>
+<td align="left"><a href="/api/core/Component"><code>组件</code></a></td>
 </tr>
 <tr>
 <td align="left">模板字符串</td>
-<td align="left">pie is ${multiplier} times better than cake</td>
+<td align="left"><code><code>pie is ${multiplier} times better than cake</code></code></td>
 </tr>
 <tr>
 <td align="left">字面量字符串</td>
-<td align="left"><code>&#39;pi&#39;</code></td>
+<td align="left"><code>'pi'</code></td>
 </tr>
 <tr>
 <td align="left">字面量数字</td>
@@ -442,8 +442,15 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
   <p>编译器只能引用<em>导出的符号</em>。</p>
 
   <ul class="docs-list">
-    <li>带装饰器的组件类成员必须是公共或受保护的。
-  你不能将 <a href="/api/core/input"><code>input()</code></a> 属性设为私有。sses-and-functions">
+    <li><p>带装饰器的组件类成员必须是公共或受保护的。
+  你不能将 <a href="/api/core/input"><code>input()</code></a> 属性设为私有。</p>
+</li>
+<li><p>数据绑定的属性（Property）也必须是公共的或受保护的</p>
+</li>
+
+  </ul>
+  
+  <h3 id="supported-classes-and-functions">
     <a href="#supported-classes-and-functions" class="docs-anchor" tabindex="-1" aria-label="Link to Supported classes and functions">支持的类和函数</a>
   </h3>
   <p>只要语法有效，收集器就可以表示使用 <code>new</code> 的函数调用或对象创建。

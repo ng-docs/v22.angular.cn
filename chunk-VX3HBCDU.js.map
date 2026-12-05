@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/aria/autocomplete/src/signal-forms/app/app.ts",
+    "src/content/examples/aria/autocomplete/src/signal-forms/app/app.html"
+  ],
+  "sourcesContent": [
+    "import {Component, signal} from '@angular/core';\nimport {form, FormField, required, validate} from '@angular/forms/signals';\nimport {ALL_COUNTRIES, CountrySelector} from './country-selector';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: 'app.html',\n  styleUrl: 'app.css',\n  imports: [CountrySelector, FormField],\n})\nexport class App {\n  // Signal Forms setup\n  model = signal({country: ''});\n  countryForm = form(this.model, (p) => {\n    required(p.country, {message: 'Country selection is required'});\n\n    validate(p.country, (ctx) => {\n      const value = ctx.value();\n      if (value && !ALL_COUNTRIES.includes(value)) {\n        return {\n          kind: 'invalidCountry',\n          message: 'Please select a valid country.',\n        };\n      }\n      return null;\n    });\n  });\n}\n",
+    "<div class=\"form-container\">\n  <country-selector [formField]=\"countryForm.country\"></country-selector>\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;AAUM,IAAO,MAAP,MAAO,KAAG;;EAEd,QAAQ;IAAO,EAAC,SAAS,GAAE;;;;;;EAC3B,cAAc,KAAK,KAAK,OAAO,CAAC,MAAK;AACnC,aAAS,EAAE,SAAS,EAAC,SAAS,gCAA+B,CAAC;AAE9D,aAAS,EAAE,SAAS,CAAC,QAAO;AAC1B,YAAM,QAAQ,IAAI,MAAK;AACvB,UAAI,SAAS,CAAC,cAAc,SAAS,KAAK,GAAG;AAC3C,eAAO;UACL,MAAM;UACN,SAAS;;MAEb;AACA,aAAO;IACT,CAAC;EACH,CAAC;;qCAhBU,MAAG;EAAA;yEAAH,MAAG,WAAA,CAAA,CAAA,UAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,GAAA,gBAAA,GAAA,CAAA,GAAA,WAAA,CAAA,GAAA,UAAA,SAAA,aAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACVhB,MAAA,yBAAA,GAAA,OAAA,CAAA,EAA4B,GAAA,oBAAA,CAAA;AACR,MAAA,0BAAA;AAAkC,MAAA,uBAAA,EAAmB;;;AAArD,MAAA,oBAAA;AAAA,MAAA,qBAAA,aAAA,IAAA,YAAA,OAAA;AAAA,MAAA,oBAAA;;oBDOR,iBAAiB,SAAS,GAAA,QAAA,CAAA,4GAAA,EAAA,CAAA;;;sEAEzB,KAAG,CAAA;UANf;uBACW,YAAU,SAGX,CAAC,iBAAiB,SAAS,GAAC,UAAA,qHAAA,QAAA,CAAA,4KAAA,EAAA,CAAA;;;;6EAE1B,KAAG,EAAA,WAAA,OAAA,UAAA,sEAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "7ad9c8c9-bcc1-5250-8f7c-e9543cc675a4"
+}

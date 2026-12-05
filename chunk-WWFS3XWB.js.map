@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/insert-remove.ts",
+    "src/content/examples/animations/src/app/insert-remove.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\nimport {Component} from '@angular/core';\nimport {trigger, transition, animate, style} from '@angular/animations';\n\n@Component({\n  selector: 'app-insert-remove',\n  animations: [\n    // #docregion enter-leave-trigger\n    trigger('myInsertRemoveTrigger', [\n      transition(':enter', [style({opacity: 0}), animate('100ms', style({opacity: 1}))]),\n      transition(':leave', [animate('100ms', style({opacity: 0}))]),\n    ]),\n    // #enddocregion enter-leave-trigger\n  ],\n  templateUrl: 'insert-remove.html',\n  styleUrls: ['insert-remove.css'],\n})\nexport class InsertRemove {\n  isShown = false;\n\n  toggle() {\n    this.isShown = !this.isShown;\n  }\n}\n",
+    "<!-- #docplaster -->\n\n<h2>Insert/Remove</h2>\n\n<nav>\n  <button type=\"button\" (click)=\"toggle()\">Toggle Insert/Remove</button>\n</nav>\n\n<!-- #docregion insert-remove-->\n@if (isShown) {\n  <div @myInsertRemoveTrigger class=\"insert-remove-container\">\n    <p>The box is inserted</p>\n  </div>\n}\n<!-- #enddocregion insert-remove-->\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;AACA;;;;ACSE,IAAA,4BAAA,GAAA,OAAA,CAAA,EAA4D,GAAA,GAAA;AACvD,IAAA,iBAAA,GAAA,qBAAA;AAAmB,IAAA,0BAAA,EAAI;;;AADvB,IAAA,qBAAA,0BAAA,MAAA;;;ADOD,IAAO,eAAP,MAAO,cAAY;EACvB,UAAU;EAEV,SAAM;AACJ,SAAK,UAAU,CAAC,KAAK;EACvB;;qCALW,eAAY;EAAA;yEAAZ,eAAY,WAAA,CAAA,CAAA,mBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,OAAA,GAAA,CAAA,GAAA,yBAAA,CAAA,GAAA,UAAA,SAAA,sBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACfzB,MAAA,4BAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,eAAA;AAAa,MAAA,0BAAA;AAEjB,MAAA,4BAAA,GAAA,KAAA,EAAK,GAAA,UAAA,CAAA;AACmB,MAAA,wBAAA,SAAA,SAAA,gDAAA;AAAA,eAAS,IAAA,OAAA;MAAQ,CAAA;AAAE,MAAA,iBAAA,GAAA,sBAAA;AAAoB,MAAA,0BAAA,EAAS;AAIxE,MAAA,8BAAA,GAAA,qCAAA,GAAA,GAAA,OAAA,CAAA;;;AAAA,MAAA,oBAAA,CAAA;AAAA,MAAA,wBAAA,IAAA,UAAA,IAAA,EAAA;;gUDHc;;IAEV,QAAQ,yBAAyB;MAC/B,WAAW,UAAU,CAAC,MAAM,EAAC,SAAS,EAAC,CAAC,GAAG,QAAQ,SAAS,MAAM,EAAC,SAAS,EAAC,CAAC,CAAC,CAAC,CAAC;MACjF,WAAW,UAAU,CAAC,QAAQ,SAAS,MAAM,EAAC,SAAS,EAAC,CAAC,CAAC,CAAC,CAAC;KAC7D;;IAEF,EAAA,CAAA;;;sEAIU,cAAY,CAAA;UAbxB;uBACW,qBAAmB,YACjB;;MAEV,QAAQ,yBAAyB;QAC/B,WAAW,UAAU,CAAC,MAAM,EAAC,SAAS,EAAC,CAAC,GAAG,QAAQ,SAAS,MAAM,EAAC,SAAS,EAAC,CAAC,CAAC,CAAC,CAAC;QACjF,WAAW,UAAU,CAAC,QAAQ,SAAS,MAAM,EAAC,SAAS,EAAC,CAAC,CAAC,CAAC,CAAC;OAC7D;;OAEF,UAAA,sVAAA,QAAA,CAAA,+TAAA,EAAA,CAAA;;;;6EAIU,cAAY,EAAA,WAAA,gBAAA,UAAA,4DAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "e9a7bb92-ac2d-5f69-9bbc-a08b6972f4eb"
+}

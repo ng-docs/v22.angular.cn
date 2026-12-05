@@ -10,7 +10,9 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    div class="docs-alert docs-alert-important">
+    </header>
+    
+      <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> The <code>@angular/animations</code> package is now deprecated. The Angular team recommends using native CSS with <code>animate.enter</code> and <code>animate.leave</code> for animations for all new code. Learn more at the new enter and leave <a href="guide/animations">animation guide</a>. Also see <a href="guide/animations/migration">从 Angular 的 Animations 包迁移</a> to learn how you can start migrating to pure CSS animations in your apps.</p>
       </div>
       <p>Animation provides the illusion of motion: HTML elements change styles over time.
@@ -50,24 +52,24 @@ W3C 在其 <a href="https://www.w3.org/TR/css-transitions-1" target="_blank">CSS
     <a href="#enabling-the-animations-module" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling the animations module">启用动画模块</a>
   </h3>
   
-      <p>Import <a href="/api/platform-browser/animations/async/provideAnimationsAsync"><code>provideAnimationsAsync</code></a> from <code>@angular/platform-browser/animations/async</code> and add it to the providers list in the <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> function call.</p>
+      <p>从 <code>@angular/platform-browser/animations/async</code> 导入 <a href="/api/platform-browser/animations/async/provideAnimationsAsync"><code>provideAnimationsAsync</code></a> 并将其添加到 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> 函数调用的 providers 列表中。</p>
 <div class="docs-code" header="Enabling Animations">
-    <div class="docs-code-header"><h3>启用动画</h3></div>
+    <div class="docs-code-header"><h3>Enabling Animations</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span role="presentation" class="shiki-ln-number">1</span><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AppComponent, {</span></span>
 <span role="presentation" class="shiki-ln-number">2</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/animations/async/provideAnimationsAsync">provideAnimationsAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
 <span role="presentation" class="shiki-ln-number">3</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
     <div class="docs-callout docs-callout-important">
       <h3>如果你需要在你的应用中立即执行动画</h3>
-      <p>If you need to have an animation happen immediately when your application is loaded,
-  you will want to switch to the eagerly loaded animations module. Import <a href="/api/platform-browser/animations/provideAnimations"><code>provideAnimations</code></a>
-  from <code>@angular/platform-browser/animations</code> instead, and use <a href="/api/platform-browser/animations/provideAnimations"><code>provideAnimations</code></a> <strong>in place of</strong>
-  <a href="/api/platform-browser/animations/async/provideAnimationsAsync"><code>provideAnimationsAsync</code></a> in the <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> function call.</p>
+      <p>如果您需要在应用程序加载时立即发生动画，
+您将需要切换到急切加载的动画模块。请改从 <code>@angular/platform-browser/animations</code> 导入 <a href="/api/platform-browser/animations/provideAnimations"><code>provideAnimations</code></a>，
+并在 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> 函数调用中使用 <a href="/api/platform-browser/animations/provideAnimations"><code>provideAnimations</code></a><strong>代替</strong>
+<a href="/api/platform-browser/animations/async/provideAnimationsAsync"><code>provideAnimationsAsync</code></a>。</p>
 
     </div>
-    <p>For <a href="/api/core/NgModule"><code>NgModule</code></a> based applications import <a href="/api/platform-browser/animations/BrowserAnimationsModule"><code>BrowserAnimationsModule</code></a>, which introduces the animation capabilities into your Angular root application module.</p>
+    <p>对于基于 <a href="/api/core/NgModule"><code>NgModule</code></a> 的应用程序，导入 <a href="/api/platform-browser/animations/BrowserAnimationsModule"><code>BrowserAnimationsModule</code></a>，它将动画功能引入您的 Angular 根应用程序模块。</p>
 <div class="docs-code" path="adev/src/content/examples/animations/src/app/app.module.1.ts" header="app.module.ts">
-    <div class="docs-code-header"><h3>src/app/app.module.ts</h3></div>
+    <div class="docs-code-header"><h3>app.module.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/BrowserModule">BrowserModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/animations/BrowserAnimationsModule">BrowserAnimationsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser/animations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -79,13 +81,19 @@ W3C 在其 <a href="https://www.w3.org/TR/css-transitions-1" target="_blank">CSS
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
-    件文件中</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="importing-animation-functions-into-component-files">
+    <a href="#importing-animation-functions-into-component-files" class="docs-anchor" tabindex="-1" aria-label="Link to Importing animation functions into component files">将动画函数导入到组件文件中</a>
   </h3>
   
-      <p>If you plan to use specific animation functions in component files, import those functions from <code>@angular/animations</code>.</p>
+      <p>如果你计划在组件文件中使用特定的动画函数，请从 <code>@angular/animations</code> 导入这些函数。</p>
 <div class="docs-code" path="adev/src/content/examples/animations/src/app/app.ts" header="app.ts">
     <div class="docs-code-header"><h3>app.ts</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/HostBinding">HostBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/HostBinding">HostBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  trigger,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  state,</span></span>
@@ -94,16 +102,22 @@ W3C 在其 <a href="https://www.w3.org/TR/css-transitions-1" target="_blank">CSS
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  transition,</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/animations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>See all <a href="guide/legacy-animations#animations-api-summary">available animation functions</a> at the end of this guide.</p>
+  </div><p>在本指南的末尾查看所有<a href="guide/legacy-animations#animations-api-summary">可用的动画函数</a>。</p>
 
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="adding-the-animation-metadata-property">
     <a href="#adding-the-animation-metadata-property" class="docs-anchor" tabindex="-1" aria-label="Link to Adding the animation metadata property">添加动画元数据 Property</a>
   </h3>
   
-      <p>In the component file, add a metadata property called <code>animations:</code> within the <a href="/api/core/Component"><code>@Component()</code></a> decorator.
-You put the trigger that defines an animation within the <code>animations</code> metadata property.</p>
+      <p>在组件文件中，在 <a href="/api/core/Component"><code>@Component()</code></a> 装饰器内添加一个名为 <code>animations:</code> 的元数据属性。
+您将定义动画的触发器放在 <code>animations</code> 元数据属性中。</p>
 <div class="docs-code" path="adev/src/content/examples/animations/src/app/app.ts" header="app.ts">
     <div class="docs-code-header"><h3>app.ts</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -113,7 +127,12 @@ You put the trigger that defines an animation within the <code>animations</code>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
   </div>
-    ex="-1" aria-label="Link to Animating a transition">为过渡添加动画</a>
+    </li>
+    
+    </ol>
+    
+  <h2 id="animating-a-transition">
+    <a href="#animating-a-transition" class="docs-anchor" tabindex="-1" aria-label="Link to Animating a transition">为过渡添加动画</a>
   </h2>
   <p>Let's animate a transition that changes a single HTML element from one state to another.
 For example, you can specify that a button displays either <strong>Open</strong> or <strong>Closed</strong> based on the user's last action.
@@ -195,10 +214,18 @@ duration 可以用毫秒表示为一个不带引号的数字，或者用秒表�
 例如，十分之一秒的 duration 可以表示为如下形式：</p>
 
   <ul class="docs-list">
-    <li>以纯数字形式表示，单位为毫秒：
-  <code>100</code>，单位为毫秒：
-  <code>'100ms'</code>位为秒：
-  <code>'0.1s'</code> <p>第二个参数 <code>delay</code> 具有与 <code>duration</code> 相同的语法。
+    <li><p>以纯数字形式表示，单位为毫秒：
+  <code>100</code></p>
+</li>
+<li><p>以字符串形式表示，单位为毫秒：
+  <code>'100ms'</code></p>
+</li>
+<li><p>以字符串形式表示，单位为秒：
+  <code>'0.1s'</code></p>
+</li>
+
+  </ul>
+  <p>第二个参数 <code>delay</code> 具有与 <code>duration</code> 相同的语法。
 例如：</p>
 
   <ul class="docs-list">
@@ -209,9 +236,23 @@ duration 可以用毫秒表示为一个不带引号的数字，或者用秒表�
 例如，<code>ease-in</code> 使动画开始时缓慢，并随着进程的进行而加速。</p>
 
   <ul class="docs-list">
-    <li>等待 100 毫秒，运行 200 毫秒。
+    <li><p>等待 100 毫秒，运行 200 毫秒。
   使用减速曲线快速启动，然后缓慢减速至静止点：
-  <code>'0.2s 100ms ease-out'</code>-in-out'</code><p><strong>提示：</strong> 有关缓动曲线的常规信息，请参阅 Material Design 网站上关于<a href="https://material.io/design/motion/speed.html#easing" target="_blank">自然缓动曲线</a>的主题。</p>
+  <code>'0.2s 100ms ease-out'</code></p>
+</li>
+<li><p>运行 200 毫秒，没有延迟。
+  使用标准曲线，开始时慢速，中间加速，然后在结尾处缓慢减速：
+  <code>'0.2s ease-in-out'</code></p>
+</li>
+<li><p>立即开始，运行 200 毫秒。
+  使用加速曲线，开始时慢速，结束时达到全速：
+  <code>'0.2s ease-in'</code></p>
+</li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 有关缓动曲线的常规信息，请参阅 Material Design 网站上关于<a href="https://material.io/design/motion/speed.html#easing" target="_blank">自然缓动曲线</a>的主题。</p>
       </div>
       <p>本范例提供了一个从 <code>open</code> 到 <code>closed</code> 的状态过渡，状态之间的过渡时间为 1 秒。</p>
 <div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
@@ -425,7 +466,7 @@ duration 可以用毫秒表示为一个不带引号的数字，或者用秒表�
 <td align="left">定义一个或多个要在动画中使用的 CSS 样式。控制动画期间 HTML 元素的视觉外观。使用对象语法。</td>
 </tr>
 <tr>
-<td align="left"><a href="api/animations/state"><code>state()</code></a></td>
+<td align="left"><a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a></td>
 <td align="left">创建一组命名的 CSS 样式，这些样式应在成功过渡到给定状态时应用。然后可以在其他动画函数中按名称引用该状态。</td>
 </tr>
 <tr>

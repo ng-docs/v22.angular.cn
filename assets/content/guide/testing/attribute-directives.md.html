@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    属性型指令</em>会修改元素、组件或其他指令的行为。
+    </header>
+    <p><em>属性型指令</em>会修改元素、组件或其他指令的行为。
 其名称反映了该指令的应用方式：作为宿主元素上的一个属性（Attribute）。</p>
 
   <h2 id="testing-the-highlight-directive">
@@ -143,11 +144,23 @@ The initial value is the word "cyan" which should be the background color of the
   </div><p>以下几种技巧值得注意：</p>
 
   <ul class="docs-list">
-    <li>当<em>元素类型未知</em>时，<a href="/api/platform-browser/By#directive"><code>By.directive</code></a> 断言是获取具有此指令的元素的绝佳方式.css('h2:not([highlight])')</code></a> 中的 <a href="https://developer.mozilla.org/docs/Web/CSS/:not" target="_blank"><code>:not</code> 伪类</a> 有助于查找<em>不</em>具有该指令的 <code>&lt;h2&gt;</code> 元素。
-  <a href="/api/platform-browser/By#css('*:not([highlight])')"><code>By.css('*:not([highlight])')</code></a> 查找<em>任何</em>不具有该指令的元素。>DebugElement</code></a> 抽象，<a href="/api/core/DebugElement#styles"><code>DebugElement.styles</code></a> 即使在没有真实浏览器的情况下也能访问元素样式。
-  但如果利用 <code>nativeElement</code> 比抽象更简单或更清晰，请随时使用。he injector of the second <code>&lt;h2&gt;</code> to get its <code>Highlight</code> instance and its <code>defaultColor</code>.</p>
+    <li><p>当<em>元素类型未知</em>时，<a href="/api/platform-browser/By#directive"><code>By.directive</code></a> 断言是获取具有此指令的元素的绝佳方式</p>
 </li>
-<li><a href="/api/core/DebugElement#properties"><code>DebugElement.properties</code></a> 可以访问由指令设置的人工自定义属性">
+<li><p>位于 <a href="/api/platform-browser/By#css('h2:not([highlight])')"><code>By.css('h2:not([highlight])')</code></a> 中的 <a href="https://developer.mozilla.org/docs/Web/CSS/:not" target="_blank"><code>:not</code> 伪类</a> 有助于查找<em>不</em>具有该指令的 <code>&lt;h2&gt;</code> 元素。
+  <a href="/api/platform-browser/By#css('*:not([highlight])')"><code>By.css('*:not([highlight])')</code></a> 查找<em>任何</em>不具有该指令的元素。</p>
+</li>
+<li><p>得益于 <a href="/api/core/DebugElement"><code>DebugElement</code></a> 抽象，<a href="/api/core/DebugElement#styles"><code>DebugElement.styles</code></a> 即使在没有真实浏览器的情况下也能访问元素样式。
+  但如果利用 <code>nativeElement</code> 比抽象更简单或更清晰，请随时使用。</p>
+</li>
+<li><p>Angular adds a directive to the injector of the element to which it is applied.
+The test for the default color uses the injector of the second <code>&lt;h2&gt;</code> to get its <code>Highlight</code> instance and its <code>defaultColor</code>.</p>
+</li>
+<li><p><a href="/api/core/DebugElement#properties"><code>DebugElement.properties</code></a> 可以访问由指令设置的人工自定义属性</p>
+</li>
+
+  </ul>
+  
+  <h2 id="testing-a-directive-in-isolation">
     <a href="#testing-a-directive-in-isolation" class="docs-anchor" tabindex="-1" aria-label="Link to Testing a directive in isolation">Testing a directive in isolation</a>
   </h2>
   <p>A directive can be created on its own with <a href="/api/core/testing/TestBed#createDirective"><code>TestBed.createDirective()</code></a>, which returns a <a href="/api/core/testing/DirectiveFixture"><code>DirectiveFixture</code></a>. Alternatively, you can render it through a component's template.

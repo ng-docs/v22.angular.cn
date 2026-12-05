@@ -10,6 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
+    </header>
     <p>本主题介绍 Service Worker 配置文件的属性。</p>
 
   <h2 id="modifying-the-configuration">
@@ -149,7 +150,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>每个 <code>AssetGroup</code> 均由以下资产组属性定义。</p>
 
-  <h4 id="name">名称</h4>
+  <h4 id="name">
+    <a href="#name" class="docs-anchor" tabindex="-1" aria-label="Link to name"><code>name</code></a>
+  </h4>
   <p><code>name</code> 是必填项。它用于标识配置版本之间此特定的资产组。</p>
 
   <h4 id="installmode">
@@ -310,7 +313,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>每个 <code>DataGroup</code> 均由以下数据组属性定义。</p>
 
-  <h4 id="datagroups-name">名称</h4>
+  <h4 id="datagroups-name">
+    <a href="#datagroups-name" class="docs-anchor" tabindex="-1" aria-label="Link to name"><code>name</code></a>
+  </h4>
   <p>与 <code>assetGroups</code> 类似，每个数据组都有一个 <code>name</code> 来唯一标识它。</p>
 
   <h4 id="urls">
@@ -326,7 +331,9 @@
 
   </ul>
   
-  <h4 id="version">版本</h4>
+  <h4 id="version">
+    <a href="#version" class="docs-anchor" tabindex="-1" aria-label="Link to version"><code>version</code></a>
+  </h4>
   <p>有时，API 会以不向后兼容的方式更改格式。
 新版本的应用可能与旧的 API 格式不兼容，因此可能与来自该 API 的现有缓存资源不兼容。</p>
 <p><code>version</code> 提供了一种机制来表明，正在缓存的资源已经以向后不兼容的方式更新，并且应该丢弃旧的缓存条目（即来自先前版本的条目）。</p>
@@ -472,7 +479,9 @@
   </div>
   <p>例如，字符串 <code>1h30m</code> 转换为在过期时间前一小时 30 分钟。</p>
 
-  <h5 id="strategy">此策略在 URL 空间中创建了清晰的边界。Angular 处理 <code>/app</code> 和 <code>/admin</code> 路径，同时忽略其他所有内容。当迁移遗留应用程序时，这种模式效果很好，其中 Angular 控制特定部分，而遗留系统维护其他部分。</h5>
+  <h5 id="strategy">
+    <a href="#strategy" class="docs-anchor" tabindex="-1" aria-label="Link to strategy"><code>strategy</code></a>
+  </h5>
   <p>Angular Service Worker 可以对数据资源使用两种缓存策略中的任何一种。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -624,12 +633,20 @@
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>&#39;performance&#39;</code></td>
+<td align="left"><code>'performance'</code></td>
 <td align="left">默认设置。提供指定的 <a href="#index-file">索引文件</a>，该文件通常会被缓存。</td>
 </tr>
 <tr>
-<td align="left"><code>&#39;freshness&#39;</code></td>
-<td align="left">Passes the requests through to the network and falls back to the <code>performance</code> behavior when offline. This value is useful when the server redirects the navigation requests elsewhere using a <code>3xx</code> HTTP redirect status code. Reasons for using this value include: <ul> <li> 当身份验证不由应用处理时，重定向到身份验证网站 </li> <li> 在网站重新设计后，重定向特定 URL 以避免破坏现有链接/书签 </li> <li> 当页面暂时关闭时，重定向到其他网站，例如服务器状态页面 </li> </ul>ance 策略。</p>
+<td align="left"><code>'freshness'</code></td>
+<td align="left">Passes the requests through to the network and falls back to the <code>performance</code> behavior when offline. This value is useful when the server redirects the navigation requests elsewhere using a <code>3xx</code> HTTP redirect status code. Reasons for using this value include: <ul> <li>当身份验证不由应用处理时，重定向到身份验证网站</li> <li>在网站重新设计后，重定向特定 URL 以避免破坏现有链接/书签</li> <li>当页面暂时关闭时，重定向到其他网站，例如服务器状态页面</li> </ul></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> <code>freshness</code> 策略通常会导致向服务器发送更多请求，这可能会增加响应延迟。建议您尽可能使用默认的 performance 策略。</p>
       </div>
       
   <h3 id="applicationmaxage">

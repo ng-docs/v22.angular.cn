@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    p>你可以创建自己的原理图来操作 Angular 项目。
+    </header>
+    <p>你可以创建自己的原理图来操作 Angular 项目。
 库开发人员通常将原理图与其库打包在一起，以便将它们与 Angular CLI 集成。
 你还可以创建独立的原理图来操纵 Angular 应用中的文件和构造，以便为你的开发环境自定义它们，并使它们符合你的标准和约束。
 原理图可以链式处理，运行其他原理图以执行复杂的操作。</p>
@@ -26,7 +27,20 @@ Angular 原理图工具通过创建虚拟文件系统来防止副作用和错误
   <p>原理图的公共 API 定义了一些类，这些类代表了基本概念。</p>
 
   <ul class="docs-list">
-    <li>虚拟文件系统由 <code>Tree</code> 表示。<code>Tree</code> 数据结构包含一个<em>基</em>（一组已经存在的文件）和一个<em>暂存区</em>（要应用于基的更改列表）。在进行修改时，你实际上并没有更改基，而是将这些修改添加到暂存区。ng-rules-and-actions" class="docs-anchor" tabindex="-1" aria-label="Link to Defining rules and actions">定义规则和操作</a>
+    <li><p>虚拟文件系统由 <code>Tree</code> 表示。<code>Tree</code> 数据结构包含一个<em>基</em>（一组已经存在的文件）和一个<em>暂存区</em>（要应用于基的更改列表）。在进行修改时，你实际上并没有更改基，而是将这些修改添加到暂存区。</p>
+</li>
+<li><p><code>Rule</code> 对象定义了一个函数，该函数接受一个 <code>Tree</code>，应用转换，并返回一个新的 <code>Tree</code>。原理图的主文件 <code>index.ts</code> 定义了一组规则，这些规则实现了原理图的逻辑。</p>
+</li>
+<li><p>转换由 <code>Action</code> 表示。共有四种操作类型：<code>Create</code>、<code>Rename</code>、<code>Overwrite</code> 和 <code>Delete</code>。</p>
+</li>
+<li><p>每个原理图都在上下文中运行，该上下文由 <code>SchematicContext</code> 对象表示。</p>
+</li>
+
+  </ul>
+  <p>传递到规则中的上下文对象提供了对实用函数和元数据的访问，原理图可能需要使用这些实用函数和元数据，包括用于帮助调试的日志记录 API。上下文还定义了一个<em>合并策略</em>，该策略确定如何将更改从暂存树合并到基树中。可以接受或忽略更改，或者抛出异常。</p>
+
+  <h3 id="defining-rules-and-actions">
+    <a href="#defining-rules-and-actions" class="docs-anchor" tabindex="-1" aria-label="Link to Defining rules and actions">定义规则和操作</a>
   </h3>
   <p>当你使用 <a href="#schematics-cli">Schematics CLI</a> 创建新的空白原理图时，生成的入口函数是一个<em>规则工厂</em>。<code>RuleFactory</code> 对象定义了一个创建 <code>Rule</code> 的高阶函数。</p>
 <div class="docs-code" header="index.ts">
@@ -251,7 +265,7 @@ Angular 原理图工具通过创建虚拟文件系统来防止副作用和错误
 原理图的代码不需要额外的逻辑或更改即可支持提示。
 以下 JSON 模式是对 <code>x-prompt</code> 字段的长格式语法的完整描述。</p>
 <div class="docs-code" header="x-prompt schema">
-    <div class="docs-code-header"><h3>x-prompt 模式</h3></div>
+    <div class="docs-code-header"><h3>x-prompt schema</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "oneOf"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
@@ -371,8 +385,24 @@ Install the Schematics command line tool globally:</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li><code>$schema</code> 属性指定 CLI 用于验证的模式。。
-每个原理图都有一个纯文本描述，并指向主文件中的生成入口函数。ematics">命名原理图</a>
+    <li><p><code>$schema</code> 属性指定 CLI 用于验证的模式。</p>
+</li>
+<li><p><code>schematics</code> 属性列出了属于此集合的命名原理图。
+每个原理图都有一个纯文本描述，并指向主文件中的生成入口函数。</p>
+</li>
+<li><p><code>factory</code> 属性指向生成的入口函数。
+在此范例中，你通过调用 <code>helloWorld()</code> 工厂函数来调用 <code>hello-world</code> 原理图。</p>
+</li>
+<li><p>可选的 <code>schema</code> 属性指向一个 JSON 模式文件，该文件定义了可用于原理图的命令行选项。</p>
+</li>
+<li><p>可选的 <code>aliases</code> 数组指定一个或多个可用于调用原理图的字符串。
+例如，Angular CLI “generate” 命令的原理图有一个别名 “g”，它允许你使用命令 <code>ng g</code>。</p>
+</li>
+
+  </ul>
+  
+  <h3 id="named-schematics">
+    <a href="#named-schematics" class="docs-anchor" tabindex="-1" aria-label="Link to Named schematics">命名原理图</a>
   </h3>
   <p>当你使用原理图 CLI 创建一个空白原理图项目时，新的空白原理图是集合的第一个成员，并且与集合同名。
 当你向此集合添加新的命名原理图时，它会自动添加到 <code>collection.json</code> 模式中。</p>

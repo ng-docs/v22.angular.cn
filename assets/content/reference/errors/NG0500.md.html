@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    >此错误意味着在水合过程中，Angular 期望的 DOM 结构与服务器端渲染期间渲染和注解的 DOM 结构一致。然而，在客户端，DOM 树与服务器渲染的 DOM 树不同。</p>
+    </header>
+    <p>此错误意味着在水合过程中，Angular 期望的 DOM 结构与服务器端渲染期间渲染和注解的 DOM 结构一致。然而，在客户端，DOM 树与服务器渲染的 DOM 树不同。</p>
 <p>此错误通常是由于使用原生浏览器 API 直接操纵 DOM，从而在 Angular 生成的 DOM 结构之外更改了 DOM 结构而发生的。如果您使用 <code>innerHTML</code> 或 <code>outerHTML</code> 设置 HTML 内容（同样会在 Angular 生成的 DOM 结构之外更改 DOM 结构），也会发生此错误。您可以通过重构组件以使用原生 Angular API 而不是原生 API 来解决此问题。如果无法做到这一点，您可以将 <code>ngSkipHydration</code> 属性添加到组件的宿主节点，这将禁用该组件及其子组件的水合。<code>ngSkipHydration</code> 应该只作为最后的手段使用，并且应该被视为需要修复的错误。</p>
 <p>有关水合的更多信息，请参见<a href="guide/hydration">本指南</a>。</p>
 <p>以下范例将触发此错误。</p>

@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template" target="_blank">原生 <code>&lt;template&gt;</code> 元素</a>的启发，<code>&lt;ng-template&gt;</code> 元素允许你声明一个<strong>模板片段</strong> —— 一段你可以动态或以编程方式渲染的内容。</p>
+    </header>
+    <p>受<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template" target="_blank">原生 <code>&lt;template&gt;</code> 元素</a>的启发，<code>&lt;ng-template&gt;</code> 元素允许你声明一个<strong>模板片段</strong> —— 一段你可以动态或以编程方式渲染的内容。</p>
 
   <h2 id="creating-a-template-fragment">
     <a href="#creating-a-template-fragment" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a template fragment">创建一个模板片段</a>
@@ -134,7 +135,9 @@
   </h2>
   <p>一旦你获得了模板片段的 <a href="/api/core/TemplateRef"><code>TemplateRef</code></a> 对象的引用，你就可以通过两种方式之一来渲染片段：在模板中使用 <a href="/api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a> 指令，或者在 TypeScript 代码中使用 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a>。</p>
 
-  <h3 id="using-ngtemplateoutlet">使用 <code>NgTemplateOutlet</code></h3>
+  <h3 id="using-ngtemplateoutlet">
+    <a href="#using-ngtemplateoutlet" class="docs-anchor" tabindex="-1" aria-label="Link to Using NgTemplateOutlet">使用 <code>NgTemplateOutlet</code></a>
+  </h3>
   <p>来自 <code>@angular/common</code> 的 <a href="/api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a> 指令接受一个 <a href="/api/core/TemplateRef"><code>TemplateRef</code></a>，并将片段渲染为出口元素的一个<strong>同级</strong>元素。你应该通常在 <a href="/guide/templates/ng-container"><code>&lt;ng-container&gt;</code> 元素</a>上使用 <a href="/api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a>。</p>
 <p>首先，导入 <a href="/api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a>：</p>
 <div class="docs-code">
@@ -156,7 +159,9 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;This is a normal element&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;This is a fragment&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
-  <h3 id="using-viewcontainerref">使用 ViewContainerRef</h3>
+  <h3 id="using-viewcontainerref">
+    <a href="#using-viewcontainerref" class="docs-anchor" tabindex="-1" aria-label="Link to Using ViewContainerRef">使用 <code>ViewContainerRef</code></a>
+  </h3>
   <p><strong>视图容器</strong>是 Angular 组件树中可以包含内容的节点。任何组件或指令都可以注入 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a> 来获取与该组件或指令在 DOM 中的位置相对应的视图容器的引用。</p>
 <p>你可以使用 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a> 上的 <code>createEmbeddedView</code> 方法来动态渲染模板片段。当你使用 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a> 渲染片段时，Angular 会将其作为注入 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a> 的组件或指令的下一个同级元素附加到 DOM 中。</p>
 <p>以下示例展示了一个组件，该组件接受对模板片段的引用作为输入，并在按钮单击时将该片段渲染到 DOM 中。</p>
@@ -210,7 +215,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;You selected: {{ pizzaTopping }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
-  <h3 id="using-ngtemplateoutlet-with-parameters">使用 <code>NgTemplateOutlet</code></h3>
+  <h3 id="using-ngtemplateoutlet-with-parameters">
+    <a href="#using-ngtemplateoutlet-with-parameters" class="docs-anchor" tabindex="-1" aria-label="Link to Using NgTemplateOutlet">使用 <code>NgTemplateOutlet</code></a>
+  </h3>
   <p>你可以将 context 对象绑定到 <code>ngTemplateOutletContext</code> 输入：</p>
 <div class="docs-code">
     
@@ -220,7 +227,9 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-container</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgTemplateOutlet">ngTemplateOutlet</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"myFragment"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [ngTemplateOutletContext]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{topping: 'onion'}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div>
-  <h3 id="using-viewcontainerref-with-parameters">使用 ViewContainerRef</h3>
+  <h3 id="using-viewcontainerref-with-parameters">
+    <a href="#using-viewcontainerref-with-parameters" class="docs-anchor" tabindex="-1" aria-label="Link to Using ViewContainerRef">使用 <code>ViewContainerRef</code></a>
+  </h3>
   <p>你可以将 context 对象作为第二个参数传递给 <code>createEmbeddedView</code>：</p>
 <div class="docs-code">
     
@@ -231,7 +240,9 @@
   </h2>
   <p>When you render a template fragment, its injector context comes from the <strong>template declaration's location</strong>, not from where it is rendered. You can override this behavior by providing a custom injector.</p>
 
-  <h3 id="using-ngtemplateoutlet-with-injectors">使用 <code>NgTemplateOutlet</code></h3>
+  <h3 id="using-ngtemplateoutlet-with-injectors">
+    <a href="#using-ngtemplateoutlet-with-injectors" class="docs-anchor" tabindex="-1" aria-label="Link to Using NgTemplateOutlet">使用 <code>NgTemplateOutlet</code></a>
+  </h3>
   <p>You can pass a custom <a href="/api/core/Injector"><code>Injector</code></a> to the <code>ngTemplateOutletInjector</code> input:</p>
 <div class="docs-code">
     
@@ -286,7 +297,9 @@
         <p><strong>NOTE:</strong> This is useful for building recursive structures or any situation where the rendered template needs access to providers from the component tree at the outlet site.</p>
       </div>
       
-  <h3 id="using-viewcontainerref-with-injectors">使用 ViewContainerRef</h3>
+  <h3 id="using-viewcontainerref-with-injectors">
+    <a href="#using-viewcontainerref-with-injectors" class="docs-anchor" tabindex="-1" aria-label="Link to Using ViewContainerRef">使用 <code>ViewContainerRef</code></a>
+  </h3>
   <p>You can pass a custom injector as part of the options object in <code>createEmbeddedView</code>:</p>
 <div class="docs-code">
     

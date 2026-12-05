@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    ，并使用它将动态数据传递给组件。</p>
+    </header>
+    <p>本教程课程演示了如何向模板添加属性绑定，并使用它将动态数据传递给组件。</p>
 
     <div class="docs-video-container">
       <a
@@ -58,23 +59,23 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="update-the-home-template">
-    <a href="#update-the-home-template" class="docs-anchor" tabindex="-1" aria-label="Link to Update the Home template">Update the <code>Home</code> template</a>
+    <a href="#update-the-home-template" class="docs-anchor" tabindex="-1" aria-label="Link to Update the Home template">更新 <code>Home</code> 模板</a>
   </h3>
   
-      <p>This step adds property binding to the <code>&lt;app-housing-location&gt;</code> tag.</p>
+      <p>此步骤将属性绑定添加到 <code>&lt;app-housing-location&gt;</code> 标签。</p>
 <p>在代码编辑器中：</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Navigate to <code>src/app/home/home.ts</code></p>
+      <li><p>导航到 <code>src/app/home/home.ts</code></p>
 </li>
-<li><p>In the template property of the <a href="/api/core/Component"><code>@Component</code></a> decorator, update the code to match the code below:</p>
+<li><p>在 <a href="/api/core/Component"><code>@Component</code></a> 装饰器的 template 属性中，将代码更新为与下方代码匹配：</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/07-dynamic-template-values/src/app/home/home.ts" visiblelines="15,16,17" header="Add housingLocation property binding">
-    <div class="docs-code-header"><h3>添加 housingLocation 属性绑定</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Add housingLocation property binding</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocation} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-location/housing-location'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-home'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [HousingLocation],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
@@ -110,7 +111,13 @@
 
     </ol>
     
-    e] = "value"</code> 语法来通知 Angular，分配的值应被视为来自组件类的属性（Property），而不是字符串值。</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="confirm-the-code-still-works">
+    <a href="#confirm-the-code-still-works" class="docs-anchor" tabindex="-1" aria-label="Link to Confirm the code still works">当向组件标签添加属性绑定时，我们使用 <code>[attribute] = "value"</code> 语法来通知 Angular，分配的值应被视为来自组件类的属性（Property），而不是字符串值。</a>
   </h3>
   
       
@@ -120,7 +127,7 @@
 
     </ol>
     
-        </li>
+    </li>
     
     </ol>
     

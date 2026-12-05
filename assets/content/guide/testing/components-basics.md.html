@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    ngular 应用的所有其他部分不同，组件将 HTML 模板和 TypeScript 类结合在一起。
+    </header>
+    <p>与 Angular 应用的所有其他部分不同，组件将 HTML 模板和 TypeScript 类结合在一起。
 组件实际上是模板和类<em>协同工作</em>的产物。
 为了充分地测试组件，你应该测试它们是否按预期协同工作。</p>
 <p>此类测试需要像 Angular 那样在浏览器 DOM 中创建组件的宿主元素，并根据组件模板的描述，研究组件类与 DOM 之间的交互。</p>
@@ -91,7 +92,9 @@
         <p><strong>NOTE:</strong> <a href="/api/core/testing/TestBed#compileComponents"><code>TestBed.compileComponents</code></a> is only required when <code>@defer</code> blocks are used in the tested components.</p>
       </div>
       
-  <h3 id="createcomponent">createComponent()</h3>
+  <h3 id="createcomponent">
+    <a href="#createcomponent" class="docs-anchor" tabindex="-1" aria-label="Link to createComponent()"><code>createComponent()</code></a>
+  </h3>
   <p>配置完 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 后，调用其 <a href="/api/core/createComponent"><code>createComponent()</code></a> 方法。</p>
 <div class="docs-code">
     
@@ -115,7 +118,9 @@ If you try, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> throws 
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> component</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.componentInstance;</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(component).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBeDefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
   </div>
-  <h3 id="beforeeach">beforeEach()</h3>
+  <h3 id="beforeeach">
+    <a href="#beforeeach" class="docs-anchor" tabindex="-1" aria-label="Link to beforeEach()"><code>beforeEach()</code></a>
+  </h3>
   <p>You will add more tests as this component evolves.
 Rather than duplicate the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration for each test, you refactor to pull the setup into a <code>beforeEach()</code> and some supporting variables:</p>
 <div class="docs-code">
@@ -212,7 +217,9 @@ Angular 不创建 HTML 元素树，而是创建 <a href="/api/core/DebugElement"
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/DebugElement">DebugElement</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
   </div>
-  <h3 id="bycss">By.css()</h3>
+  <h3 id="bycss">
+    <a href="#bycss" class="docs-anchor" tabindex="-1" aria-label="Link to By.css()"><code>By.css()</code></a>
+  </h3>
   <p>尽管本指南中的测试都在浏览器中运行，但有些应用可能至少在某些时候会在不同的平台上运行。</p>
 <p>例如，作为一种让应用在网络连接不良的设备上启动更快的策略，组件可能首先在服务器上渲染。服务器端渲染器可能不支持完整的 HTML 元素 API。如果它不支持 <code>querySelector</code>，则之前的测试可能会失败。</p>
 <p><a href="/api/core/DebugElement"><code>DebugElement</code></a> 提供了适用于所有支持平台的查询方法。

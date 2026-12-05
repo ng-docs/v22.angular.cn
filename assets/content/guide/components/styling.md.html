@@ -10,6 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
+    </header>
     
       <div class="docs-alert docs-alert-tip">
         <p><strong>提示：</strong> 本指南假设你已经阅读过<a href="essentials">《要点指南》</a>。如果你是 Angular 新手，请先阅读它。</p>
@@ -53,7 +54,9 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ProfilePhoto</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { }</span></span></code></pre>
   </div>
-  <h3 id="viewencapsulationemulated">ViewEncapsulation.Emulated</h3>
+  <h3 id="viewencapsulationemulated">
+    <a href="#viewencapsulationemulated" class="docs-anchor" tabindex="-1" aria-label="Link to ViewEncapsulation.Emulated">ViewEncapsulation.Emulated</a>
+  </h3>
   <p>默认情况下，Angular 使用模拟封装，以便组件的样式仅应用于在该组件模板中定义的元素。 在此模式下，框架为每个组件实例生成唯一的 HTML Attribute，将该 Attribute 添加到组件模板中的元素，并将该 Attribute 插入到组件样式中定义的 CSS 选择器中。</p>
 <p>此模式确保组件的样式不会泄漏出去并影响其他组件。 但是，在组件外部定义的全局样式仍然可能会影响具有模拟封装的组件内部的元素。</p>
 <p>在模拟模式下，Angular 支持
@@ -63,7 +66,9 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
 在编译期间，该框架会将这些伪类转换为属性，因此它在运行时不遵守这些原生伪类的规则（例如，浏览器兼容性、特异性）。Angular 的
 模拟封装模式不支持任何其他与 Shadow DOM 相关的伪类，例如 <code>::shadow</code> 或 <code>::part</code>。</p>
 
-  <h4 id="ng-deep">::ng-deep</h4>
+  <h4 id="ng-deep">
+    <a href="#ng-deep" class="docs-anchor" tabindex="-1" aria-label="Link to ::ng-deep"><code>::ng-deep</code></a>
+  </h4>
   <p>Angular's emulated encapsulation mode supports a custom pseudo class, <code>::ng-deep</code>.
 <strong>The Angular team strongly discourages new use of <code>::ng-deep</code></strong>. These APIs remain
 exclusively for backwards compatibility.</p>
@@ -75,18 +80,20 @@ exclusively for backwards compatibility.</p>
 both being within the component's own template.</p>
 </li>
 <li><p>A selector like <code>::ng-deep p a</code> will match <code>&lt;a&gt;</code> elements anywhere in the application, descendants of a <code>&lt;p&gt;</code> element anywhere in the application.</p>
-<p>That effectively makes it behave like a global style.</p>
+<p>这实际上使其表现得像全局样式。</p>
 </li>
 <li><p>In <code>p ::ng-deep a</code>, Angular requires the <code>&lt;p&gt;</code> element to come from the component's own template, but the <code>&lt;a&gt;</code> element may be anywhere in the application.</p>
 <p>So, in effect, the <code>&lt;a&gt;</code> element may be in the component's template, or in any of its projected or child content.</p>
 </li>
 <li><p>With <code>:host ::ng-deep p a</code>, both the <code>&lt;a&gt;</code> and <code>&lt;p&gt;</code> elements must be descendants of the component's host element.</p>
-<p>They can come from the component's template or the views of its child components, but not elsewhere in the app.</p>
+<p>它们可以来自组件的模板或其子组件的视图，但不能来自应用中的其他位置。</p>
 </li>
 
   </ul>
   
-  <h3 id="viewencapsulationshadowdom">ViewEncapsulation.ShadowDom</h3>
+  <h3 id="viewencapsulationshadowdom">
+    <a href="#viewencapsulationshadowdom" class="docs-anchor" tabindex="-1" aria-label="Link to ViewEncapsulation.ShadowDom">ViewEncapsulation.ShadowDom</a>
+  </h3>
   <p>此模式通过使用 <a href="https://developer.mozilla.org/docs/Web/Web_Components/Using_shadow_DOM" target="_blank">Web 标准 Shadow DOM API</a> 在组件内限定样式的作用域。 启用此模式后，Angular 会将阴影根附着到组件的宿主元素，并将组件的模板和样式渲染到相应的阴影树中。</p>
 <p>Styles inside the shadow tree cannot affect elements outside of that shadow tree.</p>
 <p>但是，启用 <code>ShadowDom</code> 封装的影响不仅仅是样式作用域。 在阴影树中渲染组件会影响事件传播、与 <a href="https://developer.mozilla.org/docs/Web/Web_Components/Using_templates_and_slots" target="_blank"><code>&lt;slot&gt;</code> API</a> 的交互以及浏览器开发者工具显示元素的方式。 在你的应用中启用此选项之前，请务必了解使用 Shadow DOM 的全部含义。</p>
@@ -98,7 +105,9 @@ both being within the component's own template.</p>
 component's template. Global styles cannot affect elements in a shadow tree and styles inside the
 shadow tree cannot affect elements outside of that shadow tree.</p>
 
-  <h3 id="viewencapsulationnone">ViewEncapsulation.None</h3>
+  <h3 id="viewencapsulationnone">
+    <a href="#viewencapsulationnone" class="docs-anchor" tabindex="-1" aria-label="Link to ViewEncapsulation.None">ViewEncapsulation.None</a>
+  </h3>
   <p>此模式禁用组件的所有样式封装。 与组件关联的任何样式都表现为全局样式。</p>
 
       <div class="docs-alert docs-alert-note">

@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    a href="/tutorials/signals/1-creating-and-updating-your-first-signal">如何创建和更新信号</a>，那么让我们来学习计算信号。计算信号是派生值，当其依赖项更改时会自动更新。它们非常适合基于其他信号创建响应式计算。</p>
+    </header>
+    <p>既然您已经学会了<a href="/tutorials/signals/1-creating-and-updating-your-first-signal">如何创建和更新信号</a>，那么让我们来学习计算信号。计算信号是派生值，当其依赖项更改时会自动更新。它们非常适合基于其他信号创建响应式计算。</p>
 <p>在此活动中，您将学习如何使用 <code>computed()</code> 函数来创建派生状态，当底层信号更改时，该状态会自动更新。</p>
 <p>让我们通过添加从用户状态信号派生信息的计算值来增强我们的用户状态系统。入门代码现在包含三个状态选项：<code>'online'</code>、<code>'away'</code> 和 <code>'offline'</code>。</p>
 <hr />
@@ -23,13 +24,16 @@
     <a href="#import-computed-function" class="docs-anchor" tabindex="-1" aria-label="Link to Import computed function">导入 computed 函数</a>
   </h3>
   
-      <p>Add <a href="/api/core/computed"><code>computed</code></a> to your existing imports.</p>
+      <p>将 <code>computed</code> 添加到您现有的导入中。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add computed to existing imports</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
   </div>
-    ia-hidden="true"></span>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="create-a-computed-signal-for-notifications">
     <a href="#create-a-computed-signal-for-notifications" class="docs-anchor" tabindex="-1" aria-label="Link to Create a computed signal for notifications">为通知创建计算信号</a>
@@ -39,9 +43,15 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">notificationsEnabled </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">userStatus</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'online'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>This computed signal will automatically recalculate whenever the <code>userStatus</code> signal changes. Notice how we call <code>this.userStatus()</code> inside the computed function to read the signal's value.</p>
+  </div><p>此计算信号将在 <code>userStatus</code> 信号更改时自动重新计算。请注意，我们在计算函数内部调用 <code>this.userStatus()</code> 来读取信号的值。</p>
 
-    message" class="docs-anchor" tabindex="-1" aria-label="Link to Create a computed signal for a descriptive message">为描述性消息创建计算信号</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-a-computed-signal-for-a-descriptive-message">
+    <a href="#create-a-computed-signal-for-a-descriptive-message" class="docs-anchor" tabindex="-1" aria-label="Link to Create a computed signal for a descriptive message">为描述性消息创建计算信号</a>
   </h3>
   
       <p>添加一个计算信号，该信号根据用户状态创建描述性消息。</p>
@@ -62,7 +72,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>这展示了计算信号如何通过 switch 语句和字符串转换来处理更复杂的逻辑。</p>
 
-    ">
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-a-computed-signal-that-calculates-working-hours-availability">
     <a href="#create-a-computed-signal-that-calculates-working-hours-availability" class="docs-anchor" tabindex="-1" aria-label="Link to Create a computed signal that calculates working hours availability">创建计算工作时间可用性的计算信号</a>
   </h3>
   
@@ -70,20 +85,26 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">isWithinWorkingHours </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> now</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> 日期</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> now</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> hour</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> now.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHours</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> isWeekday</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> now.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getDay</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> now.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getDay</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 6</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">userStatus</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'offline'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> isWeekday </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hour </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 9</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hour </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 17</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>This demonstrates how computed signals can perform calculations and combine multiple data sources. The value updates automatically when the <code>userStatus</code> changes.</p>
+  </div><p>这演示了计算信号如何执行计算和组合多个数据源。当 <code>userStatus</code> 更改时，值会自动更新。</p>
 
-    -anchor" tabindex="-1" aria-label="Link to Display the computed values in the template">在模板中显示计算值</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-the-computed-values-in-the-template">
+    <a href="#display-the-computed-values-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Display the computed values in the template">在模板中显示计算值</a>
   </h3>
   
       <p>模板中已包含显示“Loading...”的占位符。请用您的计算信号替换它们：</p>
 
     <ol class="docs-ordered-list">
-      <li><p>For notifications, replace <code>Loading...</code> with an <code>@if</code> block:</p>
+      <li><p>对于通知，请将 <code>Loading...</code> 替换为 @if 块：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">notificationsEnabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
@@ -92,12 +113,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Disabled</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div></li>
-<li><p>For the message, replace <code>Loading...</code> with:</p>
+<li><p>对于消息，请将 <code>Loading...</code> 替换为：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">statusMessage</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}</span></span></code></pre>
   </div></li>
-<li><p>For working hours, replace <code>Loading...</code> with an <code>@if</code> block:</p>
+<li><p>对于工作时间，请将 <code>Loading...</code> 替换为 @if 块：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isWithinWorkingHours</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
@@ -110,7 +131,16 @@
     </ol>
     <p>请注意，计算信号的调用方式与常规信号一样——带有括号！</p>
 
-    它们用于计算、转换和派生状态</li>
+    </li>
+    
+    </ol>
+    <p>太棒了！您现在已经学会了如何创建计算信号。</p>
+<p>以下是一些需要记住的关键点：</p>
+
+  <ul class="docs-list">
+    <li><strong>计算信号是响应式的</strong>：当其依赖项更改时，它们会自动更新</li>
+<li><strong>它们是只读的</strong>：您不能直接设置计算值，它们是从其他信号派生的</li>
+<li><strong>它们可以包含复杂的逻辑</strong>：将它们用于计算、转换和派生状态</li>
 <li><strong>它们提供了一种基于动态状态进行高性能计算的方法</strong>：Angular 仅在依赖项实际更改时才重新计算它们</li>
 
   </ul>

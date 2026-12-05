@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/hero-list-enter-leave-page.ts"
+  ],
+  "sourcesContent": [
+    "import {Component} from '@angular/core';\nimport {HEROES} from './mock-heroes';\nimport {HeroListEnterLeave} from './hero-list-enter-leave';\n\n@Component({\n  selector: 'app-hero-list-enter-leave-page',\n  template: `\n    <section>\n      <h2>Enter/Leave</h2>\n\n      <app-hero-list-enter-leave\n        [heroes]=\"heroes\"\n        (remove)=\"onRemove($event)\"\n      ></app-hero-list-enter-leave>\n    </section>\n  `,\n  imports: [HeroListEnterLeave],\n})\nexport class HeroListEnterLeavePage {\n  heroes = HEROES.slice();\n\n  onRemove(id: number) {\n    this.heroes = this.heroes.filter((hero) => hero.id !== id);\n  }\n}\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;AAAA;;AAkBM,IAAO,yBAAP,MAAO,wBAAsB;EACjC,SAAS,OAAO,MAAK;EAErB,SAAS,IAAU;AACjB,SAAK,SAAS,KAAK,OAAO,OAAO,CAAC,SAAS,KAAK,OAAO,EAAE;EAC3D;;qCALW,yBAAsB;EAAA;yEAAtB,yBAAsB,WAAA,CAAA,CAAA,gCAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,GAAA,UAAA,QAAA,CAAA,GAAA,UAAA,SAAA,gCAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;AAX/B,MAAA,yBAAA,GAAA,SAAA,EAAS,GAAA,IAAA;AACH,MAAA,iBAAA,GAAA,aAAA;AAAW,MAAA,uBAAA;AAEf,MAAA,yBAAA,GAAA,6BAAA,CAAA;AAEE,MAAA,qBAAA,UAAA,SAAA,4EAAA,QAAA;AAAA,eAAU,IAAA,SAAA,MAAA;MAAgB,CAAA;AAC3B,MAAA,uBAAA,EAA4B;;;AAF3B,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,UAAA,IAAA,MAAA;;oBAKI,kBAAkB,GAAA,eAAA,EAAA,CAAA;;;sEAEjB,wBAAsB,CAAA;UAdlC;WAAU;MACT,UAAU;MACV,UAAU;;;;;;;;;;MAUV,SAAS,CAAC,kBAAkB;KAC7B;;;;6EACY,wBAAsB,EAAA,WAAA,0BAAA,UAAA,yEAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "f0d0ef22-8901-5fc8-9652-c624073d41fa"
+}

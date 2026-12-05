@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-     Forms uses a two-layer architecture to separate <em>how your form is structured</em> from <em>how it behaves at runtime</em>.</p>
+    </header>
+    <p>Signal Forms uses a two-layer architecture to separate <em>how your form is structured</em> from <em>how it behaves at runtime</em>.</p>
 <p>When you pass a schema function to <a href="/api/forms/signals/form"><code>form()</code></a>, that function <em>runs once</em> during form creation. Its job is to set up the form's logic tree by declaring which fields have validation, which fields are disabled, and which fields depend on other fields. This is the <strong>structural layer</strong> of your form.</p>
 <p>Inside a schema function, you call rule functions such as <a href="/api/forms/signals/disabled"><code>disabled()</code></a> and <a href="/api/forms/signals/validate"><code>validate()</code></a>. These rule functions accept reactive logic that recomputes whenever the signals they reference change. Conditional rules like <a href="/api/forms/signals/disabled"><code>disabled()</code></a> and <a href="/api/forms/signals/required"><code>required()</code></a> accept optional configuration, including a <code>when</code> function that activates the rule. Together, these form the <strong>behavioral layer</strong> of your form during runtime.</p>
 <div class="docs-code">

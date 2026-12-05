@@ -10,11 +10,14 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    ular 应用运行时，你的一些代码可能会抛出错误。如果这些错误未被处理，可能会导致意外行为和无响应的 UI。本指南涵盖了 Angular 如何处理那些未被你的应用代码显式捕获的错误。有关在你的应用中编写自己的错误处理逻辑的指导，请参考 JavaScript 和 Angular 中错误处理的最佳实践。</p>
+    </header>
+    <p>当你的 Angular 应用运行时，你的一些代码可能会抛出错误。如果这些错误未被处理，可能会导致意外行为和无响应的 UI。本指南涵盖了 Angular 如何处理那些未被你的应用代码显式捕获的错误。有关在你的应用中编写自己的错误处理逻辑的指导，请参考 JavaScript 和 Angular 中错误处理的最佳实践。</p>
 <p>Angular 的错误处理策略的一个基本原则是，错误应尽可能在调用点暴露给开发者。这种方法确保了发起操作的代码拥有理解错误、妥善处理错误以及决定应用状态所需的上下文。通过使错误在其源头可见，开发者可以实现针对失败操作的、具有相关信息以进行恢复或向最终用户提供信息反馈的错误处理。这也有助于避免“过于笼统的错误”的弊端，即错误被报告但缺乏足够的上下文来理解其原因。</p>
 <p>例如，考虑一个从 API 获取用户数据的组件。负责进行 API 调用的代码应包含错误处理（例如，使用 <code>try...catch</code> 块或 RxJS 中的 <code>catchError</code> 操作符）来管理潜在的网络问题或 API 返回的错误。这使得组件能够显示用户友好的错误消息或重试请求，而不是让错误未被处理地传播下去。</p>
 
-  <h2 id="unhandled-errors-are-reported-to-the-errorhandler">未处理的错误会被报告给 <code>ErrorHandler</code></h2>
+  <h2 id="unhandled-errors-are-reported-to-the-errorhandler">
+    <a href="#unhandled-errors-are-reported-to-the-errorhandler" class="docs-anchor" tabindex="-1" aria-label="Link to Unhandled errors are reported to the ErrorHandler">未处理的错误会被报告给 <code>ErrorHandler</code></a>
+  </h2>
   <p>Angular 会将未处理的错误报告给应用的根 <a href="api/core/ErrorHandler">ErrorHandler</a>。当提供自定义 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 时，请在调用 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> 时将其作为 <code>ApplicationConfig</code> 的一部分提供。</p>
 <p>在构建 Angular 应用时，你经常会编写一些代码，这些代码会被框架自动调用。例如，当一个组件出现在模板中时，Angular 负责调用该组件的构造函数和生命周期方法。当框架运行你的代码时，你无法合理地添加一个 <code>try</code> 块来优雅地处理错误。在这种情况下，Angular 会捕获错误并将它们发送到 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>。</p>
 <p>Angular 不会捕获由你的代码直接调用的 API 中的错误。例如，如果你有一个服务，其中有一个方法会抛出错误，而你在组件中调用了该方法，Angular 不会自动捕获该错误。你需要使用 <code>try...catch</code> 等机制来处理它。</p>
@@ -46,7 +49,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h3 id="testbed-rethrows-errors-by-default"><code>TestBed</code> 默认会重新抛出错误</h3>
+  <h3 id="testbed-rethrows-errors-by-default">
+    <a href="#testbed-rethrows-errors-by-default" class="docs-anchor" tabindex="-1" aria-label="Link to TestBed rethrows errors by default"><code>TestBed</code> 默认会重新抛出错误</a>
+  </h3>
   <p>在许多情况下，<a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 可能只记录错误，并允许应用程序继续运行。然而，在测试中，你几乎总是希望暴露这些错误。Angular 的 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 会重新抛出意外错误，以确保框架捕获的错误不会被无意中遗漏或忽略。在极少数情况下，测试可能专门旨在确保错误不会导致应用程序无响应或崩溃。在这些情况下，你可以通过 <a href="/api/core/testing/TestBed#configureTestingModule({rethrowApplicationErrors: false})"><code>TestBed.configureTestingModule({rethrowApplicationErrors: false})</code></a> 来配置 <a href="/api/core/testing/TestBed"><code>TestBed</code></a>，使其<em>不</em>重新抛出应用错误。</p>
 
   <h3 id="errors-thrown-while-your-app-is-still-starting-up">

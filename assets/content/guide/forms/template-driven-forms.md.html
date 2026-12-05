@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    展示如何创建一个模板驱动型表单。表单中的控件元素绑定到具有输入验证的数据属性（Property）。输入验证有助于维护数据完整性和样式，从而改善用户体验。</p>
+    </header>
+    <p>本教程向你展示如何创建一个模板驱动型表单。表单中的控件元素绑定到具有输入验证的数据属性（Property）。输入验证有助于维护数据完整性和样式，从而改善用户体验。</p>
 <p>模板驱动型表单使用<a href="guide/templates/two-way-binding">双向数据绑定</a>，以便在模板中进行更改时更新组件中的数据模型，反之亦然。</p>
 
     <div class="docs-callout docs-callout-helpful">
@@ -78,10 +79,11 @@ You can specify validation rules and display validation errors, conditionally al
       <li>Build the basic form.
   <ul class="docs-list">
     <li>定义示例数据模型</li>
-<li>Include required infrastructure such as the <a href="/api/forms/FormsModule"><code>FormsModule</code></a></li>
+<li>包含所需的底层架构，例如 <a href="/api/forms/FormsModule"><code>FormsModule</code></a></li>
 
   </ul>
-  sing the <a href="/api/forms/NgModel"><code>ngModel</code></a> directive and two-way data-binding syntax.
+  </li>
+<li>Bind form controls to data properties using the <a href="/api/forms/NgModel"><code>ngModel</code></a> directive and two-way data-binding syntax.
   <ul class="docs-list">
     <li>了解 <code>ngModel</code> 如何使用 CSS 类报告控件状态</li>
 <li>命名控件，使它们可以被 <code>ngModel</code> 访问</li>
@@ -94,20 +96,27 @@ You can specify validation rules and display validation errors, conditionally al
 <li>显示和隐藏验证错误消息</li>
 
   </ul>
-  bmission using the <a href="api/forms/NgForm#ngSubmit"><code>ngSubmit</code></a> output property of the form.
+  </li>
+<li>通过添加到模型数据来响应原生 HTML 按钮点击事件。</li>
+<li>Handle form submission using the <a href="api/forms/NgForm#ngSubmit"><code>ngSubmit</code></a> output property of the form.
   <ul class="docs-list">
-    <li>Disable the <strong>Submit</strong> button until the form is valid</li>
+    <li>禁用 <strong>Submit</strong> 按钮，直到表单有效</li>
 <li>提交后，将完成的表单换成页面上的不同内容</li>
 
   </ul>
-  ="docs-anchor" tabindex="-1" aria-label="Link to Build the form">构建表单</a>
+  </li>
+
+    </ol>
+    
+  <h2 id="build-the-form">
+    <a href="#build-the-form" class="docs-anchor" tabindex="-1" aria-label="Link to Build the form">构建表单</a>
   </h2>
   <!-- TODO: link to preview -->
 <!-- <docs-code live/> -->
     <ol class="docs-ordered-list">
-      <li><p>The provided sample application creates the <code>Actor</code> class which defines the data model reflected in the form.</p>
+      <li><p>提供的示例应用创建了 <code>Actor</code> 类，该类定义了表单中反映的数据模型。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor.ts" header="actor.ts">
-    <div class="docs-code-header"><h3>src/app/actor.ts</h3></div>
+    <div class="docs-code-header"><h3>actor.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Actor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -116,16 +125,17 @@ You can specify validation rules and display validation errors, conditionally al
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> studio</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ) {}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div>e>ActorFormComponent</code> class.</p>
+  </div></li>
+<li><p>表单布局和详细信息在 <code>ActorFormComponent</code> 类中定义。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts" header="actor-form.component.ts (v1)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.ts (v1)</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>actor-form.component.ts (v1)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {Actor} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../actor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormsModule">FormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/JsonPipe">JsonPipe</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-actor-form'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./actor-form.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormsModule">FormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/JsonPipe">JsonPipe</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -142,43 +152,52 @@ You can specify validation rules and display validation errors, conditionally al
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The component's <code>selector</code> value of "app-actor-form" means you can drop this form in a parent template using the <code>&lt;app-actor-form&gt;</code> tag.</p>
-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts">
+  </div><p>组件的 <code>selector</code> 值为 "app-actor-form"，这意味着你可以使用 <code>&lt;app-actor-form&gt;</code> 标签将此表单放入父模板中。</p>
+</li>
+<li><p>以下代码创建了一个新的 actor 实例，以便初始表单可以显示一个示例 actor。</p>
+<div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> myActress</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Actor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">42</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Marilyn Monroe'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Singing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'My actress is called '</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> myActress.name); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// "My actress is called Marilyn"</span></span></code></pre>
-  </div><p>This demo uses dummy data for <a href="/api/core/model"><code>model</code></a> and <code>skills</code>.
-In a real app, you would inject a data service to get and save real data, or expose these properties as inputs and outputs.</p>
-s-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts">
+  </div><p>此演示使用 <a href="/api/core/model"><code>model</code></a> 和 <code>skills</code> 的模拟数据。
+在实际应用中，您将注入数据服务来获取和保存真实数据，或者将这些属性公开为输入和输出。</p>
+</li>
+<li><p>该组件通过导入 <a href="/api/forms/FormsModule"><code>FormsModule</code></a> 模块来启用表单功能。</p>
+<div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts">
     
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-actor-form'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./actor-form.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormsModule">FormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/JsonPipe">JsonPipe</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ActorFormComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span></code></pre>
-  </div>ass="docs-code" path="adev/src/content/examples/forms/src/app/app.component.html" header="app.component.html">
-    <div class="docs-code-header"><h3>Angular 创建 <code>HighlightDirective</code> 类的实例，并将对 <code>&lt;p&gt;</code> 元素的引用注入到该指令的构造函数中，构造函数会将 <code>&lt;p&gt;</code> 元素的背景样式设置为黄色。</h3></div>
+  </div></li>
+<li><p>表单显示在由根组件的模板定义的应用布局中。</p>
+<div class="docs-code" path="adev/src/content/examples/forms/src/app/app.component.html" header="app.component.html">
+    <div class="docs-code-header"><h3>app.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-actor-form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div><p>初始模板定义了包含两个表单组和一个提交按钮的表单布局。
 表单组对应于 Actor 数据模型的两个属性（Property）：name 和 studio。
 每个组都有一个标签和一个用于用户输入的框。</p>
 
   <ul class="docs-list">
-    <li>The <strong>名称</strong> <code>&lt;input&gt;</code> control element has the HTML5 <code>required</code> attribute</li>
-<li>The <strong>Studio</strong> <code>&lt;input&gt;</code> control element does not because <code>studio</code> is optional</li>
+    <li><strong>Name</strong> <code>&lt;input&gt;</code> 控件元素具有 HTML5 <code>required</code> Attribute</li>
+<li><strong>Studio</strong> <code>&lt;input&gt;</code> 控件元素没有，因为 <code>studio</code> 是可选的</li>
 
   </ul>
-  <p>The <strong>Submit</strong> button has some classes on it for styling.
-At this point, the form layout is all plain HTML5, with no bindings or directives.</p>
-div class="docs-code" path="adev/src/content/examples/forms/src/styles.1.css" header="styles.css">
+  <p><strong>Submit</strong> 按钮上有一些用于样式的类。
+此时，表单布局都是纯 HTML5，没有绑定或指令。</p>
+</li>
+<li><p>示例表单使用了一些来自 <a href="https://getbootstrap.com/css" target="_blank">Twitter Bootstrap</a> 的样式类：<code>container</code>、<code>form-group</code>、<code>form-control</code> 和 <code>btn</code>。
+要使用这些样式，应用的样式表会导入该库。</p>
+<div class="docs-code" path="adev/src/content/examples/forms/src/styles.1.css" header="styles.css">
     <div class="docs-code-header"><h3>styles.css</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@import</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> url</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap.min.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div></li>
-<li><p>The form requires that an actor's skill is chosen from a predefined list of <code>skills</code> maintained internally in <code>ActorFormComponent</code>.
-The Angular <code>@for</code> loop iterates over the data values to populate the <code>&lt;select&gt;</code> element.</p>
+<li><p>表单要求从 <code>ActorFormComponent</code> 内部维护的预定义 <code>skills</code> 列表中选择演员的技能。
+Angular 的 <code>@for</code> 循环遍历数据值以填充 <code>&lt;select&gt;</code> 元素。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (skills)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (技能)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (skills)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-group"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"skill"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Skill&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">select</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"skill"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -187,7 +206,13 @@ The Angular <code>@for</code> loop iterates over the data values to populate the
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">select</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div>put-controls-to-data-properties">
+  </div></li>
+
+    </ol>
+    <p>如果你现在运行该应用，你将在选择控件中看到技能列表。
+输入元素尚未绑定到数据值或事件，因此它们仍然是空白的并且没有行为。</p>
+
+  <h2 id="bind-input-controls-to-data-properties">
     <a href="#bind-input-controls-to-data-properties" class="docs-anchor" tabindex="-1" aria-label="Link to Bind input controls to data properties">将输入控件绑定到数据属性（Property）</a>
   </h2>
   <p>下一步是将输入控件与双向数据绑定绑定到相应的 <code>Actor</code> 属性（Property），以便它们通过更新数据模型来响应用户输入，并通过更新显示来响应数据中的程序化更改。</p>
@@ -201,7 +226,7 @@ The Angular <code>@for</code> loop iterates over the data values to populate the
 
     </ol>
     <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (摘要)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> required</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/core/model">model</a>.name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">TODO: remove this: {{ </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.name }}</span></span></code></pre>
   </div>
@@ -216,14 +241,24 @@ The Angular <code>@for</code> loop iterates over the data values to populate the
 <p>要访问 <a href="/api/forms/NgForm"><code>NgForm</code></a> 和整体表单状态，请声明一个 <a href="guide/templates/variables#template-reference-variables">模板引用变量</a>。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Edit the template file <code>actor-form/actor-form.component.html</code>.</p>
-ate the <code>&lt;form&gt;</code> tag with a template reference variable, <code>#actorForm</code>, and set its value as follows.</p>
+      <li><p>编辑模板文件 <code>actor-form.component.html</code>。</p>
+</li>
+<li><p>使用模板引用变量 <code>#actorForm</code> 更新 <code>&lt;form&gt;</code> 标签，并按如下方式设置其值。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (摘要)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #actorForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/forms/NgForm">ngForm</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The <code>actorForm</code> template variable is now a reference to the <a href="/api/forms/NgForm"><code>NgForm</code></a> directive instance that governs the form as a whole.</p>
-</p>
-g-control-elements">
+  </div><p><code>actorForm</code> 模板变量现在是对管理整个表单的 <a href="/api/forms/NgForm"><code>NgForm</code></a> 指令实例的引用。</p>
+</li>
+<li><p>运行应用。</p>
+</li>
+<li><p>开始在 <strong>Name</strong> 输入框中输入。</p>
+<p>当你添加和删除字符时，你可以看到它们在数据模型中出现和消失。</p>
+</li>
+
+    </ol>
+    <p>显示插值结果的诊断信息行表明，值确实正在从输入框流向模型，然后再流回来。</p>
+
+  <h3 id="naming-control-elements">
     <a href="#naming-control-elements" class="docs-anchor" tabindex="-1" aria-label="Link to Naming control elements">命名控件元素</a>
   </h3>
   <p>当你对元素使用 <code>[(ngModel)]</code> 时，必须为该元素定义一个 <code>name</code> 属性。
@@ -239,7 +274,7 @@ Angular 使用指定的名称将该元素注册到附加到父 <code>&lt;form&gt
     </ol>
     <p>经过这些修订后，表单模板应如下所示：</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (摘要)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">|</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> json</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-group"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -275,9 +310,15 @@ Angular 使用指定的名称将该元素注册到附加到父 <code>&lt;form&gt
   </div><p>你会注意到：</p>
 
   <ul class="docs-list">
-    <li>每个 <code>&lt;input&gt;</code> 元素都有一个 <code>id</code> Property。
+    <li><p>每个 <code>&lt;input&gt;</code> 元素都有一个 <code>id</code> Property。
 <code>&lt;label&gt;</code> 元素的 <code>for</code> Attribute 使用它将标签与其输入控件匹配。
-这是一个 <a href="https://developer.mozilla.org/docs/Web/HTML/Element/label" target="_blank">标准 HTML 特性</a>。ngular 使用它向表单注册控件。}</code> 文本绑定了。</p>
+这是一个 <a href="https://developer.mozilla.org/docs/Web/HTML/Element/label" target="_blank">标准 HTML 特性</a>。</p>
+</li>
+<li><p>每个 <code>&lt;input&gt;</code> 元素还具有必要的 <code>name</code> Property，Angular 使用它向表单注册控件。</p>
+</li>
+
+  </ul>
+  <p>当你观察到这些效果后，就可以删除 <code>{{ model | json }}</code> 文本绑定了。</p>
 
   <h2 id="track-form-states">
     <a href="#track-form-states" class="docs-anchor" tabindex="-1" aria-label="Link to Track form states">跟踪表单状态</a>
@@ -330,25 +371,49 @@ Angular 使用指定的名称将该元素注册到附加到父 <code>&lt;form&gt
   <p>要查看框架如何添加和删除 CSS 类，请打开浏览器的开发者工具，并检查代表演员姓名的 <code>&lt;input&gt;</code> 元素。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Using your browser's developer tools, find the <code>&lt;input&gt;</code> element that corresponds to the <strong>名称</strong> input box.
-You can see that the element has multiple CSS classes in addition to "form-control".</p>
-<pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control ng-untouched ng-pristine ng-valid"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div>">
+      <li><p>使用浏览器的开发者工具，找到与 <strong>Name</strong> 输入框对应的 <code>&lt;input&gt;</code> 元素。
+你可以看到，除了 "form-control" 之外，该元素还有多个 CSS 类。</p>
+</li>
+<li><p>首次打开时，这些 CSS 类表明它具有有效值，该值自初始化或重置后未更改，并且自初始化或重置后控件未被访问过。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control ng-untouched ng-pristine ng-valid"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div></li>
+<li><p>对 <strong>Name</strong> <code>&lt;input&gt;</code> 框执行以下操作，并观察出现哪些 CSS 类。</p>
+
+  <ul class="docs-list">
     <li><p>看，但不要触碰。
 这些 CSS 类表明它是未触碰的 (untouched)、原始的 (pristine) 且有效的 (valid)。</p>
 </li>
-<li><p>Click inside the name box, then click outside it.
-The control has now been visited, and the element has the <code>ng-touched</code> class instead of the <code>ng-untouched</code> class.</p>
+<li><p>在姓名框内单击，然后在框外单击。
+控件现在已被访问过，并且该元素具有 <code>ng-touched</code> 类，而不是 <code>ng-untouched</code> 类。</p>
 </li>
 <li><p>在姓名末尾添加斜杠。
 现在它是已触碰的 (touched) 且脏的 (dirty)。</p>
 </li>
-<li><p>Erase the name.
-This makes the value invalid, so the <code>ng-invalid</code> class replaces the <code>ng-valid</code> class.</p>
+<li><p>擦除姓名。
+这会使值变为无效，因此 <code>ng-invalid</code> 类将替换 <code>ng-valid</code> 类。</p>
 </li>
 
   </ul>
-  code>ng-*</code> CSS 类添加定义。新的 <code>forms.css</code> 文件中。code>index.html</code> 的同级文件添加到项目中：</p>
+  </li>
+
+    </ol>
+    
+  <h3 id="create-visual-feedback-for-states">
+    <a href="#create-visual-feedback-for-states" class="docs-anchor" tabindex="-1" aria-label="Link to Create visual feedback for states">为状态创建视觉反馈</a>
+  </h3>
+  <p><code>ng-valid</code>/<code>ng-invalid</code> 对特别有趣，因为你希望在值无效时发送强烈的视觉信号。
+你可能还希望标记必要字段。</p>
+<p>你可以使用输入框左侧的彩色条同时标记必要字段和无效数据。</p>
+<p>要以这种方式更改外观，请执行以下步骤。</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>为 <code>ng-*</code> CSS 类添加定义。</p>
+</li>
+<li><p>将这些 CSS 类定义添加到新的 <code>forms.css</code> 文件中。</p>
+</li>
+<li><p>将新文件作为 <code>index.html</code> 的同级文件添加到项目中：</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/assets/forms.css" header="forms.css">
     <div class="docs-code-header"><h3>forms.css</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-valid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-valid.required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
@@ -385,24 +450,34 @@ This makes the value invalid, so the <code>ng-invalid</code> class replaces the 
     <a href="#add-a-local-reference-to-the-input" class="docs-anchor" tabindex="-1" aria-label="Link to Add a local reference to the input">向输入添加本地引用</a>
   </h3>
   
-      <p>Extend the <code>input</code> tag with a template reference variable that you can use to access the input box's Angular control from within the template. In the example, the variable is <code>#name=&quot;ngModel&quot;</code>.</p>
-<p>The template reference variable (<code>#name</code>) is set to <code>&quot;ngModel&quot;</code> because that is the value of the <a href="api/core/Directive#exportAs"><code>NgModel.exportAs</code></a> property. This property tells Angular how to link a reference variable to a directive.</p>
+      <p>使用模板引用变量扩展 <a href="/api/core/input"><code>input</code></a> 标签，您可以使用该变量从模板内部访问输入框的 Angular 控件。在示例中，变量是 <code>#name="ngModel"</code>。</p>
+<p>模板引用变量 (<code>#name</code>) 被设置为 <code>"ngModel"</code>，因为这是 <a href="api/core/Directive#exportAs"></a><a href="/api/forms/NgModel#exportAs"><code>NgModel.exportAs</code></a> 属性的值。此属性告诉 Angular 如何将引用变量链接到指令。</p>
 
-    ia-label="Link to Add the error message">添加错误消息</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-the-error-message">
+    <a href="#add-the-error-message" class="docs-anchor" tabindex="-1" aria-label="Link to Add the error message">添加错误消息</a>
   </h3>
   
-      <p>Add a <code>&lt;div&gt;</code> that contains a suitable error message.</p>
+      <p>添加一个 <code>&lt;div&gt;</code>，其中包含合适的错误消息。</p>
 
-    -step-number" aria-hidden="true"></span>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="make-the-error-message-conditional">
     <a href="#make-the-error-message-conditional" class="docs-anchor" tabindex="-1" aria-label="Link to Make the error message conditional">让错误消息有条件地显示</a>
   </h3>
   
-      <p>Show or hide the error message by binding properties of the <code>name</code> control to the message <code>&lt;div&gt;</code> element's <code>hidden</code> property.</p>
+      <p>通过将 <code>name</code> 控件的属性绑定到消息 <code>&lt;div&gt;</code> 元素的 <code>hidden</code> 属性，来显示或隐藏错误消息。</p>
 
-    tor-form.component.html" header="actor-form.component.html (hidden-error-msg)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (hidden-error-msg)</h3></div>
+    </li>
+    <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (hidden-error-msg)">
+    <div class="docs-code-header"><h3>actor-form.component.html (hidden-error-msg)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [hidden]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name.valid || name.pristine"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"alert alert-danger"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
     <li>
@@ -412,9 +487,9 @@ This makes the value invalid, so the <code>ng-invalid</code> class replaces the 
     <a href="#add-a-conditional-error-message-to-name" class="docs-anchor" tabindex="-1" aria-label="Link to Add a conditional error message to name">给 name 添加有条件显示的错误消息</a>
   </h3>
   
-      <p>Add a conditional error message to the <code>name</code> input box, as in the following example.</p>
+      <p>就像下面的范例中那样，给 <code>name</code> 输入框添加有条件显示的错误消息。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (摘要)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span></span>
@@ -429,7 +504,11 @@ This makes the value invalid, so the <code>ng-invalid</code> class replaces the 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Name is required</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
-    docs-callout-helpful">
+    </li>
+    
+    </ol>
+    
+    <div class="docs-callout docs-callout-helpful">
       <h3>Illustrating the "pristine" state</h3>
       <p>在这个范例中，当控件有效或为 <em>pristine</em> 状态时，你会隐藏消息。
 Pristine 意味着自用户在此表单中显示该值以来，尚未更改过该值。
@@ -448,17 +527,21 @@ Pristine 意味着自用户在此表单中显示该值以来，尚未更改过�
 为了让表单用户添加新演员，你将添加一个 <strong>New Actor</strong> 按钮来响应点击事件。</p>
 
     <ol class="docs-ordered-list">
-      <li>在模板中，将一个 “New Actor” <code>&lt;button&gt;</code> 元素放在表单的底部。p>
+      <li><p>在模板中，将一个 “New Actor” <code>&lt;button&gt;</code> 元素放在表单的底部。</p>
+</li>
+<li><p>在组件文件中，将演员创建方法添加到演员数据模型中。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts" header="actor-form.component.ts (New Actor method)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.ts (New Actor 方法)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.ts (New Actor method)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">newActor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Actor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">42</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div>event to an actor-creation method, <code>newActor()</code>.</p>
+  </div></li>
+<li><p>将按钮的点击事件绑定到一个演员创建方法 <code>newActor()</code>。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (New Actor button)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (New Actor 按钮)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (New Actor button)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"btn btn-default"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"newActor()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;New Actor&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div> <strong>New Actor</strong> 按钮。</p>
+  </div></li>
+<li><p>再次运行应用，然后点击 <strong>New Actor</strong> 按钮。</p>
 <p>表单被清空，并且输入框左侧的 <em>required</em> 条变为红色，表示 <code>name</code> 和 <code>skill</code> 属性无效。
 请注意，错误消息已隐藏。
 这是因为表单处于 pristine 状态；你尚未更改任何内容。</p>
@@ -467,14 +550,21 @@ Pristine 意味着自用户在此表单中显示该值以来，尚未更改过�
 <p>现在，应用显示 <code>Name is required</code> 错误消息，因为输入框不再处于 pristine 状态。
 表单会记住你在点击 <strong>New Actor</strong> 之前输入了一个名字。</p>
 </li>
-<li><p>To restore the pristine state of the form controls, clear all of the flags imperatively by calling the form's <code>reset()</code> method after calling the <code>newActor()</code> method.</p>
+<li><p>要恢复表单控件的 pristine 状态，请在调用 <code>newActor()</code> 方法后，通过调用表单的 <code>reset()</code> 方法以命令式方式清除所有标志。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (Reset the form)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (重置表单)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (Reset the form)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"btn btn-default"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"newActor(); actorForm.reset()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  New Actor</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Now clicking <strong>New Actor</strong> resets both the form and its control flags.</p>
-交它。
+  </div><p>现在，点击 <strong>New Actor</strong> 会重置表单及其控件标志。</p>
+</li>
+
+    </ol>
+    
+  <h2 id="submit-the-form-with-ngsubmit">
+    <a href="#submit-the-form-with-ngsubmit" class="docs-anchor" tabindex="-1" aria-label="Link to Submit the form with ngSubmit">使用 <code>ngSubmit</code> 提交表单</a>
+  </h2>
+  <p>用户应该能够在填写完此表单后提交它。
 表单底部的 <strong>Submit</strong> 按钮本身不做任何事情，但由于其类型 (<code>type="submit"</code>)，它会触发表单提交事件。</p>
 <p>要响应此事件，请执行以下步骤。</p>
 
@@ -487,30 +577,41 @@ Pristine 意味着自用户在此表单中显示该值以来，尚未更改过�
     <a href="#listen-to-ngonsubmit" class="docs-anchor" tabindex="-1" aria-label="Link to Listen to ngOnSubmit">监听 ngOnSubmit</a>
   </h3>
   
-      <p>Bind the form's <a href="api/forms/NgForm#ngSubmit"><code>ngSubmit</code></a> event property to the actor-form component's <code>onSubmit()</code> method.</p>
+      <p>将表单的 <a href="api/forms/NgForm#properties"><code>ngSubmit</code></a> 事件属性绑定到 actor-form 组件的 <code>onSubmit()</code> 方法。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (ngSubmit)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (ngSubmit)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (ngSubmit)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (ngSubmit)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onSubmit()"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #actorForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/forms/NgForm">ngForm</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
-       <span class="docs-step-number" aria-hidden="true"></span>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="bind-the-disabled-property">
     <a href="#bind-the-disabled-property" class="docs-anchor" tabindex="-1" aria-label="Link to Bind the disabled property">绑定 disabled 属性</a>
   </h3>
   
-      <p>Use the template reference variable, <code>#actorForm</code> to access the form that contains the <strong>Submit</strong> button and create an event binding.</p>
-<p>You will bind the form property that indicates its overall validity to the <strong>Submit</strong> button's <code>disabled</code> property.</p>
+      <p>使用模板引用变量 <code>#actorForm</code> 来访问包含 <strong>Submit</strong> 按钮的表单，并创建一个事件绑定。</p>
+<p>你将把指示表单整体有效性的表单属性绑定到 <strong>Submit</strong> 按钮的 <code>disabled</code> 属性。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (submit-button)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (提交按钮)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (submit-button)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/forms/signals/submit">submit</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"btn btn-success"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"!actorForm.form.valid"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Submit</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
-    application" class="docs-anchor" tabindex="-1" aria-label="Link to Run the application">运行应用</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="run-the-application">
+    <a href="#run-the-application" class="docs-anchor" tabindex="-1" aria-label="Link to Run the application">运行应用</a>
   </h3>
   
       <p>Notice that the button is enabled — although it doesn't do anything useful yet.</p>
 
+    </li>
+    
     <li>
       <span class="docs-step-number" aria-hidden="true"></span>
       
@@ -518,11 +619,18 @@ Pristine 意味着自用户在此表单中显示该值以来，尚未更改过�
     <a href="#delete-the-name-value" class="docs-anchor" tabindex="-1" aria-label="Link to Delete the Name value">删除 Name 值</a>
   </h3>
   
-      <p>This violates the "required" rule, so it displays the error message —and notice that it also disables the <strong>Submit</strong> button.</p>
-<p>You didn't have to explicitly wire the button's enabled state to the form's validity.
-The <a href="/api/forms/FormsModule"><code>FormsModule</code></a> did this automatically when you defined a template reference variable on the enhanced form element, then referred to that variable in the button control.</p>
+      <p>这违反了 “required” 规则，因此它显示了错误消息 —— 并请注意，它还会禁用 <strong>Submit</strong> 按钮。</p>
+<p>您不必显式地将按钮的启用状态连接到表单的有效性。
+当您在增强的表单元素上定义模板引用变量，然后在按钮控件中引用该变量时，<a href="/api/forms/FormsModule"><code>FormsModule</code></a> 会自动完成此操作。</p>
 
-    >
+    </li>
+    
+    </ol>
+    
+  <h3 id="respond-to-form-submission">
+    <a href="#respond-to-form-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Respond to form submission">响应表单提交</a>
+  </h3>
+  <p>要显示对表单提交的响应，你可以隐藏数据录入区域，并在其位置显示其他内容。</p>
 
     <ol class="docs-steps">
       
@@ -533,32 +641,38 @@ The <a href="/api/forms/FormsModule"><code>FormsModule</code></a> did this autom
     <a href="#wrap-the-form" class="docs-anchor" tabindex="-1" aria-label="Link to Wrap the form">包裹表单</a>
   </h3>
   
-      <p>Wrap the entire form in a <code>&lt;div&gt;</code> and bind its <code>hidden</code> property to the <code>ActorFormComponent.submitted</code> property.</p>
+      <p>将整个表单包裹在一个 <code>&lt;div&gt;</code> 中，并将其 <code>hidden</code> 属性绑定到 <code>ActorFormComponent.submitted</code> 属性。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (摘要)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [hidden]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"submitted"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Actor </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Form">表单</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Actor </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Form">Form</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (ngSubmit)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onSubmit()"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #actorForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/forms/NgForm">ngForm</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    &lt;!-- ... all of the form ... --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The main form is visible from the start because the <code>submitted</code> property is false until you submit the form, as this fragment from the <code>ActorFormComponent</code> shows:</p>
+  </div><p>主表单从一开始就是可见的，因为 <code>submitted</code> 属性为 false，直到你提交表单为止，正如 <code>ActorFormComponent</code> 中的这个片段所示：</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts" header="actor-form.component.ts (submitted)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.ts (已提交)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.ts (submitted)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">submitted </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSubmit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.submitted </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When you click the <strong>Submit</strong> button, the <code>submitted</code> flag becomes true and the form disappears.</p>
+  </div><p>当你点击 <strong>Submit</strong> 按钮时，<code>submitted</code> 标志变为 true，表单消失。</p>
 
-    ubmitted-state" class="docs-anchor" tabindex="-1" aria-label="Link to Add the submitted state">添加 submitted 状态</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-the-submitted-state">
+    <a href="#add-the-submitted-state" class="docs-anchor" tabindex="-1" aria-label="Link to Add the submitted state">添加 submitted 状态</a>
   </h3>
   
-      <p>To show something else while the form is in the submitted state, add the following HTML below the new <code>&lt;div&gt;</code> wrapper.</p>
+      <p>要在表单处于 submitted 状态时显示其他内容，请在新 <code>&lt;div&gt;</code> 包装器下方添加以下 HTML。</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
-    <div class="docs-code-header"><h3>src/app/actor-form/actor-form.component.html (摘要)</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [hidden]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"!submitted"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;You submitted the following:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"row"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -576,15 +690,26 @@ The <a href="/api/forms/FormsModule"><code>FormsModule</code></a> did this autom
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">br</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"btn btn-primary"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"submitted = false"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Edit&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>This <code>&lt;div&gt;</code>, which shows a read-only actor with interpolation bindings, appears only while the component is in the submitted state.</p>
-<p>The alternative display includes an <em>Edit</em> button whose click event is bound to an expression that clears the <code>submitted</code> flag.</p>
+  </div><p>这个 <code>&lt;div&gt;</code>，它显示了一个带有插值绑定的只读演员，仅在组件处于 submitted 状态时出现。</p>
+<p>备用显示包含一个 <em>Edit</em> 按钮，其点击事件绑定到一个清除 <code>submitted</code> 标志的表达式。</p>
 
-    Test the Edit button">测试 Edit 按钮</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="test-the-edit-button">
+    <a href="#test-the-edit-button" class="docs-anchor" tabindex="-1" aria-label="Link to Test the Edit button">测试 Edit 按钮</a>
   </h3>
   
-      <p>Click the <em>Edit</em> button to switch the display back to the editable form.</p>
+      <p>点击 <em>Edit</em> 按钮以将显示切换回可编辑表单。</p>
 
-    ="#summary" class="docs-anchor" tabindex="-1" aria-label="Link to Summary">总结</a>
+    </li>
+    
+    </ol>
+    
+  <h2 id="summary">
+    <a href="#summary" class="docs-anchor" tabindex="-1" aria-label="Link to Summary">总结</a>
   </h2>
   <p>本页讨论的 Angular 表单利用了以下框架特性来提供对数据修改、验证等的支持。</p>
 
@@ -603,7 +728,7 @@ The <a href="/api/forms/FormsModule"><code>FormsModule</code></a> did this autom
   <p>这是该应用的最终版本的代码：</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts" header="actor-form.component.ts">
-    <div class="docs-code-header"><h3>actor-form/actor-form.component.ts</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {Actor} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../actor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -631,7 +756,7 @@ The <a href="/api/forms/FormsModule"><code>FormsModule</code></a> did this autom
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html">
-    <div class="docs-code-header"><h3>actor-form/actor-form.component.html</h3></div>
+    <div class="docs-code-header"><h3>actor-form.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"container"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [hidden]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"submitted"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Actor </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Form">Form</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -710,7 +835,7 @@ The <a href="/api/forms/FormsModule"><code>FormsModule</code></a> did this autom
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><div class="docs-code" path="adev/src/content/examples/forms/src/app/actor.ts" header="actor.ts">
-    <div class="docs-code-header"><h3>src/app/actor.ts</h3></div>
+    <div class="docs-code-header"><h3>actor.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Actor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -720,10 +845,10 @@ The <a href="/api/forms/FormsModule"><code>FormsModule</code></a> did this autom
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ) {}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><div class="docs-code" path="adev/src/content/examples/forms/src/app/app.component.html" header="app.component.html">
-    <div class="docs-code-header"><h3>Angular 创建 <code>HighlightDirective</code> 类的实例，并将对 <code>&lt;p&gt;</code> 元素的引用注入到该指令的构造函数中，构造函数会将 <code>&lt;p&gt;</code> 元素的背景样式设置为黄色。</h3></div>
+    <div class="docs-code-header"><h3>app.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-actor-form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div><div class="docs-code" path="adev/src/content/examples/forms/src/app/app.component.ts" header="app.component.ts">
-    <div class="docs-code-header"><h3>src/app/app.component.ts</h3></div>
+    <div class="docs-code-header"><h3>app.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {ActorFormComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './actor-form/actor-form.component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

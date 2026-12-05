@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/signal-forms/src/login-simple/app/app.ts",
+    "src/content/examples/signal-forms/src/login-simple/app/app.html"
+  ],
+  "sourcesContent": [
+    "import {Component, signal} from '@angular/core';\nimport {form, FormField} from '@angular/forms/signals';\n\ninterface LoginData {\n  email: string;\n  password: string;\n}\n\n@Component({\n  selector: 'app-root',\n  templateUrl: 'app.html',\n  styleUrl: 'app.css',\n  imports: [FormField],\n})\nexport class App {\n  loginModel = signal<LoginData>({\n    email: '',\n    password: '',\n  });\n\n  loginForm = form(this.loginModel);\n\n  onSubmit(event: Event) {\n    event.preventDefault();\n\n    // Perform login logic here\n    const credentials = this.loginModel();\n    console.log('Logging in with:', credentials);\n\n    // e.g., await this.authService.login(credentials);\n  }\n}\n",
+    "<form (submit)=\"onSubmit($event)\">\n  <label>\n    Email:\n    <input type=\"email\" [formField]=\"loginForm.email\" />\n  </label>\n\n  <label>\n    Password:\n    <input type=\"password\" [formField]=\"loginForm.password\" />\n  </label>\n\n  <p>Hello {{ loginForm.email().value() }}!</p>\n  <p>Password length: {{ loginForm.password().value().length }}</p>\n\n  <button type=\"submit\">Log In</button>\n</form>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;AAcM,IAAO,MAAP,MAAO,KAAG;EACd,aAAa;IAAkB;MAC7B,OAAO;MACP,UAAU;;;;;;;EAGZ,YAAY,KAAK,KAAK,UAAU;EAEhC,SAAS,OAAY;AACnB,UAAM,eAAc;AAGpB,UAAM,cAAc,KAAK,WAAU;AACnC,YAAQ,IAAI,oBAAoB,WAAW;EAG7C;;qCAhBW,MAAG;EAAA;yEAAH,MAAG,WAAA,CAAA,CAAA,UAAA,CAAA,GAAA,OAAA,IAAA,MAAA,GAAA,QAAA,CAAA,CAAA,GAAA,QAAA,GAAA,CAAA,QAAA,SAAA,GAAA,WAAA,GAAA,CAAA,QAAA,YAAA,GAAA,WAAA,GAAA,CAAA,QAAA,QAAA,CAAA,GAAA,UAAA,SAAA,aAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACdhB,MAAA,yBAAA,GAAA,QAAA,CAAA;AAAM,MAAA,qBAAA,UAAA,SAAA,oCAAA,QAAA;AAAA,eAAU,IAAA,SAAA,MAAA;MAAgB,CAAA;AAC9B,MAAA,yBAAA,GAAA,OAAA;AACE,MAAA,iBAAA,GAAA,UAAA;AACA,MAAA,yBAAA,GAAA,SAAA,CAAA;AAAoB,MAAA,0BAAA;AAApB,MAAA,uBAAA,EAAoD;AAGtD,MAAA,yBAAA,GAAA,OAAA;AACE,MAAA,iBAAA,GAAA,aAAA;AACA,MAAA,yBAAA,GAAA,SAAA,CAAA;AAAuB,MAAA,0BAAA;AAAvB,MAAA,uBAAA,EAA0D;AAG5D,MAAA,yBAAA,GAAA,GAAA;AAAG,MAAA,iBAAA,CAAA;AAAsC,MAAA,uBAAA;AACzC,MAAA,yBAAA,GAAA,GAAA;AAAG,MAAA,iBAAA,EAAA;AAA0D,MAAA,uBAAA;AAE7D,MAAA,yBAAA,IAAA,UAAA,CAAA;AAAsB,MAAA,iBAAA,IAAA,QAAA;AAAM,MAAA,uBAAA,EAAS;;;AAXf,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,aAAA,IAAA,UAAA,KAAA;AAAA,MAAA,oBAAA;AAKG,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,aAAA,IAAA,UAAA,QAAA;AAAA,MAAA,oBAAA;AAGtB,MAAA,oBAAA,CAAA;AAAA,MAAA,6BAAA,UAAA,IAAA,UAAA,MAAA,EAAA,MAAA,GAAA,GAAA;AACA,MAAA,oBAAA,CAAA;AAAA,MAAA,6BAAA,qBAAA,IAAA,UAAA,SAAA,EAAA,MAAA,EAAA,MAAA;;oBDAO,SAAS,GAAA,QAAA,CAAA,uiBAAA,EAAA,CAAA;;;sEAER,KAAG,CAAA;UANf;uBACW,YAAU,SAGX,CAAC,SAAS,GAAC,UAAA,yZAAA,QAAA,CAAA,iiBAAA,EAAA,CAAA;;;;6EAET,KAAG,EAAA,WAAA,OAAA,UAAA,iEAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "91e86d77-7d6d-5fb7-848b-ad535e549c15"
+}

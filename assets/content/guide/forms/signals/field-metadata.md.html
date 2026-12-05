@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    
+    </header>
     <p>Field metadata is reactive data you can attach to an individual field. Angular's built-in constraint validators like <a href="/api/forms/signals/required"><code>required()</code></a> and <a href="/api/forms/signals/min"><code>min()</code></a> use this system internally. In other words, every time you call a validator, you're contributing to a metadata key for that particular field.</p>
 <p>This guide covers the metadata system in depth: how reducers combine contributions from multiple schema rules, how to write custom reducers, how reading composes with <code>hasMetadata()</code>, and how managed metadata ties lifecycle-aware objects to individual fields.</p>
 
@@ -121,9 +121,9 @@
 <p>Some examples might include:</p>
 
   <ul class="docs-list">
-    <li><strong>Configuration attached to reusable field schemas.</strong> A currency symbol on a price field, so any template or custom control rendering the field can display it. Or <a href="/api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> and <a href="/api/forms/signals/MAX_DATE"><code>MAX_DATE</code></a> on a date field, read by a reusable range picker.</li>
-<li><strong>Parsed values shared between rules on one field.</strong> A phone number parsed once into E.164 format, so a format validator and a uniqueness check both read the same canonical form without reparsing.</li>
-<li><strong>Display hints assembled from the field's state.</strong> A severity level (<code>&#39;info&#39; | &#39;warning&#39; | &#39;error&#39;</code>) that the UI maps to badges and icons, or a context-aware help message that changes based on what the user has typed and which other fields are filled in.</li>
+    <li><strong>附加到可复用字段模式的配置。</strong> A currency symbol on a price field, so any template or custom control rendering the field can display it. Or <a href="/api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> and <a href="/api/forms/signals/MAX_DATE"><code>MAX_DATE</code></a> on a date field, read by a reusable range picker.</li>
+<li><strong>一个字段上规则之间共享的解析值。</strong> A phone number parsed once into E.164 format, so a format validator and a uniqueness check both read the same canonical form without reparsing.</li>
+<li><strong>根据字段状态组装的显示提示。</strong> A severity level (<code>&#39;info&#39; | &#39;warning&#39; | &#39;error&#39;</code>) that the UI maps to badges and icons, or a context-aware help message that changes based on what the user has typed and which other fields are filled in.</li>
 
   </ul>
   <p>If you find yourself keeping a parallel <code>Map&lt;fieldKey, value&gt;</code> alongside your form to track something per field, that is a sign metadata is the right tool. Metadata stays colocated with the schema, stays reactive, and participates in the field's lifecycle.</p>
@@ -217,7 +217,7 @@
 <p>This is the whole API for a single contributor. The next section covers what happens when more than one schema rule contributes to the same key, and how to combine those contributions with reducers.</p>
 
   <h2 id="combining-contributions-with-reducers">
-    <a href="#combining-contributions-with-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to Combining contributions with reducers">Combining contributions with reducers</a>
+    <a href="#combining-contributions-with-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to Combining contributions with reducers">使用 reducer 组合贡献</a>
   </h2>
   <p>Override semantics work when only one rule contributes to a key on a given field. As soon as two rules contribute, the first value is silently discarded:</p>
 <div class="docs-code">

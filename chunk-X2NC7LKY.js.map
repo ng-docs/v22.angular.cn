@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/reactive-forms/src/app/app.component.ts",
+    "src/content/examples/reactive-forms/src/app/app.component.html"
+  ],
+  "sourcesContent": [
+    "import {Component, computed, signal, WritableSignal} from '@angular/core';\nimport {NameEditorComponent} from './name-editor/name-editor.component';\nimport {ProfileEditorComponent} from './profile-editor/profile-editor.component';\n\nexport type EditorType = 'name' | 'profile';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: './app.component.html',\n  styleUrls: ['./app.component.css'],\n  imports: [NameEditorComponent, ProfileEditorComponent],\n})\nexport class AppComponent {\n  readonly editor: WritableSignal<EditorType> = signal('name');\n\n  readonly showNameEditor = computed(() => this.editor() === 'name');\n  readonly showProfileEditor = computed(() => this.editor() === 'profile');\n\n  toggleEditor(type: EditorType) {\n    this.editor.set(type);\n  }\n}\n",
+    "<h1>Reactive Forms</h1>\n\n<nav>\n  <button type=\"button\" (click)=\"toggleEditor('name')\">Name Editor</button>\n  <button type=\"button\" (click)=\"toggleEditor('profile')\">Profile Editor</button>\n</nav>\n\n@if (showNameEditor()) {\n  <app-name-editor />\n}\n\n@if (showProfileEditor()) {\n  <app-profile-editor />\n}\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;;ACQE,IAAA,oBAAA,GAAA,iBAAA;;;;;AAIA,IAAA,oBAAA,GAAA,oBAAA;;;ADAI,IAAO,eAAP,MAAO,cAAY;EACd,SAAqC;IAAO;;;;;;EAE5C,iBAAiB;IAAS,MAAM,KAAK,OAAM,MAAO;;;;;;EAClD,oBAAoB;IAAS,MAAM,KAAK,OAAM,MAAO;;;;;;EAE9D,aAAa,MAAgB;AAC3B,SAAK,OAAO,IAAI,IAAI;EACtB;;qCARW,eAAY;EAAA;yEAAZ,eAAY,WAAA,CAAA,CAAA,UAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,OAAA,CAAA,GAAA,UAAA,SAAA,sBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACZzB,MAAA,yBAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,gBAAA;AAAc,MAAA,uBAAA;AAElB,MAAA,yBAAA,GAAA,KAAA,EAAK,GAAA,UAAA,CAAA;AACmB,MAAA,qBAAA,SAAA,SAAA,gDAAA;AAAA,eAAS,IAAA,aAAa,MAAM;MAAC,CAAA;AAAE,MAAA,iBAAA,GAAA,aAAA;AAAW,MAAA,uBAAA;AAChE,MAAA,yBAAA,GAAA,UAAA,CAAA;AAAsB,MAAA,qBAAA,SAAA,SAAA,gDAAA;AAAA,eAAS,IAAA,aAAa,SAAS;MAAC,CAAA;AAAE,MAAA,iBAAA,GAAA,gBAAA;AAAc,MAAA,uBAAA,EAAS;AAGjF,MAAA,8BAAA,GAAA,qCAAA,GAAA,GAAA,iBAAA;AAIA,MAAA,8BAAA,GAAA,qCAAA,GAAA,GAAA,oBAAA;;;AAJA,MAAA,oBAAA,CAAA;AAAA,MAAA,wBAAA,IAAA,eAAA,IAAA,IAAA,EAAA;AAIA,MAAA,oBAAA;AAAA,MAAA,wBAAA,IAAA,kBAAA,IAAA,IAAA,EAAA;;oBDDY,qBAAqB,sBAAsB,GAAA,QAAA,CAAA,mJAAA,EAAA,CAAA;;;sEAE1C,cAAY,CAAA;UANxB;uBACW,YAAU,SAGX,CAAC,qBAAqB,sBAAsB,GAAC,UAAA;;;;;;;;;;;;;;GAAA,QAAA,CAAA,gLAAA,EAAA,CAAA;;;;6EAE3C,cAAY,EAAA,WAAA,gBAAA,UAAA,gEAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "ad8878e8-e191-593a-a9a3-f553ee178084"
+}

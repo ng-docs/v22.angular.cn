@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    创建一个 Angular 库时，你可以提供原理图并将其与原理图一起打包，以便将其与 Angular CLI 集成。
+    </header>
+    <p>当你创建一个 Angular 库时，你可以提供原理图并将其与原理图一起打包，以便将其与 Angular CLI 集成。
 借助你的原理图，你的用户可以使用 <code>ng add</code> 来安装你的库的初始版本，使用 <code>ng generate</code> 来创建你的库中定义的工件，并使用 <code>ng update</code> 来调整他们的项目以适应引入重大更改的库的新版本。</p>
 <p>所有这三种类型的原理图都可以成为你与库一起打包的集合的一部分。</p>
 
@@ -21,9 +22,15 @@
 以下步骤向你展示如何在不修改任何项目文件的情况下添加初始支持。</p>
 
     <ol class="docs-ordered-list">
-      <li>在你的库的根文件夹中，创建一个 <code>schematics</code> 文件夹。s/</code> 文件夹中，为你的第一个原理图创建一个 <code>ng-add</code> 文件夹。de> 文件夹的根级别，创建一个 <code>collection.json</code> 文件。ollection.json</code> file to define the initial schema for your collection.</p>
+      <li><p>在你的库的根文件夹中，创建一个 <code>schematics</code> 文件夹。</p>
+</li>
+<li><p>在 <code>schematics/</code> 文件夹中，为你的第一个原理图创建一个 <code>ng-add</code> 文件夹。</p>
+</li>
+<li><p>在 <code>schematics</code> 文件夹的根级别，创建一个 <code>collection.json</code> 文件。</p>
+</li>
+<li><p>编辑 <code>collection.json</code> 文件以定义你的集合的初始模式。</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/collection.1.json" header="projects/my-lib/schematics/collection.json (Schematics Collection)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/collection.json（原理图集合）</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/collection.json (Schematics Collection)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "$<a href="/api/forms/signals/schema">schema</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"../../../node_modules/@angular-devkit/schematics/collection-schema.json"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "schematics"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
@@ -36,13 +43,20 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li>The <code>$schema</code> path is relative to the Angular Devkit collection schema.</li>
-<li>The <code>schematics</code> object describes the named schematics that are part of this collection.</li>
-<li>The first entry is for a schematic named <code>ng-add</code>.
-It contains the description, and points to the factory function that is called when your schematic is executed.</li>
+    <li><code>$schema</code> 路径相对于 Angular Devkit 集合模式。</li>
+<li><code>schematics</code> 对象描述了作为此集合一部分的命名原理图。</li>
+<li>第一个条目是针对名为 <code>ng-add</code> 的原理图。
+  它包含描述，并指向在执行原理图时调用的工厂函数。</li>
 
   </ul>
-  header"><h3>projects/my-lib/package.json（原理图集合参考）</h3></div>
+  </li>
+<li><p>在你的库项目的 <code>package.json</code> 文件中，添加一个 "schematics" 条目，其中包含指向你的模式文件的路径。
+ 当 Angular CLI 运行命令时，它会使用此条目在你的集合中查找命名的原理图。</p>
+</li>
+
+    </ol>
+    <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json" header="projects/my-lib/package.json (Schematics Collection Reference)">
+    <div class="docs-code-header"><h3>projects/my-lib/package.json (Schematics Collection Reference)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "version"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"0.0.1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -58,7 +72,9 @@ It contains the description, and points to the factory function that is called w
 以下步骤定义了这种类型的原理图。</p>
 
     <ol class="docs-ordered-list">
-      <li>转到 <code>&lt;lib-root&gt;/schematics/ng-add</code> 文件夹。<p>Create a <code>schema.json</code> file to define the options that the schematic accepts.</p>
+      <li><p>转到 <code>&lt;lib-root&gt;/schematics/ng-add</code> 文件夹。</p>
+</li>
+<li><p>Create a <code>schema.json</code> file to define the options that the schematic accepts.</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/ng-add/schema.json" header="projects/my-lib/schematics/ng-add/schema.json (ng-add Schema)">
     <div class="docs-code-header"><h3>projects/my-lib/schematics/ng-add/schema.json (ng-add Schema)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -87,7 +103,7 @@ It contains the description, and points to the factory function that is called w
   </div></li>
 <li><p>Create the main file, <code>index.ts</code>, and add the source code for your schematic factory function.</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/ng-add/index.ts" header="projects/my-lib/schematics/ng-add/index.ts (ng-add Rule Factory)">
-    <div class="docs-code-header"><h3>Angular CLI 将自动安装库的最新版本，并且此范例通过将 <code>MyLibModule</code> 添加到应用的根目录更进一步。<code>addRootImport</code> 函数接受一个回调，该回调需要返回一个代码控制块。你可以在用 <code>code</code> 函数标记的字符串内编写任何代码，并且任何外部符号都必须用 <code>external</code> 函数包装，以确保生成适当的导入语句。</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/ng-add/index.ts (ng-add Rule Factory)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {Rule} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/schematics'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {addRootImport} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@schematics/angular/utility'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/Schema">Schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './<a href="/api/forms/signals/schema">schema</a>'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -99,8 +115,6 @@ It contains the description, and points to the factory function that is called w
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">code</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">external</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> code</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`${</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">external</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'MyLibModule'</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'my-lib'</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">)</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div>shiki-dark:#E1E4E8">  );</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div></li>
 
     </ol>
@@ -111,7 +125,7 @@ It contains the description, and points to the factory function that is called w
   </h3>
   <p>projects/my-lib/package.json（ng-add 参考）</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json" header="projects/my-lib/package.json (ng-add Reference)">
-    <div class="docs-code-header"><h3>可能的值为：</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/package.json (ng-add Reference)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ng-add"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "save"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"devDependencies"</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span></code></pre>
@@ -136,11 +150,11 @@ It contains the description, and points to the factory function that is called w
 <td align="left">"dependencies"</td>
 </tr>
 <tr>
-<td align="left"><code>&quot;dependencies&quot;</code></td>
+<td align="left"><code>将包添加到 dependencies</code></td>
 <td align="left">"dependencies"</td>
 </tr>
 <tr>
-<td align="left"><code>&quot;devDependencies&quot;</code></td>
+<td align="left"><code>将包添加到 devDependencies</code></td>
 <td align="left">构建你的原理图</td>
 </tr>
 
@@ -163,9 +177,9 @@ It contains the description, and points to the factory function that is called w
   <p>编辑 <code>tsconfig.schematics.json</code> 文件以添加以下内容。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Edit the <code>tsconfig.schematics.json</code> file to add the following content.</p>
+      <li><p>projects/my-lib/tsconfig.schematics.json（TypeScript 配置）</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/tsconfig.schematics.json" header="projects/my-lib/tsconfig.schematics.json (TypeScript Config)">
-    <div class="docs-code-header"><h3>选项</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/tsconfig.schematics.json (TypeScript Config)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "compilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "baseUrl"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"."</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -203,19 +217,20 @@ It contains the description, and points to the factory function that is called w
       <tbody>
         <tr>
 <td align="left"><code>rootDir</code></td>
-<td align="left">Specifies that your <code>schematics</code> folder contains the input files to be compiled.</td>
+<td align="left">outDir</td>
 </tr>
 <tr>
 <td align="left"><code>outDir</code></td>
-<td align="left">Maps to the library's output folder. By default, this is the <code>dist/my-lib</code> folder at the root of your workspace.</td>
+<td align="left">为了确保你的原理图源文件被编译到库捆绑包中，请将以下脚本添加到你的库项目根文件夹 (<code>projects/my-lib</code>) 中的 <code>package.json</code> 文件中。</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  code>projects/my-lib</code>).</p>
+  </li>
+<li><p>projects/my-lib/package.json（构建脚本）</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json" header="projects/my-lib/package.json (Build Scripts)">
-    <div class="docs-code-header"><h3><code>build</code> 脚本使用自定义的 <code>tsconfig.schematics.json</code> 文件编译你的原理图</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/package.json (Build Scripts)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "version"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"0.0.1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -241,13 +256,22 @@ It contains the description, and points to the factory function that is called w
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li>The <code>build</code> script compiles your schematic using the custom <code>tsconfig.schematics.json</code> file</li>
-<li>The <code>postbuild</code> script copies the schematic files after the <code>build</code> script completes</li>
-<li>Both the <code>build</code> and the <code>postbuild</code> scripts require the <code>copyfiles</code> and <code>typescript</code> dependencies.
-To install the dependencies, navigate to the path defined in <code>devDependencies</code> and run <code>npm install</code> before you run the scripts.</li>
+    <li><code>postbuild</code> 脚本在 <code>build</code> 脚本完成后复制原理图文件</li>
+<li><code>build</code> 和 <code>postbuild</code> 脚本都需要 <code>copyfiles</code> 和 <code>typescript</code> 依赖项。
+  要安装依赖项，请导航到 <code>devDependencies</code> 中定义的路径，并在运行脚本之前运行 <code>npm install</code>。</li>
+<li>提供生成支持</li>
 
   </ul>
-  e>my-service</code>。</p>
+  </li>
+
+    </ol>
+    
+  <h2 id="providing-generation-support">
+    <a href="#providing-generation-support" class="docs-anchor" tabindex="-1" aria-label="Link to Providing generation support">你可以向你的集合添加一个命名的原理图，让你的用户可以使用 <code>ng generate</code> 命令来创建你的库中定义的工件。</a>
+  </h2>
+  <p>我们假设你的库定义了一个服务 <code>my-service</code>，它需要一些设置。
+你希望你的用户能够使用以下 CLI 命令来生成它。</p>
+<p>首先，在 <code>schematics</code> 文件夹中创建一个新的子文件夹 <code>my-service</code>。</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib:my-service</span></span></code></pre>
@@ -259,9 +283,9 @@ To install the dependencies, navigate to the path defined in <code>devDependenci
   <p>编辑 <code>schematics/collection.json</code> 文件以指向新的原理图子文件夹，并包含指向模式文件的指针，该模式文件指定新原理图的输入。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Edit the <code>schematics/collection.json</code> file to point to the new schematic subfolder, and include a pointer to a schema file that specifies inputs for the new schematic.</p>
+      <li><p>projects/my-lib/schematics/collection.json（原理图集合）</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/collection.json" header="projects/my-lib/schematics/collection.json (Schematics Collection)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/collection.json（原理图集合）</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/collection.json (Schematics Collection)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "$<a href="/api/forms/signals/schema">schema</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"../../../node_modules/@angular-devkit/schematics/collection-schema.json"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "schematics"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
@@ -277,8 +301,12 @@ To install the dependencies, navigate to the path defined in <code>devDependenci
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div>class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/schema.json" header="projects/my-lib/schematics/my-service/schema.json (Schematic JSON Schema)">
-    <div class="docs-code-header"><h3><em>id</em>：集合中模式的唯一 ID。</h3></div>
+  </div></li>
+<li><p>创建一个 <code>schema.json</code> 文件，并为原理图定义可用的选项。</p>
+</li>
+<li><p>projects/my-lib/schematics/my-service/schema.json（原理图 JSON 模式）</p>
+<div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/schema.json" header="projects/my-lib/schematics/my-service/schema.json (Schematic JSON Schema)">
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/schema.json (Schematic JSON Schema)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "$<a href="/api/forms/signals/schema">schema</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"https://json-schema.org/schema"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "$id"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"SchematicsMyService"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -310,15 +338,19 @@ To install the dependencies, navigate to the path defined in <code>devDependenci
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li><em>id</em>: A unique ID for the schema in the collection.</li>
-<li><em>title</em>: A human-readable description of the schema.</li>
-<li><em>type</em>: A descriptor for the type provided by the properties.</li>
-<li><em>properties</em>: An object that defines the available options for the schematic.</li>
+    <li><em>title</em>：模式的人类可读的描述。</li>
+<li><em>type</em>：属性提供的类型的描述符。</li>
+<li><em>properties</em>：一个对象，用于定义原理图的可用选项。</li>
+<li>每个选项都将键与类型、描述和可选别名关联起来。
+ 类型定义了你期望的值的形状，当用户请求你的原理图的用法帮助时，将显示该描述。</li>
 
   </ul>
   <p>有关原理图选项的其他自定义项，请参阅工作区模式。</p>
 <p>创建一个 <code>schema.ts</code> 文件，并定义一个接口，用于存储在 <code>schema.json</code> 文件中定义的选项的值。</p>
-div class="docs-code-header"><h3>选项</h3></div>
+</li>
+<li><p>projects/my-lib/schematics/my-service/schema.ts（原理图接口）</p>
+<div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/schema.ts" header="projects/my-lib/schematics/my-service/schema.ts (Schematic Interface)">
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/schema.ts (Schematic Interface)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/Schema">Schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // The name of the service.</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -356,12 +388,24 @@ div class="docs-code-header"><h3>选项</h3></div>
       </tbody>
     </table>
   </div>
-  r 的 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 注入到 <code>http</code> 属性中。已将 Angular 的 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 注入到 <code>http</code> 属性中。</p>
+  </li>
+
+    </ol>
+    
+  <h3 id="add-template-files">
+    <a href="#add-template-files" class="docs-anchor" tabindex="-1" aria-label="Link to Add template files">要向项目添加工件，你的原理图需要自己的模板文件。
+原理图模板支持特殊的语法来执行代码和变量替换。</a>
+  </h3>
+  <p>在 <code>schematics/my-service/</code> 文件夹内创建一个 <code>files/</code> 文件夹。</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>创建一个名为 <code>__name@dasherize__.service.ts.template</code> 的文件，该文件定义一个用于生成文件的模板。
+此模板将生成一个服务，该服务已将 Angular 的 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 注入到 <code>http</code> 属性中。</p>
 </li>
 <li><p>Create a file named <code>__name@dasherize__.service.ts.template</code> that defines a template to use for generating files.
 This template will generate a service that already has Angular's <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> injected into an <code>http</code> property.</p>
 <div class="docs-code" header="projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Schematic Template)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template（原理图模板）</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Schematic Template)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/http/HttpClient">HttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common/http'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
@@ -371,12 +415,17 @@ This template will generate a service that already has Angular's <a href="/api/c
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li>The <code>classify</code> and <code>dasherize</code> methods are utility functions that your schematic uses to transform your source template and filename.</li>
-<li>The <code>name</code> is provided as a property from your factory function.
-It is the same <code>name</code> you defined in the schema.</li>
+    <li><code>classify</code> 和 <code>dasherize</code> 方法是实用工具函数，你的原理图使用它们来转换你的源模板和文件名。</li>
+<li><code>name</code> 是从你的工厂函数中作为属性提供的。
+  它与你在模式中定义的 <code>name</code> 相同。</li>
 
   </ul>
-  d the factory function">添加工厂函数</a>
+  </li>
+
+    </ol>
+    
+  <h3 id="add-the-factory-function">
+    <a href="#add-the-factory-function" class="docs-anchor" tabindex="-1" aria-label="Link to Add the factory function">添加工厂函数</a>
   </h3>
   <p>既然你已经有了基础设施，你就可以定义主函数，该函数执行你在用户的项目中需要的修改。</p>
 <p>原理图框架提供了一个文件模板系统，该系统同时支持路径和内容模板。
@@ -385,9 +434,12 @@ It is the same <code>name</code> you defined in the schema.</li>
 <p>有关这些数据结构和语法的详细信息，请参阅 <a href="https://github.com/angular/angular-cli/blob/main/packages/angular_devkit/schematics/README.md" target="_blank">原理图 README</a>。</p>
 
     <ol class="docs-ordered-list">
-      <li>创建主文件 <code>index.ts</code> 并为你的原理图工厂函数添加源代码。建和使用规则。</p>
+      <li><p>创建主文件 <code>index.ts</code> 并为你的原理图工厂函数添加源代码。</p>
+</li>
+<li><p>首先，导入你将需要的原理图定义。
+ 原理图框架提供了许多实用工具函数，用于在运行原理图时创建和使用规则。</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts (Imports)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts（导入）</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts (Imports)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Rule,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/aria/tree/Tree">Tree</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -401,8 +453,10 @@ It is the same <code>name</code> you defined in the schema.</li>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/schematics'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {strings, normalize, virtualFs, workspaces} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div>or-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts (Schema Import)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts（模式导入）</h3></div>
+  </div></li>
+<li><p>导入已定义的模式接口，该接口为你的原理图选项提供类型信息。</p>
+<div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts (Schema Import)">
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts (Schema Import)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Rule,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/aria/tree/Tree">Tree</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -418,12 +472,18 @@ It is the same <code>name</code> you defined in the schema.</li>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {strings, normalize, virtualFs, workspaces} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/Schema">Schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">as</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> MyServiceSchema} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './<a href="/api/forms/signals/schema">schema</a>'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div>tent/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.1.ts" header="projects/my-lib/schematics/my-service/index.ts (Initial Rule)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts（初始规则）</h3></div>
+  </div></li>
+<li><p>要构建生成原理图，请从一个空的规则工厂开始。</p>
+<div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.1.ts" header="projects/my-lib/schematics/my-service/index.ts (Initial Rule)">
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts (Initial Rule)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> myService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">options</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyServiceSchema</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Rule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">tree</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/aria/tree/Tree">Tree</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> tree;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div>nerate</code> 命令传递过来的选项值。</p>
+  </div></li>
+
+    </ol>
+    <p>此规则工厂返回未经修改的树。
+ 这些选项是从 <code>ng generate</code> 命令传递过来的选项值。</p>
 
   <h2 id="define-a-generation-rule">
     <a href="#define-a-generation-rule" class="docs-anchor" tabindex="-1" aria-label="Link to Define a generation rule">定义生成规则</a>
@@ -440,11 +500,11 @@ It is the same <code>name</code> you defined in the schema.</li>
   </h3>
   
     <ol class="docs-ordered-list">
-      <li><p>To determine the destination project, use the <code>workspaces.readWorkspace</code> method to read the contents of the workspace configuration file, <code>angular.json</code>.
-To use <code>workspaces.readWorkspace</code> you need to create a <code>workspaces.WorkspaceHost</code> from the <a href="/api/aria/tree/Tree"><code>Tree</code></a>.
-Add the following code to your factory function.</p>
+      <li><p>要确定目标项目，请使用 <code>workspaces.readWorkspace</code> 方法读取工作区配置文件 <code>angular.json</code> 的内容。
+ 要使用 <code>workspaces.readWorkspace</code>，你需要从 <code>Tree</code> 创建一个 <code>workspaces.WorkspaceHost</code>。
+ 将以下代码添加到你的工厂函数中。</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts (Schema Import)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts（模式导入）</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts (Schema Import)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Rule,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/aria/tree/Tree">Tree</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -490,30 +550,40 @@ Add the following code to your factory function.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>请务必检查上下文是否存在并抛出相应的错误。</p>
-ject)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts（项目）</h3></div>
+</li>
+<li><p>现在你有了项目名称，使用它来检索特定于项目的配置信息。</p>
+<div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts (Project)">
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts (Project)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> project</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> options.project </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> workspace.projects.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(options.project) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">project) {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  throw</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SchematicsException</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Invalid project name: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">options</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">project</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> projectType</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> project.extensions.projectType </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'application'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'app'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'lib'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>The <code>workspace.projects</code> object contains all the project-specific configuration information.</p>
->
-<p>The <code>path</code> option in the schematic's schema is substituted by default with the current working directory.
-If the <code>path</code> is not defined, use the <code>sourceRoot</code> from the project configuration along with the <code>projectType</code>.</p>
+  </div><p><code>workspace.projects</code> 对象包含所有特定于项目的配置信息。</p>
+</li>
+<li><p><code>options.path</code> 确定在应用原理图后，原理图模板文件移动到哪里。</p>
+<p>原理图模式中的 <code>path</code> 选项默认替换为当前工作目录。
+ 如果未定义 <code>path</code>，请使用项目配置中的 <code>sourceRoot</code> 以及 <code>projectType</code>。</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts (Project Info)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts（项目信息）</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts (Project Info)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (options.path </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  options.path </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">project</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">sourceRoot</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">projectType</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div>一个带有转换后模板的 <code>Rule</code> 对象。
+  </div></li>
+
+    </ol>
+    
+  <h3 id="define-the-rule">
+    <a href="#define-the-rule" class="docs-anchor" tabindex="-1" aria-label="Link to Define the rule">定义规则</a>
+  </h3>
+  <p><code>Rule</code> 可以使用外部模板文件，转换它们，并返回另一个带有转换后模板的 <code>Rule</code> 对象。
  使用模板来生成原理图所需的任何自定义文件。</p>
 
     <ol class="docs-ordered-list">
       <li><p>将以下代码添加到你的工厂函数中。</p>
 <div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts (Template transform)">
-    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts（模板转换）</h3></div>
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts (Template transform)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> templateSource</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/apply">apply</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">url</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./files'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), [</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  applyTemplates</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    classify: strings.classify,</span></span>
@@ -543,15 +613,15 @@ If the <code>path</code> is not defined, use the <code>sourceRoot</code> from th
 </tr>
 <tr>
 <td align="left"><code>applyTemplates()</code></td>
-<td align="left">Receives an argument of methods and properties you want make available to the schematic template and the schematic filenames. It returns a <code>Rule</code>. This is where you define the <code>classify()</code> and <code>dasherize()</code> methods, and the <code>name</code> property.</td>
+<td align="left">接收你希望提供给原理图模板和原理图文件名的方法和属性的参数。它返回一个 <code>Rule</code>。你可以在这里定义 <code>classify()</code> 和 <code>dasherize()</code> 方法，以及 <code>name</code> 属性。</td>
 </tr>
 <tr>
 <td align="left"><code>classify()</code></td>
-<td align="left">Takes a value and returns the value in title case. For example, if the provided name is <code>my service</code>, it is returned as <code>MyService</code>.</td>
+<td align="left">接受一个值并以首字母大写形式返回该值。例如，如果提供的名称是 <code>my service</code>，则返回为 <code>MyService</code>。</td>
 </tr>
 <tr>
 <td align="left"><code>dasherize()</code></td>
-<td align="left">Takes a value and returns the value in dashed and lowercase. For example, if the provided name is MyService, it is returned as <code>my-service</code>.</td>
+<td align="left">接受一个值，并返回以短划线分隔的小写形式的值。例如，如果提供的名称是 MyService，则返回 <code>my-service</code>。</td>
 </tr>
 <tr>
 <td align="left"><code>move()</code></td>
@@ -561,10 +631,18 @@ If the <code>path</code> is not defined, use the <code>sourceRoot</code> from th
       </tbody>
     </table>
   </div>
-  yle="--shiki-light:#D73A49;--shiki-dark:#F97583">return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> chain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">mergeWith</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(templateSource)]);</span></span></code></pre>
-  </div><p>The <code>chain()</code> method lets you combine multiple rules into a single rule, so that you can perform multiple operations in a single schematic.
-Here you are only merging the template rules with any code executed by the schematic.</p>
-ects/my-lib/schematics/my-service/index.ts">
+  </li>
+<li><p>最后，规则工厂必须返回一个规则。</p>
+<div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts (Chain Rule)">
+    <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts (Chain Rule)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> chain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">mergeWith</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(templateSource)]);</span></span></code></pre>
+  </div><p><code>chain()</code> 方法允许你将多个规则合并为一个规则，以便你可以在单个原理图中执行多个操作。
+ 在这里，你只是将模板规则与原理图执行的任何代码合并。</p>
+</li>
+
+    </ol>
+    <p>查看以下原理图规则函数的完整范例。</p>
+<div class="docs-code" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" header="projects/my-lib/schematics/my-service/index.ts">
     <div class="docs-code-header"><h3>projects/my-lib/schematics/my-service/index.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Rule,</span></span>

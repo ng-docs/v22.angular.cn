@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    示了如何在 Angular 模板中使用 <code>@for</code> 块来动态显示模板中重复的数据。</p>
+    </header>
+    <p>本教程演示了如何在 Angular 模板中使用 <code>@for</code> 块来动态显示模板中重复的数据。</p>
 
     <div class="docs-video-container">
       <a
@@ -49,7 +50,9 @@
 
   </ul>
   
-  <h2 id="conceptual-preview-of-for"><code>@for</code> 的概念预览</h2>
+  <h2 id="conceptual-preview-of-for">
+    <a href="#conceptual-preview-of-for" class="docs-anchor" tabindex="-1" aria-label="Link to Conceptual preview of @for"><code>@for</code> 的概念预览</a>
+  </h2>
   <p>在 Angular 中，<code>@for</code> 是一种特定的<a href="/guide/templates/control-flow">控制流块</a>，用于在模板中动态重复数据。在纯 JavaScript 中，你会使用 for 循环 - <code>@for</code> 为 Angular 模板提供了类似的功能。</p>
 <p>你可以利用 <code>@for</code> 来迭代数组甚至异步值。在本课中，你将添加一个新数据数组进行迭代。</p>
 <p>有关更深入的解释，请参阅<a href="guide/templates/control-flow#repeat-content-with-the-for-block">控制流</a>指南。</p>
@@ -60,22 +63,22 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="add-housing-data-to-the-home">
-    <a href="#add-housing-data-to-the-home" class="docs-anchor" tabindex="-1" aria-label="Link to Add housing data to the Home">Add housing data to the <code>Home</code></a>
+    <a href="#add-housing-data-to-the-home" class="docs-anchor" tabindex="-1" aria-label="Link to Add housing data to the Home">将住房数据添加到 <code>Home</code></a>
   </h3>
   
-      <p>In the <code>Home</code> there is only a single housing location. In this step, you will add an array of <code>HousingLocation</code> entries.</p>
+      <p>在 <code>Home</code> 中只有一个住房位置。在此步骤中，您将添加一个 <code>HousingLocation</code> 条目数组。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>In <code>src/app/home/home.ts</code>, remove the <code>housingLocation</code> property from the <code>Home</code> class.</p>
+      <li><p>在 <code>src/app/home/home.ts</code> 中，从 <code>Home</code> 类中删除 <code>housingLocation</code> 属性。</p>
 </li>
-<li><p>Update the <code>Home</code> class to have a property called <code>housingLocationList</code>. Update your code to match the following code:</p>
+<li><p>将 <code>Home</code> 类更新为具有一个名为 <code>housingLocationList</code> 的属性。将您的代码更新为匹配以下代码：</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/09-services/src/app/home/home.ts" visiblelines="26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127" header="Add housingLocationList property in home.ts">
-    <div class="docs-code-header"><h3>在 home.ts 中添加 housingLocationList 属性</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Add housingLocationList property in home.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocation} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-location/housing-location'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-home'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [HousingLocation],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
@@ -201,23 +204,32 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Do not remove the <a href="/api/core/Component"><code>@Component</code></a> decorator, you will update that code in an upcoming step.</p>
+        <p>重要提示：请勿删除 <a href="/api/core/Component"><code>@Component</code></a> 装饰器，您将在后续步骤中更新该代码。</p>
       </div>
       </li>
 
     </ol>
     
-     in the browser using the <code>@for</code> block.</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="update-the-home-template-to-use-for">
+    <a href="#update-the-home-template-to-use-for" class="docs-anchor" tabindex="-1" aria-label="Link to Update the Home template to use @for">更新 <code>Home</code> 模板以使用 <code>@for</code></a>
+  </h3>
+  
+      <p>现在该应用有一个数据集，您可以使用 <code>@for</code> 块在浏览器中显示条目。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Update the <code>&lt;app-housing-location&gt;</code> tag in the template code to this:</p>
+      <li><p>将模板代码中的 <code>&lt;app-housing-location&gt;</code> 标签更新为：</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/09-services/src/app/home/home.ts" visiblelines="15,16,17,18,19" header="Add @for to Home template in home.ts">
-    <div class="docs-code-header"><h3>在 home.ts 中将 @for 添加到 Home 模板</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Add @for to Home template in home.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocation} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-location/housing-location'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-home'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [HousingLocation],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
@@ -341,7 +353,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ];</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Note, in the code <code>[housingLocation] = &quot;housingLocation&quot;</code> the <code>housingLocation</code> value now refers to the variable used in the <code>@for</code> block. Before this change, it referred to the property on the <code>Home</code> class.</p>
+  </div><p>注意，在代码 <code>[housingLocation] = "housingLocation"</code> 中，<code>housingLocation</code> 值现在引用在 <code>@for</code> 块中使用的变量。在此更改之前，它引用的是 <code>Home</code> 类上的属性。</p>
 </li>
 <li><p>保存所有更改。</p>
 </li>
@@ -352,7 +364,23 @@
     <section class="lightbox">
 <img alt="browser frame of homes-app displaying logo, filter text input box, search button and a grid of housing location cards" src="assets/images/tutorials/first-app/homes-app-lesson-08-step-2.png">
 </section>
-    api/core/@for">@for</a>
+    </li>
+    
+    </ol>
+    
+      <div class="docs-alert docs-alert-summary">
+        <p><strong>摘要：</strong>在本课中，您使用了 <code>@for</code> 块在 Angular 模板中动态重复数据。您还添加了一个新的数据数组供 Angular 应用使用。该应用程序现在可以在浏览器中动态渲染住房位置列表。</p>
+      </div>
+      <p>应用正在成型，干得漂亮。</p>
+<p>有关本课程涵盖主题的更多信息，请访问：</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/templates/control-flow">控制流块</a>
+    
+    <a class="docs-pill" href="guide/templates/control-flow#repeat-content-with-the-for-block">@for 指南</a>
+    
+    <a class="docs-pill" href="/api/core/@for">@for</a>
     
 
     </nav>

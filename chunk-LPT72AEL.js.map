@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/drag-drop/src/disable-drag/app/app.ts",
+    "src/content/examples/drag-drop/src/disable-drag/app/app.html"
+  ],
+  "sourcesContent": [
+    "import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';\nimport {Component} from '@angular/core';\n\n/**\n * @title Drag&Drop disabled\n */\n@Component({\n  selector: 'cdk-drag-drop-disabled-example',\n  templateUrl: 'app.html',\n  styleUrl: 'app.css',\n  imports: [CdkDropList, CdkDrag],\n})\nexport class CdkDragDropDisabledExample {\n  items = [\n    {value: 'I can be dragged', disabled: false},\n    {value: 'I cannot be dragged', disabled: true},\n    {value: 'I can also be dragged', disabled: false},\n  ];\n\n  drop(event: CdkDragDrop<string[]>) {\n    moveItemInArray(this.items, event.previousIndex, event.currentIndex);\n  }\n}\n",
+    "<div cdkDropList class=\"example-list\" (cdkDropListDropped)=\"drop($event)\">\n  @for (item of items; track item) {\n    <div class=\"example-box\" cdkDrag [cdkDragDisabled]=\"item.disabled\">{{ item.value }}</div>\n  }\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;AACA;;;;ACCI,IAAA,yBAAA,GAAA,OAAA,CAAA;AAAmE,IAAA,iBAAA,CAAA;AAAgB,IAAA,uBAAA;;;;AAAlD,IAAA,qBAAA,mBAAA,QAAA,QAAA;AAAkC,IAAA,oBAAA;AAAA,IAAA,4BAAA,QAAA,KAAA;;;ADUjE,IAAO,6BAAP,MAAO,4BAA0B;EACrC,QAAQ;IACN,EAAC,OAAO,oBAAoB,UAAU,MAAK;IAC3C,EAAC,OAAO,uBAAuB,UAAU,KAAI;IAC7C,EAAC,OAAO,yBAAyB,UAAU,MAAK;;EAGlD,KAAK,OAA4B;AAC/B,oBAAgB,KAAK,OAAO,MAAM,eAAe,MAAM,YAAY;EACrE;;qCATW,6BAA0B;EAAA;yEAA1B,6BAA0B,WAAA,CAAA,CAAA,gCAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,eAAA,IAAA,GAAA,gBAAA,GAAA,oBAAA,GAAA,CAAA,WAAA,IAAA,GAAA,eAAA,GAAA,iBAAA,CAAA,GAAA,UAAA,SAAA,oCAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACZvC,MAAA,yBAAA,GAAA,OAAA,CAAA;AAAsC,MAAA,qBAAA,sBAAA,SAAA,sEAAA,QAAA;AAAA,eAAsB,IAAA,KAAA,MAAA;MAAY,CAAA;AACtE,MAAA,2BAAA,GAAA,2CAAA,GAAA,GAAA,OAAA,GAAA,mCAAA;AAGF,MAAA,uBAAA;;;AAHE,MAAA,oBAAA;AAAA,MAAA,qBAAA,IAAA,KAAA;;oBDSU,aAAa,OAAO,GAAA,QAAA,CAAA,02CAAA,EAAA,CAAA;;;sEAEnB,4BAA0B,CAAA;UANtC;uBACW,kCAAgC,SAGjC,CAAC,aAAa,OAAO,GAAC,UAAA,kOAAA,QAAA,CAAA,gwCAAA,EAAA,CAAA;;;;6EAEpB,4BAA0B,EAAA,WAAA,8BAAA,UAAA,8DAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "06455668-dd64-5ff9-9c00-a3b1c1bad680"
+}

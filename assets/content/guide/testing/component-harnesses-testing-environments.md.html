@@ -10,7 +10,9 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    ">
+    </header>
+    
+  <h2 id="before-you-start">
     <a href="#before-you-start" class="docs-anchor" tabindex="-1" aria-label="Link to Before you start">开始之前</a>
   </h2>
   
@@ -39,13 +41,17 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/cdk</span></span></code></pre>
   </div>
-  <h2 id="creating-a-testelement-implementation">创建 <code>TestElement</code> 实现</h2>
+  <h2 id="creating-a-testelement-implementation">
+    <a href="#creating-a-testelement-implementation" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a TestElement implementation">创建 <code>TestElement</code> 实现</a>
+  </h2>
   <p>每个测试环境都必须定义一个 <a href="/api/cdk/testing/TestElement"><code>TestElement</code></a> 实现。 <a href="/api/cdk/testing/TestElement"><code>TestElement</code></a> 接口作为 DOM 元素的独立于环境的表示。它使 harnesses 能够与 DOM 元素进行交互，而无需考虑底层环境。由于某些环境不支持同步与 DOM 元素进行交互（例如 WebDriver），因此所有 <a href="/api/cdk/testing/TestElement"><code>TestElement</code></a> 方法都是异步的，它们返回一个包含操作结果的 <code>Promise</code>。</p>
 <p><a href="/api/cdk/testing/TestElement"><code>TestElement</code></a> 提供了许多与底层 DOM 交互的方法，例如 <code>blur()</code>、<code>click()</code>、<code>getAttribute()</code> 等。有关方法的完整列表，请参阅 <a href="/api/cdk/testing/TestElement">TestElement API 参考页</a>。</p>
 <p><a href="/api/cdk/testing/TestElement"><code>TestElement</code></a> 接口主要包含与 <code>HTMLElement</code> 类似的方法。大多数测试环境都存在类似的方法，这使得实现这些方法相当直接。但是，在实现 <code>sendKeys</code> 方法时，一个重要的区别是 <a href="/api/cdk/testing/TestKey"><code>TestKey</code></a> 枚举中的键码可能与测试环境中使用的键码不同。环境作者应维护从 <a href="/api/cdk/testing/TestKey"><code>TestKey</code></a> 码到特定测试环境中使用的码的映射。</p>
 <p>Angular CDK 中的 <a href="/api/cdk/testing/testbed/UnitTestElement">UnitTestElement</a> 和 <a href="/api/cdk/testing/selenium-webdriver/SeleniumWebDriverElement">SeleniumWebDriverElement</a> 实现是此接口实现的良好示例。</p>
 
-  <h2 id="creating-a-harnessenvironment-implementation">创建 <code>HarnessEnvironment</code> 实现</h2>
+  <h2 id="creating-a-harnessenvironment-implementation">
+    <a href="#creating-a-harnessenvironment-implementation" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a HarnessEnvironment implementation">创建 <code>HarnessEnvironment</code> 实现</a>
+  </h2>
   <p>测试作者使用 <a href="/api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> 来创建组件 harness 实例以供测试使用。 <a href="/api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> 是一个抽象类，必须对其进行扩展以创建新环境的具体子类。在支持新的测试环境时，请创建一个 <a href="/api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> 子类，为所有抽象成员添加具体实现。</p>
 <p><a href="/api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> 有一个泛型类型参数：<code>HarnessEnvironment&lt;E&gt;</code>。此参数 <code>E</code> 代表环境的原始元素类型。例如，对于单元测试环境，此参数为 Element。</p>
 <p>以下是必须实现的抽象方法：</p>

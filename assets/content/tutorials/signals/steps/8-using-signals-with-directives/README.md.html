@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    您已了解<a href="/tutorials/signals/7-using-signals-with-services">如何将信号与服务结合使用</a>，那么让我们探讨一下指令如何使用信号。<strong>好消息是：信号在指令中的用法与在组件中的用法完全相同！</strong>主要区别在于，由于指令没有模板，您将主要在宿主绑定中使用信号来响应式地更新宿主元素。</p>
+    </header>
+    <p>既然您已了解<a href="/tutorials/signals/7-using-signals-with-services">如何将信号与服务结合使用</a>，那么让我们探讨一下指令如何使用信号。<strong>好消息是：信号在指令中的用法与在组件中的用法完全相同！</strong>主要区别在于，由于指令没有模板，您将主要在宿主绑定中使用信号来响应式地更新宿主元素。</p>
 <p>在此活动中，您将构建一个高亮指令，演示信号如何在指令中创建响应式行为。</p>
 <hr />
     <ol class="docs-steps">
@@ -25,9 +26,9 @@
       <p>导入信号函数并创建您的响应式状态。这与在组件中的工作方式完全相同：</p>
 <div class="docs-code">
     
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Directive">指令</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">指令</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[highlight]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HighlightDirective</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -53,15 +54,21 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> colorMap[baseColor] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> colorMap[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'yellow'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Notice how this is identical to component patterns - the only difference is we're in a <a href="/api/core/Directive"><code>@Directive</code></a> instead of <a href="/api/core/Component"><code>@Component</code></a>.</p>
+  </div><p>请注意，这与组件模式完全相同——唯一的区别是我们处于 <code>@Directive</code> 而不是 <code>@Component</code> 中。</p>
 
-     signals in host bindings">在宿主绑定中使用信号</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="use-signals-in-host-bindings">
+    <a href="#use-signals-in-host-bindings" class="docs-anchor" tabindex="-1" aria-label="Link to Use signals in host bindings">在宿主绑定中使用信号</a>
   </h3>
   
-      <p>Since directives don't have templates, you'll use signals in <strong>host bindings</strong> to reactively update the host element. Add the <code>host</code> configuration and event handlers:</p>
+      <p>由于指令没有模板，您将在<strong>宿主绑定</strong>中使用信号来响应式地更新宿主元素。添加 <code>host</code> 配置和事件处理程序：</p>
 <div class="docs-code">
     
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">指令</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[highlight]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  host: {</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    '[style.backgroundColor]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'backgroundStyle()'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -80,9 +87,15 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.isHovered.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The host bindings automatically re-evaluate when the signals change - just like template bindings in components! When <code>isHovered</code> changes, the <code>backgroundStyle</code> computed signal recalculates, and the host binding updates the element's style.</p>
+  </div><p>宿主绑定会在信号更改时自动重新评估——就像组件中的模板绑定一样！当 <code>isHovered</code> 更改时，<code>backgroundStyle</code> 计算信号会重新计算，宿主绑定会更新元素的样式。</p>
 
-    ">在模板中使用该指令</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="use-the-directive-in-your-template">
+    <a href="#use-the-directive-in-your-template" class="docs-anchor" tabindex="-1" aria-label="Link to Use the directive in your template">在模板中使用该指令</a>
   </h3>
   
       <p>更新应用模板以演示响应式指令：</p>
@@ -90,7 +103,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">template: `</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;<a href="/api/core/Directive">指令</a> with Signals&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;<a href="/api/core/Directive">Directive</a> with Signals&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> highlight</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"yellow"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [intensity]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"0.2"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hover me - Yellow highlight&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"></span>
@@ -101,7 +114,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">`,</span></span></code></pre>
   </div><p>该指令根据信号输入自动应用响应式高亮显示！</p>
 
-    code>input()</code>、<code>signal()</code>、<code>computed()</code>、<code>effect()</code>）在指令和组件中的工作方式相同</li>
+    </li>
+    
+    </ol>
+    <p>完美！您现在已经了解了信号如何与指令协同工作。本课的一些关键要点是：</p>
+
+  <ul class="docs-list">
+    <li><strong>信号是通用的</strong>——所有信号 API（<code>input()</code>、<code>signal()</code>、<code>computed()</code>、<code>effect()</code>）在指令和组件中的工作方式相同</li>
 <li><strong>宿主绑定是主要用例</strong>——由于指令没有模板，您在宿主绑定中使用信号来响应式地修改宿主元素</li>
 <li><strong>相同的响应式模式</strong>——信号更新会触发计算信号和宿主绑定的自动重新评估，就像在组件模板中一样</li>
 

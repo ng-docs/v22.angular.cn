@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/enter-and-leave/leave-event.ts",
+    "src/content/examples/animations/src/app/enter-and-leave/leave-event.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\nimport {AnimationCallbackEvent, Component, signal} from '@angular/core';\n\n@Component({\n  selector: 'app-leave-binding',\n  templateUrl: 'leave-event.html',\n  styleUrls: ['leave-event.css'],\n})\nexport class LeaveEvent {\n  isShown = signal(false);\n\n  toggle() {\n    this.isShown.update((isShown) => !isShown);\n  }\n\n  leavingFn(event: AnimationCallbackEvent) {\n    // Example of calling GSAP\n    // gsap.to(event.target, {\n    //   duration: 1,\n    //   x: 100,\n    //   // arrow functions are handy for concise callbacks\n    //   onComplete: () => event.animationComplete()\n    // });\n    event.animationComplete();\n  }\n}\n",
+    "<!-- #docplaster -->\n<h2><code>animate.leave</code> Function Example</h2>\n\n<button type=\"button\" class=\"toggle-btn\" (click)=\"toggle()\">Toggle Element</button>\n\n@if (isShown()) {\n  <div class=\"leave-container\" (animate.leave)=\"leavingFn($event)\">\n    <p>Goodbye</p>\n  </div>\n}\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;AACA;;;;;ACKE,IAAA,4BAAA,GAAA,OAAA,CAAA;AAA6B,IAAA,iCAAA,SAAA,8DAAA,QAAA;AAAA,MAAA,wBAAA,GAAA;AAAA,YAAA,SAAA,wBAAA;AAAA,aAAA,sBAAiB,OAAA,UAAA,MAAA,CAAiB;IAAA,CAAA;AAC7D,IAAA,4BAAA,GAAA,GAAA;AAAG,IAAA,iBAAA,GAAA,SAAA;AAAO,IAAA,0BAAA,EAAI;;;ADCZ,IAAO,aAAP,MAAO,YAAU;EACrB,UAAU;IAAO;;;;;;EAEjB,SAAM;AACJ,SAAK,QAAQ,OAAO,CAAC,YAAY,CAAC,OAAO;EAC3C;EAEA,UAAU,OAA6B;AAQrC,UAAM,kBAAiB;EACzB;;qCAhBW,aAAU;EAAA;yEAAV,aAAU,WAAA,CAAA,CAAA,mBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,cAAA,GAAA,OAAA,GAAA,CAAA,GAAA,iBAAA,CAAA,GAAA,UAAA,SAAA,oBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACPvB,MAAA,4BAAA,GAAA,IAAA,EAAI,GAAA,MAAA;AAAM,MAAA,iBAAA,GAAA,eAAA;AAAa,MAAA,0BAAA;AAAQ,MAAA,iBAAA,GAAA,mBAAA;AAAgB,MAAA,0BAAA;AAE/C,MAAA,4BAAA,GAAA,UAAA,CAAA;AAAyC,MAAA,wBAAA,SAAA,SAAA,8CAAA;AAAA,eAAS,IAAA,OAAA;MAAQ,CAAA;AAAE,MAAA,iBAAA,GAAA,gBAAA;AAAc,MAAA,0BAAA;AAE1E,MAAA,8BAAA,GAAA,mCAAA,GAAA,GAAA,OAAA,CAAA;;;AAAA,MAAA,oBAAA,CAAA;AAAA,MAAA,wBAAA,IAAA,QAAA,IAAA,IAAA,EAAA;;;;;sEDGa,YAAU,CAAA;UALtB;uBACW,qBAAmB,UAAA,kSAAA,QAAA,CAAA,gyBAAA,EAAA,CAAA;;;;6EAIlB,YAAU,EAAA,WAAA,cAAA,UAAA,0EAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "76938659-400c-557f-99a3-9a68beb3c169"
+}

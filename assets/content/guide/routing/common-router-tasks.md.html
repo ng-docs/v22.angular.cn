@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    本指南涵盖了在应用程序中使用 Angular 路由器相关的一些其他常见任务。</p>
+    </header>
+    <p>本指南涵盖了在应用程序中使用 Angular 路由器相关的一些其他常见任务。</p>
 
   <h2 id="getting-route-information">
     <a href="#getting-route-information" class="docs-anchor" tabindex="-1" aria-label="Link to Getting route information">获取路由信息</a>
@@ -29,7 +30,9 @@
     <li>
       <span class="docs-step-number" aria-hidden="true"></span>
       
-  <h3 id="add-withcomponentinputbinding">添加 <code>withComponentInputBinding</code></h3>
+  <h3 id="add-withcomponentinputbinding">
+    <a href="#add-withcomponentinputbinding" class="docs-anchor" tabindex="-1" aria-label="Link to Add withComponentInputBinding">添加 <code>withComponentInputBinding</code></a>
+  </h3>
   
       <p>将 <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a> 特性添加到 <a href="/api/router/provideRouter"><code>provideRouter</code></a> 方法。</p>
 <div class="docs-code">
@@ -41,7 +44,9 @@
     <li>
       <span class="docs-step-number" aria-hidden="true"></span>
       
-  <h3 id="add-an-input-to-the-component">向组件添加一个 <code>input</code></h3>
+  <h3 id="add-an-input-to-the-component">
+    <a href="#add-an-input-to-the-component" class="docs-anchor" tabindex="-1" aria-label="Link to Add an input to the component">向组件添加一个 <code>input</code></a>
+  </h3>
   
       <p>更新组件以拥有一个与参数名称匹配的 <a href="/api/core/input"><code>input()</code></a> 属性。</p>
 <div class="docs-code">
@@ -58,10 +63,10 @@
     <a href="#optional-use-a-default-value" class="docs-anchor" tabindex="-1" aria-label="Link to Optional: Use a default value">可选：使用默认值</a>
   </h3>
   
-      <p>The router assigns values to all inputs based on the current route when <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a> is enabled.
-The router assigns <code>undefined</code> if no route data matches the input key, such as when an optional query parameter is missing.
-You should include <code>undefined</code> in the <code>input</code>'s type when there's a possibility that an input might not be matched by the route.</p>
-<p>Provide a default value by either using the <code>transform</code> option on the input or managing a local state with a <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>.</p>
+      <p>当启用 <a href="/api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a> 时，路由器会根据当前路由为所有输入赋值。
+如果没有任何路由数据匹配输入键，例如可选的查询参数缺失时，路由器会赋值为 <code>undefined</code>。
+当输入可能未被路由匹配时，你应该在 <a href="/api/core/input"><code>input</code></a> 的类型中包含 <code>undefined</code>。</p>
+<p>通过在输入上使用 <code>transform</code> 选项或使用 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 管理本地状态来提供默认值。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -71,7 +76,12 @@ You should include <code>undefined</code> in the <code>input</code>'s type when 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">internalId </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/linkedSignal">linkedSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> getDefaultId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span></code></pre>
   </div>
-    eters.</p>
+    </li>
+    
+    </ol>
+    
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> You can bind all route data with key-value pairs to component inputs: route resources, static or resolved route data, path parameters, matrix parameters, and query parameters.</p>
       </div>
       
   <h3 id="input-binding-priority">
@@ -211,7 +221,9 @@ The router selects this route if the requested URL doesn't match any of the path
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><p><code>LocationStrategy</code> 和浏览器 URL 样式</p>
 
-  <h2 id="locationstrategy-and-browser-url-styles">当路由器导航到一个新的组件视图时，它会用该视图的 URL 更新浏览器的位置和历史记录。</h2>
+  <h2 id="locationstrategy-and-browser-url-styles">
+    <a href="#locationstrategy-and-browser-url-styles" class="docs-anchor" tabindex="-1" aria-label="Link to LocationStrategy and browser URL styles">当路由器导航到一个新的组件视图时，它会用该视图的 URL 更新浏览器的位置和历史记录。</a>
+  </h2>
   <p>现代 HTML5 浏览器支持 <a href="https://developer.mozilla.org/docs/Web/API/History_API/Working_with_the_History_API#adding_and_modifying_history_entries" title="HTML5 browser history push-state" target="_blank">history.pushState</a>，这是一种无需触发服务器页面请求即可更改浏览器位置和历史记录的技术。
 路由器可以组合一个“自然” URL，该 URL 与需要页面加载的 URL 无法区分。</p>
 <p>这是以“HTML5 pushState”风格表示的危机中心 URL：</p>

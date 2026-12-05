@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/animations-package/auto-height.ts",
+    "src/content/examples/animations/src/app/animations-package/auto-height.html"
+  ],
+  "sourcesContent": [
+    "import {Component, signal} from '@angular/core';\nimport {trigger, transition, state, animate, style} from '@angular/animations';\n\n@Component({\n  selector: 'app-open-close',\n  animations: [\n    trigger('openClose', [\n      state('true', style({height: '*'})),\n      state('false', style({height: '0px'})),\n      transition('false <=> true', animate(1000)),\n    ]),\n  ],\n  templateUrl: 'auto-height.html',\n  styleUrl: 'auto-height.css',\n})\nexport class AutoHeight {\n  isOpen = signal(false);\n\n  toggle() {\n    this.isOpen.update((isOpen) => !isOpen);\n  }\n}\n",
+    "<!-- #docplaster -->\n<h2>Auto Height Example</h2>\n\n<button type=\"button\" (click)=\"toggle()\">Toggle Open/Close</button>\n\n<div class=\"container\" [@openClose]=\"isOpen() ? true : false\">\n  <div class=\"content\">\n    <p>The box is now {{ isOpen() ? 'Open' : 'Closed' }}!</p>\n  </div>\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;AAeM,IAAO,aAAP,MAAO,YAAU;EACrB,SAAS;IAAO;;;;;;EAEhB,SAAM;AACJ,SAAK,OAAO,OAAO,CAAC,WAAW,CAAC,MAAM;EACxC;;qCALW,aAAU;EAAA;yEAAV,aAAU,WAAA,CAAA,CAAA,gBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,OAAA,GAAA,CAAA,GAAA,WAAA,GAAA,CAAA,GAAA,SAAA,CAAA,GAAA,UAAA,SAAA,oBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACdvB,MAAA,4BAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,qBAAA;AAAmB,MAAA,0BAAA;AAEvB,MAAA,4BAAA,GAAA,UAAA,CAAA;AAAsB,MAAA,wBAAA,SAAA,SAAA,8CAAA;AAAA,eAAS,IAAA,OAAA;MAAQ,CAAA;AAAE,MAAA,iBAAA,GAAA,mBAAA;AAAiB,MAAA,0BAAA;AAE1D,MAAA,4BAAA,GAAA,OAAA,CAAA,EAA8D,GAAA,OAAA,CAAA,EACvC,GAAA,GAAA;AAChB,MAAA,iBAAA,CAAA;AAAkD,MAAA,0BAAA,EAAI,EACrD;;;AAHe,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,cAAA,IAAA,OAAA,IAAA,OAAA,KAAA;AAEhB,MAAA,oBAAA,CAAA;AAAA,MAAA,6BAAA,mBAAA,IAAA,OAAA,IAAA,SAAA,UAAA,GAAA;;4VDFO;IACV,QAAQ,aAAa;MACnB,MAAM,QAAQ,MAAM,EAAC,QAAQ,IAAG,CAAC,CAAC;MAClC,MAAM,SAAS,MAAM,EAAC,QAAQ,MAAK,CAAC,CAAC;MACrC,WAAW,kBAAkB,QAAQ,GAAI,CAAC;KAC3C;IACF,EAAA,CAAA;;;sEAIU,YAAU,CAAA;UAZtB;uBACW,kBAAgB,YACd;MACV,QAAQ,aAAa;QACnB,MAAM,QAAQ,MAAM,EAAC,QAAQ,IAAG,CAAC,CAAC;QAClC,MAAM,SAAS,MAAM,EAAC,QAAQ,MAAK,CAAC,CAAC;QACrC,WAAW,kBAAkB,QAAQ,GAAI,CAAC;OAC3C;OACF,UAAA;;;;;;;;;;GAAA,QAAA,CAAA,+UAAA,EAAA,CAAA;;;;6EAIU,YAAU,EAAA,WAAA,cAAA,UAAA,6EAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "7f8203b6-724e-5e5d-9946-2fa6df87a780"
+}

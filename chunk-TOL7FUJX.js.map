@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts",
+    "src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\n// #docregion create-control\nimport {Component} from '@angular/core';\n\n// #docregion imports\nimport {FormControl, ReactiveFormsModule} from '@angular/forms';\n\n@Component({\n  selector: 'app-name-editor',\n  templateUrl: './name-editor.component.html',\n  styleUrls: ['./name-editor.component.css'],\n  imports: [ReactiveFormsModule],\n})\nexport class NameEditorComponent {\n  // #enddocregion imports\n  name = new FormControl('');\n  // #enddocregion create-control\n\n  // #docregion update-value\n  updateName() {\n    this.name.setValue('Nancy');\n  }\n  // #enddocregion update-value\n  // #docregion create-control\n}\n// #enddocregion create-control\n",
+    "<!-- #docregion control-binding -->\n<label for=\"name\">Name: </label>\n<input id=\"name\" type=\"text\" [formControl]=\"name\" />\n<!-- #enddocregion control-binding -->\n\n<!-- #docregion display-value -->\n<p>Value: {{ name.value }}</p>\n<!-- #enddocregion display-value -->\n\n<!-- #docregion update-value -->\n<button type=\"button\" (click)=\"updateName()\">Update Name</button>\n<!-- #enddocregion update-value -->\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;AAEA;A;AAWM,IAAO,sBAAP,MAAO,qBAAmB;;EAE9B,OAAO,IAAI,YAAY,EAAE;;;EAIzB,aAAU;AACR,SAAK,KAAK,SAAS,OAAO;EAC5B;;qCARW,sBAAmB;EAAA;yEAAnB,sBAAmB,WAAA,CAAA,CAAA,iBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,OAAA,MAAA,GAAA,CAAA,MAAA,QAAA,QAAA,QAAA,GAAA,aAAA,GAAA,CAAA,QAAA,UAAA,GAAA,OAAA,CAAA,GAAA,UAAA,SAAA,6BAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACZhC,MAAA,yBAAA,GAAA,SAAA,CAAA;AAAkB,MAAA,iBAAA,GAAA,QAAA;AAAM,MAAA,uBAAA;AACxB,MAAA,yBAAA,GAAA,SAAA,CAAA;AAA6B,MAAA,0BAAA;AAA7B,MAAA,uBAAA;AAIA,MAAA,yBAAA,GAAA,GAAA;AAAG,MAAA,iBAAA,CAAA;AAAuB,MAAA,uBAAA;AAI1B,MAAA,yBAAA,GAAA,UAAA,CAAA;AAAsB,MAAA,qBAAA,SAAA,SAAA,uDAAA;AAAA,eAAS,IAAA,WAAA;MAAY,CAAA;AAAE,MAAA,iBAAA,GAAA,aAAA;AAAW,MAAA,uBAAA;;;AAR3B,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,eAAA,IAAA,IAAA;AAAA,MAAA,oBAAA;AAI1B,MAAA,oBAAA,CAAA;AAAA,MAAA,6BAAA,WAAA,IAAA,KAAA,KAAA;;oBDKS,qBAAmB,sBAAA,iBAAA,oBAAA,GAAA,QAAA,CAAA,6OAAA,EAAA,CAAA;;;sEAElB,qBAAmB,CAAA;UAN/B;uBACW,mBAAiB,SAGlB,CAAC,mBAAmB,GAAC,UAAA,gaAAA,QAAA,CAAA,gSAAA,EAAA,CAAA;;;;6EAEnB,qBAAmB,EAAA,WAAA,uBAAA,UAAA,oFAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "6968e1ad-8bc3-509f-a364-f0ee8f9b877c"
+}

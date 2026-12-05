@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/drag-drop/src/sorting/app/app.ts",
+    "src/content/examples/drag-drop/src/sorting/app/app.html"
+  ],
+  "sourcesContent": [
+    "import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';\nimport {Component} from '@angular/core';\n\n/**\n * @title Drag&Drop sorting\n */\n@Component({\n  selector: 'cdk-drag-drop-sorting-example',\n  templateUrl: 'app.html',\n  styleUrl: 'app.css',\n  imports: [CdkDropList, CdkDrag],\n})\nexport class CdkDragDropSortingExample {\n  movies = [\n    'Episode I - The Phantom Menace',\n    'Episode II - Attack of the Clones',\n    'Episode III - Revenge of the Sith',\n    'Episode IV - A New Hope',\n    'Episode V - The Empire Strikes Back',\n    'Episode VI - Return of the Jedi',\n    'Episode VII - The Force Awakens',\n    'Episode VIII - The Last Jedi',\n    'Episode IX - The Rise of Skywalker',\n  ];\n\n  drop(event: CdkDragDrop<string[]>) {\n    moveItemInArray(this.movies, event.previousIndex, event.currentIndex);\n  }\n}\n",
+    "<div cdkDropList class=\"example-list\" (cdkDropListDropped)=\"drop($event)\">\n  @for (movie of movies; track movie) {\n    <div class=\"example-box\" cdkDrag>{{ movie }}</div>\n  }\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AACA;;;;ACCI,IAAA,yBAAA,GAAA,OAAA,CAAA;AAAiC,IAAA,iBAAA,CAAA;AAAW,IAAA,uBAAA;;;;AAAX,IAAA,oBAAA;AAAA,IAAA,4BAAA,QAAA;;;ADU/B,IAAO,4BAAP,MAAO,2BAAyB;EACpC,SAAS;IACP;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGF,KAAK,OAA4B;AAC/B,oBAAgB,KAAK,QAAQ,MAAM,eAAe,MAAM,YAAY;EACtE;;qCAfW,4BAAyB;EAAA;yEAAzB,4BAAyB,WAAA,CAAA,CAAA,+BAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,eAAA,IAAA,GAAA,gBAAA,GAAA,oBAAA,GAAA,CAAA,WAAA,IAAA,GAAA,aAAA,CAAA,GAAA,UAAA,SAAA,mCAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACZtC,MAAA,yBAAA,GAAA,OAAA,CAAA;AAAsC,MAAA,qBAAA,sBAAA,SAAA,qEAAA,QAAA;AAAA,eAAsB,IAAA,KAAA,MAAA;MAAY,CAAA;AACtE,MAAA,2BAAA,GAAA,0CAAA,GAAA,GAAA,OAAA,GAAA,mCAAA;AAGF,MAAA,uBAAA;;;AAHE,MAAA,oBAAA;AAAA,MAAA,qBAAA,IAAA,MAAA;;oBDSU,aAAa,OAAO,GAAA,QAAA,CAAA,kuCAAA,EAAA,CAAA;;;sEAEnB,2BAAyB,CAAA;UANrC;uBACW,iCAA+B,SAGhC,CAAC,aAAa,OAAO,GAAC,UAAA,8LAAA,QAAA,CAAA,soCAAA,EAAA,CAAA;;;;6EAEpB,2BAAyB,EAAA,WAAA,6BAAA,UAAA,yDAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "9227f4a7-7a16-569d-a376-7b087dcd2268"
+}

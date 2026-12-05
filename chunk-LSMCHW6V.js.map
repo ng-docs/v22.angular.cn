@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/animations-package/increment-decrement.ts",
+    "src/content/examples/animations/src/app/animations-package/increment-decrement.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\n// #docregion\nimport {Component, signal} from '@angular/core';\nimport {trigger, transition, animate, style, query, stagger} from '@angular/animations';\n\n@Component({\n  selector: 'app-increment-decrement',\n  templateUrl: 'increment-decrement.html',\n  styleUrls: ['increment-decrement.css'],\n  animations: [\n    trigger('incrementAnimation', [\n      transition(':increment', [\n        animate('300ms ease-out', style({color: 'green', transform: 'scale(1.3, 1.2)'})),\n      ]),\n      transition(':decrement', [\n        animate('300ms ease-out', style({color: 'red', transform: 'scale(0.8, 0.9)'})),\n      ]),\n    ]),\n  ],\n})\nexport class IncrementDecrement {\n  num = signal(0);\n\n  modify(n: number) {\n    this.num.update((v) => (v += n));\n  }\n}\n",
+    "<h3>Increment and Decrement Example</h3>\n<section>\n  <p [@incrementAnimation]=\"num()\">Number {{ num() }}</p>\n  <div class=\"controls\">\n    <button type=\"button\" (click)=\"modify(1)\">+</button>\n    <button type=\"button\" (click)=\"modify(-1)\">-</button>\n  </div>\n</section>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;AAEA;;AAkBM,IAAO,qBAAP,MAAO,oBAAkB;EAC7B,MAAM;IAAO;;;;;;EAEb,OAAO,GAAS;AACd,SAAK,IAAI,OAAO,CAAC,MAAO,KAAK,CAAE;EACjC;;qCALW,qBAAkB;EAAA;yEAAlB,qBAAkB,WAAA,CAAA,CAAA,yBAAA,CAAA,GAAA,OAAA,IAAA,MAAA,GAAA,QAAA,CAAA,CAAA,GAAA,UAAA,GAAA,CAAA,QAAA,UAAA,GAAA,OAAA,CAAA,GAAA,UAAA,SAAA,4BAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACpB/B,MAAA,4BAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,iCAAA;AAA+B,MAAA,0BAAA;AACnC,MAAA,4BAAA,GAAA,SAAA,EAAS,GAAA,GAAA;AAC0B,MAAA,iBAAA,CAAA;AAAkB,MAAA,0BAAA;AACnD,MAAA,4BAAA,GAAA,OAAA,CAAA,EAAsB,GAAA,UAAA,CAAA;AACE,MAAA,wBAAA,SAAA,SAAA,sDAAA;AAAA,eAAS,IAAA,OAAO,CAAC;MAAC,CAAA;AAAE,MAAA,iBAAA,GAAA,GAAA;AAAC,MAAA,0BAAA;AAC3C,MAAA,4BAAA,GAAA,UAAA,CAAA;AAAsB,MAAA,wBAAA,SAAA,SAAA,sDAAA;AAAA,eAAS,IAAA,OAAA,EAAS;MAAC,CAAA;AAAE,MAAA,iBAAA,GAAA,GAAA;AAAC,MAAA,0BAAA,EAAS,EACjD;;;AAJH,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,uBAAA,IAAA,IAAA,CAAA;AAA8B,MAAA,oBAAA;AAAA,MAAA,6BAAA,WAAA,IAAA,IAAA,CAAA;;mpBDOrB;IACV,QAAQ,sBAAsB;MAC5B,WAAW,cAAc;QACvB,QAAQ,kBAAkB,MAAM,EAAC,OAAO,SAAS,WAAW,kBAAiB,CAAC,CAAC;OAChF;MACD,WAAW,cAAc;QACvB,QAAQ,kBAAkB,MAAM,EAAC,OAAO,OAAO,WAAW,kBAAiB,CAAC,CAAC;OAC9E;KACF;IACF,EAAA,CAAA;;;sEAEU,oBAAkB,CAAA;UAf9B;uBACW,2BAAyB,YAGvB;MACV,QAAQ,sBAAsB;QAC5B,WAAW,cAAc;UACvB,QAAQ,kBAAkB,MAAM,EAAC,OAAO,SAAS,WAAW,kBAAiB,CAAC,CAAC;SAChF;QACD,WAAW,cAAc;UACvB,QAAQ,kBAAkB,MAAM,EAAC,OAAO,OAAO,WAAW,kBAAiB,CAAC,CAAC;SAC9E;OACF;OACF,UAAA,yRAAA,QAAA,CAAA,ykBAAA,EAAA,CAAA;;;;6EAEU,oBAAkB,EAAA,WAAA,sBAAA,UAAA,qFAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "ba684b0d-be7d-5b96-a69f-7f35088f7429"
+}

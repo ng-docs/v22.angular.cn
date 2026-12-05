@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/native-css/stagger.ts",
+    "src/content/examples/animations/src/app/native-css/stagger.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\nimport {Component, signal} from '@angular/core';\n\n@Component({\n  selector: 'app-stagger',\n  templateUrl: './stagger.html',\n  styleUrls: ['stagger.css'],\n})\nexport class Stagger {\n  show = signal(true);\n  items = [1, 2, 3];\n\n  refresh() {\n    this.show.set(false);\n    setTimeout(() => {\n      this.show.set(true);\n    }, 10);\n  }\n}\n",
+    "<!-- #docplaster -->\n<h1>Stagger Example</h1>\n<button type=\"button\" class=\"toggle-btn\" (click)=\"refresh()\">Refresh</button>\n<div class=\"items-container\">\n  @if (show()) {\n    <ul class=\"items\">\n      @for (item of items; track $index) {\n        <li class=\"item\" style=\"--index: {{ $index }}\">{{ item }}</li>\n      }\n    </ul>\n  }\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;AACA;;;;ACMQ,IAAA,4BAAA,GAAA,MAAA,CAAA;AAA+C,IAAA,iBAAA,CAAA;AAAU,IAAA,0BAAA;;;;;AAAxC,IAAA,qBAAA,yBAAA,aAAA,SAAA,CAA6B;AAAC,IAAA,oBAAA;AAAA,IAAA,4BAAA,OAAA;;;;;AAFnD,IAAA,4BAAA,GAAA,MAAA,CAAA;AACE,IAAA,2BAAA,GAAA,sCAAA,GAAA,GAAA,MAAA,GAAA,gCAAA;AAGF,IAAA,0BAAA;;;;AAHE,IAAA,oBAAA;AAAA,IAAA,qBAAA,OAAA,KAAA;;;ADEA,IAAO,UAAP,MAAO,SAAO;EAClB,OAAO;IAAO;;;;;;EACd,QAAQ,CAAC,GAAG,GAAG,CAAC;EAEhB,UAAO;AACL,SAAK,KAAK,IAAI,KAAK;AACnB,eAAW,MAAK;AACd,WAAK,KAAK,IAAI,IAAI;IACpB,GAAG,EAAE;EACP;;qCATW,UAAO;EAAA;yEAAP,UAAO,WAAA,CAAA,CAAA,aAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,cAAA,GAAA,OAAA,GAAA,CAAA,GAAA,iBAAA,GAAA,CAAA,GAAA,OAAA,GAAA,CAAA,GAAA,QAAA,GAAA,OAAA,GAAA,CAAA,GAAA,MAAA,CAAA,GAAA,UAAA,SAAA,iBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACPpB,MAAA,4BAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,iBAAA;AAAe,MAAA,0BAAA;AACnB,MAAA,4BAAA,GAAA,UAAA,CAAA;AAAyC,MAAA,wBAAA,SAAA,SAAA,2CAAA;AAAA,eAAS,IAAA,QAAA;MAAS,CAAA;AAAE,MAAA,iBAAA,GAAA,SAAA;AAAO,MAAA,0BAAA;AACpE,MAAA,4BAAA,GAAA,OAAA,CAAA;AACE,MAAA,8BAAA,GAAA,gCAAA,GAAA,GAAA,MAAA,CAAA;AAOF,MAAA,0BAAA;;;AAPE,MAAA,oBAAA,CAAA;AAAA,MAAA,wBAAA,IAAA,KAAA,IAAA,IAAA,EAAA;;;;;sEDIW,SAAO,CAAA;UALnB;uBACW,eAAa,UAAA,iWAAA,QAAA,CAAA,6pBAAA,EAAA,CAAA;;;;6EAIZ,SAAO,EAAA,WAAA,WAAA,UAAA,iEAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "9124bff9-7a3c-5c43-8f55-f09bfba6eb89"
+}

@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    der>
+    </header>
     <p>许多 Angular CLI 命令会在你的代码上运行一个复杂的过程，例如构建、测试或为你的应用启动服务器。
 这些命令使用一个名为 Architect 的内部工具来运行 <em>CLI 构建器</em>，这些构建器会调用另一个工具（打捆器、测试运行器、服务器）来完成期望的任务。
 自定义构建器可以执行全新的任务，或者更改现有命令使用的第三方工具。</p>
@@ -115,7 +115,7 @@
   <p>例如，创建一个将文件复制到新位置的构建器。
 要创建构建器，请使用 <code>createBuilder()</code> CLI Builder 函数，并返回一个 <code>Promise&lt;BuilderOutput&gt;</code> 对象。</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (builder skeleton)">
-    <div class="docs-code-header"><h3>src/my-builder.ts (构建器骨架)</h3></div>
+    <div class="docs-code-header"><h3>src/my-builder.ts (builder skeleton)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {BuilderContext, BuilderOutput, createBuilder} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/architect'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {JsonObject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
@@ -132,7 +132,7 @@
 The following code retrieves the source and destination file paths from user options and copies the file from the source to the destination (using the <a href="https://nodejs.org/api/fs.html#fs_fspromises_copyfile_src_dest_mode" target="_blank">Promise version of the built-in Node.js <code>copyFile()</code> function</a>).
 If the copy operation fails, it returns an error with a message about the underlying problem.</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (builder)">
-    <div class="docs-code-header"><h3>src/my-builder.ts (构建器)</h3></div>
+    <div class="docs-code-header"><h3>src/my-builder.ts (builder)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {BuilderContext, BuilderOutput, createBuilder} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/architect'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {JsonObject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {promises </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">as</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fs} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'fs'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -165,7 +165,7 @@ If the copy operation fails, it returns an error with a message about the underl
 即使标准输出和错误被禁用，这也允许构建器本身在单独的进程中执行。</p>
 <p>你可以从上下文中检索 <code>Logger</code> 实例。</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (handling output)">
-    <div class="docs-code-header"><h3>src/my-builder.ts (处理输出)</h3></div>
+    <div class="docs-code-header"><h3>src/my-builder.ts (handling output)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">try</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fs.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">copyFile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(options.source, options.destination);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">catch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (err) {</span></span>
@@ -191,7 +191,7 @@ If the copy operation fails, it returns an error with a message about the underl
       </div>
       <p>传入一个空字符串以删除状态。</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (progress reporting)">
-    <div class="docs-code-header"><h3>src/my-builder.ts (进度报告)</h3></div>
+    <div class="docs-code-header"><h3>src/my-builder.ts (progress reporting)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">context.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reportStatus</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Copying ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">options</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">} to ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">options</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">destination</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}.`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">try</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fs.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">copyFile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(options.source, options.destination);</span></span>
@@ -267,7 +267,7 @@ If the copy operation fails, it returns an error with a message about the underl
 第一部分是包名，第二部分是在 <code>builders.json</code> 文件中指定的构建器名称。</p>
 <p>这些值在 <code>options.source</code> 和 <code>options.destination</code> 上访问。</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (report status)">
-    <div class="docs-code-header"><h3>src/my-builder.ts (报告状态)</h3></div>
+    <div class="docs-code-header"><h3>src/my-builder.ts (report status)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fs.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">copyFile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(options.source, options.destination);</span></span></code></pre>
   </div>
   <h3 id="target-configuration">
@@ -529,8 +529,33 @@ Architect 可以支持监听模式，但有一些事项需要注意。</p>
   这可以防止 Architect 在调度另一个运行时停止构建器。</p>
 
   <ul class="docs-list">
-    <li>当你的构建器调用 <code>BuilderRun.stop()</code> 以退出监听模式时，Architect 会取消订阅构建器的 <code>Observable</code> 并调用构建器的 teardown 逻辑进行清理。
-此行为还允许停止和清理长时间运行的构建。，或者构建器运行已停止（使用 <code>BuilderRun.stop()</code>）。Architect 会执行拆卸逻辑并取消订阅你的构建器的 <code>Observable</code>。</td>
+    <li><p>当你的构建器调用 <code>BuilderRun.stop()</code> 以退出监听模式时，Architect 会取消订阅构建器的 <code>Observable</code> 并调用构建器的 teardown 逻辑进行清理。
+此行为还允许停止和清理长时间运行的构建。</p>
+</li>
+<li><p>通常，如果你的构建器正在监听外部事件，则应将运行分为三个阶段。</p>
+</li>
+
+  </ul>
+  <p>阶段</p>
+<p>详情</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">正在运行</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">正在监视</td>
+<td align="left">在两次运行之间，监视外部事件流。例如，监视文件系统中的任何更改。当编译器重新启动并且调用 <code>context.reportRunning()</code> 时，此过程结束。</td>
+</tr>
+<tr>
+<td align="left">完成</td>
+<td align="left">任务已完全完成（例如，编译器需要运行多次），或者构建器运行已停止（使用 <code>BuilderRun.stop()</code>）。Architect 会执行拆卸逻辑并取消订阅你的构建器的 <code>Observable</code>。</td>
 </tr>
 <tr>
 <td align="left">总结</td>

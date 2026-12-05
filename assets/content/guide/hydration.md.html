@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    r>
+    </header>
     
   <h2 id="what-is-hydration">
     <a href="#what-is-hydration" class="docs-anchor" tabindex="-1" aria-label="Link to What is hydration">什么是水合？</a>
@@ -102,10 +102,18 @@
 <p>事件重放分为三个主要阶段：</p>
 
   <ul class="docs-list">
-    <li><p><strong>Capturing user interactions</strong><br>
-Prior to <strong>水合</strong>, Event Replay captures and stores all interactions that the user may perform, such as clicks and other browser native events.</p>
->
-e>click</code>、<code>mouseover</code> 和 <code>focusin</code>。 如果你想了解更多关于 JSAction（为事件重放提供支持的库）的信息，你可以<a href="https://github.com/angular/angular/tree/main/packages/core/primitives/event-dispatch#readme" target="_blank">在 readme 上</a>阅读更多内容。</p>
+    <li><p><strong>捕获用户交互</strong><br>
+在 <strong>水合</strong> 之前，事件重放会捕获并存储用户可能执行的所有交互，例如单击和其他浏览器原生事件。</p>
+</li>
+<li><p><strong>存储事件</strong><br>
+<strong>事件契约</strong> 将之前步骤中记录的所有交互保存在内存中，确保它们不会丢失以供稍后重放。</p>
+</li>
+<li><p><strong>重新启动事件</strong><br>
+一旦 <strong>水合</strong> 完成，Angular 就会重新调用捕获的事件。</p>
+</li>
+
+  </ul>
+  <p>事件重放支持<em>原生浏览器事件</em>，例如 <code>click</code>、<code>mouseover</code> 和 <code>focusin</code>。 如果你想了解更多关于 JSAction（为事件重放提供支持的库）的信息，你可以<a href="https://github.com/angular/angular/tree/main/packages/core/primitives/event-dispatch#readme" target="_blank">在 readme 上</a>阅读更多内容。</p>
 <p>This feature ensures a consistent user experience, preventing user actions performed before hydration from being ignored.</p>
 
   <h2 id="constraints">
@@ -251,7 +259,7 @@ e>click</code>、<code>mouseover</code> 和 <code>focusin</code>。 如果你想
   <h3 id="cdns-and-browser-extensions">
     <a href="#cdns-and-browser-extensions" class="docs-anchor" tabindex="-1" aria-label="Link to CDNs and browser extensions">CDNs and browser extensions</a>
   </h3>
-  <p>Code outside your application can change the HTML from the server before hydration starts. You often can't see these errors on your computer, because they don't happen on your local server.</p>
+  <p>应用外部的代码可能在水合开始之前更改服务器返回的 HTML。你通常无法在自己的计算机上看到这些错误，因为它们不会发生在本地服务器上。</p>
 <p><strong>CDNs that change HTML.</strong> Some CDN features change HTML on its way to the browser. For example, some features remove comment nodes and whitespace, but hydration needs them. Another example is Email Address Obfuscation from Cloudflare, which is on by default. This feature changes email addresses to elements like <code>&lt;span class=&quot;__cf_email__&quot; data-cfemail=&quot;...&quot;&gt;</code>. It also changes <code>mailto:</code> links and adds a script that changes the content back. If this script doesn't run before hydration starts, Angular finds an element where it expects text. Your local server doesn't use the CDN, so your application works on your computer and fails only in production.</p>
 <p><strong>Browser extensions.</strong> Some browser extensions change the page before hydration starts. Examples are click-to-call tools, translators, and password managers. You can't control these extensions. Only users who install them have the problem, so you may see errors from only some users.</p>
 <p>To fix these errors:</p>

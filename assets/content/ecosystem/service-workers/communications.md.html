@@ -10,9 +10,12 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    用 Service Worker 支持不仅仅是注册 Service Worker，它还提供了你可以用来与 Service Worker 交互以及控制应用缓存的服务。</p>
+    </header>
+    <p>启用 Service Worker 支持不仅仅是注册 Service Worker，它还提供了你可以用来与 Service Worker 交互以及控制应用缓存的服务。</p>
 
-  <h2 id="swupdate-service"><code>SwUpdate</code> 服务</h2>
+  <h2 id="swupdate-service">
+    <a href="#swupdate-service" class="docs-anchor" tabindex="-1" aria-label="Link to SwUpdate service"><code>SwUpdate</code> 服务</a>
+  </h2>
   <p><code>SwUpdate</code> 服务可让您访问指示 Service Worker 何时发现并安装了应用程序可用更新的事件。</p>
 <p><code>SwUpdate</code> 服务支持三个独立的操作：</p>
 
@@ -167,13 +170,38 @@ Service Worker 在初始化期间以及每次导航请求时（即，当用户�
 <p>例如，假设以下场景：</p>
 
     <ol class="docs-ordered-list">
-      <li>用户首次打开应用，Service Worker 会缓存应用的最新版本。
- 假设应用的缓存资产包括 <code>index.html</code>、<code>main.&lt;main-hash-1&gt;.js</code> 和 <code>lazy-chunk.&lt;lazy-hash-1&gt;.js</code>。nk.&lt;lazy-hash-2&gt;.js</code>。><strong>重要提示：</strong> 哈希值现在不同了，因为文件的内容已更改。旧版本在服务器上不再可用。</p>
+      <li><p>用户首次打开应用，Service Worker 会缓存应用的最新版本。
+ 假设应用的缓存资产包括 <code>index.html</code>、<code>main.&lt;main-hash-1&gt;.js</code> 和 <code>lazy-chunk.&lt;lazy-hash-1&gt;.js</code>。</p>
+</li>
+<li><p>用户关闭应用，并且一段时间内没有打开它。</p>
+</li>
+<li><p>一段时间后，新版本的应用被部署到服务器。
+ 这个较新的版本包括文件 <code>index.html</code>、<code>main.&lt;main-hash-2&gt;.js</code> 和 <code>lazy-chunk.&lt;lazy-hash-2&gt;.js</code>。</p>
+</li>
+
+    </ol>
+    
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 哈希值现在不同了，因为文件的内容已更改。旧版本在服务器上不再可用。</p>
       </div>
       
     <ol class="docs-ordered-list">
-      <li>与此同时，用户的浏览器决定从其缓存中逐出 <code>lazy-chunk.&lt;lazy-hash-1&gt;.js</code>。
- 浏览器可能会决定从缓存中逐出特定（或所有）资源，以回收磁盘空间。de>）。样也无法从服务器检索到它（因为服务器现在只有来自较新版本的 <code>lazy-chunk.&lt;lazy-hash-2&gt;.js</code>）。<a href="/api/service-worker/UnrecoverableStateEvent"><code>UnrecoverableStateEvent</code></a> 事件来通知客户端。
+      <li><p>与此同时，用户的浏览器决定从其缓存中逐出 <code>lazy-chunk.&lt;lazy-hash-1&gt;.js</code>。
+ 浏览器可能会决定从缓存中逐出特定（或所有）资源，以回收磁盘空间。</p>
+</li>
+<li><p>用户再次打开应用。
+ Service Worker 提供此时它已知的最新版本，即旧版本（<code>index.html</code> 和 <code>main.&lt;main-hash-1&gt;.js</code>）。</p>
+</li>
+<li><p>在稍后的某个时间点，该应用会请求惰性捆绑包 <code>lazy-chunk.&lt;lazy-hash-1&gt;.js</code>。</p>
+</li>
+<li><p>Service Worker 无法在缓存中找到该资产（记住，浏览器已经逐出了它）。
+ 同样也无法从服务器检索到它（因为服务器现在只有来自较新版本的 <code>lazy-chunk.&lt;lazy-hash-2&gt;.js</code>）。</p>
+</li>
+
+    </ol>
+    <p>在前面的场景中，Service Worker 无法提供通常会被缓存的资源。
+该特定应用程序版本已损坏，在不重新加载页面的情况下，无法修复客户端的状态。
+在这种情况下，Service Worker 会通过发送 <a href="/api/service-worker/UnrecoverableStateEvent"><code>UnrecoverableStateEvent</code></a> 事件来通知客户端。
 订阅 <a href="/api/service-worker/SwUpdate#unrecoverable"><code>SwUpdate#unrecoverable</code></a> 以接收通知并处理这些错误。</p>
 <div class="docs-code" path="adev/src/content/examples/service-worker-getting-started/src/app/handle-unrecoverable-state.service.ts" header="handle-unrecoverable-state.service.ts">
     <div class="docs-code-header"><h3>handle-unrecoverable-state.service.ts</h3></div>

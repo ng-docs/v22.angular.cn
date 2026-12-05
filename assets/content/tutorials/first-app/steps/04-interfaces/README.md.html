@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    本教程课程演示了如何创建一个接口并将其包含在你的应用组件中。</p>
+    </header>
+    <p>本教程课程演示了如何创建一个接口并将其包含在你的应用组件中。</p>
 
     <div class="docs-video-container">
       <a
@@ -64,19 +65,19 @@
   </h3>
   
       <p>此步骤在你的应用中创建一个新接口。</p>
-<p>In the <strong>Terminal</strong> pane of your IDE:</p>
+<p>在 IDE 的 <strong>终端</strong> 窗格中：</p>
 
     <ol class="docs-ordered-list">
-      <li><p>In your project directory, navigate to the <code>first-app</code> directory.</p>
+      <li><p>在你的项目目录中，导航到 <code>first-app</code> 目录。</p>
 </li>
-<li><p>In the <code>first-app</code> directory, run this command to create the new interface.</p>
+<li><p>在 <code>first-app</code> 目录中，运行此命令以创建新接口。</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> interface</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> housinglocation</span></span></code></pre>
   </div></li>
-<li><p>Run <code>ng serve</code> to build the app and serve it to <code>http://localhost:4200</code>.</p>
+<li><p>运行 <code>ng serve</code> 以构建应用并为 <code>http://localhost:4200</code> 启动服务器。</p>
 </li>
-<li><p>In a browser, open <code>http://localhost:4200</code> to see your app.</p>
+<li><p>在浏览器中，打开 <code>http://localhost:4200</code> 以查看你的应用。</p>
 </li>
 <li><p>确认应用构建时没有错误。
  在继续下一步之前，更正所有错误。</p>
@@ -84,13 +85,25 @@
 
     </ol>
     
-     the <strong>Terminal</strong> pane of your IDE, start the <code>ng serve</code> command, if it isn't already running, to build the app and serve it to <code>http://localhost:4200</code>.</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-properties-to-the-new-interface">
+    <a href="#add-properties-to-the-new-interface" class="docs-anchor" tabindex="-1" aria-label="Link to Add properties to the new interface">向新接口添加属性（Property）</a>
+  </h3>
+  
+      <p>此步骤将属性（Property）添加到你的应用所需的接口，以表示住房位置。</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>在你的 IDE 的 <strong>终端</strong> 窗格中，启动 <code>ng serve</code> 命令（如果尚未运行），以构建应用并为 <code>http://localhost:4200</code> 启动服务器。</p>
 </li>
-<li><p>In the <strong>Edit</strong> pane of your IDE, open the <code>src/app/housinglocation.ts</code> file.</p>
+<li><p>在你的 IDE 的 <strong>编辑</strong> 窗格中，打开 <code>src/app/housinglocation.ts</code> 文件。</p>
 </li>
-<li><p>In <code>housinglocation.ts</code>, replace the default content with the following code to make your new interface to match this example.</p>
+<li><p>在 <code>housinglocation.ts</code> 中，将默认内容替换为以下代码，以使你的新接口与此范例匹配。</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/05-inputs/src/app/housinglocation.ts" visiblelines="1,2,3,4,5,6,7,8,9,10" header="Update src/app/housinglocation.ts to match this code">
-    <div class="docs-code-header"><h3>更新 src/app/housinglocation.ts 以匹配此代码</h3></div>
+    <div class="docs-code-header"><h3>Update src/app/housinglocation.ts to match this code</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HousingLocationInfo</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -106,20 +119,35 @@
 </li>
 
     </ol>
-    <p>At this point, you've defined an interface that represents data about a housing location including an <code>id</code>, <code>name</code>, and location information.</p>
+    <p>至此，你已经定义了一个接口，该接口表示有关住房位置的数据，包括 <code>id</code>、<code>name</code> 和位置信息。</p>
 
-    .</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-a-test-house-for-your-app">
+    <a href="#create-a-test-house-for-your-app" class="docs-anchor" tabindex="-1" aria-label="Link to Create a test house for your app">为你的应用建立测试环境</a>
+  </h3>
+  
+      <p>你有一个接口，但你尚未使用它。</p>
+<p>在此步骤中，你将创建一个接口的实例，并为其赋予一些示例数据。
+你还不会在你的应用中看到此示例数据。
+在该示例数据出现之前，还需要完成一些课程。</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>在你的 IDE 的 <strong>终端</strong> 窗格中，运行 <code>ng serve</code> 命令（如果尚未运行），以构建应用并为你的应用启动服务器，地址为 <code>http://localhost:4200</code>。</p>
 </li>
-<li><p>In the <strong>Edit</strong> pane of your IDE, open <code>src/app/home/home.ts</code>.</p>
+<li><p>在 IDE 的<strong>编辑</strong>窗格中，打开 <code>src/app/home/home.ts</code>。</p>
 </li>
-<li><p>In <code>src/app/home/home.ts</code>, add this import statement after the existing <code>import</code> statements so that <code>Home</code> can use the new interface.</p>
+<li><p>在 <code>src/app/home/home.ts</code> 中，在现有的 <code>import</code> 语句之后添加此导入语句，以便 <code>Home</code> 可以使用新接口。</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/05-inputs/src/app/home/home.ts" visiblelines="3" header="Import Home in src/app/home/home.ts">
-    <div class="docs-code-header"><h3>在 src/app/home/home.ts 中导入 Home</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Import Home in src/app/home/home.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocation} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-location/housing-location'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-home'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [HousingLocation],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
@@ -150,14 +178,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div></li>
-<li><p>In <code>src/app/home/home.ts</code>, replace the empty <code>export class Home {}</code> definition with this code to create a single instance of the new interface in the component.</p>
+<li><p>在 <code>src/app/home/home.ts</code> 中，用以下代码替换空的 <code>export class Home {}</code> 定义，以在组件中创建新接口的单个实例。</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/05-inputs/src/app/home/home.ts" visiblelines="21,22,23,24,25,26,27,28,29,30,31,32,33,34" header="Add sample data to src/app/home/home.ts">
-    <div class="docs-code-header"><h3>向 src/app/home/home.ts 添加示例数据</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Add sample data to src/app/home/home.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocation} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-location/housing-location'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-home'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [HousingLocation],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
@@ -188,14 +216,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div></li>
-<li><p>Confirm that your <code>home.ts</code> file matches this example.</p>
+<li><p>确认你的 <code>home.ts</code> 文件与此示例匹配。</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/05-inputs/src/app/home/home.ts" visiblelines="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34" header="src/app/home/home.ts">
     <div class="docs-code-header"><h3>src/app/home/home.ts</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocation} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-location/housing-location'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-home'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [HousingLocation],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
@@ -225,7 +253,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    laundry: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>By adding the <code>housingLocation</code> property of type <code>HousingLocation</code> to the <code>Home</code> class, we're able to confirm that the data matches the description of the interface. If the data didn't satisfy the description of the interface, the IDE has enough information to give us helpful errors.</p>
+  </div><p>通过将 <code>HousingLocation</code> 类型的 <code>housingLocation</code> 属性添加到 <code>Home</code> 类，我们可以确认数据与接口描述匹配。如果数据不满足接口描述，IDE 将有足够的信息提供有用的错误提示。</p>
 </li>
 <li><p>保存你的更改并确认应用没有任何错误。 打开浏览器并确认你的应用仍然显示消息“housing-location works!”。</p>
   <img alt="browser frame of homes-app displaying logo, filter text input box and search button and the message 'housing-location works!'" src="assets/images/tutorials/first-app/homes-app-lesson-03-step-2.png">
@@ -235,4 +263,23 @@
 
     </ol>
     
+    </li>
+    
+    </ol>
+    
+      <div class="docs-alert docs-alert-summary">
+        <p><strong>总结：</strong> 在本课程中，你创建了一个接口，该接口为你的应用创建了一个新的数据类型。
+这种新的数据类型使你可以指定在何处需要 <code>HousingLocation</code> 数据。
+这种新的数据类型还使你的 IDE 和 TypeScript 编译器可以确保在需要 <code>HousingLocation</code> 数据的地方使用它。</p>
+      </div>
+      <p>有关本课程涵盖主题的更多信息，请访问：</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="cli/generate/interface">ng generate interface</a>
+    
+    <a class="docs-pill" href="cli/generate">ng generate</a>
+    
+
+    </nav>
     

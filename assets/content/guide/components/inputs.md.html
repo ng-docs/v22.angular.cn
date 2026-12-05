@@ -10,7 +10,9 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    class="docs-alert docs-alert-tip">
+    </header>
+    
+      <div class="docs-alert docs-alert-tip">
         <p><strong>TIP:</strong> This guide assumes you've already read the <a href="essentials">Essentials Guide</a>. Read that first if you're new to Angular. If you're familiar with other web frameworks, input properties are similar to <em>props</em>.</p>
       </div>
       <p>当你使用组件时，通常希望向其传递一些数据。组件通过声明<strong>输入</strong>来指定它所接受的数据：</p>
@@ -210,7 +212,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>在上面的范例中，<code>CustomSlider</code> 可以将值写入其 <code>value</code> 模型输入，然后将这些值传播回 <code>MediaControls</code> 中的 <code>volume</code> 属性（Property）。此绑定使 <code>value</code> 和 <code>volume</code> 的值保持同步。</p>
 
-  <h3 id="implicit-change-events">隐式 <code>change</code> 事件</h3>
+  <h3 id="implicit-change-events">
+    <a href="#implicit-change-events" class="docs-anchor" tabindex="-1" aria-label="Link to Implicit change events">隐式 <code>change</code> 事件</a>
+  </h3>
   <p>当你在组件或指令中声明模型输入时，Angular 会自动为该模型创建一个对应的<a href="guide/components/outputs">输出</a>。输出的名称是模型输入的名称，并附加后缀 “Change”。</p>
 <div class="docs-code">
     
@@ -241,7 +245,9 @@ Angular 将隐式地使用 <code>undefined</code> 作为初始值。</a>
   <p>避免选择与 DOM 元素（如 HTMLElement）上的属性冲突的输入名称。名称冲突会造成混淆，让人不清楚绑定的属性是属于组件还是 DOM 元素。</p>
 <p>避免像组件选择器那样为组件输入添加前缀。由于给定的元素只能宿主一个组件，因此任何自定义属性都可以被假定为属于该组件。</p>
 
-  <h2 id="declaring-inputs-with-the-input-decorator">使用 <code>@Input</code> 装饰器声明输入</h2>
+  <h2 id="declaring-inputs-with-the-input-decorator">
+    <a href="#declaring-inputs-with-the-input-decorator" class="docs-anchor" tabindex="-1" aria-label="Link to Declaring inputs with the @Input decorator">使用 <code>@Input</code> 装饰器声明输入</a>
+  </h2>
   
       <div class="docs-alert docs-alert-tip">
         <p><strong>提示：</strong>虽然 Angular 团队推荐在新项目中使用基于信号的 <a href="/api/core/input"><code>input</code></a> 函数，但原始的基于装饰器的 <a href="/api/core/Input"><code>@Input</code></a> API 仍然完全受支持。</p>
@@ -341,7 +347,9 @@ Angular 将隐式地使用 <code>undefined</code> 作为初始值。</a>
   </div><p><strong>如果可能，请优先使用输入转换而不是 getter 和 setter</strong>。</p>
 <p>避免使用复杂或代价高昂的 getter 和 setter。Angular 可能会多次调用输入的 setter，如果 setter 执行任何代价高昂的行为（例如 DOM 操纵），这可能会对应用性能产生负面影响。</p>
 
-  <h2 id="specify-inputs-in-the-component-decorator">在 <code>@Component</code> 装饰器中指定输入</h2>
+  <h2 id="specify-inputs-in-the-component-decorator">
+    <a href="#specify-inputs-in-the-component-decorator" class="docs-anchor" tabindex="-1" aria-label="Link to Specify inputs in the @Component decorator">在 <code>@Component</code> 装饰器中指定输入</a>
+  </h2>
   <p>除了 <a href="/api/core/Input"><code>@Input</code></a> 装饰器之外，你还可以使用 <a href="/api/core/Component"><code>@Component</code></a> 装饰器中的 <code>inputs</code> 属性来指定组件的输入。当组件从基类继承属性时，这会很有用：</p>
 <div class="docs-code">
     

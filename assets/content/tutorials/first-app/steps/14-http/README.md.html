@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    南演示了如何将 HTTP 和 API 集成到你的应用中。</p>
+    </header>
+    <p>本指南演示了如何将 HTTP 和 API 集成到你的应用中。</p>
 <p>到目前为止，你的应用一直是从 Angular 服务中的静态数组读取数据。下一步是使用 JSON 服务器，你的应用将通过 HTTP 与之通信。HTTP 请求将模拟使用来自服务器的数据的体验。</p>
 
     <div class="docs-video-container">
@@ -57,14 +58,14 @@
       <p>JSON Server 是一个用于创建模拟 REST API 的开源工具。你将使用它来为当前存储在住房服务中的住房位置数据提供服务。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>Install <code>json-server</code> from npm by using the following command.</p>
+      <li><p>使用以下命令从 npm 安装 <code>json-server</code>。</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> json-server</span></span></code></pre>
   </div></li>
-<li><p>In the root directory of your project, create a file called <code>db.json</code>. This is where you will store the data for the <code>json-server</code>.</p>
+<li><p>在你的项目的根目录下，创建一个名为 <code>db.json</code> 的文件。你将在此处存储 <code>json-server</code> 的数据。</p>
 </li>
-<li><p>Open <code>db.json</code> and copy the following code into the file</p>
+<li><p>打开 <code>db.json</code> 并将以下代码复制到文件中</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -179,17 +180,31 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">json-server</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --watch</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> db.json</span></span></code></pre>
   </div></li>
-<li><p>In your web browser, navigate to the <code>http://localhost:3000/locations</code> and confirm that the response includes the data stored in <code>db.json</code>.</p>
+<li><p>在你的 Web 浏览器中，导航到 <code>http://localhost:3000/locations</code> 并确认响应包含存储在 <code>db.json</code> 中的数据。</p>
 </li>
 
     </ol>
-    <p>If you have any trouble with your configuration, you can find more details in the <a href="https://www.npmjs.com/package/json-server" target="_blank">official documentation</a>.</p>
+    <p>如果你的配置有任何问题，可以在<a href="https://www.npmjs.com/package/json-server" target="_blank">官方文档</a>中找到更多详细信息。</p>
 
-    .</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="update-service-to-use-web-server-instead-of-local-array">
+    <a href="#update-service-to-use-web-server-instead-of-local-array" class="docs-anchor" tabindex="-1" aria-label="Link to Update service to use web server instead of local array">更新服务以使用 Web 服务器而不是本地数组</a>
+  </h3>
+  
+      <p>数据源已配置完成，下一步是更新你的 Web 应用以连接到它并使用数据。</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>In <code>src/app/housing-service.ts</code>, make the following changes:</p>
 </li>
-<li><p>Add a string property called <code>url</code> and set its value to <code>&#39;http://localhost:3000/locations&#39;</code></p>
+<li><p>更新代码以移除 <code>housingLocationList</code> 属性和包含数据的数组，以及 <code>baseUrl</code> 属性。</p>
+</li>
+<li><p>添加一个名为 <code>url</code> 的字符串属性，并将其值设置为 <code>'http://localhost:3000/locations'</code></p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/housing-service.ts" visiblelines="6" header="Add url property to housing-service.ts">
-    <div class="docs-code-header"><h3>向 housing-service.ts 添加 url 属性</h3></div>
+    <div class="docs-code-header"><h3>Add url property to housing-service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
@@ -214,9 +229,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>This code will result in errors in the rest of the file because it depends on the <code>housingLocationList</code> property. We're going to update the service methods next.</p>
+  </div><p>此代码将在文件的其余部分中导致错误，因为它依赖于 <code>housingLocationList</code> 属性。接下来我们将更新服务方法。</p>
 </li>
-<li><p>Update the <code>getAllHousingLocations</code> function to make a call to the web server you configured.</p>
+<li><p>更新 <code>getAllHousingLocations</code> 函数以调用你配置的 Web 服务器。</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/housing-service.ts" visiblelines="8,9,10,11" header="Update the getAllHousingLocations method in housing-service.ts">
     <div class="docs-code-header"><h3>Update the getAllHousingLocations method in housing-service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -243,10 +258,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The code now uses asynchronous code to make a <strong>GET</strong> request over HTTP.</p>
+  </div><p>该代码现在使用异步代码通过 HTTP 发出 <strong>GET</strong> 请求。</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> For this example, the code uses <code>fetch</code>. For more advanced use cases consider using <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> provided by Angular.</p>
+        <p><strong>有帮助：</strong>在此示例中，代码使用了 <code>fetch</code>。对于更高级的用例，请考虑使用 Angular 提供的 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>。</p>
       </div>
       </li>
 <li><p>Update the <code>getHousingLocationById</code> function to make a call to the web server you configured.</p>
@@ -312,15 +327,27 @@
 
     </ol>
     
-    Locations</code> method. Because we didn't use signals for our state, you have to notify Angular that a change happened that requires a synchronization. Call <code>this.changeDetectorRef.markForCheck()</code> to do this.</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="update-the-components-to-use-asynchronous-calls-to-the-housing-service">
+    <a href="#update-the-components-to-use-asynchronous-calls-to-the-housing-service" class="docs-anchor" tabindex="-1" aria-label="Link to Update the components to use asynchronous calls to the housing service">更新组件以使用对住房服务的异步调用</a>
+  </h3>
+  
+      <p>服务器现在正在从 HTTP 请求中读取数据，但是依赖于该服务的组件现在出现错误，因为它们被编程为使用该服务的同步版本。</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>In <code>src/app/home/home.ts</code>, update the <code>constructor</code> to use the new asynchronous version of the <code>getAllHousingLocations</code> method. Because we didn't use signals for our state, you have to notify Angular that a change happened that requires a synchronization. Call <code>this.changeDetectorRef.markForCheck()</code> to do this.</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/home/home.ts" visiblelines="30,31,32,33,34,35,36,37,38" header="Update constructor in home.ts">
-    <div class="docs-code-header"><h3>更新 home.ts 中的构造函数</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Update constructor in home.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocation} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-location/housing-location'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingService} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-service'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-home'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [HousingLocation],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
@@ -368,14 +395,14 @@
   </div></li>
 <li><p>In <code>src/app/details/details.ts</code>, update the <code>constructor</code> to use the new asynchronous version of the <code>getHousingLocationById</code> method. As before, you must also call <code>this.changeDetectorRef.markForCheck()</code> to notify Angular of the changes.</p>
 <div class="docs-code" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/details/details.ts" visiblelines="60,61,62,63,64,65,66" header="Update constructor in details.ts">
-    <div class="docs-code-header"><h3>更新 details.ts 中的构造函数</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>Update constructor in details.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/ActivatedRoute">ActivatedRoute</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingService} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housing-service'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HousingLocationInfo} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../housinglocation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-details'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
@@ -416,7 +443,7 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./details.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> 详情</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Details</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> changeDetectorRef</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  route</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/ActivatedRoute">ActivatedRoute</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/ActivatedRoute">ActivatedRoute</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  housingService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(HousingService);</span></span>
@@ -452,7 +479,16 @@
 
     </ol>
     
-    synchronous service methods to retrieve data.</p>
+    </li>
+    
+    </ol>
+    
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 本课程依赖于 <code>fetch</code> 浏览器 API。 如需了解拦截机制的支持，请参阅 <a href="/guide/http">HttpClient 文档</a></p>
+      </div>
+      
+      <div class="docs-alert docs-alert-summary">
+        <p><strong>SUMMARY:</strong> In this lesson, you used a local web server (<code>json-server</code>) and asynchronous service methods to retrieve data.</p>
       </div>
       <p>恭喜你！你已成功完成本教程，并准备好继续你的旅程，构建更复杂的 Angular 应用。</p>
 <p>如果你想了解更多，请考虑完成 Angular 的其他开发者<a href="tutorials">教程</a>和<a href="overview">指南</a>。</p>

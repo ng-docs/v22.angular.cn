@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    的函数，却从响应式上下文中被调用。</p>
+    </header>
+    <p>一个不允许在响应式上下文中运行的函数，却从响应式上下文中被调用。</p>
 <p>例如，不能在 <a href="/api/core/computed"><code>computed</code></a> 或正在执行的 effect 中调度一个 <a href="/api/core/effect"><code>effect</code></a>。
 避免将 <a href="/api/core/effect"><code>effect</code></a> 等函数作为模板表达式的一部分进行调用，因为这些表达式会在它们自己的响应式上下文中执行。</p>
 <p>计算表达式应为纯粹的。
@@ -26,12 +27,16 @@
   <p>本错误指南并非详尽无遗。
 它捕获了一些常见场景以及如何解决此错误。</p>
 
-  <h4 id="afternextrender-aftereveryrender"><code>afterNextRender</code>/<code>afterEveryRender</code></h4>
+  <h4 id="afternextrender-aftereveryrender">
+    <a href="#afternextrender-aftereveryrender" class="docs-anchor" tabindex="-1" aria-label="Link to afterNextRender/afterEveryRender"><code>afterNextRender</code>/<code>afterEveryRender</code></a>
+  </h4>
   <p>将 <a href="/api/core/afterNextRender"><code>afterNextRender</code></a>/<a href="/api/core/afterEveryRender"><code>afterEveryRender</code></a> 的调用移出响应式上下文。</p>
 <p>调度渲染后钩子的一个好地方是在组件的类构造函数中。
 或者，使用 <a href="/api/core/untracked"><code>untracked</code></a> 来离开响应式上下文并显式选择退出此错误。</p>
 
-  <h4 id="effect">效果</h4>
+  <h4 id="effect">
+    <a href="#effect" class="docs-anchor" tabindex="-1" aria-label="Link to effect"><code>effect</code></a>
+  </h4>
   <p>将 <a href="/api/core/effect"><code>effect</code></a> 的调用移出响应式上下文。</p>
 <p>调度 effect 的一个好地方是在 <a href="/api/core/Component"><code>@Component</code></a> 的类构造函数中。</p>
 

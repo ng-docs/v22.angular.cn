@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    p>本页概述了如何创建和发布新的库，以扩展 Angular 的功能。</p>
+    </header>
+    <p>本页概述了如何创建和发布新的库，以扩展 Angular 的功能。</p>
 <p>如果你发现需要在多个应用中解决相同的问题（或者想与其他开发者分享你的解决方案），那么就可以考虑创建一个库。
 一个简单的范例可能是一个将用户发送到你公司网站的按钮，它可以包含在你公司构建的所有应用中。</p>
 
@@ -172,16 +173,46 @@ For example, <code>@angular/core</code> is the primary entry point and <code>@an
   <ul class="docs-list">
     <li><p>诸如组件和管道之类的对象声明应设计为无状态的，这意味着它们不依赖或更改外部变量。
   如果你确实依赖于状态，则需要评估每种情况，并确定它是应用状态还是库将管理的状态。</p>
- library.
-For more about this, see <a href="guide/di/lightweight-injection-tokens">Tree-shakable providers</a>.</p>
 </li>
-<li><p>If you register global service providers expose a <code>provideXYZ()</code> provider function.</p>
+<li><p>组件在内部订阅的任何可观察者都应在这些组件的生命周期内进行清理和处理</p>
 </li>
-<li><p>If your library provides optional services that might not be used by all client applications, support proper tree-shaking for that case by using the <a href="guide/di/lightweight-injection-tokens">lightweight token design pattern</a></p>
+<li><p>组件应通过输入公开其交互以提供上下文，并通过输出将事件传达给其他组件</p>
+</li>
+<li><p>检查所有内部依赖。</p>
+
+  <ul class="docs-list">
+    <li>对于组件或服务中使用的自定义类或接口，请检查它们是否依赖于也需要迁移的其他类或接口</li>
+<li>同样，如果你的库代码依赖于某个服务，则该服务也需要迁移</li>
+<li>如果你的库代码或其模板依赖于其他库（例如 Angular Material），则必须使用这些依赖项配置你的库</li>
+
+  </ul>
+  </li>
+<li><p>考虑如何向客户端应用提供服务。</p>
+
+  <ul class="docs-list">
+    <li><p>服务应声明自己的提供者，而不是在 NgModule 或组件中声明提供者。
+声明提供者会使该服务具有 <em>摇树优化</em> 能力。
+这种做法使编译器可以将服务从捆绑包中排除，前提是它永远不会注入到导入库的应用中。
+有关此内容的更多信息，请参阅<a href="guide/di/lightweight-injection-tokens">可摇树优化的提供者</a>。</p>
+</li>
+<li><p>如果你注册全局服务提供者，请公开一个 <code>provideXYZ()</code> 提供者函数。</p>
+</li>
+<li><p>如果你的库提供客户端应用可能不会全部使用的可选服务，请通过使用<a href="guide/di/lightweight-injection-tokens">轻量级令牌设计模式</a>来支持这种情况下的正确摇树优化</p>
 </li>
 
   </ul>
-  v/components/sidenav/overview" target="_blank">MatSideNav</a> 和 <a href="https://material.angular.dev/components/toolbar/overview" target="_blank">MatToolbar</a> 组件一起使用。</p>
+  </li>
+
+  </ul>
+  
+  <h2 id="integrating-with-the-cli-using-code-generation-schematics">
+    <a href="#integrating-with-the-cli-using-code-generation-schematics" class="docs-anchor" tabindex="-1" aria-label="Link to Integrating with the CLI using code-generation schematics">使用代码生成原理图与 CLI 集成</a>
+  </h2>
+  <p>库通常包含<em>可复用的代码</em>，这些代码定义了组件、服务和其他 Angular 工件（管道、指令），你可以将它们导入到项目中。
+库被打包成 npm 包以供发布和共享。
+此包还可以包含原理图，这些原理图提供直接在你的项目中生成或转换代码的说明，就像 CLI 使用 <code>ng generate component</code> 创建通用新组件一样。
+例如，与库打包在一起的原理图可以为 Angular CLI 提供所需信息，以生成一个配置和使用该库中定义的特定功能或功能集的组件。
+一个例子是 <a href="https://material.angular.dev/guide/schematics#navigation-schematic" target="_blank">Angular Material 的导航原理图</a>，它配置了 CDK 的 <a href="https://material.angular.dev/cdk/layout/overview#breakpointobserver" target="_blank">BreakpointObserver</a>，并将其与 Material 的 <a href="https://material.angular.dev/components/sidenav/overview" target="_blank">MatSideNav</a> 和 <a href="https://material.angular.dev/components/toolbar/overview" target="_blank">MatToolbar</a> 组件一起使用。</p>
 <p>创建并包含以下类型的原理图：</p>
 
   <ul class="docs-list">

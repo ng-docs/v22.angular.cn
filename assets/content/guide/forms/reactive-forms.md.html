@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    
+    </header>
     <p>Reactive forms provide a model-driven approach to handling form inputs whose values change over time.
 This guide shows you how to create and update a basic form control, use multiple controls in a group, validate form values, and create dynamic forms where you can add or remove controls at runtime.</p>
 
@@ -51,12 +51,12 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
     <a href="#generate-a-new-component-and-import-the-reactiveformsmodule" class="docs-anchor" tabindex="-1" aria-label="Link to Generate a new component and import the ReactiveFormsModule">生成一个新的组件并导入 ReactiveFormsModule</a>
   </h3>
   
-      <p>Use the CLI command <code>ng generate component</code> to generate a component in your project and import <a href="/api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a> from the <code>@angular/forms</code> package and add it to your Component's <code>imports</code> array.</p>
+      <p>使用 CLI 命令 <code>ng generate component</code> 在您的项目中生成一个组件，并从 <code>@angular/forms</code> 包导入<a href="/api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a>，然后将其添加到您组件的 <code>imports</code> 数组中。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" header="name-editor.component.ts (excerpt)">
-    <div class="docs-code-header"><h3>src/app/name-editor/name-editor.component.ts (节选)</h3></div>
+    <div class="docs-code-header"><h3>name-editor.component.ts (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-name-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./name-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./name-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -64,18 +64,23 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> NameEditorComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span></code></pre>
   </div>
-    <h3 id="declare-a-formcontrol-instance">
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="declare-a-formcontrol-instance">
     <a href="#declare-a-formcontrol-instance" class="docs-anchor" tabindex="-1" aria-label="Link to Declare a FormControl instance">声明一个 FormControl 实例</a>
   </h3>
   
-      <p>Use the constructor of <a href="/api/forms/FormControl"><code>FormControl</code></a> to set its initial value, which in this case is an empty string. By creating these controls in your component class, you get immediate access to listen for, update, and validate the state of the form input.</p>
+      <p>使用<a href="/api/forms/FormControl"><code>FormControl</code></a>的构造函数来设置其初始值，在本例中为空字符串。通过在组件类中创建这些控件，您可以立即访问表单输入的 istate 以进行监听、更新和验证。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" header="name-editor.component.ts">
-    <div class="docs-code-header"><h3>src/app/name-editor/name-editor.component.ts</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>name-editor.component.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-name-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./name-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./name-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -85,22 +90,42 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    f="#register-the-control-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Register the control in the template">在模板中注册控件</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="register-the-control-in-the-template">
+    <a href="#register-the-control-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Register the control in the template">在模板中注册控件</a>
   </h3>
   
-      <p>After you create the control in the component class, you must associate it with a form control element in the template. Update the template with the form control using the <a href="/api/forms/FormControlDirective"><code>formControl</code></a> binding provided by <a href="/api/forms/FormControlDirective"><code>FormControlDirective</code></a>, which is also included in the <a href="/api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a>.</p>
+      <p>在组件类中创建控件后，您必须将其与模板中的表单控件元素关联起来。使用<a href="/api/forms/FormControlDirective"><code>FormControlDirective</code></a>提供的<code>formControl</code>绑定来更新模板中的表单控件，该绑定也包含在<a href="/api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a>中。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" header="name-editor.component.html">
-    <div class="docs-code-header"><h3>src/app/name-editor/name-editor.component.html</h3></div>
+    <div class="docs-code-header"><h3>name-editor.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControlDirective">formControl</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>Using the template binding syntax, the form control is now registered to the <code>name</code> input element in the template. The form control and DOM element communicate with each other: the view reflects changes in the model, and the model reflects changes in the view.</p>
+  </div><p>使用模板绑定语法，表单控件现在已注册到模板中的 <code>name</code> 输入元素。表单控件和 DOM 元素相互通信：视图反映模型中的更改，模型反映视图中的更改。</p>
 
-    &lt;app-name-editor&gt;</code> component is added to a template.</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-the-component">
+    <a href="#display-the-component" class="docs-anchor" tabindex="-1" aria-label="Link to Display the component">显示组件</a>
+  </h3>
+  
+      <p>当 <code>&lt;app-name-editor&gt;</code> 组件添加到模板时，分配给 <code>name</code> 属性的<a href="/api/forms/FormControl"><code>FormControl</code></a>会被显示出来。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/app.component.1.html" header="app.component.html (name editor)">
-    <div class="docs-code-header"><h3>src/app/app.component.html (名称编辑器)</h3></div>
+    <div class="docs-code-header"><h3>app.component.html (name editor)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-name-editor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div>
-    a href="#displaying-a-form-control-value" class="docs-anchor" tabindex="-1" aria-label="Link to Displaying a form control value">显示表单控件值</a>
+    </li>
+    
+    </ol>
+    
+  <h3 id="displaying-a-form-control-value">
+    <a href="#displaying-a-form-control-value" class="docs-anchor" tabindex="-1" aria-label="Link to Displaying a form control value">显示表单控件值</a>
   </h3>
   <p>You can display the value in the following ways:</p>
 
@@ -111,7 +136,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
   </ul>
   <p>以下示例向你展示如何在模板中使用插值来显示当前值。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" header="name-editor.component.html (control value)">
-    <div class="docs-code-header"><h3>src/app/name-editor/name-editor.component.html (控件值)</h3></div>
+    <div class="docs-code-header"><h3>name-editor.component.html (control value)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Value: {{ name.value }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>当你更新表单控件元素时，显示的值也会随之更改。</p>
 <p>响应式表单通过每个实例提供的属性和方法来访问有关给定控件的信息。
@@ -126,14 +151,14 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 例如，当从后端 API 或服务检索表单数据时，使用 <code>setValue()</code> 方法将控件更新为其新值，从而完全替换旧值。</p>
 <p>以下示例向组件类添加了一个方法，以使用 <code>setValue()</code> 方法将控件的值更新为 <em>Nancy</em>。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" header="name-editor.component.ts (update value)">
-    <div class="docs-code-header"><h3>src/app/name-editor/name-editor.component.ts (更新值)</h3></div>
+    <div class="docs-code-header"><h3>name-editor.component.ts (update value)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>使用按钮更新模板以模拟名称更新。
 当你单击 <strong>Update Name</strong> 按钮时，在表单控件元素中输入的值将反映为其当前值。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" header="name-editor.component.html (update value)">
-    <div class="docs-code-header"><h3>src/app/name-editor/name-editor.component.html (更新值)</h3></div>
+    <div class="docs-code-header"><h3>name-editor.component.html (update value)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"updateName()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Update Name&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>表单模型是控件的事实之源，因此当你单击按钮时，输入的的值将在组件类中更改，从而覆盖其当前值。</p>
 
@@ -178,7 +203,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> component</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ProfileEditor</span></span></code></pre>
   </div><div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (imports)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (导入)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (imports)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -206,14 +231,14 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
     <a href="#create-a-formgroup-instance" class="docs-anchor" tabindex="-1" aria-label="Link to Create a FormGroup instance">创建一个 FormGroup 实例</a>
   </h3>
   
-      <p>Create a property in the component class named <code>profileForm</code> and set the property to a new form group instance. To initialize the form group, provide the constructor with an object of named keys mapped to their control.</p>
-<p>For the profile form, add two form control instances with the names <code>firstName</code> and <code>lastName</code></p>
+      <p>在组件类中创建一个名为 <code>profileForm</code> 的属性，并将该属性设置为一个新的表单组实例。要初始化此表单组，请使用一个对象为构造函数赋值，该对象的具名键会映射到它们各自的控件。</p>
+<p>对于个人信息表单，添加两个表单控件实例，名称分别为 <code>firstName</code> 和 <code>lastName</code></p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (form group)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (表单组)</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (form group)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-profile-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -225,11 +250,20 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    lastName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The individual form controls are now collected within a group. A <a href="/api/forms/FormGroup"><code>FormGroup</code></a> instance provides its model value as an object reduced from the values of each control in the group. A form group instance has the same properties (such as <code>value</code> and <code>untouched</code>) and methods (such as <code>setValue()</code>) as a form control instance.</p>
+  </div><p>单个表单控件现在已收集在一个组中。一个 <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 实例将其模型值作为从组中每个控件的值派生的对象提供。表单组实例具有与表单控件实例相同的属性（如 <code>value</code> 和 <code>untouched</code>）和方法（如 <code>setValue()</code>）。</p>
 
-    更改，则父控件也会发出新的状态或值变更。组的模型由其成员维护。定义模型后，你必须更新模板以在视图中反映该模型。</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="associate-the-formgroup-model-and-view">
+    <a href="#associate-the-formgroup-model-and-view" class="docs-anchor" tabindex="-1" aria-label="Link to Associate the FormGroup model and view">关联 FormGroup 模型和视图</a>
+  </h3>
+  
+      <p>表单组会跟踪其每个控件的状态和变更，因此，如果其中一个控件发生更改，则父控件也会发出新的状态或值变更。组的模型由其成员维护。定义模型后，你必须更新模板以在视图中反映该模型。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" header="profile-editor.component.html (template form group)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.html (模板表单组)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.html (template form group)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroupDirective">formGroup</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"profileForm"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"first-name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;First Name: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"first-name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"firstName"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -238,31 +272,57 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"last-name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"lastName"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Just as a form group contains a group of controls, the <em>profileForm</em> <a href="/api/forms/FormGroup"><code>FormGroup</code></a> is bound to the <code>form</code> element with the <a href="/api/forms/FormGroup"><code>FormGroup</code></a> directive, creating a communication layer between the model and the form containing the inputs. The <a href="/api/forms/FormControlName"><code>formControlName</code></a> input provided by the <a href="/api/forms/FormControlName"><code>FormControlName</code></a> directive binds each individual input to the form control defined in <a href="/api/forms/FormGroup"><code>FormGroup</code></a>. The form controls communicate with their respective elements. They also communicate changes to the form group instance, which provides the source of truth for the model value.</p>
+  </div><p>就像表单组包含一组控件一样，<em>profileForm</em> <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 通过 <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 指令绑定到 <code>form</code> 元素，在模型和包含输入的表单之间创建通信层。由 <a href="/api/forms/FormControlName"><code>FormControlName</code></a> 指令提供的 <code>formControlName</code> 输入将每个单独的输入绑定到 <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 中定义的表单控件。表单控件与其各自的元素进行通信。它们还将更改传达给表单组实例，该实例提供了模型值的来源。</p>
 
-    he <code>form</code> element and emits an <code>ngSubmit</code> event that you can bind to a callback function. Add an <code>ngSubmit</code> event listener to the <code>form</code> tag with the <code>onSubmit()</code> callback method.</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="save-form-data">
+    <a href="#save-form-data" class="docs-anchor" tabindex="-1" aria-label="Link to Save form data">保存表单数据</a>
+  </h3>
+  
+      <p><code>ProfileEditor</code> 组件接受用户的输入，但在实际场景中，您希望捕获表单值并使其在组件外部可用于进一步处理。 <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 指令侦听由 <code>form</code> 元素发出的 <code>submit</code> 事件，并发出一个 <code>ngSubmit</code> 事件，您可以将其绑定到回调函数。向带有 <code>onSubmit()</code> 回调方法的 <code>form</code> 标签添加一个 <code>ngSubmit</code> 事件监听器。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (submit event)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.html (提交事件)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.html (submit event)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroupDirective">formGroup</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"profileForm"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (ngSubmit)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onSubmit()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>The <code>onSubmit()</code> method in the <code>ProfileEditor</code> component captures the current value of <code>profileForm</code>. Use <a href="/api/core/output"><code>output()</code></a> to keep the form encapsulated and to provide the form value outside the component. The following example uses <code>console.warn</code> to log a message to the browser console.</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (submit method)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (提交方法)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (submit method)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSubmit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // TODO: Use output() with form value</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.value);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/forms/signals/submit"><code>submit</code></a> event is emitted by the <code>form</code> tag using the built-in DOM event. You trigger the event by clicking a button with <a href="/api/forms/signals/submit"><code>submit</code></a> type. This lets the user press the <strong>Enter</strong> key to submit the completed form.</p>
-<p>Use a <code>button</code> element to add a button to the bottom of the form to trigger the form submission.</p>
+  </div><p><code>submit</code> 事件由 <code>form</code> 标签使用内置 DOM 事件发出。你可以通过单击 <code>submit</code> 类型的按钮来触发该事件。这使用户可以按 <strong>Enter</strong> 键来提交已完成的表单。</p>
+<p>使用 <code>button</code> 元素在表单底部添加一个按钮，以触发表单提交。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (submit button)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.html (提交按钮)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.html (submit button)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Complete the form to enable button.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/forms/signals/submit">submit</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"!profileForm.valid"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Submit&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The button in the preceding snippet also has a <code>disabled</code> binding attached to it to disable the button when <code>profileForm</code> is invalid. You aren't performing any validation yet, so the button is always enabled. Basic form validation is covered in the <a href="#validating-form-input">验证表单输入</a> section.</p>
+  </div><p>前面代码片段中的按钮还附加了一个 <code>disabled</code> 绑定，以便在 <code>profileForm</code> 无效时禁用该按钮。你尚未执行任何验证，因此该按钮始终处于启用状态。基本表单验证在 <a href="#validating-form-input">验证表单输入</a> 部分中介绍。</p>
 
-    hub-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-profile-editor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p><code>ProfileEditor</code> lets you manage the form control instances for the <code>firstName</code> and <code>lastName</code> controls within the form group instance.</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-the-component-form-group">
+    <a href="#display-the-component-form-group" class="docs-anchor" tabindex="-1" aria-label="Link to Display the component">显示组件</a>
+  </h3>
+  
+      <p>要显示包含表单的 <code>ProfileEditor</code> 组件，请将其添加到组件模板中。</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/app.component.1.html" header="app.component.html (profile editor)">
+    <div class="docs-code-header"><h3>app.component.html (profile editor)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-profile-editor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p><code>ProfileEditor</code> 使你可以管理表单组实例中 <code>firstName</code> 和 <code>lastName</code> 控件的表单控件实例。</p>
 
-     aria-label="Link to Creating nested form groups">创建嵌套表单组</a>
+    </li>
+    
+    </ol>
+    
+  <h3 id="creating-nested-form-groups">
+    <a href="#creating-nested-form-groups" class="docs-anchor" tabindex="-1" aria-label="Link to Creating nested form groups">创建嵌套表单组</a>
   </h3>
   <p>表单组可以接受单个表单控件实例和其他表单组实例作为子项。
 这使得组合复杂的表单模型更易于维护和逻辑分组。</p>
@@ -289,11 +349,11 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
   
       <p>To create a nested group in <code>profileForm</code>, add a nested <code>address</code> element to the form group instance.</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (nested form group)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (嵌套表单组)</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (nested form group)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-profile-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -311,14 +371,20 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In this example, <code>address group</code> combines the current <code>firstName</code> and <code>lastName</code> controls with the new <code>street</code>, <code>city</code>, <code>state</code>, and <code>zip</code> controls. Even though the <code>address</code> element in the form group is a child of the overall <code>profileForm</code> element in the form group, the same rules apply with value and status changes. Changes in status and value from the nested form group propagate to the parent form group, maintaining consistency with the overall model.</p>
+  </div><p>在此示例中，<code>address group</code> 将当前的 <code>firstName</code> 和 <code>lastName</code> 控件与新的 <code>street</code>、<code>city</code>、<a href="/api/animations/state"><code>state</code></a> 和 <code>zip</code> 控件结合起来。尽管表单组中的 <code>address</code> 元素是表单组中整个 <code>profileForm</code> 元素的子项，但值和状态更改的规则相同。来自嵌套表单组的状态和值更改会传播到父表单组，从而与整体模型保持一致。</p>
 
-    dex="-1" aria-label="Link to Group the nested form in the template">在模板中对嵌套表单进行分组</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="group-the-nested-form-in-the-template">
+    <a href="#group-the-nested-form-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Group the nested form in the template">在模板中对嵌套表单进行分组</a>
   </h3>
   
-      <p>After you update the model in the component class, update the template to connect the form group instance and its input elements. Add the <code>address</code> form group containing the <code>street</code>, <code>city</code>, <code>state</code>, and <code>zip</code> fields to the <code>ProfileEditor</code> template.</p>
+      <p>在组件类中更新模型后，更新模板以连接表单组实例及其输入元素。将包含 <code>street</code>、<code>city</code>、<a href="/api/animations/state"><code>state</code></a> 和 <code>zip</code> 字段的 <code>address</code> 表单组添加到 <code>ProfileEditor</code> 模板中。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" header="profile-editor.component.html (template nested form group)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.html (模板嵌套表单组)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.html (template nested form group)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroupName">formGroupName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"address"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Address&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"></span>
@@ -334,10 +400,18 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"zip"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Zip Code: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"zip"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"zip"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The <code>ProfileEditor</code> form is displayed as one group, but the model is broken down further to represent the logical grouping areas.</p>
-<p>Display the value for the form group instance in the component template using the <code>value</code> property and <a href="/api/common/JsonPipe"><code>JsonPipe</code></a>.</p>
+  </div><p><code>ProfileEditor</code> 表单显示为一个组，但模型会进一步分解，以表示逻辑分组区域。</p>
+<p>在组件模板中使用 <code>value</code> 属性和 <a href="/api/common/JsonPipe"><code>JsonPipe</code></a> 显示表单组实例的值。</p>
 
-    数据模型的特定部分。</p>
+    </li>
+    
+    </ol>
+    
+  <h3 id="updating-parts-of-the-data-model">
+    <a href="#updating-parts-of-the-data-model" class="docs-anchor" tabindex="-1" aria-label="Link to Updating parts of the data model">更新数据模型的各个部分</a>
+  </h3>
+  <p>当更新包含多个控件的表单组实例的值时，你可能只想更新模型的各个部分。
+本节介绍如何更新表单控件数据模型的特定部分。</p>
 <p>有两种更新模型值的方法：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -365,7 +439,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
   <p><code>setValue()</code> 方法的严格检查有助于捕获复杂表单中的嵌套错误，而 <code>patchValue()</code> 在这些错误上会静默失败。</p>
 <p>在 <code>ProfileEditorComponent</code> 中，使用 <code>updateProfile</code> 方法和以下范例来更新用户的名字和街道地址。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (patch value)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (patch value)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (patch value)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">patchValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    firstName: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -376,7 +450,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>通过在模板中添加一个按钮来模拟更新，以便按需更新用户个人资料。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" header="profile-editor.component.html (update value)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.html (update value)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.html (update value)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"updateProfile()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Update Profile&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>当用户单击按钮时，<code>profileForm</code> 模型会使用 <code>firstName</code> 和 <code>street</code> 的新值进行更新。请注意，<code>street</code> 在 <code>address</code> 属性内的对象中提供。
 这是必要的，因为 <code>patchValue()</code> 方法会根据模型结构应用更新。
@@ -406,30 +480,37 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
     <a href="#import-the-formbuilder-class" class="docs-anchor" tabindex="-1" aria-label="Link to Import the FormBuilder class">导入 FormBuilder 类</a>
   </h3>
   
-      <p>Import the <a href="/api/forms/FormBuilder"><code>FormBuilder</code></a> class from the <code>@angular/forms</code> package.</p>
+      <p>从 <code>@angular/forms</code> 包导入 <a href="/api/forms/FormBuilder"><code>FormBuilder</code></a> 类。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (import)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (导入)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (import)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormBuilder">FormBuilder</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
   </div>
+    </li>
     
+    <li>
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="inject-the-formbuilder-service">
     <a href="#inject-the-formbuilder-service" class="docs-anchor" tabindex="-1" aria-label="Link to Inject the FormBuilder service">注入 FormBuilder 服务</a>
   </h3>
   
-      <p>The <a href="/api/forms/FormBuilder"><code>FormBuilder</code></a> service is an injectable provider from the reactive forms module. Use the <code>inject()</code> function to inject this dependency in your component.</p>
+      <p><code>FormBuilder</code> 服务是响应式表单模块的可注入提供者。使用 <code>inject()</code> 函数在组件中注入此依赖项。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (property init)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (属性 Property 初始化)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (property init)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private formBuilder </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormBuilder">FormBuilder</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
-    s">
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="generate-form-controls">
     <a href="#generate-form-controls" class="docs-anchor" tabindex="-1" aria-label="Link to Generate form controls">生成表单控件</a>
   </h3>
   
       <p>The <a href="/api/forms/FormBuilder"><code>FormBuilder</code></a> service has four methods: <code>control()</code>, <code>group()</code>, <code>record()</code>, and <code>array()</code>. These are factory methods for generating instances in your component classes including form controls, form groups, form records, and form arrays. Use the <code>group</code> method to create the <code>profileForm</code> controls.</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (form builder)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (表单构建器)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (form builder)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -440,14 +521,14 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    zip: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>In the preceding example, you use the <code>group()</code> method with the same object to define the properties in the model. The value for each control name is an array containing the initial value as the first item in the array.</p>
+  </div><p>在前面的示例中，您使用具有相同对象的 <a href="/api/animations/group"><code>group()</code></a> 方法来定义模型中的属性。每个控件名称的值是一个数组，其中包含作为数组第一项的初始值。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> You can define the control with just the initial value, but if your controls need sync or async validation, add sync and async validators as the second and third items in the array. Compare using the form builder to creating the instances manually.</p>
+        <p><strong>提示：</strong> 你可以仅使用初始值定义控件，但是如果你的控件需要同步或异步验证，请将同步和异步验证器添加为数组中的第二项和第三项。比较一下使用表单构建器与手动创建实例。</p>
       </div>
       <div class="docs-code-multifile" style="display: none">
     <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (instances)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (实例)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (instances)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
@@ -459,7 +540,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (form builder)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (表单构建器)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (form builder)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -472,7 +553,15 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
     </div>
-    状态。
+    </li>
+    
+    </ol>
+    
+  <h2 id="validating-form-input">
+    <a href="#validating-form-input" class="docs-anchor" tabindex="-1" aria-label="Link to Validating form input">验证表单输入</a>
+  </h2>
+  <p><em>表单验证</em>用于确保用户输入是完整且正确的。
+本节介绍如何向表单控件添加单个验证器并显示整个表单状态。
 <a href="guide/forms/form-validation">表单验证</a>指南中更广泛地介绍了表单验证。</p>
 <p>使用以下步骤添加表单验证。</p>
 
@@ -495,21 +584,27 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
   </h3>
   
       <p>响应式表单包含一组用于常见用例的验证器函数。这些函数接收一个要针对其进行验证的控件，并根据验证检查返回一个错误对象或一个空值。</p>
-<p>Import the <a href="/api/forms/Validators"><code>验证器</code></a> class from the <code>@angular/forms</code> package.</p>
+<p>从 <code>@angular/forms</code> 包导入 <a href="/api/forms/Validators"><code>Validators</code></a> 类。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (import)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (导入)</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">验证器</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (import)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
   </div>
-    lass="docs-anchor" tabindex="-1" aria-label="Link to Make a field required">使字段成为必要字段</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="make-a-field-required">
+    <a href="#make-a-field-required" class="docs-anchor" tabindex="-1" aria-label="Link to Make a field required">使字段成为必要字段</a>
   </h3>
   
-      <p>In the <code>ProfileEditor</code> component, add the <a href="/api/forms/Validators#required"><code>Validators.required</code></a> static method as the second item in the array for the <code>firstName</code> control.</p>
+      <p>在 <code>ProfileEditor</code> 组件中，将 <a href="/api/forms/Validators#required"><code>Validators.required</code></a> 静态方法添加为 <code>firstName</code> 控件的数组中的第二个条目。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (required validator)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (必要验证器)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (required validator)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private formBuilder </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormBuilder">FormBuilder</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">验证器</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  address: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    street: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -519,21 +614,32 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
-    -hidden="true"></span>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="display-form-status">
     <a href="#display-form-status" class="docs-anchor" tabindex="-1" aria-label="Link to Display form status">显示表单状态</a>
   </h3>
   
-      <p>When you add a required field to the form control, its initial status is invalid. This invalid status propagates to the parent form group element, making its status invalid. Access the current status of the form group instance through its <code>status</code> property.</p>
-<p>Display the current status of <code>profileForm</code> using interpolation.</p>
+      <p>当你向表单控件添加必要字段时，其初始状态为无效。此无效状态会传播到父表单组元素，使其状态无效。通过表单组实例的 <code>status</code> 属性访问其当前状态。</p>
+<p>使用插值显示 <code>profileForm</code> 的当前状态。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (display status)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.html (显示状态)</h3></div>
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Form">表单</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Status: {{ profileForm.status }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The <strong>Submit</strong> button is disabled because <code>profileForm</code> is invalid due to the required <code>firstName</code> form control. After you fill out the <code>firstName</code> input, the form becomes valid and the <strong>Submit</strong> button is enabled.</p>
-<p>For more on form validation, visit the <a href="guide/forms/form-validation">表单验证</a> guide.</p>
+    <div class="docs-code-header"><h3>profile-editor.component.html (display status)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Form">Form</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Status: {{ profileForm.status }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>由于必要的 <code>firstName</code> 表单控件，<strong>Submit</strong> 按钮被禁用，因为 <code>profileForm</code> 无效。在你填写 <code>firstName</code> 输入后，表单将变为有效，并且 <strong>Submit</strong> 按钮将被启用。</p>
+<p>有关表单验证的更多信息，请访问<a href="guide/forms/form-validation">表单验证</a>指南。</p>
 
-    从表单数组实例中插入和删除控件，并且表单数组实例的值和验证状态是从其子控件计算得出的。
+    </li>
+    
+    </ol>
+    
+  <h2 id="creating-dynamic-forms">
+    <a href="#creating-dynamic-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Creating dynamic forms">constructor</a>
+  </h2>
+  <p><a href="/api/forms/FormArray"><code>FormArray</code></a> 是 <a href="/api/forms/FormGroup"><code>FormGroup</code></a> 的一种替代方案，用于管理任意数量的未命名控件。
+与表单组实例一样，您可以动态地从表单数组实例中插入和删除控件，并且表单数组实例的值和验证状态是从其子控件计算得出的。
 但是，您不需要按名称为每个控件定义键，因此如果您事先不知道子值的数量，这是一个很好的选择。</p>
 <p>要定义动态表单，请执行以下步骤。</p>
 
@@ -552,25 +658,31 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="import-the-formarray-class">
-    <a href="#import-the-formarray-class" class="docs-anchor" tabindex="-1" aria-label="Link to Import the FormArray class">Import the <code>FormArray</code> class</a>
+    <a href="#import-the-formarray-class" class="docs-anchor" tabindex="-1" aria-label="Link to Import the FormArray class">导入 <code>FormArray</code> 类</a>
   </h3>
   
-      <p>Import the <a href="/api/forms/FormArray"><code>FormArray</code></a> class from <code>@angular/forms</code> to use for type information. The <a href="/api/forms/FormBuilder"><code>FormBuilder</code></a> service is ready to create a <a href="/api/forms/FormArray"><code>FormArray</code></a> instance.</p>
+      <p>从 <code>@angular/forms</code> 导入 <a href="/api/forms/FormArray"><code>FormArray</code></a> 类以用于类型信息。 <a href="/api/forms/FormBuilder"><code>FormBuilder</code></a> 服务已准备好创建 <a href="/api/forms/FormArray"><code>FormArray</code></a> 实例。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (import)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (导入)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (import)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormArray">FormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
   </div>
-     tabindex="-1" aria-label="Link to Define a FormArray control">Define a <code>FormArray</code> control</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="define-a-formarray-control">
+    <a href="#define-a-formarray-control" class="docs-anchor" tabindex="-1" aria-label="Link to Define a FormArray control">定义 <code>FormArray</code> 控件</a>
   </h3>
   
-      <p>You can initialize a form array with any number of controls, from zero to many, by defining them in an array. Add an <code>aliases</code> property to the form group instance for <code>profileForm</code> to define the form array.</p>
-<p>Use the <a href="/api/forms/FormBuilder#array"><code>FormBuilder.array()</code></a> method to define the array, and the <a href="/api/forms/FormBuilder#control"><code>FormBuilder.control()</code></a> method to populate the array with an initial control.</p>
+      <p>你可以通过在数组中定义任意数量的控件（从零到多个）来初始化表单数组。将 <code>aliases</code> 属性添加到 <code>profileForm</code> 的表单组实例，以定义表单数组。</p>
+<p>使用 <a href="/api/forms/FormBuilder#array"><code>FormBuilder.array()</code></a> 方法定义数组，并使用 <a href="/api/forms/FormBuilder#control"><code>FormBuilder.control()</code></a> 方法用初始控件填充数组。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (aliases form array)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (别名 form array)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (aliases form array)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private formBuilder </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormBuilder">FormBuilder</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">验证器</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  address: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    street: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
@@ -582,25 +694,43 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>表单组实例中的 aliases 控件现在填充了一个控件，直到动态添加更多控件。</p>
 
-    ting the <code>profileForm.get()</code> method to get each instance. The form array instance represents an undefined number of controls in an array. It's convenient to access a control through a getter, and this approach is straightforward to repeat for additional controls. <br /></p>
-<p>Use the getter syntax to create an <code>aliases</code> class property to retrieve the alias's form array control from the parent form group.</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="access-the-formarray-control">
+    <a href="#access-the-formarray-control" class="docs-anchor" tabindex="-1" aria-label="Link to Access the FormArray control">访问 <code>FormArray</code> 控件</a>
+  </h3>
+  
+      <p>与重复 <code>profileForm.get()</code> 方法以获取每个实例相比，getter 提供了对表单数组实例中别名的访问。表单数组实例表示数组中未定义数量的控件。通过 getter 访问控件很方便，并且这种方法很容易为其他控件重复使用。 <br></p>
+<p>使用 getter 语法创建 <code>aliases</code> 类属性，以从父表单组中检索别名的表单数组控件。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (aliases getter)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (别名 getter)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (aliases getter)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">get </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">aliases</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'aliases'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">as</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormArray">FormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Because the returned control is of the type <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a>, you need to provide an explicit type to access the method syntax for the form array instance. Define a method to dynamically insert an alias control into the alias's form array. The <a href="/api/forms/FormArray#push"><code>FormArray.push()</code></a> method inserts the control as a new item in the array, and you can also pass an array of controls to FormArray.push() to register multiple controls at once.</p>
+  </div><p>由于返回的控件是 <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a> 类型，因此你需要提供一个显式类型来访问表单数组实例的方法语法。定义一个方法将别名控件动态插入到别名的表单数组中。<code><a href="/api/forms/FormArray#push"><code>FormArray.push()</code></a></code> 方法将控件作为新条目插入到数组中。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (add alias)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.ts (添加别名)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.ts (add alias)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">addAlias</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.aliases.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">push</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">control</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>在模板中，每个控件都显示为单独的输入字段。</p>
 
-    e></a>.</p>
-<p>Add the following template HTML after the <code>&lt;div&gt;</code> closing the <a href="/api/forms/FormGroupName"><code>formGroupName</code></a> element.</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-the-form-array-in-the-template">
+    <a href="#display-the-form-array-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Display the form array in the template">在模板中显示表单数组</a>
+  </h3>
+  
+      <p>To attach the aliases from your form model, you must add it to the template. Similar to the <a href="/api/forms/FormGroupName"><code>formGroupName</code></a> input provided by <a href="/api/forms/FormGroupName"><code>FormGroupName</code></a>, <a href="/api/forms/FormArrayName"><code>formArrayName</code></a> binds communication from the form array instance to the template with <a href="/api/forms/FormArrayName"><code>FormArrayName</code></a>.</p>
+<p>在 <code>&lt;div&gt;</code> 关闭 <code>formGroupName</code> 元素后，添加以下模板 HTML。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (aliases form array template)">
-    <div class="docs-code-header"><h3>src/app/profile-editor/profile-editor.component.html (别名 form array 模板)</h3></div>
+    <div class="docs-code-header"><h3>profile-editor.component.html (aliases form array template)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormArrayName">formArrayName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"aliases"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Aliases&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"addAlias()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;+ Add another alias&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -613,7 +743,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The <code>@for</code> block iterates over each form control instance provided by the aliases form array instance. Because form array elements are unnamed, you assign the index to the <code>i</code> variable and pass it to each control to bind it to the <a href="/api/forms/FormControlName"><code>formControlName</code></a> input.</p>
+  </div><p><code>@for</code> 块会遍历别名表单数组实例提供的每个控件实例。由于表单数组元素是未命名的，因此你将索引赋给 <code>i</code> 变量，并将其传递给每个控件，以便将其绑定到 <code>formControlName</code> 输入。</p>
 <p>每次添加新的别名实例时，新的表单数组实例都会根据索引提供其控件。这使你可以在计算根控件的状态和值时跟踪每个单独的控件。</p>
 
       <div class="docs-alert docs-alert-note">
@@ -621,10 +751,10 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
       </div>
       <div class="docs-code">
     
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/rxjs-interop/takeUntilDestroyed">takeUntilDestroyed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/rxjs-interop'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ProfileEditor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> cdr</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"></span>
@@ -635,7 +765,12 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    y using the <a href="/api/forms/FormArrayDirective"><code>FormArrayDirective</code></a>.<br>This is useful when the form does not use a top-level <a href="/api/forms/FormGroup"><code>FormGroup</code></a>, and the array itself represents the full form model.</p>
+    </li>
+    
+  <h3 id="using-formarraydirective-for-top-level-form-arrays">
+    <a href="#using-formarraydirective-for-top-level-form-arrays" class="docs-anchor" tabindex="-1" aria-label="Link to Using FormArrayDirective for top-level form arrays">Using <code>FormArrayDirective</code> for top-level form arrays</a>
+  </h3>
+  <p>You can bind a <a href="/api/forms/FormArray"><code>FormArray</code></a> directly to a <code>&lt;form&gt;</code> element by using the <a href="/api/forms/FormArrayDirective"><code>FormArrayDirective</code></a>.<br>This is useful when the form does not use a top-level <a href="/api/forms/FormGroup"><code>FormGroup</code></a>, and the array itself represents the full form model.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -665,9 +800,16 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
     <a href="#add-an-alias" class="docs-anchor" tabindex="-1" aria-label="Link to Add an alias">添加别名</a>
   </h3>
   
-      <p>Initially, the form contains one <code>别名</code> field. To add another field, click the <strong>Add Alias</strong> button. You can also validate the array of aliases reported by the form model displayed by <code>Form Value</code> at the bottom of the template. Instead of a form control instance for each alias, you can compose another form group instance with additional fields. The process of defining a control for each item is the same.</p>
+      <p>最初，表单包含一个 <code>Alias</code> 字段。要添加另一个字段，请单击 <strong>Add Alias</strong> 按钮。你还可以验证模板底部的 <code>Form Value</code> 显示的表单模型报告的别名数组。你可以使用其他字段组合另一个表单组实例，而不是为每个别名使用表单控件实例。为每个条目定义控件的过程是相同的。</p>
 
-    a single unified stream of <strong>control state change events</strong> through the <code>events</code> observable on <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a> (<a href="/api/forms/FormControl"><code>FormControl</code></a>, <a href="/api/forms/FormGroup"><code>FormGroup</code></a>, <a href="/api/forms/FormArray"><code>FormArray</code></a>, and <a href="/api/forms/FormRecord"><code>FormRecord</code></a>).
+    </li>
+    
+    </ol>
+    
+  <h2 id="unified-control-state-change-events">
+    <a href="#unified-control-state-change-events" class="docs-anchor" tabindex="-1" aria-label="Link to Unified control state change events">响应式表单 API 概览</a>
+  </h2>
+  <p>All form controls expose a single unified stream of <strong>control state change events</strong> through the <code>events</code> observable on <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a> (<a href="/api/forms/FormControl"><code>FormControl</code></a>, <a href="/api/forms/FormGroup"><code>FormGroup</code></a>, <a href="/api/forms/FormArray"><code>FormArray</code></a>, and <a href="/api/forms/FormRecord"><code>FormRecord</code></a>).
 This unified stream lets you react to <strong>value</strong>, <strong>status</strong>, <strong>pristine</strong>, <strong>touched</strong>, and <strong>reset</strong> state changes, as well as <strong>form-level actions</strong> such as <strong>submit</strong>, allowing you to handle all updates with a single subscription instead of wiring multiple observables.</p>
 
   <h3 id="event-types">

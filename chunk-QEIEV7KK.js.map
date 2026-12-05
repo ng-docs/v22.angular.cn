@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/open-close.3.ts",
+    "src/content/examples/animations/src/app/open-close.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\n// #docregion reusable\nimport {Component, input} from '@angular/core';\nimport {transition, trigger, useAnimation, AnimationEvent} from '@angular/animations';\nimport {transitionAnimation} from './animations';\n\n@Component({\n  selector: 'app-open-close-reusable',\n  animations: [\n    trigger('openClose', [\n      transition('open => closed', [\n        useAnimation(transitionAnimation, {\n          params: {\n            height: 0,\n            opacity: 1,\n            backgroundColor: 'red',\n            time: '1s',\n          },\n        }),\n      ]),\n    ]),\n  ],\n  templateUrl: 'open-close.html',\n  styleUrls: ['open-close.css'],\n})\n// #enddocregion reusable\nexport class OpenCloseBooleanComponent {\n  isOpen = false;\n\n  toggle() {\n    this.isOpen = !this.isOpen;\n  }\n\n  logging = input(false);\n  onAnimationEvent(event: AnimationEvent) {\n    if (!this.logging()) {\n      return;\n    }\n  }\n}\n",
+    "<button type=\"button\" (click)=\"toggle()\">Toggle Open/Close</button>\n\n<div\n  [@openClose]=\"isOpen ? 'open' : 'closed'\"\n  (@openClose.start)=\"onAnimationEvent($event)\"\n  (@openClose.done)=\"onAnimationEvent($event)\"\n  class=\"open-close-container\"\n>\n  <p>The box is now {{ isOpen ? 'Open' : 'Closed' }}!</p>\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAEA;;AAwBM,IAAO,4BAAP,MAAO,2BAAyB;EACpC,SAAS;EAET,SAAM;AACJ,SAAK,SAAS,CAAC,KAAK;EACtB;EAEA,UAAU;IAAM;;;;;;EAChB,iBAAiB,OAAqB;AACpC,QAAI,CAAC,KAAK,QAAO,GAAI;AACnB;IACF;EACF;;qCAZW,4BAAyB;EAAA;yEAAzB,4BAAyB,WAAA,CAAA,CAAA,yBAAA,CAAA,GAAA,QAAA,EAAA,SAAA,CAAA,GAAA,SAAA,EAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,OAAA,GAAA,CAAA,GAAA,sBAAA,CAAA,GAAA,UAAA,SAAA,mCAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;AC1BtC,MAAA,4BAAA,GAAA,UAAA,CAAA;AAAsB,MAAA,wBAAA,SAAA,SAAA,6DAAA;AAAA,eAAS,IAAA,OAAA;MAAQ,CAAA;AAAE,MAAA,iBAAA,GAAA,mBAAA;AAAiB,MAAA,0BAAA;AAE1D,MAAA,4BAAA,GAAA,OAAA,CAAA;AAEE,MAAA,qBAAA,oBAAA,SAAA,4EAAA,QAAA;AAAA,eAAoB,IAAA,iBAAA,MAAA;MAAwB,CAAA,EAAC,mBAAA,SAAA,2EAAA,QAAA;AAAA,eAC1B,IAAA,iBAAA,MAAA;MAAwB,CAAA;AAG3C,MAAA,4BAAA,GAAA,GAAA;AAAG,MAAA,iBAAA,CAAA;AAAgD,MAAA,0BAAA,EAAI;;;AALvD,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,cAAA,IAAA,SAAA,SAAA,QAAA;AAKG,MAAA,oBAAA,CAAA;AAAA,MAAA,6BAAA,mBAAA,IAAA,SAAA,SAAA,UAAA,GAAA;;+UDAS;IACV,QAAQ,aAAa;MACnB,WAAW,kBAAkB;QAC3B,aAAa,qBAAqB;UAChC,QAAQ;YACN,QAAQ;YACR,SAAS;YACT,iBAAiB;YACjB,MAAM;;SAET;OACF;KACF;IACF,EAAA,CAAA;;;sEAKU,2BAAyB,CAAA;UApBrC;uBACW,2BAAyB,YACvB;MACV,QAAQ,aAAa;QACnB,WAAW,kBAAkB;UAC3B,aAAa,qBAAqB;YAChC,QAAQ;cACN,QAAQ;cACR,SAAS;cACT,iBAAiB;cACjB,MAAM;;WAET;SACF;OACF;OACF,UAAA;;;;;;;;;;GAAA,QAAA,CAAA,2UAAA,EAAA,CAAA;;;;6EAKU,2BAAyB,EAAA,WAAA,6BAAA,UAAA,2DAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "2c65be71-fd28-50f5-bfaf-3548fec98f8d"
+}

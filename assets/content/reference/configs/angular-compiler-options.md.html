@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-       <p>当你使用<a href="tools/cli/aot-compiler">预先编译 (AoT)</a> 时，你可以通过在<a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">TypeScript 配置文件</a>中指定 Angular 编译器选项来控制应用的编译方式。</p>
+    </header>
+    <p>当你使用<a href="tools/cli/aot-compiler">预先编译 (AoT)</a> 时，你可以通过在<a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">TypeScript 配置文件</a>中指定 Angular 编译器选项来控制应用的编译方式。</p>
 <p>Angular 选项对象 <code>angularCompilerOptions</code> 是 <code>compilerOptions</code> 对象的同级对象，后者为 TypeScript 编译器提供标准选项。</p>
 <div class="docs-code" path="adev/src/content/examples/angular-compiler-options/tsconfig.json" header="tsconfig.json">
     <div class="docs-code-header"><h3>tsconfig.json</h3></div>
@@ -26,7 +27,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h2 id="configuration-inheritance-with-extends">使用 <code>extends</code> 进行配置继承</h2>
+  <h2 id="configuration-inheritance-with-extends">
+    <a href="#configuration-inheritance-with-extends" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration inheritance with extends">使用 <code>extends</code> 进行配置继承</a>
+  </h2>
   <p>与 TypeScript 编译器类似，Angular AoT 编译器也支持 TypeScript 配置文件的 <code>angularCompilerOptions</code> 部分中的 <code>extends</code>。
 <code>extends</code> 属性位于顶层，与 <code>compilerOptions</code> 和 <code>angularCompilerOptions</code> 并列。</p>
 <p>TypeScript 配置可以使用 <code>extends</code> 属性从另一个文件继承设置。
@@ -61,7 +64,10 @@
 可以是 <code>static fields</code> 或 <code>decorators</code> 之一。默认值为 <code>static fields</code>。</p>
 
   <ul class="docs-list">
-    <li>默认情况下，编译器会将装饰器替换为类中的静态字段，这允许像 <a href="https://github.com/google/closure-compiler" target="_blank">Closure compiler</a> 这样的高级摇树优化器删除未使用的类de> 辅助函数的调用。
+    <li><p>默认情况下，编译器会将装饰器替换为类中的静态字段，这允许像 <a href="https://github.com/google/closure-compiler" target="_blank">Closure compiler</a> 这样的高级摇树优化器删除未使用的类</p>
+</li>
+<li><p><code>decorators</code> 值将装饰器保留在原位，这使得编译速度更快。
+  TypeScript 发出对 <code>__decorate</code> 辅助函数的调用。
   使用 <code>--emitDecoratorMetadata</code> 进行运行时反射。</p>
 
       <div class="docs-alert docs-alert-helpful">
@@ -94,11 +100,11 @@
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>&#39;full&#39;</code></td>
+<td align="left"><code>'EEEE, MMMM d, y, h:mm:ss a zzzz'</code></td>
 <td align="left">Generates fully AOT-compiled code. The compiler ABI (the internal runtime APIs used by this code) is stable across patch versions of the same minor version.</td>
 </tr>
 <tr>
-<td align="left"><code>&#39;partial&#39;</code></td>
+<td align="left"><code>'partial'</code></td>
 <td align="left">Generates code in a stable, but intermediate form suitable for independently published libraries.</td>
 </tr>
 

@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    code>NgOptimizedImage</code> 指令可以轻松采用加载图片的性能最佳实践。</p>
+    </header>
+    <p><code>NgOptimizedImage</code> 指令可以轻松采用加载图片的性能最佳实践。</p>
 <p>该指令通过以下方式确保 <a href="http://web.dev/lcp" target="_blank">最大内容绘制 (LCP)</a> 图片的加载优先级：</p>
 
   <ul class="docs-list">
@@ -45,7 +46,9 @@
     <li>
       <span class="docs-step-number" aria-hidden="true"></span>
       
-  <h3 id="import-ngoptimizedimage-directive">导入 <code>NgOptimizedImage</code> 指令</h3>
+  <h3 id="import-ngoptimizedimage-directive">
+    <a href="#import-ngoptimizedimage-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Import NgOptimizedImage directive">导入 <code>NgOptimizedImage</code> 指令</a>
+  </h3>
   
       <p>从 <code>@angular/common</code> 导入 <code>NgOptimizedImage</code> 指令：</p>
 <div class="docs-code">
@@ -68,19 +71,34 @@
     <a href="#optional-set-up-a-loader" class="docs-anchor" tabindex="-1" aria-label="Link to (Optional) Set up a Loader">（可选）建立加载器</a>
   </h3>
   
-      <p>An image loader is not <strong>required</strong> in order to use NgOptimizedImage, but using one with an image CDN enables powerful performance features, including automatic <code>srcset</code>s for your images.</p>
-<p>A brief guide for setting up a loader can be found in the <a href="#configuring-an-image-loader-for-ngoptimizedimage">Configuring an Image Loader</a> section at the end of this page.</p>
+      <p>为了使用 NgOptimizedImage，图片加载器并非<strong>必要</strong>，但是将加载器与图片 CDN 结合使用可以启用强大的性能特性，包括为你的图片自动生成 <code>srcset</code>。</p>
+<p>有关建立加载器的简要指南，请参见本页末尾的<a href="#configuring-an-image-loader-for-ngoptimizedimage">配置图片加载器</a>部分。</p>
 
-    ="Link to Enable the directive">启用该指令</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="enable-the-directive">
+    <a href="#enable-the-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Enable the directive">启用该指令</a>
   </h3>
   
-      <p>To activate the <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> directive, replace your image's <code>src</code> attribute with <a href="/api/common/NgOptimizedImage"><code>ngSrc</code></a>.</p>
+      <p>要激活 <code>NgOptimizedImage</code> 指令，请将图片的 <code>src</code> 属性替换为 <code>ngSrc</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>If you're using a <a href="#built-in-loaders">built-in third-party loader</a>, make sure to omit the base URL path from <code>src</code>, as that will be prepended automatically by the loader.</p>
+  </div><p>如果你正在使用<a href="#built-in-loaders">内置的第三方加载器</a>，请确保从 <code>src</code> 中省略基本 URL 路径，因为加载器会自动预先添加该路径。</p>
 
-    " target="_blank">LCP 图片</a>标记为 <code>priority</code>，以优先加载它。</p>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="mark-images-as-priority">
+    <a href="#mark-images-as-priority" class="docs-anchor" tabindex="-1" aria-label="Link to Mark images as priority">将图片标记为 <code>priority</code></a>
+  </h3>
+  
+      <p>始终将页面上的<a href="https://web.dev/lcp/#what-elements-are-considered" target="_blank">LCP 图片</a>标记为 <code>priority</code>，以优先加载它。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> priority</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -103,18 +121,29 @@
     <a href="#include-width-and-height" class="docs-anchor" tabindex="-1" aria-label="Link to Include Width and Height">包含宽度和高度</a>
   </h3>
   
-      <p>In order to prevent <a href="https://web.dev/css-web-vitals/#images-and-layout-shifts" target="_blank">image-related layout shifts</a>, NgOptimizedImage requires that you specify a height and width for your image, as follows:</p>
+      <p>为了防止<a href="https://web.dev/css-web-vitals/#images-and-layout-shifts" target="_blank">与图片相关的布局偏移</a>，NgOptimizedImage 要求你为图片指定高度和宽度，如下所示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>For <strong>responsive images</strong> (images which you've styled to grow and shrink relative to the viewport), the <code>width</code> and <code>height</code> attributes should be the intrinsic size of the image file. For responsive images it's also important to <a href="#responsive-images">set a value for <code>sizes</code>.</a></p>
-<p>For <strong>fixed size images</strong>, the <code>width</code> and <code>height</code> attributes should reflect the desired rendered size of the image. The aspect ratio of these attributes should always match the intrinsic aspect ratio of the image.</p>
+  </div><p>对于<strong>响应式图片</strong>（你已设置样式以使其相对于视口放大和缩小的图片），<code>width</code> 和 <code>height</code> 属性应为图片文件的固有大小。对于响应式图片，设置 <code>sizes</code> 的值也很重要，<a href="#responsive-images">请点击此处</a>。</p>
+<p>对于<strong>固定大小的图片</strong>，<code>width</code> 和 <code>height</code> 属性应反映图片所需的渲染大小。这些属性的纵横比应始终与图片的固有纵横比匹配。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> If you don't know the size of your images, consider using "fill mode" to inherit the size of the parent container, as described below.</p>
+        <p>注意：如果你不知道你的图片尺寸，请考虑使用“填充模式”来继承父容器的尺寸，如下所述。</p>
       </div>
       
-    0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fill</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+    </li>
+    
+    </ol>
+    
+  <h2 id="using-fill-mode">
+    <a href="#using-fill-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Using fill mode">使用 <code>fill</code> 模式</a>
+  </h2>
+  <p>如果希望图片填充包含元素，可以使用 <code>fill</code> 属性。 当你想实现“背景图片”行为时，这通常很有用。 当你不知道图片的确切宽度和高度，但你有一个已知大小的父容器，并且希望将图片放入其中时，它也很有用（请参阅下面的“object-fit”）。</p>
+<p>将 <code>fill</code> 属性添加到图片时，你不需要也不应包含 <code>width</code> 和 <code>height</code>，如本例所示：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fill</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div><p>你可以使用 <a href="https://developer.mozilla.org/docs/Web/CSS/object-fit" target="_blank">object-fit</a> CSS 属性来更改图片填充其容器的方式。 如果你使用 <code>object-fit: "contain"</code> 设置图片的样式，则图片将保持其纵横比并被“letterboxed”以适合元素。 如果你设置 <code>object-fit: "cover"</code>，则元素将保持其纵横比，完全填充元素，并且某些内容可能会被“裁剪”掉。</p>
 <p>有关上述内容的视觉范例，请参见 <a href="https://developer.mozilla.org/docs/Web/CSS/object-fit" target="_blank">MDN object-fit 文档。</a></p>
 <p>你还可以使用 <a href="https://developer.mozilla.org/docs/Web/CSS/object-position" target="_blank">object-position 属性</a>来设置图片的样式，以调整其在包含元素中的位置。</p>
@@ -208,7 +237,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
   </div><p>有关自动预连接生成的更多信息，请参阅<a href="#why-is-a-preconnect-element-not-being-generated-for-my-image-domain">此处</a>。</p>
 
-  <h3 id="request-images-at-the-correct-size-with-automatic-srcset">使用自动 <code>srcset</code> 请求正确尺寸的图片</h3>
+  <h3 id="request-images-at-the-correct-size-with-automatic-srcset">
+    <a href="#request-images-at-the-correct-size-with-automatic-srcset" class="docs-anchor" tabindex="-1" aria-label="Link to Request images at the correct size with automatic srcset">使用自动 <code>srcset</code> 请求正确尺寸的图片</a>
+  </h3>
   <p>定义 <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/srcset" target="_blank"><code>srcset</code> 属性</a>可确保浏览器以适合用户视口的正确大小请求图像，从而避免浪费时间下载过大的图像。<code>NgOptimizedImage</code> 会根据图像标签上 <code>sizes</code> 属性的存在和值，为图像生成合适的 <code>srcset</code>。</p>
 
   <h4 id="fixed-size-images">
@@ -302,7 +333,9 @@
   </div><p>通用加载器</p>
 <p>通用加载器返回的 URL 将始终与 <code>src</code> 的值匹配。换句话说，此加载器不应用任何转换。使用 Angular 为图片提供服务的站点是此加载器的主要预期用例。</p>
 
-  <h2 id="configuring-an-image-loader-for-ngoptimizedimage">第三方图片服务的加载器</h2>
+  <h2 id="configuring-an-image-loader-for-ngoptimizedimage">
+    <a href="#configuring-an-image-loader-for-ngoptimizedimage" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring an image loader for NgOptimizedImage">第三方图片服务的加载器</a>
+  </h2>
   <p>第三方图片服务的加载器返回的 URL 将遵循该特定图片服务使用的 API 约定。</p>
 <p>自定义加载器</p>
 
@@ -416,7 +449,7 @@
       </div>
       
   <h3 id="the-loaderparams-property">
-    <a href="#the-loaderparams-property" class="docs-anchor" tabindex="-1" aria-label="Link to The loaderParams Property">The <code>loaderParams</code> 属性</a>
+    <a href="#the-loaderparams-property" class="docs-anchor" tabindex="-1" aria-label="Link to The loaderParams Property">NgOptimizedImage 是否支持 <code>background-image</code> css 属性？</a>
   </h3>
   <p>NgOptimizedImage 不直接支持 <code>background-image</code> css 属性，但它旨在轻松适应将图片作为另一个元素的背景的用例。</p>
 <p>有关从 <code>background-image</code> 迁移到 <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 的分步过程，请参阅上面 <a href="#how-to-migrate-your-background-image">如何迁移你的背景图片</a> 部分。</p>
@@ -486,11 +519,15 @@
     <a href="#frequently-asked-questions" class="docs-anchor" tabindex="-1" aria-label="Link to Frequently Asked Questions">预连接生成是基于对你的应用的静态分析执行的。这意味着图片域必须直接包含在加载器参数中，如下例所示：</a>
   </h2>
   
-  <h3 id="does-ngoptimizedimage-support-the-background-image-css-property">如果你使用变量将域字符串传递给加载器，或者你没有使用加载器，则静态分析将无法识别该域，并且不会生成预连接 link。在这种情况下，你应该手动将预连接 link 添加到文档头部，如<a href="#add-resource-hints">上面所述</a>。</h3>
+  <h3 id="does-ngoptimizedimage-support-the-background-image-css-property">
+    <a href="#does-ngoptimizedimage-support-the-background-image-css-property" class="docs-anchor" tabindex="-1" aria-label="Link to Does NgOptimizedImage support the background-image css property?">如果你使用变量将域字符串传递给加载器，或者你没有使用加载器，则静态分析将无法识别该域，并且不会生成预连接 link。在这种情况下，你应该手动将预连接 link 添加到文档头部，如<a href="#add-resource-hints">上面所述</a>。</a>
+  </h3>
   <p>我可以在同一页面中使用两个不同的图片域吗？</p>
 <p><a href="#configuring-an-image-loader-for-ngoptimizedimage">图片加载器</a>提供者模式旨在尽可能简单，以适应在组件中仅使用单个图片 CDN 的常见用例。但是，仍然可以使用单个提供者来管理多个图片 CDN。</p>
 
-  <h3 id="why-cant-i-use-src-with-ngoptimizedimage">为此，我们建议编写一个<a href="#custom-loaders">自定义图片加载器</a>，它使用<a href="#the-loaderparams-property"><code>loaderParams</code> 属性</a>来传递一个标志，该标志指定应使用哪个图片 CDN，然后根据该标志调用相应的加载器。</h3>
+  <h3 id="why-cant-i-use-src-with-ngoptimizedimage">
+    <a href="#why-cant-i-use-src-with-ngoptimizedimage" class="docs-anchor" tabindex="-1" aria-label="Link to Why can't I use src with NgOptimizedImage?">为此，我们建议编写一个<a href="#custom-loaders">自定义图片加载器</a>，它使用<a href="#the-loaderparams-property"><code>loaderParams</code> 属性</a>来传递一个标志，该标志指定应使用哪个图片 CDN，然后根据该标志调用相应的加载器。</a>
+  </h3>
   <p>你能为我首选的 CDN 添加一个新的内置加载器吗？</p>
 
   <h3 id="why-is-a-preconnect-element-not-being-generated-for-my-image-domain">
@@ -515,7 +552,9 @@
   </h3>
   <p>一旦性能分析结果可用，在时序部分选择 “LCP”。</p>
 
-  <h3 id="can-i-use-this-with-the-picture-tag">底部面板中应该会出现一个摘要条目。你可以在 “相关节点” 行中找到 LCP 元素。点击它将在“元素”面板中显示该元素。</h3>
+  <h3 id="can-i-use-this-with-the-picture-tag">
+    <a href="#can-i-use-this-with-the-picture-tag" class="docs-anchor" tabindex="-1" aria-label="Link to Can I use this with the &lt;picture&gt; tag">底部面板中应该会出现一个摘要条目。你可以在 “相关节点” 行中找到 LCP 元素。点击它将在“元素”面板中显示该元素。</a>
+  </h3>
   <p><strong>注意：</strong> 这仅标识你正在测试的页面视口中的 LCP 元素。还建议使用移动设备模拟来识别较小屏幕的 LCP 元素。</p>
 <p>If you're waiting on this feature, please upvote the GitHub issue <a href="https://github.com/angular/angular/issues/56594" target="_blank">here</a>.</p>
 
@@ -531,7 +570,11 @@
 <li><p>Once the profiling result is available, select "LCP" in the timings section.</p>
 </li>
 <li><p>摘要条目应显示在底部面板中。你可以在“相关节点”行中找到 LCP 元素。单击它将在“元素”面板中显示该元素。</p>
-   <div class="docs-alert docs-alert-note">
+</li>
+
+    </ol>
+    <img alt="LCP in the Chrome DevTools" src="assets/images/guide/image-optimization/devtools-lcp.png">
+      <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> This only identifies the LCP element within the viewport of the page you are testing. It is also recommended to use mobile emulation to identify the LCP element for smaller screens.</p>
       </div>
       

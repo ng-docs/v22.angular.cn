@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/animations-package/stagger.ts",
+    "src/content/examples/animations/src/app/animations-package/stagger.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\n// #docregion\nimport {Component, HostBinding, signal} from '@angular/core';\nimport {trigger, transition, animate, style, query, stagger} from '@angular/animations';\n\n@Component({\n  selector: 'app-stagger',\n  templateUrl: 'stagger.html',\n  styleUrls: ['stagger.css'],\n  animations: [\n    trigger('pageAnimations', [\n      transition(':enter', [\n        query('.item', [\n          style({opacity: 0, transform: 'translateY(-10px)'}),\n          stagger(200, [animate('500ms ease-in', style({opacity: 1, transform: 'none'}))]),\n        ]),\n      ]),\n    ]),\n  ],\n})\nexport class Stagger {\n  @HostBinding('@pageAnimations')\n  items = [1, 2, 3];\n}\n",
+    "<!-- #docplaster -->\n<h2>Stagger Example</h2>\n\n<ul class=\"items\">\n  @for (item of items; track item) {\n    <li class=\"item\">{{ item }}</li>\n  }\n</ul>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AAEA;;;;ACGI,IAAA,4BAAA,GAAA,MAAA,CAAA;AAAiB,IAAA,iBAAA,CAAA;AAAU,IAAA,0BAAA;;;;AAAV,IAAA,oBAAA;AAAA,IAAA,4BAAA,OAAA;;;ADef,IAAO,UAAP,MAAO,SAAO;EAElB,QAAQ,CAAC,GAAG,GAAG,CAAC;;qCAFL,UAAO;EAAA;yEAAP,UAAO,WAAA,CAAA,CAAA,aAAA,CAAA,GAAA,UAAA,GAAA,cAAA,SAAA,qBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;AAAP,MAAA,kCAAA,mBAAA,IAAA,KAAA;;;;ACnBb,MAAA,4BAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,iBAAA;AAAe,MAAA,0BAAA;AAEnB,MAAA,4BAAA,GAAA,MAAA,CAAA;AACE,MAAA,2BAAA,GAAA,wBAAA,GAAA,GAAA,MAAA,GAAA,mCAAA;AAGF,MAAA,0BAAA;;;AAHE,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,IAAA,KAAA;;iKDKY;IACV,QAAQ,kBAAkB;MACxB,WAAW,UAAU;QACnB,MAAM,SAAS;UACb,MAAM,EAAC,SAAS,GAAG,WAAW,oBAAmB,CAAC;UAClD,QAAQ,KAAK,CAAC,QAAQ,iBAAiB,MAAM,EAAC,SAAS,GAAG,WAAW,OAAM,CAAC,CAAC,CAAC,CAAC;SAChF;OACF;KACF;IACF,EAAA,CAAA;;;sEAEU,SAAO,CAAA;UAfnB;uBACW,eAAa,YAGX;MACV,QAAQ,kBAAkB;QACxB,WAAW,UAAU;UACnB,MAAM,SAAS;YACb,MAAM,EAAC,SAAS,GAAG,WAAW,oBAAmB,CAAC;YAClD,QAAQ,KAAK,CAAC,QAAQ,iBAAiB,MAAM,EAAC,SAAS,GAAG,WAAW,OAAM,CAAC,CAAC,CAAC,CAAC;WAChF;SACF;OACF;OACF,UAAA,kKAAA,QAAA,CAAA,wLAAA,EAAA,CAAA;;UAGA;WAAY,iBAAiB;;;;6EADnB,SAAO,EAAA,WAAA,WAAA,UAAA,yEAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "88cabb96-08f7-5fc4-8ae5-dba7b025ee0d"
+}

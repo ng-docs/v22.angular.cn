@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/drag-drop/src/custom-placeholder/app/app.ts",
+    "src/content/examples/drag-drop/src/custom-placeholder/app/app.html"
+  ],
+  "sourcesContent": [
+    "import {\n  CdkDrag,\n  CdkDragDrop,\n  CdkDragPlaceholder,\n  CdkDropList,\n  moveItemInArray,\n} from '@angular/cdk/drag-drop';\nimport {Component} from '@angular/core';\n\n/**\n * @title Drag&Drop custom placeholder\n */\n@Component({\n  selector: 'cdk-drag-drop-custom-placeholder-example',\n  templateUrl: 'app.html',\n  styleUrl: 'app.css',\n  imports: [CdkDropList, CdkDrag, CdkDragPlaceholder],\n})\nexport class CdkDragDropCustomPlaceholderExample {\n  movies = [\n    'Episode I - The Phantom Menace',\n    'Episode II - Attack of the Clones',\n    'Episode III - Revenge of the Sith',\n    'Episode IV - A New Hope',\n    'Episode V - The Empire Strikes Back',\n    'Episode VI - Return of the Jedi',\n    'Episode VII - The Force Awakens',\n    'Episode VIII - The Last Jedi',\n    'Episode IX - The Rise of Skywalker',\n  ];\n\n  drop(event: CdkDragDrop<string[]>) {\n    moveItemInArray(this.movies, event.previousIndex, event.currentIndex);\n  }\n}\n",
+    "<div cdkDropList class=\"example-list\" (cdkDropListDropped)=\"drop($event)\">\n  @for (movie of movies; track movie) {\n    <div class=\"example-box\" cdkDrag>\n      <div class=\"example-custom-placeholder\" *cdkDragPlaceholder></div>\n      {{ movie }}\n    </div>\n  }\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAOA;;;;ACJM,IAAA,oBAAA,GAAA,OAAA,CAAA;;;;;AADF,IAAA,yBAAA,GAAA,OAAA,CAAA;AACE,IAAA,qBAAA,GAAA,0DAAA,GAAA,GAAA,OAAA,CAAA;AACA,IAAA,iBAAA,CAAA;AACF,IAAA,uBAAA;;;;AADE,IAAA,oBAAA,CAAA;AAAA,IAAA,6BAAA,KAAA,UAAA,GAAA;;;ADcA,IAAO,sCAAP,MAAO,qCAAmC;EAC9C,SAAS;IACP;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGF,KAAK,OAA4B;AAC/B,oBAAgB,KAAK,QAAQ,MAAM,eAAe,MAAM,YAAY;EACtE;;qCAfW,sCAAmC;EAAA;yEAAnC,sCAAmC,WAAA,CAAA,CAAA,0CAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,eAAA,IAAA,GAAA,gBAAA,GAAA,oBAAA,GAAA,CAAA,WAAA,IAAA,GAAA,aAAA,GAAA,CAAA,SAAA,8BAAA,GAAA,oBAAA,GAAA,CAAA,GAAA,4BAAA,CAAA,GAAA,UAAA,SAAA,6CAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;AClBhD,MAAA,yBAAA,GAAA,OAAA,CAAA;AAAsC,MAAA,qBAAA,sBAAA,SAAA,+EAAA,QAAA;AAAA,eAAsB,IAAA,KAAA,MAAA;MAAY,CAAA;AACtE,MAAA,2BAAA,GAAA,oDAAA,GAAA,GAAA,OAAA,GAAA,mCAAA;AAMF,MAAA,uBAAA;;;AANE,MAAA,oBAAA;AAAA,MAAA,qBAAA,IAAA,MAAA;;oBDeU,aAAa,SAAS,kBAAkB,GAAA,QAAA,CAAA,q2CAAA,EAAA,CAAA;;;sEAEvC,qCAAmC,CAAA;UAN/C;uBACW,4CAA0C,SAG3C,CAAC,aAAa,SAAS,kBAAkB,GAAC,UAAA,sRAAA,QAAA,CAAA,oxCAAA,EAAA,CAAA;;;;6EAExC,qCAAmC,EAAA,WAAA,uCAAA,UAAA,oEAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "3f7e25f0-f7be-5f67-befc-dec17cf1972c"
+}

@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/open-close.2.ts",
+    "src/content/examples/animations/src/app/open-close.2.html"
+  ],
+  "sourcesContent": [
+    "import {Component} from '@angular/core';\nimport {trigger, transition, state, animate, style} from '@angular/animations';\n\n@Component({\n  selector: 'app-open-close-boolean',\n  // #docregion trigger-boolean\n  animations: [\n    trigger('openClose', [\n      state('true', style({height: '*'})),\n      state('false', style({height: '0px'})),\n      transition('false <=> true', animate(500)),\n    ]),\n  ],\n  // #enddocregion trigger-boolean\n  templateUrl: 'open-close.2.html',\n  styleUrls: ['open-close.css'],\n})\nexport class OpenCloseBooleanComponent {\n  isOpen = false;\n\n  toggle() {\n    this.isOpen = !this.isOpen;\n  }\n}\n",
+    "<!-- #docplaster -->\n<nav>\n  <button type=\"button\" (click)=\"toggle()\">Toggle Boolean/Close</button>\n</nav>\n\n<!-- #docregion trigger-boolean -->\n<div [@openClose]=\"isOpen ? true : false\" class=\"open-close-container\">\n  <!-- #enddocregion trigger-boolean -->\n  <p>The box is now {{ isOpen ? 'Open' : 'Closed' }}!</p>\n  <!-- #docregion trigger-boolean -->\n</div>\n<!-- #enddocregion trigger-boolean -->\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;AAAA;;AAiBM,IAAO,4BAAP,MAAO,2BAAyB;EACpC,SAAS;EAET,SAAM;AACJ,SAAK,SAAS,CAAC,KAAK;EACtB;;qCALW,4BAAyB;EAAA;yEAAzB,4BAAyB,WAAA,CAAA,CAAA,wBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,OAAA,GAAA,CAAA,GAAA,sBAAA,CAAA,GAAA,UAAA,SAAA,mCAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;AChBtC,MAAA,4BAAA,GAAA,KAAA,EAAK,GAAA,UAAA,CAAA;AACmB,MAAA,wBAAA,SAAA,SAAA,6DAAA;AAAA,eAAS,IAAA,OAAA;MAAQ,CAAA;AAAE,MAAA,iBAAA,GAAA,sBAAA;AAAoB,MAAA,0BAAA,EAAS;AAIxE,MAAA,4BAAA,GAAA,OAAA,CAAA,EAAuE,GAAA,GAAA;AAElE,MAAA,iBAAA,CAAA;AAAgD,MAAA,0BAAA,EAAI;;;AAFpD,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,cAAA,IAAA,SAAA,OAAA,KAAA;AAEA,MAAA,oBAAA,CAAA;AAAA,MAAA,6BAAA,mBAAA,IAAA,SAAA,SAAA,UAAA,GAAA;;+UDFS;IACV,QAAQ,aAAa;MACnB,MAAM,QAAQ,MAAM,EAAC,QAAQ,IAAG,CAAC,CAAC;MAClC,MAAM,SAAS,MAAM,EAAC,QAAQ,MAAK,CAAC,CAAC;MACrC,WAAW,kBAAkB,QAAQ,GAAG,CAAC;KAC1C;IACF,EAAA,CAAA;;;sEAKU,2BAAyB,CAAA;UAdrC;uBACW,0BAAwB,YAEtB;MACV,QAAQ,aAAa;QACnB,MAAM,QAAQ,MAAM,EAAC,QAAQ,IAAG,CAAC,CAAC;QAClC,MAAM,SAAS,MAAM,EAAC,QAAQ,MAAK,CAAC,CAAC;QACrC,WAAW,kBAAkB,QAAQ,GAAG,CAAC;OAC1C;OACF,UAAA;;;;;;;;;;;;GAAA,QAAA,CAAA,2UAAA,EAAA,CAAA;;;;6EAKU,2BAAyB,EAAA,WAAA,6BAAA,UAAA,2DAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "7f6a566b-43a1-5604-b899-3be33322d2e5"
+}

@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    ><strong>增量式水合</strong>是一种高级的<a href="guide/hydration">水合</a>类型，它可以使应用的某些部分保持脱水状态，并<em>按需</em><em>增量式</em>地触发这些部分的水合。</p>
+    </header>
+    <p><strong>增量式水合</strong>是一种高级的<a href="guide/hydration">水合</a>类型，它可以使应用的某些部分保持脱水状态，并<em>按需</em><em>增量式</em>地触发这些部分的水合。</p>
 
   <h2 id="why-use-incremental-hydration">
     <a href="#why-use-incremental-hydration" class="docs-anchor" tabindex="-1" aria-label="Link to Why use incremental hydration?">为什么要使用增量式水合？</a>
@@ -59,7 +60,9 @@
 <p>每个 <code>@defer</code> 控制块可以有多个水合事件触发器，用分号 (<code>;</code>) 分隔。当<em>任何</em>触发器触发时，Angular 都会触发水合。</p>
 <p>有三种类型的水合触发器：<code>hydrate on</code>、<code>hydrate when</code> 和 <code>hydrate never</code>。</p>
 
-  <h3 id="hydrate-on">hydrate on</h3>
+  <h3 id="hydrate-on">
+    <a href="#hydrate-on" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate on"><code>hydrate on</code></a>
+  </h3>
   <p><code>hydrate on</code> 指定了何时为 <code>@defer</code> 控制块触发水合的条件。</p>
 <p>可用的触发器如下：</p>
 
@@ -102,7 +105,9 @@
     </table>
   </div>
   
-  <h4 id="hydrate-on-idle">hydrate on idle</h4>
+  <h4 id="hydrate-on-idle">
+    <a href="#hydrate-on-idle" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate on idle"><code>hydrate on idle</code></a>
+  </h4>
   <p><code>hydrate on idle</code> 触发器在浏览器达到空闲状态后（基于 <code>requestIdleCallback</code>）加载可延迟视图的依赖项并水合内容。</p>
 <p>You can optionally specify a timeout in milliseconds that is passed to <a href="https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback" target="_blank"><code>requestIdleCallback</code></a>. If the browser doesn't schedule the callback soon enough, the work will run no later than the specified timeout.</p>
 <div class="docs-code">
@@ -118,7 +123,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h4 id="hydrate-on-viewport">hydrate on viewport</h4>
+  <h4 id="hydrate-on-viewport">
+    <a href="#hydrate-on-viewport" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate on viewport"><code>hydrate on viewport</code></a>
+  </h4>
   <p>当指定内容使用 <a href="https://developer.mozilla.org/docs/Web/API/Intersection_Observer_API" target="_blank">Intersection Observer API</a> 进入视口时，<code>hydrate on viewport</code> 触发器会加载可延迟视图的依赖项并水合应用的相应页面。</p>
 <div class="docs-code">
     
@@ -128,7 +135,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h4 id="hydrate-on-interaction">hydrate on interaction</h4>
+  <h4 id="hydrate-on-interaction">
+    <a href="#hydrate-on-interaction" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate on interaction"><code>hydrate on interaction</code></a>
+  </h4>
   <p>当用户通过 <code>click</code> 或 <code>keydown</code> 事件与指定元素交互时，<code>hydrate on interaction</code> 触发器会加载可延迟视图的依赖项并水合内容。</p>
 <div class="docs-code">
     
@@ -138,7 +147,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h4 id="hydrate-on-hover">hydrate on hover</h4>
+  <h4 id="hydrate-on-hover">
+    <a href="#hydrate-on-hover" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate on hover"><code>hydrate on hover</code></a>
+  </h4>
   <p>当鼠标通过 <code>mouseover</code> 和 <code>focusin</code> 事件悬停在触发区域上方时，<code>hydrate on hover</code> 触发器会加载可延迟视图的依赖项并水合内容。</p>
 <div class="docs-code">
     
@@ -148,7 +159,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h4 id="hydrate-on-immediate">hydrate on immediate</h4>
+  <h4 id="hydrate-on-immediate">
+    <a href="#hydrate-on-immediate" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate on immediate"><code>hydrate on immediate</code></a>
+  </h4>
   <p><code>hydrate on immediate</code> 触发器会立即加载可延迟视图的依赖项并水合内容。这意味着延迟控制块会在所有其他非延迟内容完成渲染后立即加载。</p>
 <div class="docs-code">
     
@@ -158,7 +171,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h4 id="hydrate-on-timer">hydrate on timer</h4>
+  <h4 id="hydrate-on-timer">
+    <a href="#hydrate-on-timer" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate on timer"><code>hydrate on timer</code></a>
+  </h4>
   <p><code>hydrate on timer</code> 触发器会在指定的持续时间后加载可延迟视图的依赖项并水合内容。</p>
 <div class="docs-code">
     
@@ -169,7 +184,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>持续时间参数必须以毫秒 (<code>ms</code>) 或秒 (<code>s</code>) 为单位指定。</p>
 
-  <h3 id="hydrate-when">hydrate when</h3>
+  <h3 id="hydrate-when">
+    <a href="#hydrate-when" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate when"><code>hydrate when</code></a>
+  </h3>
   <p><code>hydrate when</code> 触发器接受自定义条件表达式，并在条件变为真值时加载可延迟视图的依赖项并水合内容。</p>
 <div class="docs-code">
     
@@ -183,7 +200,9 @@
         <p><strong>注意：</strong> <code>hydrate when</code> 条件仅在它们是最顶层的脱水 <code>@defer</code> 控制块时触发。触发器提供的条件在父组件中指定，父组件需要先存在才能被触发。如果父控制块已脱水，则 Angular 尚无法求解该表达式。</p>
       </div>
       
-  <h3 id="hydrate-never">hydrate never</h3>
+  <h3 id="hydrate-never">
+    <a href="#hydrate-never" class="docs-anchor" tabindex="-1" aria-label="Link to hydrate never"><code>hydrate never</code></a>
+  </h3>
   <p><code>hydrate never</code> 允许用户指定 defer 控制块中的内容应无限期地保持脱水状态，从而有效地变为静态内容。请注意，这仅适用于初始渲染。在后续的客户端渲染期间，带有 <code>hydrate never</code> 的 <code>@defer</code> 控制块仍会获取依赖项，因为水合仅适用于服务端渲染内容的初始加载。在下面的示例中，后续的客户端渲染将在视口中加载 <code>@defer</code> 控制块依赖项。</p>
 <div class="docs-code">
     
@@ -210,7 +229,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>在此范例中，在初始加载时，<code>hydrate on interaction</code> 生效。与 <code>&lt;example-cmp /&gt;</code> 组件交互时将触发水合。在任何后续的客户端渲染的页面加载中，例如，当用户单击加载包含此组件的页面的 routerLink 时，<code>on idle</code> 将生效。</p>
 
-  <h2 id="how-does-incremental-hydration-work-with-nested-defer-blocks">增量式水合如何与嵌套的 <code>@defer</code> 控制块一起工作？</h2>
+  <h2 id="how-does-incremental-hydration-work-with-nested-defer-blocks">
+    <a href="#how-does-incremental-hydration-work-with-nested-defer-blocks" class="docs-anchor" tabindex="-1" aria-label="Link to How does incremental hydration work with nested @defer blocks?">增量式水合如何与嵌套的 <code>@defer</code> 控制块一起工作？</a>
+  </h2>
   <p>Angular 的组件和依赖体系是分层的，这意味着水合任何组件都需要其所有父组件也进行水合。因此，如果嵌套的脱水 <code>@defer</code> 控制块集合的子 <code>@defer</code> 控制块触发了水合，则水合将从最顶层的脱水 <code>@defer</code> 控制块向下触发到触发的子项，并按该顺序触发。</p>
 <div class="docs-code">
     
@@ -231,5 +252,7 @@
   </h2>
   <p>增量式水合与完整的应用水合具有相同的约束，包括对直接 DOM 操纵的限制和需要有效的 HTML 结构。请访问<a href="guide/hydration#constraints">水合指南约束</a>部分以了解更多详细信息。</p>
 
-  <h2 id="do-i-still-need-to-specify-placeholder-blocks">我是否仍然需要指定 <code>@placeholder</code> 控制块？</h2>
+  <h2 id="do-i-still-need-to-specify-placeholder-blocks">
+    <a href="#do-i-still-need-to-specify-placeholder-blocks" class="docs-anchor" tabindex="-1" aria-label="Link to Do I still need to specify @placeholder blocks?">我是否仍然需要指定 <code>@placeholder</code> 控制块？</a>
+  </h2>
   <p>是的。<code>@placeholder</code> 控制块内容不用于增量式水合，但在后续的客户端渲染情况下，<code>@placeholder</code> 仍然是必要的。如果你的内容不在作为初始加载一部分的路由上，则任何导航到具有 <code>@defer</code> 控制块内容的路由都会像常规 <code>@defer</code> 控制块一样渲染。因此，在这些客户端渲染情况下，会渲染 <code>@placeholder</code>。</p>

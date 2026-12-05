@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/native-css/reorder.ts",
+    "src/content/examples/animations/src/app/native-css/reorder.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\nimport {Component, signal} from '@angular/core';\n\n@Component({\n  selector: 'app-reorder',\n  templateUrl: './reorder.html',\n  styleUrls: ['reorder.css'],\n})\nexport class Reorder {\n  show = signal(true);\n  items = ['stuff', 'things', 'cheese', 'paper', 'scissors', 'rock'];\n\n  randomize() {\n    const randItems = [...this.items];\n    const newItems = [];\n    for (let i of this.items) {\n      const max: number = this.items.length - newItems.length;\n      const randNum = Math.floor(Math.random() * max);\n      newItems.push(...randItems.splice(randNum, 1));\n    }\n\n    this.items = newItems;\n  }\n}\n",
+    "<!-- #docplaster -->\n<h1>Reordering List Example</h1>\n<button type=\"button\" class=\"toggle-btn\" (click)=\"randomize()\">Randomize</button>\n\n<ul class=\"items\">\n  @for (item of items; track item) {\n    <li class=\"item\" animate.leave=\"fade\">{{ item }}</li>\n  }\n</ul>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;AACA;;;;ACKI,IAAA,4BAAA,GAAA,MAAA,CAAA;AAAiB,IAAA,yBAAA,MAAA;AAAqB,IAAA,iBAAA,CAAA;AAAU,IAAA,0BAAA;;;;AAAV,IAAA,oBAAA;AAAA,IAAA,4BAAA,OAAA;;;ADEpC,IAAO,UAAP,MAAO,SAAO;EAClB,OAAO;IAAO;;;;;;EACd,QAAQ,CAAC,SAAS,UAAU,UAAU,SAAS,YAAY,MAAM;EAEjE,YAAS;AACP,UAAM,YAAY,CAAC,GAAG,KAAK,KAAK;AAChC,UAAM,WAAW,CAAA;AACjB,aAAS,KAAK,KAAK,OAAO;AACxB,YAAM,MAAc,KAAK,MAAM,SAAS,SAAS;AACjD,YAAM,UAAU,KAAK,MAAM,KAAK,OAAM,IAAK,GAAG;AAC9C,eAAS,KAAK,GAAG,UAAU,OAAO,SAAS,CAAC,CAAC;IAC/C;AAEA,SAAK,QAAQ;EACf;;qCAdW,UAAO;EAAA;yEAAP,UAAO,WAAA,CAAA,CAAA,aAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,cAAA,GAAA,OAAA,GAAA,CAAA,GAAA,OAAA,GAAA,CAAA,GAAA,MAAA,CAAA,GAAA,UAAA,SAAA,iBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACPpB,MAAA,4BAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,yBAAA;AAAuB,MAAA,0BAAA;AAC3B,MAAA,4BAAA,GAAA,UAAA,CAAA;AAAyC,MAAA,wBAAA,SAAA,SAAA,2CAAA;AAAA,eAAS,IAAA,UAAA;MAAW,CAAA;AAAE,MAAA,iBAAA,GAAA,WAAA;AAAS,MAAA,0BAAA;AAExE,MAAA,4BAAA,GAAA,MAAA,CAAA;AACE,MAAA,2BAAA,GAAA,wBAAA,GAAA,GAAA,MAAA,GAAA,mCAAA;AAGF,MAAA,0BAAA;;;AAHE,MAAA,oBAAA,CAAA;AAAA,MAAA,qBAAA,IAAA,KAAA;;;;;sEDGW,SAAO,CAAA;UALnB;uBACW,eAAa,UAAA,kRAAA,QAAA,CAAA,4sBAAA,EAAA,CAAA;;;;6EAIZ,SAAO,EAAA,WAAA,WAAA,UAAA,iEAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "6b4a9b05-119f-57fc-b254-6d6dd1f21878"
+}

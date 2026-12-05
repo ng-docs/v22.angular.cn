@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-       <p>本文档介绍了 Angular 包格式 (APF)。
+    </header>
+    <p>本文档介绍了 Angular 包格式 (APF)。
 APF 是 Angular 专用规范，用于 npm 包的结构和格式，所有第一方 Angular 包（<code>@angular/core</code>、<code>@angular/material</code> 等）和大多数第三方 Angular 库都使用它。</p>
 <p>APF 使程序包能够在大多数使用 Angular 的常见场景下无缝工作。
 使用 APF 的程序包与 Angular 团队以及更广泛的 JavaScript 生态系统提供的工具兼容。
@@ -80,14 +81,27 @@ See the <a href="tools/libraries/creating-libraries">Creating Libraries</a> guid
     </table>
   </div>
   
-  <h3 id="packagejson">package.json</h3>
+  <h3 id="packagejson">
+    <a href="#packagejson" class="docs-anchor" tabindex="-1" aria-label="Link to package.json"><code>package.json</code></a>
+  </h3>
   <p>主要的 <code>package.json</code> 包含重要的程序包元数据，包括以下内容：</p>
 
   <ul class="docs-list">
-    <li>它<a href="#esm-declaration">声明</a>该程序包采用 EcmaScript 模块 (ESM) 格式de>"exports"</code> field which defines the available source code formats of all entrypoints</p>
-<p>It contains <a href="#legacy-resolution-keys">keys</a> which define the available source code formats of the primary <code>@angular/core</code> entrypoint, for tools which do not understand <code>"exports"</code>.
-These keys are considered deprecated, and could be removed as the support for <code>"exports"</code> rolls out across the ecosystem.</p>
+    <li><p>它<a href="#esm-declaration">声明</a>该程序包采用 EcmaScript 模块 (ESM) 格式</p>
+</li>
+<li><p>It contains an <code>"exports"</code> field which defines the available source code formats of all entrypoints</p>
+</li>
+<li><p>它包含<a href="#legacy-resolution-keys">键</a>，这些键定义了主要 <code>@angular/core</code> 入口点的可用源码格式，适用于不理解 <code>"exports"</code> 的工具。
+  这些键被认为是已弃用的，并且可能会随着整个生态系统中对 <code>"exports"</code> 的支持而删除。</p>
+</li>
+<li><p>它声明了程序包是否包含<a href="#side-effects">副作用</a></p>
+</li>
 
+  </ul>
+  
+  <h3 id="esm-declaration">
+    <a href="#esm-declaration" class="docs-anchor" tabindex="-1" aria-label="Link to ESM declaration">ESM 对象声明</a>
+  </h3>
   <p>顶层 <code>package.json</code> 包含以下键：</p>
 <div class="docs-code">
     
@@ -178,16 +192,33 @@ These keys are considered deprecated, and could be removed as the support for <c
 入口点有多种功能。</p>
 
     <ol class="docs-ordered-list">
-      <li><p>They define the module specifiers from which users import code (for example, <code>@angular/core</code> and <code>@angular/core/testing</code>).</p>
+      <li><p>它们定义了用户从中导入代码的模块标识符（例如，<code>@angular/core</code> 和 <code>@angular/core/testing</code>）。</p>
 <p>用户通常将这些入口点视为不同的符号组，它们具有不同的用途或功能。</p>
 <p>特定的入口点可能仅用于特殊目的，例如测试。
  可以将此类 API 从主入口点中分离出来，以减少意外或错误使用它们的可能性。</p>
-y-points" class="docs-anchor" tabindex="-1" aria-label="Link to Resolution of secondary entry points">辅助入口点的求解</a>
+</li>
+<li><p>它们定义了可以惰性加载代码的粒度。</p>
+<p>许多现代构建工具仅能够在 ES 模块级别进行“代码拆分”（也称为惰性加载）。
+ Angular 软件包格式主要为每个入口点使用单个“扁平” ES 模块。这意味着大多数构建工具无法将具有单个入口点的代码拆分为多个输出块。</p>
+</li>
+
+    </ol>
+    <p>APF 软件包的通用规则是为尽可能小的逻辑连接代码集使用入口点。
+例如，Angular Material 软件包将每个逻辑组件或组件集作为单独的入口点发布 - 按钮一个入口点，选项卡一个入口点，等等。
+这样就可以根据需要分别惰性加载每个 Material 组件。</p>
+<p>并非所有库都需要如此精细的粒度。
+大多数具有单一逻辑用途的库都应作为单个入口点发布。
+例如，<code>@angular/core</code> 为运行时使用单个入口点，因为 Angular 运行时通常作为一个整体使用。</p>
+
+  <h4 id="resolution-of-secondary-entry-points">
+    <a href="#resolution-of-secondary-entry-points" class="docs-anchor" tabindex="-1" aria-label="Link to Resolution of secondary entry points">辅助入口点的求解</a>
   </h4>
   <p>Module resolvers resolve secondary entry points using the <code>"exports"</code> field in the package's <code>package.json</code> file.</p>
 <p>To learn how to configure secondary entry points in a library, see <a href="tools/libraries/creating-libraries#entry-points">Entry points</a>.</p>
 
-  <h3 id="readmemd">README.md</h3>
+  <h3 id="readmemd">
+    <a href="#readmemd" class="docs-anchor" tabindex="-1" aria-label="Link to README.md">README.md</a>
+  </h3>
   <p>Markdown 格式的 README 文件，用于在 npm 和 GitHub 上显示软件包的描述。</p>
 <p>@angular/core 软件包的 README 内容范例：</p>
 <div class="docs-code">
@@ -260,7 +291,9 @@ Angular CLI 在应用构建时将捆绑包降级到所有目标浏览器都支�
 For example, consider you have multiple entrypoints relying on the same shared type, a shared <code>.d.ts</code> file would be created along with the larger flattened <code>.d.ts</code> files.
 This is desirable and avoids duplication of types.</p>
 
-  <h3 id="tslib">Tslib</h3>
+  <h3 id="tslib">
+    <a href="#tslib" class="docs-anchor" tabindex="-1" aria-label="Link to Tslib">Tslib</a>
+  </h3>
   <p>As of APF v10, it is recommended to list <code>tslib</code> as a direct dependency of your library whenever its compiled output imports runtime helpers from <code>tslib</code>.
 This is because the <code>tslib</code> version is tied to the TypeScript version used to compile your library.
 When building with <code>@angular/build:library</code>, the builder automatically adds <code>tslib</code> to <code>dependencies</code> in the generated <code>package.json</code> if the compiled code imports <code>tslib</code>.</p>

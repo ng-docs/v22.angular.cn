@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/attribute-directives/src/app/highlight.directive.ts"
+  ],
+  "sourcesContent": [
+    "import {Directive, ElementRef, inject, input} from '@angular/core';\n\n@Directive({\n  selector: '[appHighlight]',\n  host: {\n    '(mouseenter)': 'onMouseEnter()',\n    '(mouseleave)': 'onMouseLeave()',\n  },\n})\nexport class HighlightDirective {\n  private el = inject(ElementRef);\n\n  // #docregion defaultColor\n  defaultColor = input('');\n  // #enddocregion defaultColor\n\n  appHighlight = input('');\n\n  // #docregion mouse-enter\n  onMouseEnter() {\n    this.highlight(this.appHighlight() || this.defaultColor() || 'red');\n  }\n  // #enddocregion mouse-enter\n\n  onMouseLeave() {\n    this.highlight('');\n  }\n\n  private highlight(color: string) {\n    this.el.nativeElement.style.backgroundColor = color;\n  }\n}\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;AAAA;;AASM,IAAO,qBAAP,MAAO,oBAAkB;EACrB,KAAK,OAAO,UAAU;;EAG9B,eAAe;IAAM;;;;;;;EAGrB,eAAe;IAAM;;;;;;;EAGrB,eAAY;AACV,SAAK,UAAU,KAAK,aAAY,KAAM,KAAK,aAAY,KAAM,KAAK;EACpE;;EAGA,eAAY;AACV,SAAK,UAAU,EAAE;EACnB;EAEQ,UAAU,OAAa;AAC7B,SAAK,GAAG,cAAc,MAAM,kBAAkB;EAChD;;qCArBW,qBAAkB;EAAA;yEAAlB,qBAAkB,WAAA,CAAA,CAAA,IAAA,gBAAA,EAAA,CAAA,GAAA,cAAA,SAAA,gCAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;AAAlB,MAAA,qBAAA,cAAA,SAAA,mDAAA;AAAA,eAAA,IAAA,aAAA;MAAc,CAAA,EAAI,cAAA,SAAA,mDAAA;AAAA,eAAlB,IAAA,aAAA;MAAc,CAAA;;;;;sEAAd,oBAAkB,CAAA;UAP9B;WAAU;MACT,UAAU;MACV,MAAM;QACJ,gBAAgB;QAChB,gBAAgB;;KAEnB;;;",
+  "names": [],
+  "debugId": "57f9cb4f-c8e1-57ce-a580-434c4c0abd6c"
+}

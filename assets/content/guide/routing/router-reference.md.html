@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-       <p>以下各节重点介绍了一些核心路由器概念和术语。</p>
+    </header>
+    <p>以下各节重点介绍了一些核心路由器概念和术语。</p>
 
   <h2 id="router-events">
     <a href="#router-events" class="docs-anchor" tabindex="-1" aria-label="Link to Router events">路由器事件</a>
@@ -89,7 +90,7 @@
 <td align="left">当导航由于意外错误而失败时触发。</td>
 </tr>
 <tr>
-<td align="left"><a href="api/router/Scroll"><code>Scroll</code></a></td>
+<td align="left"><a href="api/router/Scroll"><code>NavigationSkipped</code></a></td>
 <td align="left">表示一个滚动事件。</td>
 </tr>
 
@@ -114,7 +115,7 @@
       </thead>
       <tbody>
         <tr>
-<td align="left"><a href="/api/router/Router"><code>Router</code></a></td>
+<td align="left"><a href="/api/router/Router"><code>路由器</code></a></td>
 <td align="left">显示活动 URL 的应用组件。管理从一个组件到下一个组件的导航。</td>
 </tr>
 <tr>
@@ -126,11 +127,11 @@
 <td align="left">一个单独的 NgModule，它为浏览应用视图提供必要的提供者和指令。</td>
 </tr>
 <tr>
-<td align="left"><a href="/api/router/Routes"><code>Routes</code></a></td>
+<td align="left"><a href="/api/router/Routes"><code>路由</code></a></td>
 <td align="left">定义一个 Routes 数组，每个条目都将 URL 路径映射到一个组件。</td>
 </tr>
 <tr>
-<td align="left"><a href="/api/router/Route"><code>Route</code></a></td>
+<td align="left"><a href="/api/router/Route"><code>路由</code></a></td>
 <td align="left">Defines how the router should navigate to a component based on a URL pattern. Routes can include paths, components, child routes, guards, resolvers, and resources.</td>
 </tr>
 <tr>
@@ -166,7 +167,9 @@
     </table>
   </div>
   
-  <h2 id="base-href">&lt;base href&gt;</h2>
+  <h2 id="base-href">
+    <a href="#base-href" class="docs-anchor" tabindex="-1" aria-label="Link to &lt;base href&gt;"><code>&lt;base href&gt;</code></a>
+  </h2>
   <p>路由使用浏览器的 <code>history.pushState</code> 进行导航。
 <code>pushState</code> 允许你自定义应用内 URL 路径；例如，<code>localhost:4200/crisis-center</code>。
 应用内 URL 可能与服务器 URL 无法区分。</p>
@@ -184,7 +187,9 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">base</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div>
-  <h3 id="html5-urls-and-the-base-href">HTML5 URL 和 <code>&lt;base href&gt;</code></h3>
+  <h3 id="html5-urls-and-the-base-href">
+    <a href="#html5-urls-and-the-base-href" class="docs-anchor" tabindex="-1" aria-label="Link to HTML5 URLs and the &lt;base href&gt;">HTML5 URL 和 <code>&lt;base href&gt;</code></a>
+  </h3>
   <p>接下来的指南将引用 URL 的不同部分。
 此图概述了这些部分指的是什么：</p>
 <div class="docs-code" hidecopy="true">
@@ -206,10 +211,15 @@
       <li>为路由器提供一个合适的 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a> 值。</li>
 <li>Use root URLs (URLs with an <code>authority</code>) for all web resources: CSS, images, scripts, and template HTML files.
   <ul class="docs-list">
-    <li>对所有 Web 资源：CSS、图片、脚本和模板 HTML 文件使用根 URL（带有 <code>authority</code> 的 URL）。的字符。f&gt;</code> 中的 <a href="/api/animations/query"><code>query</code></a> 仅在使用 <a href="/api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a> 时包含在内。s/query"><code>query</code></a> 仅在使用 <a href="/api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a> 时包含在内。</p>
+    <li><p>对所有 Web 资源：CSS、图片、脚本和模板 HTML 文件使用根 URL（带有 <code>authority</code> 的 URL）。</p>
 </li>
-<li>如果页面中的链接是根 URL（具有 <code>authority</code>），则不使用 <code>&lt;base href&gt;</code>。
-这样，具有 authority 的 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a> 会导致 Angular 创建的所有链接忽略 <code>&lt;base href&gt;</code> 值。，具有 authority 的 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a> 会导致 Angular 创建的所有链接忽略 <code>&lt;base href&gt;</code> 值。</p>
+<li><p><code>&lt;base href&gt;</code> 的 <code>path</code> 应该以“/”结尾，因为浏览器会忽略路径中紧跟最右边“<code>/</code>”的字符。</p>
+</li>
+<li><p>如果 <code>&lt;base href&gt;</code> 包含一个 <a href="/api/animations/query"><code>query</code></a> 部分，那么只有当页面中链接的 <code>path</code> 为空且没有 <a href="/api/animations/query"><code>query</code></a> 时，才会使用该 <a href="/api/animations/query"><code>query</code></a>。
+这意味着 <code>&lt;base href&gt;</code> 中的 <a href="/api/animations/query"><code>query</code></a> 仅在使用 <a href="/api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a> 时包含在内。</p>
+</li>
+<li><p>如果页面中的链接是根 URL（具有 <code>authority</code>），则不使用 <code>&lt;base href&gt;</code>。
+这样，具有 authority 的 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a> 会导致 Angular 创建的所有链接忽略 <code>&lt;base href&gt;</code> 值。</p>
 </li>
 
   </ul>

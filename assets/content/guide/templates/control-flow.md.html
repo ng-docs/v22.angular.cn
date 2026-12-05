@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    
+    </header>
     <p>Angular 模板支持控制流控制块，它们允许你根据条件显示、隐藏和重复元素。</p>
 
   <h2 id="conditionally-display-content-with-if-else-if-and-else">
@@ -44,7 +44,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>这对于引用较长的表达式非常有用，这些表达式在模板中更易于阅读和维护。</p>
 
-  <h2 id="repeat-content-with-the-for-block">使用 <code>@for</code> 控制块重复内容</h2>
+  <h2 id="repeat-content-with-the-for-block">
+    <a href="#repeat-content-with-the-for-block" class="docs-anchor" tabindex="-1" aria-label="Link to Repeat content with the @for block">使用 <code>@for</code> 控制块重复内容</a>
+  </h2>
   <p><code>@for</code> 控制块会循环访问一个集合并重复渲染控制块的内容。该集合可以是任何 JavaScript <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Iteration_protocols" target="_blank">可迭代者</a>，但 Angular 针对 <code>Array</code> 值进行了额外的性能优化。</p>
 <p>一个典型的 <code>@for</code> 循环看起来像这样：</p>
 <div class="docs-code">
@@ -54,7 +56,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>Angular 的 <code>@for</code> 控制块不支持像 JavaScript 的 <code>continue</code> 或 <code>break</code> 这样的流程修改语句。</p>
 
-  <h3 id="why-is-track-in-for-blocks-important">为什么 <code>@for</code> 控制块中的 <code>track</code> 很重要？</h3>
+  <h3 id="why-is-track-in-for-blocks-important">
+    <a href="#why-is-track-in-for-blocks-important" class="docs-anchor" tabindex="-1" aria-label="Link to Why is track in @for blocks important?">为什么 <code>@for</code> 控制块中的 <code>track</code> 很重要？</a>
+  </h3>
   <p><code>track</code> 表达式允许 Angular 维护你的数据和页面上的 DOM 节点之间的关系。这允许 Angular 通过在数据更改时执行最少的必要 DOM 操作来优化性能。</p>
 <p>在循环访问数据集合时，有效地使用 track 可以显着提高应用的渲染性能。</p>
 <p>在 <code>track</code> 表达式中选择一个唯一标识每个条目的属性（Property）。如果你的数据模型包含一个唯一标识属性（通常是 <code>id</code> 或 <code>uuid</code>），请使用此值。如果你的数据不包含这样的字段，请强烈考虑添加一个。</p>
@@ -70,7 +74,9 @@
         <p><strong>NOTE:</strong> Unlike <code>*ngFor</code>, the <code>@for</code> block prioritizes view reuse. If a tracked property changes but the object reference remains the same, Angular updates the view's bindings (including component inputs) rather than destroying and recreating the entire element.</p>
       </div>
       
-  <h3 id="contextual-variables-in-for-blocks"><code>@for</code> 控制块中的上下文变量</h3>
+  <h3 id="contextual-variables-in-for-blocks">
+    <a href="#contextual-variables-in-for-blocks" class="docs-anchor" tabindex="-1" aria-label="Link to Contextual variables in @for blocks"><code>@for</code> 控制块中的上下文变量</a>
+  </h3>
   <p>在 <code>@for</code> 控制块内部，始终有几个隐式变量可用：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -119,7 +125,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>当嵌套 <code>@for</code> 控制块时，别名非常有用，它允许你从内部 <code>@for</code> 控制块读取外部 <code>@for</code> 控制块的变量。</p>
 
-  <h3 id="providing-a-fallback-for-for-blocks-with-the-empty-block">使用 <code>@empty</code> 控制块为 <code>@for</code> 控制块提供后备方案</h3>
+  <h3 id="providing-a-fallback-for-for-blocks-with-the-empty-block">
+    <a href="#providing-a-fallback-for-for-blocks-with-the-empty-block" class="docs-anchor" tabindex="-1" aria-label="Link to Providing a fallback for @for blocks with the @empty block">使用 <code>@empty</code> 控制块为 <code>@for</code> 控制块提供后备方案</a>
+  </h3>
   <p>你可以选择在 <code>@for</code> 控制块内容之后立即包含一个 <code>@empty</code> 部分。当没有条目时，将显示 <code>@empty</code> 控制块的内容：</p>
 <div class="docs-code">
     
@@ -129,7 +137,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">li</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;There are no items.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">li</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h2 id="conditionally-display-content-with-the-switch-block">使用 <code>@switch</code> 控制块有条件地显示内容</h2>
+  <h2 id="conditionally-display-content-with-the-switch-block">
+    <a href="#conditionally-display-content-with-the-switch-block" class="docs-anchor" tabindex="-1" aria-label="Link to Conditionally display content with the @switch block">使用 <code>@switch</code> 控制块有条件地显示内容</a>
+  </h2>
   <p>虽然 <code>@if</code> 控制块在大多数情况下都很棒，但 <code>@switch</code> 控制块提供了另一种有条件渲染数据的语法。它的语法与 JavaScript 的 <code>switch</code> 语句非常相似。</p>
 <div class="docs-code">
     

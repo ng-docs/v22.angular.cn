@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/drag-drop/src/mixed-sorting/app/app.ts",
+    "src/content/examples/drag-drop/src/mixed-sorting/app/app.html"
+  ],
+  "sourcesContent": [
+    "import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';\nimport {Component} from '@angular/core';\n\n/**\n * @title Drag&Drop horizontal wrapping list\n */\n@Component({\n  selector: 'cdk-drag-drop-mixed-sorting-example',\n  templateUrl: 'app.html',\n  styleUrl: 'app.css',\n  imports: [CdkDropList, CdkDrag],\n})\nexport class CdkDragDropMixedSortingExample {\n  items = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];\n\n  drop(event: CdkDragDrop<string[]>) {\n    moveItemInArray(this.items, event.previousIndex, event.currentIndex);\n  }\n}\n",
+    "<div\n  cdkDropList\n  cdkDropListOrientation=\"mixed\"\n  class=\"example-list\"\n  (cdkDropListDropped)=\"drop($event)\"\n>\n  @for (item of items; track item) {\n    <div class=\"example-box\" cdkDrag>{{ item }}</div>\n  }\n</div>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;AACA;;;;ACMI,IAAA,yBAAA,GAAA,OAAA,CAAA;AAAiC,IAAA,iBAAA,CAAA;AAAU,IAAA,uBAAA;;;;AAAV,IAAA,oBAAA;AAAA,IAAA,4BAAA,OAAA;;;ADK/B,IAAO,iCAAP,MAAO,gCAA8B;EACzC,QAAQ,CAAC,QAAQ,OAAO,OAAO,SAAS,QAAQ,QAAQ,OAAO,SAAS,SAAS,MAAM;EAEvF,KAAK,OAA4B;AAC/B,oBAAgB,KAAK,OAAO,MAAM,eAAe,MAAM,YAAY;EACrE;;qCALW,iCAA8B;EAAA;yEAA9B,iCAA8B,WAAA,CAAA,CAAA,qCAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,eAAA,IAAA,0BAAA,SAAA,GAAA,gBAAA,GAAA,oBAAA,GAAA,CAAA,WAAA,IAAA,GAAA,aAAA,CAAA,GAAA,UAAA,SAAA,wCAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACZ3C,MAAA,yBAAA,GAAA,OAAA,CAAA;AAIE,MAAA,qBAAA,sBAAA,SAAA,0EAAA,QAAA;AAAA,eAAsB,IAAA,KAAA,MAAA;MAAY,CAAA;AAElC,MAAA,2BAAA,GAAA,+CAAA,GAAA,GAAA,OAAA,GAAA,mCAAA;AAGF,MAAA,uBAAA;;;AAHE,MAAA,oBAAA;AAAA,MAAA,qBAAA,IAAA,KAAA;;oBDIU,aAAa,OAAO,GAAA,QAAA,CAAA,u+BAAA,EAAA,CAAA;;;sEAEnB,gCAA8B,CAAA;UAN1C;uBACW,uCAAqC,SAGtC,CAAC,aAAa,OAAO,GAAC,UAAA,uOAAA,QAAA,CAAA,48BAAA,EAAA,CAAA;;;;6EAEpB,gCAA8B,EAAA,WAAA,kCAAA,UAAA,+DAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "264e8303-f72e-59f7-bcc3-84c1a87d5915"
+}

@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/content/examples/animations/src/app/enter-and-leave/enter-binding.ts",
+    "src/content/examples/animations/src/app/enter-and-leave/enter-binding.html"
+  ],
+  "sourcesContent": [
+    "// #docplaster\nimport {Component, signal} from '@angular/core';\n\n@Component({\n  selector: 'app-enter-binding',\n  templateUrl: 'enter-binding.html',\n  styleUrls: ['enter-binding.css'],\n})\nexport class EnterBinding {\n  isShown = signal(false);\n\n  toggle() {\n    this.isShown.update((isShown) => !isShown);\n  }\n\n  enterClass = signal('enter-animation');\n}\n",
+    "<!-- #docplaster -->\n<h2><code>animate.enter</code> Binding Example</h2>\n\n<button type=\"button\" class=\"toggle-btn\" (click)=\"toggle()\">Toggle Element</button>\n\n@if (isShown()) {\n  <div class=\"enter-container\" [animate.enter]=\"enterClass()\">\n    <p>The box is entering.</p>\n  </div>\n}\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;AACA;;;;;ACKE,IAAA,4BAAA,GAAA,OAAA,CAAA;AAA6B,IAAA,yBAAA,SAAA,sDAAA;AAAA,MAAA,wBAAA,GAAA;AAAA,YAAA,SAAA,wBAAA;AAAA,aAAA,sBAAA,OAAA,WAAA,CAAA;IAAA,CAAA;AAC3B,IAAA,4BAAA,GAAA,GAAA;AAAG,IAAA,iBAAA,GAAA,sBAAA;AAAoB,IAAA,0BAAA,EAAI;;;ADCzB,IAAO,eAAP,MAAO,cAAY;EACvB,UAAU;IAAO;;;;;;EAEjB,SAAM;AACJ,SAAK,QAAQ,OAAO,CAAC,YAAY,CAAC,OAAO;EAC3C;EAEA,aAAa;IAAO;;;;;;;qCAPT,eAAY;EAAA;yEAAZ,eAAY,WAAA,CAAA,CAAA,mBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,QAAA,UAAA,GAAA,cAAA,GAAA,OAAA,GAAA,CAAA,GAAA,iBAAA,CAAA,GAAA,UAAA,SAAA,sBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACPzB,MAAA,4BAAA,GAAA,IAAA,EAAI,GAAA,MAAA;AAAM,MAAA,iBAAA,GAAA,eAAA;AAAa,MAAA,0BAAA;AAAQ,MAAA,iBAAA,GAAA,kBAAA;AAAe,MAAA,0BAAA;AAE9C,MAAA,4BAAA,GAAA,UAAA,CAAA;AAAyC,MAAA,wBAAA,SAAA,SAAA,gDAAA;AAAA,eAAS,IAAA,OAAA;MAAQ,CAAA;AAAE,MAAA,iBAAA,GAAA,gBAAA;AAAc,MAAA,0BAAA;AAE1E,MAAA,8BAAA,GAAA,qCAAA,GAAA,GAAA,OAAA,CAAA;;;AAAA,MAAA,oBAAA,CAAA;AAAA,MAAA,wBAAA,IAAA,QAAA,IAAA,IAAA,EAAA;;;;;sEDGa,cAAY,CAAA;UALxB;uBACW,qBAAmB,UAAA,ySAAA,QAAA,CAAA,6vBAAA,EAAA,CAAA;;;;6EAIlB,cAAY,EAAA,WAAA,gBAAA,UAAA,4EAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "d42f899f-1847-529a-8b27-915aaead2e26"
+}

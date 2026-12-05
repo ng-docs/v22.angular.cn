@@ -1,4 +1,4 @@
-<div class="docs-api"><header class="docs-reference-header"><span class="docs-reference-category">@angular/core</span><div class="docs-reference-title"><div><h1>@for</h1><div class="docs-api-item-label type-block full">block</div></div><a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/blob/main/tools/manual_api_docs/blocks/for.md#L0-L0" title="View source" aria-label="View source"><i role="presentation" aria-hidden="true" class="material-symbols-outlined">code</i></a></div></header><div><p><code>@for</code> 控制块为集合中的每个条目重复渲染一个控制块的内容。</p>
+<div class="docs-api"><header class="docs-reference-header"><span class="docs-reference-category">@angular/core</span><div class="docs-reference-title"><div><h1>@for</h1><div class="docs-api-item-label type-block full">block</div></div><a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/blob/main/tools/manual_api_docs/blocks/for.md#L0-L0" title="查看源码" aria-label="查看源码"><i role="presentation" aria-hidden="true" class="material-symbols-outlined">code</i></a></div></header><div><p><code>@for</code> 控制块为集合中的每个条目重复渲染一个控制块的内容。</p>
 
   <h2 id="syntax">
     <a href="#syntax" class="docs-anchor" tabindex="-1" aria-label="Link to Syntax">语法</a>
@@ -18,13 +18,17 @@
 <p>你可以选择在 <code>@for</code> 控制块内容之后立即包含一个 <code>@empty</code> 区块。当没有条目时，将显示 <code>@empty</code> 控制块的内容。</p>
 <p>Angular 的 <code>@for</code> 控制块不支持像 JavaScript 的 <code>continue</code> 或 <code>break</code> 这样的流程修改语句。</p>
 
-  <h3 id="track-and-objects-identity"><code>track</code> 和对象标识</h3>
+  <h3 id="track-and-objects-identity">
+    <a href="#track-and-objects-identity" class="docs-anchor" tabindex="-1" aria-label="Link to track and objects identity"><code>track</code> 和对象标识</a>
+  </h3>
   <p><code>track</code> 表达式的值决定了一个键，该键用于将数组条目与 DOM 中的视图相关联。清晰地指示条目标识，使 Angular 可以在集合中添加、删除或移动条目时执行最少的 DOM 操作集。</p>
 <p>为了优化性能，尤其是在遍历不可变数据的循环中，请确保有效地使用 track 表达式来唯一标识每个条目。由于可能导致性能不佳，因此 <code>@for</code> 循环需要 <code>track</code> 表达式。</p>
 <p>对于保持静态的集合，<code>track $index</code> 提供了一种直接的跟踪机制。对于经历添加、删除或重新排序的动态集合，请选择每个条目的唯一属性作为跟踪键。</p>
 <p>Track expressions can only reference <code>$index</code>, the item, and properties and methods of the component class. If the <code>let</code> segment of the <code>@for</code> block introduced an alias for <code>$index</code>, that alias may also be referenced.</p>
 
-  <h3 id="index-and-other-contextual-variables"><code>$index</code> 和其他上下文变量</h3>
+  <h3 id="index-and-other-contextual-variables">
+    <a href="#index-and-other-contextual-variables" class="docs-anchor" tabindex="-1" aria-label="Link to $index and other contextual variables"><code>$index</code> 和其他上下文变量</a>
+  </h3>
   <p>在 <code>@for</code> 内容内部，始终有几个隐式变量可用：</p>
 
   <div class="docs-table docs-scroll-track-transparent">

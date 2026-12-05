@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/app/features/docs/docs.component.ts",
+    "src/app/features/docs/docs.component.html"
+  ],
+  "sourcesContent": [
+    "/*!\n * @license\n * Copyright Google LLC All Rights Reserved.\n *\n * Use of this source code is governed by an MIT-style license that can be\n * found in the LICENSE file at https://angular.dev/license\n */\n\nimport {Component, computed, input} from '@angular/core';\nimport {DocContent, DocViewer} from '@angular/docs';\n\n@Component({\n  selector: 'docs-docs',\n  imports: [DocViewer],\n  styleUrls: ['./docs.component.scss'],\n  templateUrl: './docs.component.html',\n  host: {\n    '[class.overview]': 'isOverview()',\n  },\n})\nexport default class DocsComponent {\n  // Based on current route, proper static content for doc page is fetched.\n  // In case when exists example-viewer placeholders, then ExampleViewer\n  // components are going to be rendered.\n\n  docContent = input<DocContent>();\n  isOverview = computed(() => this.docContent()?.id.includes('what-is-angular'));\n}\n",
+    "@let docContent = this.docContent();\n@if (docContent) {\n  <main\n    docsViewer\n    class=\"docs-viewer\"\n    [class.overview]=\"isOverview()\"\n    [docContent]=\"docContent.contents\"\n    [hasToc]=\"true\"\n  ></main>\n}\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAQA;;AARA;;;;;;;;;ACEE,IAAA,oBAAA,GAAA,QAAA,CAAA;;;;;AAGE,IAAA,sBAAA,YAAA,OAAA,WAAA,CAAA;AACA,IAAA,qBAAA,cAAA,cAAA,QAAA,EAAkC,UAAA,IAAA;;;ADctC,IAAqB,gBAArB,MAAqB,eAAa;;;;EAKhC,aAAa;;;;;;EACb,aAAa;IAAS,MAAM,KAAK,WAAU,GAAI,GAAG,SAAS,iBAAiB;;;;;;;qCANzD,gBAAa;EAAA;yEAAb,gBAAa,WAAA,CAAA,CAAA,WAAA,CAAA,GAAA,UAAA,GAAA,cAAA,SAAA,2BAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;AAAb,MAAA,sBAAA,YAAA,IAAA,WAAA,CAAY;;;;ACpBjC,MAAA,uBAAA,CAAA;AACA,MAAA,8BAAA,GAAA,sCAAA,GAAA,GAAA,QAAA,CAAA;;;4BADA,qBAAkB,IAAA,WAAA,CAAiB;AACnC,MAAA,oBAAA;AAAA,MAAA,wBAAA,gBAAA,IAAA,EAAA;;oBDYY,SAAS,GAAA,QAAA,CAAA,4jBAAA,EAAA,CAAA;;;sEAOA,eAAa,CAAA;UATjC;uBACW,aAAW,SACZ,CAAC,SAAS,GAAC,MAGd;MACJ,oBAAoB;OACrB,UAAA,iOAAA,QAAA,CAAA,ggBAAA,EAAA,CAAA;;;;6EAEkB,eAAa,EAAA,WAAA,iBAAA,UAAA,2CAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "5fbd7ebb-032b-5a61-a7d8-3dac70c3ebb9"
+}

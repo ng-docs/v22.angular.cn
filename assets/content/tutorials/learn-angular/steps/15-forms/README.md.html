@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-        <p>表单是许多应用的重要组成部分，因为它们让你的应用能够接受用户输入。让我们来学习一下 Angular 中是如何处理表单的。</p>
+    </header>
+    <p>表单是许多应用的重要组成部分，因为它们让你的应用能够接受用户输入。让我们来学习一下 Angular 中是如何处理表单的。</p>
 <p>在 Angular 中，有两种类型的表单：模板驱动型和响应式。在接下来的几个活动中，你将学习这两种表单。</p>
 
       <div class="docs-alert docs-alert-note">
@@ -27,7 +28,7 @@
     <a href="#create-an-input-field" class="docs-anchor" tabindex="-1" aria-label="Link to Create an input field">创建一个输入字段</a>
   </h3>
   
-      <p>In <code>user.ts</code>, update the template by adding a text input with the <code>id</code> set to <code>framework</code>, type set to <code>text</code>.</p>
+      <p>在 <code>user.ts</code> 中，通过添加一个文本输入框来更新模板，将其 <code>id</code> 设置为 <code>framework</code>，类型设置为 <code>text</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"framework"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -35,30 +36,39 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"framework"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
-    " aria-hidden="true"></span>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="import-formsmodule">
-    <a href="#import-formsmodule" class="docs-anchor" tabindex="-1" aria-label="Link to Import FormsModule">Import <code>FormsModule</code></a>
+    <a href="#import-formsmodule" class="docs-anchor" tabindex="-1" aria-label="Link to Import FormsModule">导入 <code>FormsModule</code></a>
   </h3>
   
-      <p>For this form to use Angular features that enable data binding to forms, you'll need to import the <a href="/api/forms/FormsModule"><code>FormsModule</code></a>.</p>
-<p>Import the <a href="/api/forms/FormsModule"><code>FormsModule</code></a> from <code>@angular/forms</code> and add it to the <code>imports</code> array of the <code>来自拦截机制或后端的自定义事件。</code>.</p>
+      <p>为了让此表单使用支持表单数据绑定的 Angular 功能，你需要导入 <a href="/api/forms/FormsModule"><code>FormsModule</code></a>。</p>
+<p>从 <code>@angular/forms</code> 导入 <a href="/api/forms/FormsModule"><code>FormsModule</code></a>，并将其添加到 <code>User</code> 的 <code>imports</code> 数组中。</p>
 <div class="docs-code">
     
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormsModule">FormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span></span>
 <span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/FormsModule">FormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> 来自拦截机制或后端的自定义事件。</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
-     tabindex="-1" aria-label="Link to Add binding to the value of the input">为输入框的值添加绑定</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-binding-to-the-value-of-the-input">
+    <a href="#add-binding-to-the-value-of-the-input" class="docs-anchor" tabindex="-1" aria-label="Link to Add binding to the value of the input">为输入框的值添加绑定</a>
   </h3>
   
-      <p>The <a href="/api/forms/FormsModule"><code>FormsModule</code></a> has a directive called <a href="/api/forms/NgModel"><code>ngModel</code></a> that binds the value of the input to a property in your class.</p>
-<p>Update the input to use the <a href="/api/forms/NgModel"><code>ngModel</code></a> directive, specifically with the following syntax <code>[(ngModel)]=&quot;favoriteFramework&quot;</code> to bind to the <code>favoriteFramework</code> property.</p>
+      <p><code>FormsModule</code> 有一个名为 <code>ngModel</code> 的指令，它将输入的值绑定到你类中的一个属性。</p>
+<p>更新输入框以使用 <code>ngModel</code> 指令，特别是使用以下语法 <code>[(ngModel)]="favoriteFramework"</code> 来绑定到 <code>favoriteFramework</code> 属性（Property）。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"framework"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -68,7 +78,11 @@
   </div><p>在你做出更改后，尝试在输入字段中输入一个值。注意它如何在屏幕上更新（是的，非常酷）。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The syntax <code>[()]</code> is known as "banana in a box" but it represents two-way binding: property binding and event binding. Learn more in the <a href="guide/templates/two-way-binding">Angular docs about two-way data binding</a>.</p>
+        <p>注意：<code>[()]</code> 语法被称为“香蕉入盒”，但它代表双向绑定：属性（Property）绑定和事件绑定。在关于双向数据绑定的 <a href="guide/templates/two-way-binding">Angular 文档</a> 中了解更多信息。</p>
       </div>
       
+    </li>
     
+    </ol>
+    <p>你现在已经朝着使用 Angular 构建表单迈出了重要的第一步。</p>
+<p>做得好。让我们保持势头！</p>

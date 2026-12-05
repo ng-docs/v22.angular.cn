@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-        
+    </header>
+    
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> While this guide is being updated for Vitest, some descriptions and examples of utility APIs are currently presented within the context of Karma/Jasmine. We are actively working to provide Vitest equivalents and updated guidance where applicable.</p>
       </div>
@@ -43,7 +44,9 @@
   </div>
   <p>For handling complex asynchronous scenarios or testing legacy Zone.js-based applications, see the <a href="guide/testing/zone-js-testing-utilities">Zone.js Testing Utilities</a> guide.</p>
 
-  <h2 id="testbed-class-summary"><code>TestBed</code> 类摘要</h2>
+  <h2 id="testbed-class-summary">
+    <a href="#testbed-class-summary" class="docs-anchor" tabindex="-1" aria-label="Link to TestBed class summary"><code>TestBed</code> 类摘要</a>
+  </h2>
   <p><a href="/api/core/testing/TestBed"><code>TestBed</code></a> 类是主要的 Angular 测试工具之一。
 它的 API 非常庞大，在您一点一点地探索它之前可能会让人不知所措。
 在尝试理解整个 API 之前，请先阅读本指南的开头部分以掌握基础知识。</p>
@@ -113,7 +116,7 @@
 </tr>
 <tr>
 <td align="left"><code>initTestEnvironment</code></td>
-<td align="left">Initialize the testing environment for the entire test run. <br /> The testing shims call it for you so there is rarely a reason for you to call it yourself. <br /> Call this method <em>exactly once</em>. To change this default in the middle of a test run, call <code>resetTestEnvironment</code> first. <br /> Specify a default Angular testing module and a <a href="/api/core/PlatformRef"><code>PlatformRef</code></a>. Alternatives for non-browser platforms are available in the general form <code>@angular/platform-&lt;platform_name&gt;/testing</code>.</td>
+<td align="left">Initialize the testing environment for the entire test run. <br /> 测试 shim 会为你调用它，因此你很少需要自己调用。 <br /> Call this method <em>exactly once</em>. To change this default in the middle of a test run, call <code>resetTestEnvironment</code> first. <br /> Specify a default Angular testing module and a <a href="/api/core/PlatformRef"><code>PlatformRef</code></a>. Alternatives for non-browser platforms are available in the general form <code>@angular/platform-&lt;platform_name&gt;/testing</code>.</td>
 </tr>
 <tr>
 <td align="left"><code>resetTestEnvironment</code></td>
@@ -169,7 +172,9 @@ These are rarely needed.</p>
     </table>
   </div>
   
-  <h3 id="componentfixture-methods">详情</h3>
+  <h3 id="componentfixture-methods">
+    <a href="#componentfixture-methods" class="docs-anchor" tabindex="-1" aria-label="Link to ComponentFixture methods">详情</a>
+  </h3>
   <p>The <em>fixture</em> methods cause Angular to perform certain tasks on the component tree.
 Call these methods to trigger Angular behavior in response to simulated user action.</p>
 <p>由 <a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent</code></a> 创建的组件类的实例。</p>
@@ -306,15 +311,16 @@ Call these methods to trigger Angular behavior in response to simulated user act
       </thead>
       <tbody>
         <tr>
-<td align="left"><a href="/api/platform-browser/By#all"><code>By.all</code></a></td>
+<td align="left"><a href="/api/platform-browser/By#all"><code>在源组件模板中查找此元素的位置。</code></a></td>
 <td align="left">references</td>
 </tr>
 <tr>
-<td align="left"><a href="/api/platform-browser/By#css"><code>By.css(selector)</code></a></td>
+<td align="left"><a href="/api/platform-browser/By#css"><code>与模板局部变量（例如，<code>#foo</code>）关联的对象字典，按局部变量名键控。</code></a></td>
 <td align="left"><code>DebugElement.query(predicate)</code> 和 <code>DebugElement.queryAll(predicate)</code> 方法接受一个谓词，该谓词会过滤源元素的子树以匹配 <code>DebugElement</code>。</td>
 </tr>
 <tr>
-<td align="left"><a href="/api/platform-browser/By#directive"><code>By.directive(directive)</code></a></td>
+<td align="left"><a href="/api/platform-browser/By#directive"><code>谓词是任何接受 <a href="/api/core/DebugElement"><code>DebugElement</code></a> 并返回<em>真值</em>的方法。
+以下示例查找所有引用名为“content”的模板局部变量的 <code>DebugElements</code>：</code></a></td>
 <td align="left">app/demo/demo.testbed.spec.ts</td>
 </tr>
 

@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-      <p>对于大多数应用来说，都会出现应用需要多个页面的情况。当这种情况不可避免地发生时，路由就会成为关乎用户体验性能的重要部分。</p>
+    </header>
+    <p>对于大多数应用来说，都会出现应用需要多个页面的情况。当这种情况不可避免地发生时，路由就会成为关乎用户体验性能的重要部分。</p>
 
       <div class="docs-alert docs-alert-note">
         <p>注意：在深入指南中了解有关<a href="/guide/routing">路由</a>的更多信息。</p>
@@ -26,31 +27,34 @@
     <a href="#create-an-approutests-file" class="docs-anchor" tabindex="-1" aria-label="Link to Create an app.routes.ts file">创建一个 app.routes.ts 文件</a>
   </h3>
   
-      <p>Inside <code>src/app/app.routes.ts</code>, make the following changes:</p>
+      <p>在 <code>app.routes.ts</code> 文件中，进行如下更改：</p>
 
     <ol class="docs-ordered-list">
-      <li>Import <a href="/api/router/Routes"><code>路由</code></a> from the <code>@angular/router</code> package.</li>
-<li>Export a constant called <code>routes</code> of type <a href="/api/router/Routes"><code>路由</code></a>, assign it <code>[]</code> as the value.</li>
+      <li>从 <code>@angular/router</code> 包导入 <a href="/api/router/Routes"><code>Routes</code></a>。</li>
+<li>导出一个名为 <code>routes</code> 的常量，类型为 <a href="/api/router/Routes"><code>Routes</code></a>，并将其值赋为 <code>[]</code>。</li>
 
     </ol>
     <div class="docs-code">
     
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Routes">路由</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/Routes">路由</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [];</span></span></code></pre>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [];</span></span></code></pre>
   </div>
-    >
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="add-routing-to-provider">
     <a href="#add-routing-to-provider" class="docs-anchor" tabindex="-1" aria-label="Link to Add routing to provider">将路由添加到提供者</a>
   </h3>
   
-      <p>In <code>app.config.ts</code>, configure the app to Angular Router with the following steps:</p>
+      <p>在 <code>app.config.ts</code> 中，通过以下步骤将应用配置为使用 Angular 路由器：</p>
 
     <ol class="docs-ordered-list">
-      <li>Import the <a href="/api/router/provideRouter"><code>provideRouter</code></a> function from <code>@angular/router</code>.</li>
-<li>Import <code>routes</code> from the <code>./app.routes.ts</code>.</li>
-<li>Call the <a href="/api/router/provideRouter"><code>provideRouter</code></a> function with <code>routes</code> passed in as an argument in the <code>providers</code> array.</li>
+      <li>从 <code>@angular/router</code> 导入 <a href="/api/router/provideRouter"><code>provideRouter</code></a> 函数。</li>
+<li>从 <code>./app.routes.ts</code> 中导入 <code>routes</code>。</li>
+<li>在 <code>providers</code> 数组中调用 <a href="/api/router/provideRouter"><code>provideRouter</code></a> 函数，并将 <code>routes</code> 作为参数传入。</li>
 
     </ol>
     <div class="docs-code">
@@ -63,15 +67,20 @@
 <span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes)],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
-    utlet-in-the-component">
-    <a href="#import-routeroutlet-in-the-component" class="docs-anchor" tabindex="-1" aria-label="Link to Import RouterOutlet in the component">Import <code>RouterOutlet</code> in the component</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-routeroutlet-in-the-component">
+    <a href="#import-routeroutlet-in-the-component" class="docs-anchor" tabindex="-1" aria-label="Link to Import RouterOutlet in the component">在组件中导入 <code>RouterOutlet</code></a>
   </h3>
   
-      <p>Finally, to make sure your app is ready to use the Angular Router, you need to tell the app where you expect the router to display the desired content. Accomplish that by using the <a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> directive from <code>@angular/router</code>.</p>
-<p>Update the template for <code>App</code> by adding <code>&lt;router-outlet /&gt;</code></p>
+      <p>最后，为了确保您的应用已准备好使用 Angular 路由，您需要告诉应用您期望路由在哪里显示所需内容。通过使用来自 <code>@angular/router</code> 的 <a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> 指令来完成此操作。</p>
+<p>通过添加 <code>&lt;router-outlet /&gt;</code> 来更新 <code>App</code> 的模板</p>
 <div class="docs-code">
     
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">nav</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -85,4 +94,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
+    </li>
     
+    </ol>
+    <p><span class="docs-emoji">你的应用现在已设置为使用 Angular 路由器。干得漂亮！🙌</span></p>
+<p>保持势头，继续学习下一步，为我们的应用定义路由。</p>
