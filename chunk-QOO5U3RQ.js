@@ -97,17 +97,17 @@ var _c0 = ["featuresSection"];
 var Home_Defer_40_DepsFn = () => [
   TabContent,
   /* @ts-ignore */
-  import("./chunk-BNRXBKPH.js").then((m) => m.SignalsDemo)
+  import("./chunk-BOCG6ZUB.js").then((m) => m.SignalsDemo)
 ];
 var Home_Defer_44_DepsFn = () => [
   TabContent,
   /* @ts-ignore */
-  import("./chunk-RIAT7X5P.js").then((m) => m.ControlFlowExample)
+  import("./chunk-RR4SKEOF.js").then((m) => m.ControlFlowExample)
 ];
 var Home_Defer_48_DepsFn = () => [
   TabContent,
   /* @ts-ignore */
-  import("./chunk-2MQFQGPM.js").then((m) => m.DeferrableViewsExample)
+  import("./chunk-B32C6FQT.js").then((m) => m.DeferrableViewsExample)
 ];
 var Home_Defer_52_DepsFn = () => [
   TabContent,
@@ -1255,11 +1255,11 @@ section[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadataAsync(Home, () => [
     /* @ts-ignore */
-    import("./chunk-BNRXBKPH.js").then((m) => m.SignalsDemo),
+    import("./chunk-BOCG6ZUB.js").then((m) => m.SignalsDemo),
     /* @ts-ignore */
-    import("./chunk-RIAT7X5P.js").then((m) => m.ControlFlowExample),
+    import("./chunk-RR4SKEOF.js").then((m) => m.ControlFlowExample),
     /* @ts-ignore */
-    import("./chunk-2MQFQGPM.js").then((m) => m.DeferrableViewsExample),
+    import("./chunk-B32C6FQT.js").then((m) => m.DeferrableViewsExample),
     /* @ts-ignore */
     import("./chunk-PYWPSLA2.js").then((m) => m.HydrationExample)
   ], (SignalsDemo, ControlFlowExample, DeferrableViewsExample, HydrationExample) => {
@@ -2319,4 +2319,4 @@ export {
   Home as default
 };
 //# debugId=f9eb9378-e4fc-5570-8262-ec5fffafc254
-//# sourceMappingURL=chunk-KHVEKOXK.js.map
+//# sourceMappingURL=chunk-QOO5U3RQ.js.map

@@ -1,6 +1,6 @@
 import {
   CodeBlock
-} from "./chunk-4GBOA4R5.js";
+} from "./chunk-GGURMKTL.js";
 import "./chunk-5IENGQLT.js";
 import "./chunk-PKFBNYK3.js";
 import "./chunk-VFPBS7WX.js";
@@ -258,4 +258,4 @@ export {
   SignalsDemo
 };
 //# debugId=bd55b0b0-feb0-55eb-becc-d566dbd5c552
-//# sourceMappingURL=chunk-BNRXBKPH.js.map
+//# sourceMappingURL=chunk-BOCG6ZUB.js.map

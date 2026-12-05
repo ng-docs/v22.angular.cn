@@ -7808,7 +7808,7 @@ var CodeBlock = class _CodeBlock {
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(CodeBlock, [{
     type: Component,
-    args: [{ selector: "adev-code-block", template: `<pre><code [innerHTML]="highlightedCode.value()"></code></pre>`, styles: ["/* angular:styles/component:scss;27d620523b8f463f;/tmp/bazel_v22_new/sandbox/processwrapper-sandbox/11338/execroot/_main/bazel-out/k8-fastbuild/bin/adev/src/app/features/home/components/code-block/code-block.ts */\n::ng-deep pre {\n  margin: 0;\n}\n/*# sourceMappingURL=code-block.css.map */\n"] }]
+    args: [{ selector: "adev-code-block", template: `<pre><code [innerHTML]="highlightedCode.value()"></code></pre>`, styles: ["/* angular:styles/component:scss;27d620523b8f463f;/tmp/bazel_v22_new/sandbox/processwrapper-sandbox/11390/execroot/_main/bazel-out/k8-fastbuild/bin/adev/src/app/features/home/components/code-block/code-block.ts */\n::ng-deep pre {\n  margin: 0;\n}\n/*# sourceMappingURL=code-block.css.map */\n"] }]
   }], null, { code: [{ type: Input, args: [{ isSignal: true, alias: "code", required: true }] }], language: [{ type: Input, args: [{ isSignal: true, alias: "language", required: false }] }] });
 })();
 (() => {
@@ -7819,4 +7819,4 @@ export {
   CodeBlock
 };
 //# debugId=b4f33b2f-1e11-5da4-b252-3d797fdac71e
-//# sourceMappingURL=chunk-4GBOA4R5.js.map
+//# sourceMappingURL=chunk-GGURMKTL.js.map

@@ -1,6 +1,6 @@
 import {
   CodeBlock
-} from "./chunk-4GBOA4R5.js";
+} from "./chunk-GGURMKTL.js";
 import "./chunk-5IENGQLT.js";
 import "./chunk-PKFBNYK3.js";
 import "./chunk-VFPBS7WX.js";
@@ -169,4 +169,4 @@ export {
   DeferrableViewsExample
 };
 //# debugId=5e613805-9199-50cc-ba0b-5c7a0dd33527
-//# sourceMappingURL=chunk-2MQFQGPM.js.map
+//# sourceMappingURL=chunk-B32C6FQT.js.map

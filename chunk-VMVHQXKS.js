@@ -1,8 +1,8 @@
 import {
   injectNodeRuntimeSandbox
-} from "./chunk-AZTMOO2W.js";
+} from "./chunk-BSD67DLR.js";
 import "./chunk-YDP3TEJL.js";
-import "./chunk-4AQ2H4GO.js";
+import "./chunk-2NKZ6S6G.js";
 import "./chunk-XOO7S43G.js";
 import "./chunk-XS5GW5JD.js";
 import {
@@ -10,7 +10,7 @@ import {
   CdkMenuItem,
   CdkMenuTrigger
 } from "./chunk-D23KQ2I7.js";
-import "./chunk-OSTYWCJQ.js";
+import "./chunk-3TKQJ5MO.js";
 import "./chunk-GRY3RHA2.js";
 import {
   IconComponent
@@ -167,7 +167,7 @@ var PlaygroundComponent = class _PlaygroundComponent {
   isServer = isPlatformServer(inject(PLATFORM_ID));
   router = inject(Router);
   route = inject(ActivatedRoute);
-  editorTutorialManager = injectAsync(() => import("./chunk-N773D4B2.js").then((c) => c.EmbeddedTutorialManager));
+  editorTutorialManager = injectAsync(() => import("./chunk-G67I2T3W.js").then((c) => c.EmbeddedTutorialManager));
   templates = routes_default.templates;
   defaultTemplate = routes_default.defaultTemplate;
   starterTemplate = routes_default.starterTemplate;
@@ -197,7 +197,7 @@ var PlaygroundComponent = class _PlaygroundComponent {
     });
     forkJoin({
       nodeRuntimeSandbox: injectNodeRuntimeSandbox(this.environmentInjector),
-      embeddedEditorComponent: import("./chunk-N773D4B2.js").then((c) => c.EmbeddedEditor)
+      embeddedEditorComponent: import("./chunk-G67I2T3W.js").then((c) => c.EmbeddedEditor)
     }).pipe(tap(({ nodeRuntimeSandbox, embeddedEditorComponent }) => {
       this.nodeRuntimeSandbox = nodeRuntimeSandbox;
       this.embeddedEditorComponent.set(embeddedEditorComponent);
@@ -270,4 +270,4 @@ export {
   PlaygroundComponent as default
 };
 //# debugId=ec2c653c-65a2-5074-abab-6e3cd0fe2339
-//# sourceMappingURL=chunk-ARWMYED6.js.map
+//# sourceMappingURL=chunk-VMVHQXKS.js.map

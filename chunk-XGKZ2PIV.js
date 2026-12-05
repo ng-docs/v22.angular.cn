@@ -1,9 +1,9 @@
 import {
   NodeRuntimeSandbox,
   PACKAGE_MANAGER
-} from "./chunk-4AQ2H4GO.js";
+} from "./chunk-2NKZ6S6G.js";
 import "./chunk-XOO7S43G.js";
-import "./chunk-OSTYWCJQ.js";
+import "./chunk-3TKQJ5MO.js";
 import "./chunk-GRY3RHA2.js";
 import "./chunk-PKFBNYK3.js";
 import "./chunk-VFPBS7WX.js";
@@ -39,4 +39,4 @@ export {
   PACKAGE_MANAGER
 };
 //# debugId=63937638-d6a4-59b6-8ed2-3b91ede6aecb
-//# sourceMappingURL=chunk-SPNJZKPC.js.map
+//# sourceMappingURL=chunk-XGKZ2PIV.js.map

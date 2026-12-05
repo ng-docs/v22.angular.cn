@@ -86,7 +86,7 @@ var ErrorSnackBar = class _ErrorSnackBar {
     >
       {{ actionText }}
     </button>
-  `, imports: [MatSnackBarAction], styles: ["/* angular:styles/component:scss;aca3e7b4512913b1;/tmp/bazel_v22_new/sandbox/processwrapper-sandbox/11338/execroot/_main/bazel-out/k8-fastbuild/bin/adev/src/app/core/services/errors-handling/error-snack-bar.ts */\n:host {\n  display: flex;\n  align-items: center;\n}\n:host .error-snack-bar-angie {\n  width: 40px;\n  height: auto;\n  margin-right: 16px;\n  flex-shrink: 0;\n  transform: scale(1.53);\n  transform-origin: center;\n}\n:host p {\n  margin: 0;\n  flex: 1;\n  font: inherit;\n}\n:host button {\n  margin-left: 16px;\n  flex-shrink: 0;\n}\n/*# sourceMappingURL=error-snack-bar.css.map */\n"] }]
+  `, imports: [MatSnackBarAction], styles: ["/* angular:styles/component:scss;aca3e7b4512913b1;/tmp/bazel_v22_new/sandbox/processwrapper-sandbox/11390/execroot/_main/bazel-out/k8-fastbuild/bin/adev/src/app/core/services/errors-handling/error-snack-bar.ts */\n:host {\n  display: flex;\n  align-items: center;\n}\n:host .error-snack-bar-angie {\n  width: 40px;\n  height: auto;\n  margin-right: 16px;\n  flex-shrink: 0;\n  transform: scale(1.53);\n  transform-origin: center;\n}\n:host p {\n  margin: 0;\n  flex: 1;\n  font: inherit;\n}\n:host button {\n  margin-left: 16px;\n  flex-shrink: 0;\n}\n/*# sourceMappingURL=error-snack-bar.css.map */\n"] }]
   }], () => [], null);
 })();
 (() => {
@@ -97,4 +97,4 @@ export {
   ErrorSnackBar
 };
 //# debugId=e6b0726a-7768-5439-85b0-f6486b0a513b
-//# sourceMappingURL=chunk-OSTYWCJQ.js.map
+//# sourceMappingURL=chunk-3TKQJ5MO.js.map

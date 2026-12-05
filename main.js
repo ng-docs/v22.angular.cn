@@ -20,7 +20,7 @@ import {
 } from "./chunk-D23KQ2I7.js";
 import {
   ErrorSnackBar
-} from "./chunk-OSTYWCJQ.js";
+} from "./chunk-3TKQJ5MO.js";
 import {
   MatSnackBar
 } from "./chunk-GRY3RHA2.js";
@@ -2120,7 +2120,7 @@ var environment_default = {
  * found in the LICENSE file at https://angular.dev/license
  */
 var PREVIEWS_COMPONENTS_MAP = {
-  ["adev/src/content/examples/v21-game-world/src/app/app.ts"]: () => import("./chunk-WGI7ZVC3.js").then((c) => c.App),
+  ["adev/src/content/examples/v21-game-world/src/app/app.ts"]: () => import("./chunk-B3VHZJ2Q.js").then((c) => c.App),
   ["adev/src/content/examples/accessibility/src/app/app.component.ts"]: () => import("./chunk-FCRDEVES.js").then((c) => c.AppComponent),
   ["adev/src/content/examples/accessibility/src/app/progress-bar.component.ts"]: () => import("./chunk-B2ZQYM6A.js").then((c) => c.ExampleProgressbarComponent),
   ["adev/src/content/examples/angular-compiler-options/src/app/app.component.ts"]: () => import("./chunk-DHT6DS6I.js").then((c) => c.AppComponent),
@@ -2978,7 +2978,7 @@ var commonReferenceRouteData = {
   displaySecondaryNav: true
 };
 var referencePageRoutes = mapNavigationItemsToRoutes(referenceNavigationItems.filter((r) => r.path === DEFAULT_PAGES.REFERENCE), __spreadValues({
-  loadComponent: () => import("./chunk-SNA245WF.js"),
+  loadComponent: () => import("./chunk-KTSDA3JA.js"),
   data: commonReferenceRouteData
 }, false ? { \u0275entryName: "src/app/features/references/api-reference-list/api-reference-list.component.ts" } : {}));
 var updateGuidePageRoute = __spreadValues({
@@ -3014,7 +3014,7 @@ var docsTutorialsRoutes = mapNavigationItemsToRoutes(tutorialsNavigationItems.fi
   data: __spreadValues({}, commonTutorialRouteData)
 }, false ? { \u0275entryName: "src/app/features/docs/docs.component.ts" } : {}));
 var tutorialComponentRoutes = mapNavigationItemsToRoutes(tutorialsNavigationItems.filter((route) => route.path !== DEFAULT_PAGES.TUTORIALS), __spreadValues({
-  loadComponent: () => import("./chunk-HIKAQHRC.js"),
+  loadComponent: () => import("./chunk-JVQ5DUVA.js"),
   data: __spreadValues({}, commonTutorialRouteData)
 }, false ? { \u0275entryName: "src/app/features/tutorial/tutorial.component.ts" } : {}));
 var TUTORIALS_ROUTES = [...docsTutorialsRoutes, ...tutorialComponentRoutes];
@@ -3032,7 +3032,7 @@ var routes = [
     children: [
       __spreadValues({
         path: "",
-        loadComponent: () => import("./chunk-KHVEKOXK.js"),
+        loadComponent: () => import("./chunk-QOO5U3RQ.js"),
         data: { label: "Home" }
       }, false ? { \u0275entryName: "src/app/features/home/home.component.ts" } : {}),
       {
@@ -3045,7 +3045,7 @@ var routes = [
       },
       __spreadValues({
         path: PAGE_PREFIX.PLAYGROUND,
-        loadComponent: () => import("./chunk-ARWMYED6.js"),
+        loadComponent: () => import("./chunk-VMVHQXKS.js"),
         data: __spreadProps(__spreadValues({}, commonTutorialRouteData), { label: "Playground" })
       }, false ? { \u0275entryName: "src/app/features/playground/playground.component.ts" } : {}),
       ...SUB_NAVIGATION_ROUTES,

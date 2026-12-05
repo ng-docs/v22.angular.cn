@@ -4235,19 +4235,19 @@ var shortLabelsMap = {
   [ApiItemType.INITIALIZER_API_FUNCTION]: "IA"
 };
 var fullLabelsMap = {
-  [ApiItemType.BLOCK]: "Block",
-  [ApiItemType.CLASS]: "Class",
-  [ApiItemType.CONST]: "Const",
-  [ApiItemType.DECORATOR]: "Decorator",
-  [ApiItemType.DIRECTIVE]: "Directive",
-  [ApiItemType.ELEMENT]: "Element",
-  [ApiItemType.ENUM]: "Enum",
-  [ApiItemType.FUNCTION]: "Function",
-  [ApiItemType.INTERFACE]: "Interface",
-  [ApiItemType.PIPE]: "Pipe",
-  [ApiItemType.NG_MODULE]: "Module",
-  [ApiItemType.TYPE_ALIAS]: "Type Alias",
-  [ApiItemType.INITIALIZER_API_FUNCTION]: "Initializer API"
+  [ApiItemType.BLOCK]: "\u5757",
+  [ApiItemType.CLASS]: "\u7C7B",
+  [ApiItemType.CONST]: "\u5E38\u91CF",
+  [ApiItemType.DECORATOR]: "\u88C5\u9970\u5668",
+  [ApiItemType.DIRECTIVE]: "\u6307\u4EE4",
+  [ApiItemType.ELEMENT]: "\u5143\u7D20",
+  [ApiItemType.ENUM]: "\u679A\u4E3E",
+  [ApiItemType.FUNCTION]: "\u51FD\u6570",
+  [ApiItemType.INTERFACE]: "\u63A5\u53E3",
+  [ApiItemType.PIPE]: "\u7BA1\u9053",
+  [ApiItemType.NG_MODULE]: "\u6A21\u5757",
+  [ApiItemType.TYPE_ALIAS]: "\u7C7B\u578B\u522B\u540D",
+  [ApiItemType.INITIALIZER_API_FUNCTION]: "\u521D\u59CB\u5316\u5668 API"
 };
 
 // src/app/features/references/api-item-label/api-item-label.component.ts
@@ -4386,7 +4386,7 @@ var ApiItemsSection = class _ApiItemsSection {
   static \u0275fac = function ApiItemsSection_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _ApiItemsSection)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ApiItemsSection, selectors: [["adev-api-items-section"]], inputs: { group: [1, "group"] }, decls: 7, vars: 3, consts: [[1, "adev-api-items-section-header"], [3, "id"], ["routerLink", "/api", "queryParamsHandling", "preserve", "tabindex", "-1", 1, "adev-api-anchor", 3, "fragment"], [1, "adev-api-items-section-grid"], [3, "adev-api-items-section-item-deprecated"], [1, "adev-api-items-section-item", 3, "routerLink"], ["mode", "short", "aria-hidden", "true", 1, "docs-api-item-label", 3, "type"], [1, "adev-item-title"], ["matTooltip", "Deprecated", 1, "adev-item-attribute", "adev-deprecated"], ["matTooltip", "Experimental", 1, "adev-item-attribute", "adev-experimental"], ["matTooltip", "Developer Preview", 1, "adev-item-attribute", "adev-dev-preview"]], template: function ApiItemsSection_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ApiItemsSection, selectors: [["adev-api-items-section"]], inputs: { group: [1, "group"] }, decls: 7, vars: 3, consts: [[1, "adev-api-items-section-header"], [3, "id"], ["routerLink", "/api", "queryParamsHandling", "preserve", "tabindex", "-1", 1, "adev-api-anchor", 3, "fragment"], [1, "adev-api-items-section-grid"], [3, "adev-api-items-section-item-deprecated"], [1, "adev-api-items-section-item", 3, "routerLink"], ["mode", "short", "aria-hidden", "true", 1, "docs-api-item-label", 3, "type"], [1, "adev-item-title"], ["matTooltip", "\u5DF2\u5F03\u7528", 1, "adev-item-attribute", "adev-deprecated"], ["matTooltip", "\u5B9E\u9A8C\u6027", 1, "adev-item-attribute", "adev-experimental"], ["matTooltip", "\u5F00\u53D1\u8005\u9884\u89C8", 1, "adev-item-attribute", "adev-dev-preview"]], template: function ApiItemsSection_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "header", 0)(1, "h3", 1)(2, "a", 2);
       \u0275\u0275text(3);
@@ -4441,13 +4441,13 @@ var ApiItemsSection = class _ApiItemsSection {
         <span class="adev-item-title" [attr.title]="apiItem.title">{{ apiItem.title }}</span>
       </a>
       @if (apiItem.deprecated) {
-        <span class="adev-item-attribute adev-deprecated" matTooltip="Deprecated">\u5DF2\u5F03\u7528</span>
+        <span class="adev-item-attribute adev-deprecated" matTooltip="\u5DF2\u5F03\u7528">\u5DF2\u5F03\u7528</span>
       }
       @if (apiItem.experimental) {
-        <span class="adev-item-attribute adev-experimental" matTooltip="Experimental">\u5B9E\u9A8C\u6027</span>
+        <span class="adev-item-attribute adev-experimental" matTooltip="\u5B9E\u9A8C\u6027">\u5B9E\u9A8C\u6027</span>
       }
       @if (apiItem.developerPreview) {
-        <span class="adev-item-attribute adev-dev-preview" matTooltip="Developer Preview">\u5F00\u53D1\u4E2D</span>
+        <span class="adev-item-attribute adev-dev-preview" matTooltip="\u5F00\u53D1\u8005\u9884\u89C8">\u5F00\u53D1\u4E2D</span>
       }
     </li>
   }
@@ -4627,7 +4627,7 @@ var ApiReferenceList = class _ApiReferenceList {
   })));
   packageOptions = computed(
     () => [
-      { label: "All Packages", value: ALL_PACKAGES },
+      { label: "\u6240\u6709\u5305", value: ALL_PACKAGES },
       ...this.apiReferenceManager.apiGroups().map((group) => ({
         label: group.title,
         value: group.id
@@ -4642,10 +4642,10 @@ var ApiReferenceList = class _ApiReferenceList {
   itemTypes = Object.values(ApiItemType);
   statuses = STATUSES;
   statusLabels = {
-    [STATUSES.stable]: "Stable",
-    [STATUSES.developerPreview]: "Developer Preview",
-    [STATUSES.experimental]: "Experimental",
-    [STATUSES.deprecated]: "Deprecated"
+    [STATUSES.stable]: "\u7A33\u5B9A",
+    [STATUSES.developerPreview]: "\u5F00\u53D1\u8005\u9884\u89C8",
+    [STATUSES.experimental]: "\u5B9E\u9A8C\u6027",
+    [STATUSES.deprecated]: "\u5DF2\u5F03\u7528"
   };
   filteredGroups = computed(
     () => {
@@ -4711,7 +4711,7 @@ var ApiReferenceList = class _ApiReferenceList {
   static \u0275fac = function ApiReferenceList_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _ApiReferenceList)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ApiReferenceList, selectors: [["adev-reference-list"]], inputs: { queryInput: [1, "query", "queryInput"], typeInput: [1, "type", "typeInput"], statusInput: [1, "status", "statusInput"], selectedPackageInput: [1, "package", "selectedPackageInput"] }, decls: 20, vars: 7, consts: [[1, "adev-reference-list-filter"], [1, "adev-reference-list-query-filter"], ["placeholder", "Filter", 3, "formField"], ["selectId", "package-entry-filter", 3, "options", "formField"], [1, "adev-reference-list-status"], ["multiple", "true", "aria-label", "Status selection"], [3, "selected"], [1, "adev-reference-list-type-filter-label"], [1, "adev-reference-list-type-filter"], [1, "adev-reference-list-type-filter-item", 3, "adev-reference-list-type-filter-item-active"], [3, "group"], [1, "adev-reference-list-empty"], [3, "click", "selected"], [1, "adev-reference-list-type-filter-item", 3, "click"], ["mode", "short", 1, "docs-api-item-label", 3, "type"], [1, "docs-api-item-label-full"], ["src", "assets/images/angie/question.svg", "aria-hidden", "true", 1, "adev-reference-list-empty-angie"]], template: function ApiReferenceList_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ApiReferenceList, selectors: [["adev-reference-list"]], inputs: { queryInput: [1, "query", "queryInput"], typeInput: [1, "type", "typeInput"], statusInput: [1, "status", "statusInput"], selectedPackageInput: [1, "package", "selectedPackageInput"] }, decls: 20, vars: 7, consts: [[1, "adev-reference-list-filter"], [1, "adev-reference-list-query-filter"], ["placeholder", "\u7B5B\u9009", 3, "formField"], ["selectId", "package-entry-filter", 3, "options", "formField"], [1, "adev-reference-list-status"], ["multiple", "true", "aria-label", "\u72B6\u6001\u9009\u62E9"], [3, "selected"], [1, "adev-reference-list-type-filter-label"], [1, "adev-reference-list-type-filter"], [1, "adev-reference-list-type-filter-item", 3, "adev-reference-list-type-filter-item-active"], [3, "group"], [1, "adev-reference-list-empty"], [3, "click", "selected"], [1, "adev-reference-list-type-filter-item", 3, "click"], ["mode", "short", 1, "docs-api-item-label", 3, "type"], [1, "docs-api-item-label-full"], ["src", "assets/images/angie/question.svg", "aria-hidden", "true", 1, "adev-reference-list-empty-angie"]], template: function ApiReferenceList_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "header")(1, "h1");
       \u0275\u0275text(2, "API \u53C2\u8003");
@@ -4781,7 +4781,7 @@ var ApiReferenceList = class _ApiReferenceList {
 
 <div class="adev-reference-list-filter">
   <div class="adev-reference-list-query-filter">
-    <docs-text-field placeholder="Filter" [formField]="form.query" />
+    <docs-text-field placeholder="\u7B5B\u9009" [formField]="form.query" />
 
     <docs-select
       selectId="package-entry-filter"
@@ -4791,7 +4791,7 @@ var ApiReferenceList = class _ApiReferenceList {
   </div>
 
   <div class="adev-reference-list-status">
-    <mat-chip-listbox multiple="true" aria-label="Status selection">
+    <mat-chip-listbox multiple="true" aria-label="\u72B6\u6001\u9009\u62E9">
       <!-- null indicates to not re-order the object keys -->
       @for (stat of statuses | keyvalue: null; track $index) {
         <mat-chip-option [selected]="isStatusSelected(stat.value)" (click)="setStatus(stat.value)">
@@ -4848,5 +4848,5 @@ export {
   STATUSES,
   ApiReferenceList as default
 };
-//# debugId=e42781d0-a276-52d1-909a-4c2bb681f554
-//# sourceMappingURL=chunk-SNA245WF.js.map
+//# debugId=90f61b24-bae8-5b57-b6e0-23e117596a9a
+//# sourceMappingURL=chunk-KTSDA3JA.js.map
