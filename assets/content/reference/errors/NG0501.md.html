@@ -11,12 +11,12 @@
     </a>
   </div>
     </header>
-    <p>This error is similar to the <a href="errors/NG0500">error NG0500</a>, but it means Angular's hydration process expected more sibling nodes at a specific spot in the DOM and did not find them. Check the <a href="errors/NG0500">error NG0500</a> page for causes related to direct DOM manipulation.</p>
+    <p>此错误与 <a href="errors/NG0500">错误 NG0500</a> 类似，但它表示 Angular 的水合过程预期在 DOM 的特定位置有更多同级节点，却没有找到。请查看 <a href="errors/NG0500">错误 NG0500</a> 页面，了解与直接操作 DOM 相关的原因。</p>
 
   <h2 id="a-common-cause-conditional-content-that-differs-between-server-and-client">
     <a href="#a-common-cause-conditional-content-that-differs-between-server-and-client" class="docs-anchor" tabindex="-1" aria-label="Link to A common cause: conditional content that differs between server and client">A common cause: conditional content that differs between server and client</a>
   </h2>
-  <p>Besides direct DOM manipulation, this error often happens when content inside <code>@if</code> or <code>@for</code> renders differently on the server than it does when the client hydrates. If the server rendered a condition as <code>true</code> (or a list with more items), but the client sees it as <code>false</code> (or a shorter list) when hydration runs, the client ends up expecting fewer sibling nodes than the server actually sent. Hydration then fails while walking through the siblings.</p>
+  <p>除了直接操作 DOM 之外，当 <code>@if</code> 或 <code>@for</code> 中的内容在服务器上的渲染结果与客户端 hydration 时不同，也常常会出现此错误。如果服务器将某个条件渲染为 <code>true</code>（或包含更多条目的列表），但客户端在 hydration 运行时将其视为 <code>false</code>（或更短的列表），客户端最终期望的兄弟节点就会少于服务器实际发送的数量。于是 hydration 在遍历兄弟节点时失败。</p>
 <p>这种情况常见于值来自 <a href="/api/core/input"><code>input()</code></a>，但不是直接使用该输入（或通过 <a href="/api/core/computed"><code>computed()</code></a>），而是在 <code>ngOnInit()</code> 或构造函数中一次性将其复制到普通的 <a href="/api/core/signal"><code>signal()</code></a> 中：</p>
 <div class="docs-code">
     
@@ -60,4 +60,4 @@
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
   <p>有关调试与直接操作 DOM 相关原因的提示，请参阅<a href="errors/NG0500">错误 NG0500</a>。</p>
-<p>This error alone will not tell you which component caused it. The <a href="tools/devtools">Angular DevTools browser extension</a> can help: it can highlight the exact component where the hydration mismatch happened. Once you find it, look at how it computes any value used inside an <code>@if</code> or <code>@for</code> in its template. Check whether that value comes straight from an <a href="/api/core/input"><code>input()</code></a> (through a template binding or <a href="/api/core/computed"><code>computed()</code></a>), or whether it gets copied into a signal inside a lifecycle hook like shown above.</p>
+<p>仅凭这个错误无法告诉你哪个组件导致了它。<a href="tools/devtools">Angular DevTools 浏览器扩展</a> 可以提供帮助：它能高亮显示出发生 hydration 不匹配的确切组件。找到它之后，查看它如何计算模板中 <code>@if</code> 或 <code>@for</code> 内使用的任何值。检查该值是直接来自 <a href="/api/core/input"><code>input()</code></a>（通过模板绑定或 <a href="/api/core/computed"><code>computed()</code></a>），还是在生命周期钩子中被复制到 signal 中，如上面的示例所示。</p>

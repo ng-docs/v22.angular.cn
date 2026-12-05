@@ -29,7 +29,7 @@
   <h2 id="building-an-attribute-directive">
     <a href="#building-an-attribute-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Building an attribute directive">构建属性型指令</a>
   </h2>
-  <p>A custom attribute directive is a JavaScript class with the <a href="/api/core/Directive"><code>@Directive()</code></a> decorator. The decorator's <code>selector</code> defines the attribute that applies the directive. The square brackets make this an attribute selector, so the directive matches elements that carry the attribute. By convention, use a prefix such as <code>app</code> to avoid naming collisions:</p>
+  <p>自定义属性指令是一个带有 <a href="/api/core/Directive"><code>@Directive()</code></a> 装饰器的 JavaScript 类。该装饰器的 <code>selector</code> 定义了应用该指令的属性。方括号使其成为属性选择器，因此该指令会匹配携带该属性的元素。按照惯例，请使用 <code>app</code> 之类的前缀以避免命名冲突：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -42,7 +42,7 @@
       <div class="docs-alert docs-alert-helpful">
         <p><strong>有用提示：</strong>CLI 命令 <a href="tools/cli/schematics"><code>ng generate directive</code></a> 会生成指令及其测试文件的脚手架。</p>
       </div>
-      <p>A directive can change its host declaratively through host bindings or imperatively through a reference to the host element. This example <a href="guide/di">injects</a> <a href="api/core/ElementRef"><code>ElementRef</code></a> and accesses the element through its <code>nativeElement</code> property to set the background to yellow:</p>
+      <p>指令可以通过宿主绑定以声明方式改变其宿主，也可以通过宿主元素的引用以命令方式改变。下面的示例<a href="guide/di">注入</a>了 <a href="api/core/ElementRef"><code>ElementRef</code></a>，并通过其 <code>nativeElement</code> 属性访问该元素，将背景设为黄色：</p>
 <div class="docs-code" path="adev/src/content/examples/attribute-directives/src/app/highlight.directive.1.ts" header="highlight.directive.ts">
     <div class="docs-code-header"><h3>highlight.directive.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -77,7 +77,7 @@
   <h2 id="handling-user-events">
     <a href="#handling-user-events" class="docs-anchor" tabindex="-1" aria-label="Link to Handling user events">本节向你展示如何检测用户何时将鼠标移入或移出元素，并通过设置或清除高亮颜色来做出响应。</a>
   </h2>
-  <p>To respond to user interaction, bind host element events to handler methods through the <code>host</code> property of the <a href="/api/core/Directive"><code>@Directive()</code></a> decorator. The following directive highlights the host element while the pointer is over it and clears the highlight when the pointer leaves:</p>
+  <p>要响应用户交互，可以通过 <code>host</code> 属性把宿主元素事件绑定到处理方法上，该属性属于 <a href="/api/core/Directive"><code>@Directive()</code></a> 装饰器。下面的指令会在指针悬停于宿主元素时高亮它，并在指针离开时清除高亮：</p>
 <div class="docs-code" path="adev/src/content/examples/attribute-directives/src/app/highlight.directive.2.ts" header="highlight.directive.ts">
     <div class="docs-code-header"><h3>highlight.directive.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -104,7 +104,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.el.nativeElement.style.backgroundColor </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> color;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>host</code> property maps the <code>mouseenter</code> and <code>mouseleave</code> events to the <code>onMouseEnter()</code> and <code>onMouseLeave()</code> methods, which delegate to a <code>highlight()</code> helper that sets the background color on the host element. For more on host event bindings, see <a href="guide/components/host-elements#binding-to-the-host-element">binding to the host element</a>.</p>
+  </div><p><code>host</code> 属性把 <code>mouseenter</code> 和 <code>mouseleave</code> 事件映射到 <code>onMouseEnter()</code> 和 <code>onMouseLeave()</code> 方法，这两个方法会委托给 <code>highlight()</code> 辅助函数，由它设置宿主元素的背景色。关于宿主事件绑定的更多内容，参见<a href="guide/components/host-elements#binding-to-the-host-element">绑定到宿主元素</a>。</p>
 
   <h2 id="accepting-input-values">
     <a href="#accepting-input-values" class="docs-anchor" tabindex="-1" aria-label="Link to Accepting input values">Accepting input values</a>

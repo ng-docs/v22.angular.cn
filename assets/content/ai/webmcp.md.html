@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>WebMCP is a <a href="https://github.com/webmachinelearning/webmcp/" target="_blank">proposed web standard</a> that allows web applications to expose structured tools directly to AI agents running natively in the browser. Tools defined by an application allow AI assistants to interact with it directly, providing additional capabilities to the agent and reducing the need for DOM interactions.</p>
+    <p>WebMCP 是一项<a href="https://github.com/webmachinelearning/webmcp/" target="_blank">提议中的 Web 标准</a>，允许 Web 应用将结构化工具直接暴露给在浏览器中原生运行的 AI 智能体。应用定义的工具使 AI 助手能够直接与其交互，为智能体提供额外能力并减少对 DOM 交互的需求。</p>
 <p>例如，注册新用户的应用可以为浏览器的 AI 智能体提供 WebMCP 工具来直接创建用户，而无需智能体通过 DOM 交互经历复杂的向导 UI。</p>
 <p>Angular 提供对 WebMCP 的实验性支持，使你可以轻松注册与应用依赖注入生命周期绑定的工具，并自动将 Signal 表单转变为 AI 可用的工具。</p>
 
@@ -22,7 +22,7 @@
   <h2 id="provide-tools-for-the-application">
     <a href="#provide-tools-for-the-application" class="docs-anchor" tabindex="-1" aria-label="Link to Provide tools for the application">Provide tools for the application</a>
   </h2>
-  <p>Use <a href="api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> in your application config to register tools for the entire lifecycle of the application. Tools provided this way are automatically registered when the application initializes and unregistered when the application is destroyed.</p>
+  <p>在应用配置中使用 <a href="api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a>，即可在整个应用生命周期内注册工具。以这种方式提供的工具会在应用初始化时自动注册，并在应用销毁时自动注销。</p>
 <p><code>execute</code> 回调会在关联的 <a href="/api/core/Injector"><code>Injector</code></a> 的注入上下文中被调用，这意味着你可以直接 <a href="api/core/inject"><code>inject</code></a> 服务。</p>
 <div class="docs-code" header="main.ts">
     <div class="docs-code-header"><h3>main.ts</h3></div>
@@ -56,7 +56,7 @@
   <h3 id="define-tool-parameters">
     <a href="#define-tool-parameters" class="docs-anchor" tabindex="-1" aria-label="Link to Define tool parameters">Define tool parameters</a>
   </h3>
-  <p>When a tool requires input from the AI assistant, define the expected arguments inside <code>inputSchema</code> using <a href="https://json-schema.org/" target="_blank">JSON Schema</a> syntax. Angular automatically infers the parameter types passed into your <code>execute</code> callback based on the schema definition.</p>
+  <p>当工具需要 AI 助手的输入时，请在 <code>inputSchema</code> 中使用 <a href="https://json-schema.org/" target="_blank">JSON Schema</a> 语法定义预期的参数。Angular 会根据 schema 定义自动推断传入 <code>execute</code> 回调的参数类型。</p>
 <div class="docs-code" header="main.ts">
     <div class="docs-code-header"><h3>main.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/provideExperimentalWebMcpTools">provideExperimentalWebMcpTools</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -151,7 +151,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> When registering tools to a particular route, consider configuring the router to use <a href="api/router/withAutoCleanupInjectors"><code>withAutoCleanupInjectors</code></a> to ensure tools are automatically <em>unregistered</em> when the user navigates away from the route. Without this option, WebMCP tools declared on routes will remain accessible to AI agents even after the user has navigated to a different route.</p>
+        <p><strong>注意：</strong> 为特定路由注册工具时，考虑配置路由器使用 <a href="api/router/withAutoCleanupInjectors"><code>withAutoCleanupInjectors</code></a>，以确保用户离开该路由时自动<em>注销</em>这些工具。没有此选项时，在路由上声明的 WebMCP 工具即使用户已导航到其他路由，仍可被 AI 代理访问。</p>
       </div>
       <div class="docs-code" header="app.config.ts">
     <div class="docs-code-header"><h3>app.config.ts</h3></div>
@@ -190,7 +190,7 @@
   <h2 id="implicit-tools-in-signal-forms">
     <a href="#implicit-tools-in-signal-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Implicit tools in Signal Forms">Implicit tools in Signal Forms</a>
   </h2>
-  <p>You can create a WebMCP tool implicitly from an existing Angular <a href="essentials/signal-forms">Signal Form</a> with minimal configuration. Angular converts your form models into rich WebMCP tools, effectively supporting highly dynamic forms without requiring you to manually write JSON schemas or event handlers.</p>
+  <p>只需极少配置，你就可以从现有的 Angular <a href="essentials/signal-forms">Signal Form</a> 隐式创建 WebMCP 工具。Angular 会把你的表单模型转换为功能丰富的 WebMCP 工具，从而有效支持高度动态的表单，而无需你手动编写 JSON schema 或事件处理器。</p>
 
   <h3 id="enable-the-webmcp-forms-feature">
     <a href="#enable-the-webmcp-forms-feature" class="docs-anchor" tabindex="-1" aria-label="Link to Enable the WebMCP forms feature">Enable the WebMCP forms feature</a>
@@ -209,7 +209,7 @@
   <h3 id="opt-in-a-signal-form">
     <a href="#opt-in-a-signal-form" class="docs-anchor" tabindex="-1" aria-label="Link to Opt in a Signal Form">Opt in a Signal Form</a>
   </h3>
-  <p>Second, when defining a Signal Form using <a href="api/forms/signals/form"><code>form</code></a>, pass the <code>experimentalWebMcpTool</code> configuration option to opt-in to an implicit WebMCP tool. Angular will inspect your form's data model and automatically generate a JSON schema for connected AI agents.</p>
+  <p>其次，在使用 <a href="api/forms/signals/form"><code>form</code></a> 定义 Signal Form 时，传入 <code>experimentalWebMcpTool</code> 配置选项即可选择启用隐式 WebMCP 工具。Angular 会检查你的表单数据模型，并为接入的 AI 代理自动生成 JSON schema。</p>
 <div class="docs-code" header="user-registration.ts">
     <div class="docs-code-header"><h3>user-registration.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -281,18 +281,18 @@
   <h3 id="name-collisions">
     <a href="#name-collisions" class="docs-anchor" tabindex="-1" aria-label="Link to Name collisions">Name collisions</a>
   </h3>
-  <p>WebMCP requires each tool to have a unique name and will throw an error if the same tool name is registered multiple times. This means calling <a href="/api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> or <a href="/api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> in a context where they might be registered multiple times (such as a component constructor) may lead to errors at runtime.</p>
-<p>Prefer placing tools on application providers, route providers, or root services where possible. When putting tools on a component, including <a href="#implicit-tools-in-signal-forms">implicit tools in Signal Forms</a>, ensure that component is only ever rendered on the page at most <em>once</em> at any given time.</p>
+  <p>WebMCP 要求每个工具具有唯一的名称，如果同一工具名被多次注册，就会抛出错误。这意味着在可能被多次注册的上下文中（例如组件构造函数）调用 <a href="/api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> 或 <a href="/api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> 可能会导致运行时错误。</p>
+<p>尽可能优先把工具放在应用级 provider、路由 provider 或根服务上。当把工具放在组件上时（包括 <a href="#implicit-tools-in-signal-forms">Signal Forms 中的隐式工具</a>），请确保该组件在任一时刻最多只会在页面上渲染 <em>一次</em>。</p>
 
   <h3 id="validate-tool-inputs">
     <a href="#validate-tool-inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Validate tool inputs">Validate tool inputs</a>
   </h3>
-  <p>Angular does not provide any implicit validation that the inputs provided by an agent actually match the defined JSON schema. Consider explicitly validating arguments to the <code>execute</code> function before using them to ensure reliability.</p>
+  <p>Angular 不提供任何隐式校验来确保由代理提供的输入确实符合所定义的 JSON schema。为了保证可靠性，请考虑在将参数用于 <code>execute</code> 函数之前对其进行显式校验。</p>
 
   <h3 id="define-explicit-output-schemas">
     <a href="#define-explicit-output-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Define explicit output schemas">Define explicit output schemas</a>
   </h3>
-  <p>To make tool execution as predictable as possible for the AI agent, explicitly define an <code>outputSchema</code> and ensure your <code>execute</code> function returns an object that strictly matches it. Angular does not automatically validate that the returned content matches the defined <code>outputSchema</code>. Ensure your data matches the <code>outputSchema</code> or consider validating it at runtime to avoid confusing the agent with inconsistent information.</p>
+  <p>为了让 AI 智能体的工具执行尽可能可预测，请显式定义 <code>outputSchema</code>，并确保你的 <code>execute</code> 函数返回严格匹配它的对象。Angular 不会自动验证返回的内容是否匹配所定义的 <code>outputSchema</code>。请确保你的数据匹配 <code>outputSchema</code>，或考虑在运行时进行验证，以免用不一致的信息让智能体困惑。</p>
 
   <h3 id="testing">
     <a href="#testing" class="docs-anchor" tabindex="-1" aria-label="Link to Testing">如果您想在浏览器测试（例如端到端测试）中测试动画是否正在进行动画，可以通过在测试配置中指定 <code>animationsEnabled: true</code> 来配置 TestBed 以启用动画。</a>

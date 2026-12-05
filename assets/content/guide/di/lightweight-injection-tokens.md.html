@@ -52,9 +52,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibCard</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LibHeader);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Because <code>&lt;lib-header&gt;</code> is optional, the element can appear in the template in its minimal form, <code>&lt;lib-card /&gt;</code>.
-In this case, <code>&lt;lib-header&gt;</code> is not used and you would expect it to be tree-shaken, but that is not what happens.
-This is because <code>LibCard</code> actually contains two references to the <code>LibHeader</code>:</p>
+  </div><p>由于 <code>&lt;lib-header&gt;</code> 是可选的，该元素可以以最小形式出现在模板中：<code>&lt;lib-card /&gt;</code>。在这种情况下，<code>&lt;lib-header&gt;</code> 并未被使用，你会期望它被树摇掉，但实际情况并非如此。这是因为 <code>LibCard</code> 实际上包含对 <code>LibHeader</code> 的两处引用：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readonly header </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LibHeader);</span></span></code></pre>
@@ -71,9 +69,7 @@ This is because <code>LibCard</code> actually contains two references to the <co
 <li>编译器必须在运行时保留<em>值位置</em>引用，这<strong>阻止</strong>组件被摇树优化。</li>
 
   </ul>
-  <p>In the example, the compiler retains the <code>LibHeader</code> token that occurs in the value position.
-This prevents the referenced component from being tree-shaken, even if the application does not actually use <code>&lt;lib-header&gt;</code> anywhere.
-If <code>LibHeader</code> 's code, template, and styles combine to become too large, including it unnecessarily can significantly increase the size of the client application.</p>
+  <p>在该示例中，编译器保留了出现在值位置的 <code>LibHeader</code> token。 这会阻止被引用的组件被 tree-shaking，即使应用实际上并未在任何地方使用 <code>&lt;lib-header&gt;</code>。 如果 <code>LibHeader</code> 的代码、模板和样式组合起来变得过大，不必要地包含它会显著增加客户端应用的大小。</p>
 
   <h2 id="when-to-use-the-lightweight-injection-token-pattern">
     <a href="#when-to-use-the-lightweight-injection-token-pattern" class="docs-anchor" tabindex="-1" aria-label="Link to When to use the lightweight injection token pattern">何时使用轻量级注入令牌模式</a>
@@ -94,9 +90,7 @@ If <code>LibHeader</code> 's code, template, and styles combine to become too la
 <span class="line"></span>
 <span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CustomOther);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Although tokens used only as type specifiers are removed when converted to JavaScript, all tokens used for dependency injection are needed at runtime.
-When using <code>inject(CustomOther)</code>, <code>CustomOther</code> is passed as a value argument.
-The token is now in a value position, which causes the tree-shaker to keep the reference.</p>
+  </div><p>尽管仅用作类型说明符的令牌在转换为 JavaScript 时会被移除，但用于依赖注入的所有令牌在运行时都是必需的。使用 <code>inject(CustomOther)</code> 时，<code>CustomOther</code> 作为值参数传递。此时该令牌处于值的位置，因此 tree-shaker 会保留该引用。</p>
 
       <div class="docs-alert docs-alert-helpful">
         <p><strong>提示：</strong> 库应为所有服务使用<a href="guide/di/dependency-injection#providing-dependency">可摇树优化的提供者</a>，在根级别而不是在组件或模块中提供依赖项。</p>
@@ -126,10 +120,7 @@ The token is now in a value position, which causes the tree-shaker to keep the r
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibCard</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LibHeaderToken);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In this example, the <code>LibCard</code> implementation no longer refers to <code>LibHeader</code> in either the type position or the value position.
-This lets full tree-shaking of <code>LibHeader</code> take place.
-The <code>LibHeaderToken</code> is retained, but it is only a class declaration, with no concrete implementation.
-It is small and does not materially impact the application size when retained after compilation.</p>
+  </div><p>在此示例中，<code>LibCard</code> 的实现不再在类型位置或值位置引用 <code>LibHeader</code>。 这使得 <code>LibHeader</code> 可以被完整地 tree-shaking。 保留了 <code>LibHeaderToken</code>，但它只是一个类声明，没有具体实现。 它很小，并在编译后保留时不会对应用大小产生实质性影响。</p>
 <p>相反，<code>LibHeader</code> 本身实现了抽象类 <code>LibHeaderToken</code>。你可以安全地将该 token 用作组件定义中的 provider，从而让 Angular 正确注入具体类型。</p>
 <p>总而言之，轻量级注入令牌模式包括以下内容：</p>
 
@@ -187,5 +178,4 @@ It is small and does not materially impact the application size when retained af
   <p>Lightweight injection tokens are only useful with components.
 The <a href="style-guide">Angular Style Guide</a> suggests that you name components without the suffix <a href="/api/core/Component"><code>组件</code></a>.
 The example <code>LibHeader</code> follows this convention.</p>
-<p>You should maintain the relationship between the component and its token while still distinguishing between them.
-The recommended style is to use the component base name with the suffix <code>Token</code> to name your lightweight injection tokens: <code>LibHeaderToken</code>.</p>
+<p>你应保持组件与其令牌之间的关系，同时仍能区分二者。推荐的做法是使用组件的基础名称加上后缀 <code>Token</code> 来命名轻量注入令牌：<code>LibHeaderToken</code>。</p>

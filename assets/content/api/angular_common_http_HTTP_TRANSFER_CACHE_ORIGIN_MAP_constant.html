@@ -5,9 +5,7 @@
     </pre></div></div><div class="docs-reference-section"><h2 id="description" class="docs-reference-section-heading"><a class="docs-anchor" href="#description" aria-label="Link to 描述 section" tabindex="-1">描述</a></h2><div><p>如果你的应用在服务器和客户端上使用不同的 HTTP 源（通过 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>）来发起 API 调用，<a href="/api/common/http/HTTP_TRANSFER_CACHE_ORIGIN_MAP"><code>HTTP_TRANSFER_CACHE_ORIGIN_MAP</code></a> 令牌允许你在这些源之间建立映射，以便 <code>HttpTransferCache</code> 特性能够识别这些请求为相同的请求，并在客户端的水合过程中复用服务器上缓存的数据。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The <a href="/api/common/http/HTTP_TRANSFER_CACHE_ORIGIN_MAP"><code>HTTP_TRANSFER_CACHE_ORIGIN_MAP</code></a> token should <em>only</em> be provided in
-the <em>server</em> code of your application (typically in the <code>app.server.config.ts</code> script). Angular throws an
-error if it detects that the token is defined while running on the client.</p>
+        <p><strong>重要：</strong> <a href="/api/common/http/HTTP_TRANSFER_CACHE_ORIGIN_MAP"><code>HTTP_TRANSFER_CACHE_ORIGIN_MAP</code></a> 令牌应<em>仅</em>在应用的<em>服务端</em>代码中提供（通常在 <code>app.server.config.ts</code> 脚本中）。如果 Angular 检测到该令牌在客户端运行时被定义，就会抛出错误。</p>
       </div></div></div><div class="docs-reference-section"><h2 id="usage-notes" class="docs-reference-section-heading"><a class="docs-anchor" href="#usage-notes" aria-label="Link to 用法说明 section" tabindex="-1">用法说明</a></h2><div><p>当通过服务器上的 <code>http://internal-domain.com:8080</code> 和客户端上的 <code>https://external-domain.com</code> 访问同一 API 端点时，你可以使用以下配置：</p>
 <div class="docs-code">
     

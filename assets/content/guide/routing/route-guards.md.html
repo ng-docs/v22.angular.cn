@@ -63,7 +63,7 @@
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> A route guard must emit a value. An <code>Observable</code> that completes without emitting, such as <code>EMPTY</code> or any <code>Observable&lt;never&gt;</code>, leaves the router without a result, so the navigation fails with an RxJS <code>EmptyError</code>. This often comes from a request that an interceptor cancels. If your source can complete empty, give it a value with <code>defaultIfEmpty(false)</code>.</p>
+        <p><strong>注意：</strong> 路由守卫必须发出一个值。一个在未发出值的情况下就完成的 <code>Observable</code>（例如 <code>EMPTY</code> 或任何 <code>Observable&lt;never&gt;</code>）会让路由器得不到结果，因此导航会以 RxJS <code>EmptyError</code> 失败。这通常来自被拦截器取消的请求。如果你的源可能空完成，请用 <code>defaultIfEmpty(false)</code> 给它一个值。</p>
       </div>
       
       <div class="docs-alert docs-alert-note">
@@ -127,7 +127,7 @@
   <h3 id="canactivatechild">
     <a href="#canactivatechild" class="docs-anchor" tabindex="-1" aria-label="Link to CanActivateChild">CanActivateChild</a>
   </h3>
-  <p>The <a href="/api/router/CanActivateChild"><code>CanActivateChild</code></a> guard determines whether a user can access child routes of a particular parent route. This is useful when you want to protect an entire section of nested routes. In other words, <code>canActivateChild</code> runs for <em>all</em> children. If there is a child component with another child component underneath of it, <code>canActivateChild</code> will run once for each of them.</p>
+  <p><a href="/api/router/CanActivateChild"><code>CanActivateChild</code></a> 守卫决定用户是否可以访问特定父路由的子路由。当你希望保护整段嵌套路由时，这很有用。换句话说，<code>canActivateChild</code> 会为<em>所有</em>子路由运行。如果有一个子组件下面还有另一个子组件，<code>canActivateChild</code> 会为它们各运行一次。</p>
 <p>它可以使用以下默认参数：</p>
 
   <ul class="docs-list">
@@ -220,11 +220,11 @@
     <a href="#applying-guards-to-routes" class="docs-anchor" tabindex="-1" aria-label="Link to Applying guards to routes">将守卫应用于路由</a>
   </h2>
   <p>创建路由守卫后，你需要在路由定义中配置它们。</p>
-<p>Guards are specified as arrays in the route configuration in order to allow you to apply multiple guards to a single route. The router starts the guards in the order they appear in the array, but it does not wait for one guard to finish before starting the next. Guards that return a <code>Promise</code> or an <code>Observable</code> therefore run concurrently.</p>
-<p>The array order determines which result takes priority. Navigation continues only if every guard returns <code>true</code>. Otherwise the router uses the result of the first guard in the array that did not return <code>true</code>, even if a later guard finished earlier.</p>
+<p>守卫在路由配置中以数组形式指定，以便你为单个路由应用多个守卫。路由器按数组中的顺序启动守卫，但不会等待一个守卫完成后再启动下一个。因此，返回 <code>Promise</code> 或 <code>Observable</code> 的守卫会并发运行。</p>
+<p>数组顺序决定了哪个结果优先。只有每个守卫都返回 <code>true</code> 时导航才会继续。否则，路由器会采用数组中第一个未返回 <code>true</code> 的守卫的结果，即使后面的守卫更早完成也是如此。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Because asynchronous guards run concurrently, a guard must not rely on work done by an earlier guard in the same array, such as loading the current user. Put that work in a service that both guards use, or combine the checks into a single guard.</p>
+        <p><strong>注意：</strong> 由于异步守卫会并发运行，守卫不得依赖同一数组中较早守卫所完成的工作，例如加载当前用户。请将该工作放入两个守卫共用的服务中，或将各项检查合并到单个守卫中。</p>
       </div>
       <div class="docs-code">
     

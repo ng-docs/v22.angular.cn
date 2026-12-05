@@ -17,13 +17,13 @@
   <h2 id="description">
     <a href="#description" class="docs-anchor" tabindex="-1" aria-label="Link to Description">描述</a>
   </h2>
-  <p>The <code>@boundary</code> block encapsulates its content and catches any errors that occur during the initial render or subsequent change detection cycles of its child views. If an error is caught, the framework stops rendering the main view and instead renders the fallback UI provided in the <code>@error</code> block.</p>
+  <p><code>@boundary</code> 块封装其内容，并捕获在其子视图的初始渲染或后续变更检测周期中发生的任何错误。如果捕获到错误，框架会停止渲染主视图，转而渲染 <code>@error</code> 块中提供的回退 UI。</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>重要：</strong>将 <code>&lt;ng-content&gt;</code> 包裹在 <code>@boundary</code> 中不会捕获投影内容的错误。请参阅<a href="guide/templates/error-boundaries#content-projection">带错误边界的内容投影</a>。</p>
       </div>
       <p>你可以通过在 <code>@error</code> 块中声明变量来捕获错误对象，例如 <code>@error (let err)</code>。</p>
-<p>You can use multiple <code>@error</code> blocks with <code>when</code> clauses to conditionally render different fallbacks based on the error type, with a final fallback <code>@error</code> block at the end. You can also access a <code>$reset</code> function to attempt re-rendering the boundary content.</p>
+<p>你可以使用带 <code>when</code> 子句的多个 <code>@error</code> 块，根据错误类型有条件地渲染不同的回退内容，并在末尾放置一个最终的回退 <code>@error</code> 块。你还可以访问 <code>$reset</code> 函数来尝试重新渲染边界内容。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>

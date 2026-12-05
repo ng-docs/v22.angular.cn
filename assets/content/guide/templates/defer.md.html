@@ -230,7 +230,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">viewport</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(greeting)) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">greetings-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>If you want to customize the options of the <code>IntersectionObserver</code>, the <code>viewport</code> trigger supports passing in an object literal. The literal supports all properties from the second parameter of <code>IntersectionObserver</code>, except for <code>root</code>. When using the object literal notation, you have to pass your trigger using the <code>trigger</code> property.</p>
+  </div><p>如果要自定义 <code>IntersectionObserver</code> 的选项，<code>viewport</code> 触发器支持传入对象字面量。该字面量支持 <code>IntersectionObserver</code> 第二个参数中的所有属性，但 <code>root</code> 除外。使用对象字面量表示法时，必须通过 <code>trigger</code> 属性传入触发器。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #greeting</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -402,7 +402,7 @@
   <h2 id="barrel-files-and-lazy-chunks">
     <a href="#barrel-files-and-lazy-chunks" class="docs-anchor" tabindex="-1" aria-label="Link to Barrel files and lazy chunks">桶文件与惰性块</a>
   </h2>
-  <p>If you're using <code>@defer</code> but not seeing a separate lazy chunk in your build output, check how you're importing the deferred component. Importing through a barrel file (<code>index.ts</code>) is a common culprit — bundlers see the barrel as a single module and keep all its exports together, so your component ends up in the main bundle regardless of <code>@defer</code>.</p>
+  <p>如果你使用了 <code>@defer</code> 却在构建输出中看不到独立的懒加载 chunk，请检查你导入延迟组件的方式。通过 barrel 文件（<code>index.ts</code>）导入是常见原因——打包器会把 barrel 视为单个模块并保留其所有导出，因此无论是否使用 <code>@defer</code>，你的组件最终都会进入主 bundle。</p>
 <div class="docs-code" header="index.ts">
     <div class="docs-code-header"><h3>index.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeavyComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './heavy.component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -437,14 +437,13 @@
   <h3 id="avoid-layout-shifts">
     <a href="#avoid-layout-shifts" class="docs-anchor" tabindex="-1" aria-label="Link to Avoid layout shifts">如果这种情况是必要的，请避免使用 <code>immediate</code>、<code>timer</code>、<code>viewport</code> 和自定义 <code>when</code> 触发器，这些触发器会导致内容在初始页面渲染期间加载。</a>
   </h3>
-  <p>Avoid deferring components that are visible in the user’s viewport on initial load. Doing this may negatively affect Core Web Vitals by causing an increase in cumulative layout shift (CLS).</p>
+  <p>避免延迟加载初始加载时已处于用户视口内的组件。这样做可能因累计布局偏移（CLS）增加而对 Core Web Vitals 产生负面影响。</p>
 <p>在确有必要时，避免使用会导致内容在初始页面渲染期间加载的 <code>immediate</code>、<code>timer</code>、<code>viewport</code> 和自定义 <code>when</code> 触发器。</p>
 
   <h3 id="keep-accessibility-in-mind">
     <a href="#keep-accessibility-in-mind" class="docs-anchor" tabindex="-1" aria-label="Link to Keep accessibility in mind">注意无障碍性</a>
   </h3>
-  <p>When using <code>@defer</code> blocks, consider the impact on users with assistive technologies like screen readers.
-Screen readers that focus on a deferred section will initially read the placeholder or loading content, but may not announce changes when the deferred content loads.</p>
+  <p>使用 <code>@defer</code> 块时，请考虑这对使用屏幕阅读器等辅助技术的用户造成的影响。聚焦到延迟加载区域的屏幕阅读器最初会读出占位内容或加载内容，但当延迟内容加载完成时可能不会播报变化。</p>
 <p>为确保延迟加载的内容变化能被屏幕阅读器播报，你可以将 <code>@defer</code> 块包裹在带有 live region 的元素中：</p>
 <div class="docs-code">
     

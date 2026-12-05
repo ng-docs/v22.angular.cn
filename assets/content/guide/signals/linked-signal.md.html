@@ -109,7 +109,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>创建 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 时，您可以传递一个具有单独的 <code>source</code> 和 <code>computation</code> 属性的对象，而不是只提供一个计算。</p>
-<p>The <code>source</code> can be any signal, such as a <a href="/api/core/computed"><code>computed</code></a> or component <code>input</code>. The <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> updates its value when the <code>source</code> changes or when any signal referenced in the <code>computation</code> changes, updating its value with the result of the provided <code>computation</code>.</p>
+<p><code>source</code> 可以是任意 signal，例如 <a href="/api/core/computed"><code>computed</code></a> 或组件 <code>input</code>。当 <code>source</code> 变化，或 <code>computation</code> 中引用的任何 signal 变化时，<a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 会用所提供的 <code>computation</code> 的结果更新其值。</p>
 <p><code>computation</code> 是一个函数，它接收 <code>source</code> 的新值和一个 <code>previous</code> 对象。<code>previous</code> 对象具有两个属性 - <code>previous.source</code> 是 <code>source</code> 的先前值，<code>previous.value</code> 是 <code>computation</code> 的先前结果。你可以使用这些先前值来决定计算的新结果。</p>
 
       <div class="docs-alert docs-alert-helpful">
@@ -139,7 +139,7 @@
   <h2 id="customizing-the-set-operation">
     <a href="#customizing-the-set-operation" class="docs-anchor" tabindex="-1" aria-label="Link to Customizing the set operation">Customizing the set operation</a>
   </h2>
-  <p>Sometimes you may want the <code>set</code> and <code>update</code> operations of a <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> to write back to the source of truth instead of updating the <a href="/api/core/linkedSignal"><code>linkedSignal</code></a>'s value directly. You can customize this behavior by passing a <code>set</code> function in the options.</p>
+  <p>有时您可能希望 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 的 <code>set</code> 和 <code>update</code> 操作写回真值来源，而不是直接更新 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 的值。您可以通过在选项中传入 <code>set</code> 函数来自定义此行为。</p>
 <p>自定义的 <code>set</code> 函数接收两个参数：</p>
 
     <ol class="docs-ordered-list">

@@ -15,9 +15,7 @@
   <h2 id="overview-of-template-type-checking">
     <a href="#overview-of-template-type-checking" class="docs-anchor" tabindex="-1" aria-label="Link to Overview of template type checking">模板类型检查概览</a>
   </h2>
-  <p>Just as TypeScript catches type errors in your code, Angular checks the expressions and bindings within the templates of your application and can report any type errors it finds.
-By default, Angular checks templates in strict mode.
-If needed, you can temporarily opt out by setting the <code>strictTemplates</code> flag in <a href="reference/configs/angular-compiler-options">Angular's compiler options</a> to <code>false</code>, which falls back to a less thorough basic mode.</p>
+  <p>正如 TypeScript 会捕获代码中的类型错误，Angular 也会检查应用模板中的表达式和绑定，并报告它发现的任何类型错误。默认情况下，Angular 以严格模式检查模板。如有需要，你可以临时退出该模式：将 <code>strictTemplates</code> 标志（位于 <a href="reference/configs/angular-compiler-options">Angular 的编译器选项</a> 中）设为 <code>false</code>，此时会回退到检查不那么彻底的基础模式。</p>
 
   <h3 id="basic-mode">
     <a href="#basic-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Basic mode">基本模式</a>
@@ -174,11 +172,11 @@ In strict mode, Angular knows that the <code>user</code> in the <code>&lt;span&g
       <tbody>
         <tr>
 <td align="left"><code>strictInputAccessModifiers</code></td>
-<td align="left">Whether access modifiers such as <code>private</code>/<code>protected</code>/<code>readonly</code> are honored when assigning a binding expression to an <a href="/api/core/Input"><code>@Input()</code></a> or <a href="/api/core/input"><code>input()</code></a>. If disabled, the access modifiers of the input are ignored; only the type is checked. Note: This checking only applies to inputs, not outputs.</td>
+<td align="left">在为绑定表达式赋值给输入时，是否遵循 <code>private</code>/<code>protected</code>/<code>readonly</code> 等访问修饰符，适用于 <a href="/api/core/Input"><code>@Input()</code></a> 或 <a href="/api/core/input"><code>input()</code></a>。若禁用，输入的访问修饰符会被忽略，只检查类型。注意：该检查仅适用于输入，不适用于输出。</td>
 </tr>
 <tr>
 <td align="left"><code>strictUnclaimedEventNames</code></td>
-<td align="left">Whether to report event bindings whose name matches neither an output of a directive applied to the element nor a known native DOM event — the ones described by TypeScript's <code>GlobalEventHandlersEventMap</code>, compared ignoring case — which usually indicates a misspelled output name. Only single-identifier camelCase names are checked; dash-separated names (for example, <code>my-event</code>), which custom events dispatched by descendants conventionally use, are exempt, as are elements without a matched component when <a href="/api/core/CUSTOM_ELEMENTS_SCHEMA"><code>CUSTOM_ELEMENTS_SCHEMA</code></a> is in use. This option is <code>false</code> by default, even with <code>strictTemplates</code> set to <code>true</code>.</td>
+<td align="left">是否报告这样的事件绑定：其名称既不是应用于该元素的指令的输出，也不是已知的原生 DOM 事件——即 TypeScript 的 <code>GlobalEventHandlersEventMap</code> 所描述的事件（比较时忽略大小写）——这通常表明输出名称拼写有误。只检查单标识符的 camelCase 名称；以连字符分隔的名称（例如 <code>my-event</code>）自定义事件通常由后代分派，这类名称会被豁免；当使用 <a href="/api/core/CUSTOM_ELEMENTS_SCHEMA"><code>CUSTOM_ELEMENTS_SCHEMA</code></a> 时，没有匹配组件的元素也会被豁免。此选项默认是 <code>false</code>，即使 <code>strictTemplates</code> 设置为 <code>true</code> 也是如此。</td>
 </tr>
 
       </tbody>

@@ -25,7 +25,7 @@
   <h2 id="use-cases-for-effects">
     <a href="#use-cases-for-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Use cases for effects">副作用的用例</a>
   </h2>
-  <p>Effects should be the last API you reach for. Always prefer <a href="/api/core/computed"><code>computed()</code></a> for derived values and <a href="/api/core/linkedSignal"><code>linkedSignal()</code></a> for values that can be both derived and manually set. If you find yourself copying data from one signal to another with an effect, it's a sign you should move your source-of-truth higher up and use <a href="/api/core/computed"><code>computed()</code></a> or <a href="/api/core/linkedSignal"><code>linkedSignal()</code></a> instead. Effects are best for syncing signal state to imperative, non-signal APIs.</p>
+  <p>effect 应当是你最后才使用的 API。对于派生值，始终优先使用 <a href="/api/core/computed"><code>computed()</code></a>；对于既可派生又可手动设置的值，优先使用 <a href="/api/core/linkedSignal"><code>linkedSignal()</code></a>。如果你发现自己用 effect 将数据从一个 signal 复制到另一个 signal，这说明你应该把事实来源上移，改用 <a href="/api/core/computed"><code>computed()</code></a> 或 <a href="/api/core/linkedSignal"><code>linkedSignal()</code></a>。effect 最适合将 signal 状态同步到命令式、非 signal 的 API。</p>
 
       <div class="docs-alert docs-alert-tip">
         <p><strong>提示：</strong>不存在 effect 好的情况，只有合适的情况。</p>
@@ -85,8 +85,7 @@
     <a href="#execution-of-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Execution of effects">effect 的执行</a>
   </h2>
   <p>Angular 根据 effect 创建时的上下文为其隐式定义两种行为。</p>
-<p>A "View Effect" is an <a href="/api/core/effect"><code>effect</code></a> created in the context of a component instantiation. This includes effects created by services that are tied to component injectors.<br>
-A "Root Effect" is created in the context of a root provided service instantiation.</p>
+<p>“视图 Effect”是在组件实例化上下文中创建的 <a href="/api/core/effect"><code>effect</code></a>。这包括由绑定到组件注入器的服务所创建的 effect。<br>“根 Effect”是在根级提供服务的实例化上下文中创建的。</p>
 <p>两种 <a href="/api/core/effect"><code>effect</code></a> 的执行都与变更检测过程绑定。</p>
 
   <ul class="docs-list">
@@ -107,13 +106,12 @@ A "Root Effect" is created in the context of a root provided service instantiati
 <li>“根 effect”在应用销毁时被销毁。</li>
 
   </ul>
-  <p>Effects return an <a href="/api/core/EffectRef"><code>EffectRef</code></a>. You can use the ref's <code>destroy</code> method to manually dispose of an effect. You can combine this with the <code>manualCleanup</code> option when creating an effect to disable automatic cleanup. Be careful to actually destroy such effects when they're no longer required.</p>
+  <p>Effect 会返回一个 <a href="/api/core/EffectRef"><code>EffectRef</code></a>。你可以使用该引用的 <code>destroy</code> 方法手动释放 effect。创建 effect 时，你还可以结合 <code>manualCleanup</code> 选项来禁用自动清理。请注意在不再需要时真正销毁这些 effect。</p>
 
   <h2 id="effect-cleanup-functions">
     <a href="#effect-cleanup-functions" class="docs-anchor" tabindex="-1" aria-label="Link to Effect cleanup functions">API</a>
   </h2>
-  <p>When a component or directive is destroyed, Angular automatically cleans up any associated effects.
-Effects might start long-running operations, which you should cancel if the effect is destroyed or runs again before the first operation finished. When you create an effect, your function can optionally accept an <code>onCleanup</code> function as its first parameter. This <code>onCleanup</code> function lets you register a callback that is invoked before the next run of the effect begins, or when the effect is destroyed.</p>
+  <p>当组件或指令被销毁时，Angular 会自动清理任何关联的 effect。effect 可能会启动长时间运行的操作；如果 effect 被销毁，或在第一个操作完成之前再次运行，你应当取消这些操作。创建 effect 时，你的函数可以选择接受一个 <code>onCleanup</code> 函数作为第一个参数。这个 <code>onCleanup</code> 函数让你可以注册一个回调，它会在 effect 下一次运行开始之前，或 effect 被销毁时被调用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">onCleanup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -131,7 +129,7 @@ Effects might start long-running operations, which you should cancel if the effe
   <h2 id="side-effects-on-dom-elements">
     <a href="#side-effects-on-dom-elements" class="docs-anchor" tabindex="-1" aria-label="Link to Side effects on DOM elements">DOM 元素上的副作用</a>
   </h2>
-  <p>The <a href="/api/core/effect"><code>effect</code></a> function is a general-purpose tool for running code in reaction to signal changes. However, it runs <em>before</em> the Angular updates the DOM. In some situations, you may need to manually inspect or modify the DOM, or integrate a 3rd-party library that requires direct DOM access.</p>
+  <p><a href="/api/core/effect"><code>effect</code></a> 函数是一个通用工具，用于在信号变化时执行代码。不过，它运行在 Angular 更新 DOM <em>之前</em>。在某些情况下，你可能需要手动检查或修改 DOM，或集成需要直接访问 DOM 的第三方库。</p>
 <p>对于这些情况，你可以使用 <a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a>。它的作用类似于 <a href="/api/core/effect"><code>effect</code></a>，但会在 Angular 完成渲染并将其更改提交到 DOM 之后运行。</p>
 <div class="docs-code">
     

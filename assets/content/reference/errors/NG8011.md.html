@@ -45,10 +45,8 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
-  <p>Control flow blocks emulate the content projection behavior of <code>*ngIf</code> and <code>*ngFor</code>, which project the element they are applied to.
-This only works if the block has a single root node.
-When the block has more than one root node, Angular can't use the element to choose a slot, so <code>&lt;h2 card-title&gt;</code> ends up in the default <code>&lt;ng-content /&gt;</code> slot of <code>Card</code> instead of the <code>[card-title]</code> slot.</p>
-<p>Text counts as a root node, so a stray line of text next to the projected element causes the same problem, unless the component that contains the block sets <code>preserveWhitespaces: true</code>, in which case whitespace counts as well.</p>
+  <p>控制流块模拟了 <code>*ngIf</code> 和 <code>*ngFor</code> 的内容投影行为，它们会投影其所应用的元素。 这仅在块具有单个根节点时有效。 当块具有多个根节点时，Angular 无法使用该元素来选择插槽，因此 <code>&lt;h2 card-title&gt;</code> 最终会进入 <code>Card</code> 的默认 <code>&lt;ng-content /&gt;</code> 插槽，而不是 <code>[card-title]</code> 插槽。</p>
+<p>文本会被视为根节点，因此投影元素旁若有一行杂散文本也会导致同样的问题，除非包含该块的组件设置了 <code>preserveWhitespaces: true</code>，此时空白也会被计入。</p>
 <p>要解决该错误，请选择以下方法之一：</p>
 
   <ul class="docs-list">

@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>Signal Forms allow you to add logic to your form using schemas. Validation logic is covered in the <a href="guide/forms/signals/validation">Validation guide</a>, and this guide discusses other rules available in schemas. You can disable fields conditionally, hide them based on other values, make them readonly, debounce user input, and attach metadata for custom controls.</p>
+    <p>Signal Forms 允许你使用 schema 为表单添加逻辑。校验逻辑在<a href="guide/forms/signals/validation">校验指南</a>中介绍，而本指南讨论 schema 中可用的其他规则。你可以有条件地禁用字段、根据其他值隐藏字段、将字段设为只读、对用户输入进行防抖，以及为自定义控件附加元数据。</p>
 <p>本指南介绍如何使用 <a href="/api/forms/signals/disabled"><code>disabled()</code></a>、<a href="/api/forms/signals/hidden"><code>hidden()</code></a>、<a href="/api/forms/signals/readonly"><code>readonly()</code></a>、<a href="/api/forms/signals/debounce"><code>debounce()</code></a> 和 <a href="/api/forms/signals/metadata"><code>metadata()</code></a> 等规则来控制字段行为。</p>
 
   <h2 id="when-to-add-form-logic">
@@ -29,7 +29,7 @@
   <h2 id="how-rules-work">
     <a href="#how-rules-work" class="docs-anchor" tabindex="-1" aria-label="Link to How rules work">规则如何工作</a>
   </h2>
-  <p>Rules bind reactive logic to specific fields in your form. Most conditional rules accept an options object with a <code>when</code> function. The <code>when</code> function automatically recomputes whenever the signals it references change, just like a <a href="/api/core/computed"><code>computed</code></a>.</p>
+  <p>规则将响应式逻辑绑定到表单中的特定字段。大多数条件规则接受一个带有 <code>when</code> 函数的选项对象。<code>when</code> 函数会在其引用的信号发生变化时自动重新计算，就像 <a href="/api/core/computed"><code>computed</code></a> 一样。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> orderForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.orderModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -197,7 +197,7 @@
   <p><a href="/api/forms/signals/hidden"><code>hidden()</code></a> 规则配置字段的隐藏状态。但是，这仅设置程序化状态。<strong>字段是否出现在 UI 中由你控制</strong>。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Unlike <code>disabled</code> and <code>readonly</code>, there is no native DOM property for <code>hidden</code> state. The <code>[formField]</code> directive does not apply a <code>hidden</code> attribute to elements. You must use <code>@if</code> or CSS in your template to conditionally render fields based on the <a href="/api/forms/signals/hidden"><code>hidden()</code></a> state.</p>
+        <p><strong>重要：</strong> 与 <code>disabled</code> 和 <code>readonly</code> 不同，<code>hidden</code> 状态没有对应的原生 DOM 属性。<code>[formField]</code> 指令不会向元素应用 <code>hidden</code> 属性。你必须在模板中使用 <code>@if</code> 或 CSS，根据 <a href="/api/forms/signals/hidden"><code>hidden()</code></a> 状态有条件地渲染字段。</p>
       </div>
       
       <div class="docs-alert docs-alert-note">
@@ -501,7 +501,7 @@
   <h3 id="custom-debounce-logic">
     <a href="#custom-debounce-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Custom debounce logic">Custom debounce logic</a>
   </h3>
-  <p>For advanced control, provide a debouncer function that controls when to synchronize the value. This function is called every time the control value is updated and can return either <code>undefined</code> to synchronize immediately, or a Promise that prevents synchronization until it resolves:</p>
+  <p>如需更高级的控制，可提供一个防抖函数来控制何时同步该值。每当控件值更新时都会调用该函数，它可以返回 <code>undefined</code> 以立即同步，或返回一个 Promise，在该 Promise resolve 之前阻止同步：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -627,7 +627,7 @@
       </tbody>
     </table>
   </div>
-  <p>The <code>[formField]</code> directive automatically binds five of these (<a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a>, <a href="/api/forms/signals/MIN"><code>MIN</code></a>, <a href="/api/forms/signals/MAX"><code>MAX</code></a>, <a href="/api/forms/signals/MIN_LENGTH"><code>MIN_LENGTH</code></a>, and <a href="/api/forms/signals/MAX_LENGTH"><code>MAX_LENGTH</code></a>) to the corresponding HTML attribute on a native form control. <a href="/api/forms/signals/PATTERN"><code>PATTERN</code></a> is the exception, because Signal Forms supports multiple patterns per field but the HTML <code>pattern</code> attribute accepts only a single regular expression.</p>
+  <p><code>[formField]</code> 指令会自动将其中的五个（<a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a>、<a href="/api/forms/signals/MIN"><code>MIN</code></a>、<a href="/api/forms/signals/MAX"><code>MAX</code></a>、<a href="/api/forms/signals/MIN_LENGTH"><code>MIN_LENGTH</code></a> 和 <a href="/api/forms/signals/MAX_LENGTH"><code>MAX_LENGTH</code></a>）绑定到原生表单控件上对应的 HTML 属性。<a href="/api/forms/signals/PATTERN"><code>PATTERN</code></a> 是个例外，因为 Signal Forms 支持每个字段有多个模式，而 HTML 的 <code>pattern</code> 属性只接受单个正则表达式。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

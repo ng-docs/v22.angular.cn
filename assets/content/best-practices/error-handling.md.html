@@ -57,8 +57,8 @@
   <h3 id="errors-thrown-while-your-app-is-still-starting-up">
     <a href="#errors-thrown-while-your-app-is-still-starting-up" class="docs-anchor" tabindex="-1" aria-label="Link to Errors thrown while your app is still starting up">Errors thrown while your app is still starting up</a>
   </h3>
-  <p>There's a brief moment when Angular can't send errors to your <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> yet: while it is still creating your app's root module or root component. Angular needs that root instance to exist before it can look up the <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> you provided, so an error thrown before then has nowhere to go. It behaves like a normal uncaught error instead of being reported through <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>.</p>
-<p>You're most likely to run into this with <a href="guide/elements">Angular elements</a>. If you define a custom element while its tag is already present on the page, the browser upgrades it right away, running the component's constructor and <code>ngOnInit</code> as part of that early startup work. Any error thrown there can get lost.</p>
+  <p>有一个短暂的时刻，Angular 还无法将错误发送到你的 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>：即当它仍在创建应用的根模块或根组件时。Angular 需要该根实例存在，才能查找你提供的 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>，因此在此之前抛出的错误无处可去。它会像普通的未捕获错误一样处理，而不是通过 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 报告。</p>
+<p>你最可能在使用 <a href="guide/elements">Angular 元素</a>时遇到这种情况。如果在其标签已存在于页面时定义自定义元素，浏览器会立即升级它，作为该早期启动工作的一部分运行组件的构造函数和 <code>ngOnInit</code>。在那里抛出的任何错误都可能被遗漏丢失。</p>
 <p>如果你遇到这种情况，请将抛出异常的代码移动到应用完成启动后运行，例如：</p>
 
   <ul class="docs-list">

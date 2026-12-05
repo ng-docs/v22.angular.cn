@@ -254,9 +254,7 @@ APF 是 Angular 专用规范，用于 npm 包的结构和格式，所有第一�
 这大大减少了 Angular 应用的构建时间以及最终应用捆绑包的下载和解析时间。
 请查看 Nolan Lawson 的优秀文章 <a href="https://nolanlawson.com/2016/08/15/the-cost-of-small-modules" target="_blank">“小型模块的成本”</a>。</p>
 <p>FESM 是一种文件格式，通过将入口点可访问的所有 ES 模块展平为单个 ES 模块而创建。它通过跟踪包中的所有导入并将代码复制到单个文件中形成，同时保留所有公共 ES 导出并移除所有私有导入。不过，在某些情况下，FESM 可能依赖在多个入口点之间共享的公共块。</p>
-<p>The abbreviated name, FESM, pronounced <em>phe-som</em>, can be followed by a number such as FESM2022.
-The number refers to the language level of the JavaScript inside the module.
-Accordingly a FESM2022 file is ESM+ES2022 and includes import/export statements and ES2022 source code.</p>
+<p>缩写名称 FESM（读音为 <em>phe-som</em>）后面可以跟一个数字，例如 FESM2022。这个数字表示模块内部 JavaScript 的语言级别。因此，FESM2022 文件是 ESM+ES2022，包含 import/export 语句和 ES2022 源代码。</p>
 <p>使用 Angular CLI（<code>@angular/build:library</code>）构建时，builder 会使用 <code>ngc</code> 编译你的库，并使用 Rolldown 将每个入口点直接打包成 <code>fesm2022/</code> 目录中的扁平 ES2022 模块。</p>
 
   <h3 id="sideeffects-flag">
@@ -283,16 +281,12 @@ Angular CLI 在应用构建时将捆绑包降级到所有目标浏览器都支�
   <p>从 APF v8 开始，建议捆绑 TypeScript 定义。
 类型定义的捆绑可以显着加快用户的编译速度，尤其是在你的库中有很多单独的 <code>.ts</code> 源文件的情况下。</p>
 <p>Angular 使用 <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a> 来展平 <code>.d.ts</code> 文件（使用 <code>rolldown</code>，与创建 FESM 文件的方式类似）。</p>
-<p>Using rolldown for <code>.d.ts</code> bundling is beneficial as it supports code splitting between entry-points.
-For example, consider you have multiple entrypoints relying on the same shared type, a shared <code>.d.ts</code> file would be created along with the larger flattened <code>.d.ts</code> files.
-This is desirable and avoids duplication of types.</p>
+<p>使用 rolldown 进行 <code>.d.ts</code> 打包是有益的，因为它支持入口点之间的代码分割。例如，假设你有多个入口点依赖于同一个共享类型，那么会创建一个共享的 <code>.d.ts</code> 文件，以及更大的扁平化 <code>.d.ts</code> 文件。这是理想的做法，可避免类型重复。</p>
 
   <h3 id="tslib">
     <a href="#tslib" class="docs-anchor" tabindex="-1" aria-label="Link to Tslib">Tslib</a>
   </h3>
-  <p>As of APF v10, it is recommended to list <code>tslib</code> as a direct dependency of your library whenever its compiled output imports runtime helpers from <code>tslib</code>.
-This is because the <code>tslib</code> version is tied to the TypeScript version used to compile your library.
-When building with <code>@angular/build:library</code>, the builder automatically adds <code>tslib</code> to <code>dependencies</code> in the generated <code>package.json</code> if the compiled code imports <code>tslib</code>.</p>
+  <p>从 APF v10 起，建议将 <code>tslib</code> 列为库的直接依赖，前提是其编译输出从 <code>tslib</code> 导入了运行时辅助函数。这是因为 <code>tslib</code> 的版本与用于编译该库的 TypeScript 版本绑定。使用 <code>@angular/build:library</code> 构建时，<code>tslib</code> 会被构建器自动添加到 <code>dependencies</code>（位于生成的 <code>package.json</code> 中），前提是编译后的代码导入了 <code>tslib</code>。</p>
 
   <h2 id="examples">
     <a href="#examples" class="docs-anchor" tabindex="-1" aria-label="Link to Examples">此范例将 <code>Promise</code> 绑定到视图。单击“<code>Resolve</code>”按钮会求解 Promise。</a>
@@ -406,8 +400,7 @@ Node.js 通常不使用捆绑包。
   <h3 id="tree-shaking">
     <a href="#tree-shaking" class="docs-anchor" tabindex="-1" aria-label="Link to Tree-shaking">默认值</a>
   </h3>
-  <p>The process of identifying and removing code not used by an application - also known as dead code elimination.
-This is a global optimization performed at the application level using tools like <a href="https://rollupjs.org" target="_blank">Rollup</a>, <a href="https://rolldown.rs/" target="_blank">Rolldown</a>, <a href="https://developers.google.com/closure/compiler" target="_blank">Closure Compiler</a>, or <a href="https://github.com/terser/terser" target="_blank">Terser</a>.</p>
+  <p>识别并移除应用未使用的代码的过程——也称为死代码消除。这是一项在应用级别使用 <a href="https://rollupjs.org" target="_blank">Rollup</a>、<a href="https://rolldown.rs/" target="_blank">Rolldown</a>、<a href="https://developers.google.com/closure/compiler" target="_blank">Closure Compiler</a> 或 <a href="https://github.com/terser/terser" target="_blank">Terser</a> 等工具执行的全局优化。</p>
 
   <h3 id="aot-compiler">
     <a href="#aot-compiler" class="docs-anchor" tabindex="-1" aria-label="Link to AOT compiler">预先编译器</a>

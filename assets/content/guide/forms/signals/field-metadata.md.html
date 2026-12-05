@@ -11,13 +11,13 @@
     </a>
   </div>
     </header>
-    <p>Field metadata is reactive data you can attach to an individual field. Angular's built-in constraint validators like <a href="/api/forms/signals/required"><code>required()</code></a> and <a href="/api/forms/signals/min"><code>min()</code></a> use this system internally. In other words, every time you call a validator, you're contributing to a metadata key for that particular field.</p>
-<p>This guide covers the metadata system in depth: how reducers combine contributions from multiple schema rules, how to write custom reducers, how reading composes with <code>hasMetadata()</code>, and how managed metadata ties lifecycle-aware objects to individual fields.</p>
+    <p>字段元数据是可以附加到单个字段上的响应式数据。Angular 内置的约束校验器（如 <a href="/api/forms/signals/required"><code>required()</code></a> 和 <a href="/api/forms/signals/min"><code>min()</code></a>）在内部使用该系统。换句话说，每次你调用校验器时，都是在为该特定字段的某个元数据键贡献内容。</p>
+<p>本指南深入介绍元数据系统：reducer 如何组合来自多个 schema 规则的贡献、如何编写自定义 reducer、读取如何与 <code>hasMetadata()</code> 协同，以及受管元数据如何将生命周期感知对象与各个字段绑定。</p>
 
   <h2 id="you-have-already-been-using-metadata">
     <a href="#you-have-already-been-using-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to You have already been using metadata">You have already been using metadata</a>
   </h2>
-  <p>When you call <a href="/api/forms/signals/required"><code>required()</code></a> in a schema and read <code>.required()</code> on the resulting field in a template, you are using the metadata system. <code>state.required</code> is not a special-case property. It is a convenience getter that returns the current value of a built-in <a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a> metadata key.</p>
+  <p>当你在 schema 中调用 <a href="/api/forms/signals/required"><code>required()</code></a>，并在模板中读取结果字段上的 <code>.required()</code> 时，你就是在使用元数据系统。<code>state.required</code> 并不是一个特例属性，它是一个便捷 getter，返回内置 <a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a> 元数据键的当前值。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -45,7 +45,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.username);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Calling <code>required(path.username)</code> contributes a value to the <a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a> metadata key on that field. Reading <code>registrationForm.username().required()</code> returns the accumulated value. The metadata key is the bridge connecting the two.</p>
+  </div><p>调用 <code>required(path.username)</code> 会为该字段的 <a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a> 元数据键贡献一个值。读取 <code>registrationForm.username().required()</code> 会返回累积的值。元数据键就是连接两者的桥梁。</p>
 <p>若干内置约束验证器遵循此模式：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -126,7 +126,7 @@
 <li><strong>根据字段状态组装的显示提示。</strong> A severity level (<code>&#39;info&#39; | &#39;warning&#39; | &#39;error&#39;</code>) that the UI maps to badges and icons, or a context-aware help message that changes based on what the user has typed and which other fields are filled in.</li>
 
   </ul>
-  <p>If you find yourself keeping a parallel <code>Map&lt;fieldKey, value&gt;</code> alongside your form to track something per field, that is a sign metadata is the right tool. Metadata stays colocated with the schema, stays reactive, and participates in the field's lifecycle.</p>
+  <p>如果你发现自己在表单旁边维护一个并行的 <code>Map&lt;fieldKey, value&gt;</code> 来按字段跟踪某些内容，那就说明元数据才是正确的工具。元数据与 schema 就近存放、保持响应式，并参与字段的生命周期。</p>
 
   <h2 id="creating-a-metadata-key">
     <a href="#creating-a-metadata-key" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a metadata key">创建元数据键</a>
@@ -187,7 +187,7 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  usernameHelp</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)?.() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The logic function receives the field's context, which exposes <code>value</code> as a signal of the field's current value, <code>state</code> as the field's <a href="/api/forms/signals/FieldState"><code>FieldState</code></a>, and methods like <code>valueOf(path)</code> and <code>stateOf(path)</code> for reading other fields in the same form. Any signal the function reads becomes a reactive dependency: when <code>value()</code> changes, the metadata recomputes, and any template reading the key updates.</p>
+  </div><p>逻辑函数接收字段的上下文，该上下文将 <code>value</code> 公开为字段当前值的 signal，将 <code>state</code> 公开为字段的 <a href="/api/forms/signals/FieldState"><code>FieldState</code></a>，并提供如 <code>valueOf(path)</code> 和 <code>stateOf(path)</code> 的方法来读取同一表单中的其他字段。函数读取的任何 signal 都会成为响应式依赖：当 <code>value()</code> 变化时，元数据会重新计算，任何读取该键的模板都会更新。</p>
 
   <h2 id="reading-metadata-from-a-field">
     <a href="#reading-metadata-from-a-field" class="docs-anchor" tabindex="-1" aria-label="Link to Reading metadata from a field">从字段读取元数据</a>
@@ -228,7 +228,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.username, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Choose something unique across the system.'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.username, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Usernames are 3 to 20 characters.'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>After both rules run, <code>state.metadata(HELP)!()</code> returns only the second message. This is almost never what you want. Contributions often come from different sources: two schemas composed with <a href="/api/forms/signals/apply"><code>apply()</code></a> that each attach help text, or multiple validation rules that each contribute a hint.</p>
+  </div><p>两条规则都执行后，<code>state.metadata(HELP)!()</code> 只返回第二条消息。这几乎从来不是你想要的。贡献往往来自不同来源：用 <a href="/api/forms/signals/apply"><code>apply()</code></a> 组合的两个 schema 各自附加了帮助文本，或多条校验规则各自贡献了一条提示。</p>
 <p>要合并贡献值，请向 <a href="/api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> 传入一个 reducer。reducer 描述如何将各个值折叠为累计结果：</p>
 <div class="docs-code">
     
@@ -246,7 +246,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">//   'Choose something unique across the system.',</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">//   'Usernames are 3 to 20 characters.',</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ]</span></span></code></pre>
-  </div><p>Notice the two type parameters on <code>createMetadataKey&lt;TWrite, TAcc&gt;</code>: the first is the type each rule contributes, the second is the type the reducer produces. With <code>list()</code>, rules contribute a <code>string</code> and the field reads back a <code>string[]</code>.</p>
+  </div><p>请注意 <code>createMetadataKey&lt;TWrite, TAcc&gt;</code> 上的两个类型参数：第一个是每条规则贡献的类型，第二个是归约器产生的类型。使用 <code>list()</code> 时，规则贡献 <code>string</code>，而字段读回的是 <code>string[]</code>。</p>
 
   <h3 id="built-in-reducers">
     <a href="#built-in-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in reducers">内置 reducer</a>
@@ -311,12 +311,12 @@
       </tbody>
     </table>
   </div>
-  <p><code>list()</code> is the only built-in reducer whose item type is wider than its accumulator's element type. A rule may contribute <code>undefined</code> and the reducer will silently drop it. This is how the built-in <a href="/api/forms/signals/PATTERN"><code>PATTERN</code></a> key handles dynamic <a href="/api/forms/signals/pattern"><code>pattern()</code></a> rules whose logic function returns <code>undefined</code>: the <code>undefined</code> contribution is skipped rather than included in the final regex list.</p>
+  <p><code>list()</code> 是唯一一个条目类型比其累加器元素类型更宽的內建 reducer。规则可能贡献 <code>undefined</code>，而 reducer 会静默丢弃它。內建的 <a href="/api/forms/signals/PATTERN"><code>PATTERN</code></a> 键就是这样处理动态 <a href="/api/forms/signals/pattern"><code>pattern()</code></a> 规则（其逻辑函数返回 <code>undefined</code>）的：<code>undefined</code> 贡献会被跳过，而不是包含在最终的正则列表中。</p>
 
   <h3 id="how-built-in-validator-keys-use-reducers">
     <a href="#how-built-in-validator-keys-use-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to How built-in validator keys use reducers">内置验证器键如何使用 reducer</a>
   </h3>
-  <p>While <a href="/api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> and <a href="/api/forms/signals/MetadataReducer#max"><code>MetadataReducer.max()</code></a> are reducers, you may be surprised to learn that they are not validators. <a href="/api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> picks the smallest contribution to a key, while the <a href="/api/forms/signals/min"><code>min()</code></a> validator enforces a lower bound on a field's value. They share a name but solve different problems.</p>
+  <p>虽然 <a href="/api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> 和 <a href="/api/forms/signals/MetadataReducer#max"><code>MetadataReducer.max()</code></a> 是 reducer，但你可能没料到它们并不是校验器。<a href="/api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> 会选取对某个键的最小贡献值，而 <a href="/api/forms/signals/min"><code>min()</code></a> 校验器则强制字段值的下界。它们同名，但解决的是不同的问题。</p>
 <p>内置约束键根据约束的"最严格"含义选择其 reducer，这通常与键名所暗示的相反：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -374,8 +374,8 @@
       </tbody>
     </table>
   </div>
-  <p><a href="/api/forms/signals/MIN"><code>MIN</code></a> and <a href="/api/forms/signals/MAX"><code>MAX</code></a> are selection keys. They point to the concrete key that matches the field's value type, such as <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a> for <a href="/api/forms/signals/min"><code>min()</code></a> and <a href="/api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> for <a href="/api/forms/signals/minDate"><code>minDate()</code></a>. This is why <code>field().min()</code> and <code>field().max()</code> work for both numeric and date fields.</p>
-<p>This pairing of "strictest wins" is why calling <code>min(path.age, 18)</code> and <code>min(path.age, 21)</code> in two composed schemas works correctly. Each call registers its own validator that enforces its specific bound (so a value below either bound fails validation). Separately, each call contributes to the <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a> key, and <code>state.min!()</code> reports the aggregate (<code>21</code>) so UI and custom controls can read the effective minimum.</p>
+  <p><a href="/api/forms/signals/MIN"><code>MIN</code></a> 和 <a href="/api/forms/signals/MAX"><code>MAX</code></a> 是选择键。它们指向与字段值类型匹配的具体键，例如 <a href="/api/forms/signals/min"><code>min()</code></a> 对应的 <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a>，以及 <a href="/api/forms/signals/minDate"><code>minDate()</code></a> 对应的 <a href="/api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a>。这就是 <code>field().min()</code> 和 <code>field().max()</code> 对数字字段和日期字段都有效的原因。</p>
+<p>这种“最严格者胜出”的配对方式，正是 <code>min(path.age, 18)</code> 和 <code>min(path.age, 21)</code> 在两个组合 schema 中能正确工作的原因。每次调用都会注册自己的验证器，以强制执行其特定边界（因此低于任一边界的值都无法通过验证）。另外，每次调用都会贡献到 <a href="/api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a> 键，<code>state.min!()</code> 会报告聚合结果（<code>21</code>），因此 UI 和自定义控件可以读取实际生效的最小值。</p>
 
   <h3 id="writing-a-custom-reducer">
     <a href="#writing-a-custom-reducer" class="docs-anchor" tabindex="-1" aria-label="Link to Writing a custom reducer">Writing a custom reducer</a>
@@ -424,7 +424,7 @@
   <h2 id="attaching-lifecycle-aware-objects-with-managed-metadata">
     <a href="#attaching-lifecycle-aware-objects-with-managed-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to Attaching lifecycle-aware objects with managed metadata">附加具有受管理元数据的生命周期感知对象</a>
   </h2>
-  <p>Managed metadata stores a lifecycle-aware object on a field instead of a reactive value. Use it for per-field objects like a <a href="/api/core/resource"><code>resource()</code></a> that fetches external data, an <a href="/api/core/effect"><code>effect()</code></a> that syncs to an outside system, or a service handle scoped to a single field.</p>
+  <p>受管元数据会在字段上存储一个生命周期感知对象，而不是响应式值。它适用于按字段的对象，例如获取外部数据的 <a href="/api/core/resource"><code>resource()</code></a>、与外部系统同步的 <a href="/api/core/effect"><code>effect()</code></a>，或作用域限定为单个字段的服务句柄。</p>
 
   <h3 id="creating-a-managed-key">
     <a href="#creating-a-managed-key" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a managed key">Creating a managed key</a>
@@ -448,9 +448,9 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> currentUrl </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {url: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/url-preview'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, params: {url: currentUrl}} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The <code>create</code> function receives the field's <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> and a <code>Signal&lt;TAcc&gt;</code> of data contributed by <a href="/api/forms/signals/metadata"><code>metadata()</code></a> rules for this key, and returns whatever object should live on the field. The return value is stored as-is: unlike non-managed keys, the framework does not wrap it in a <a href="/api/core/computed"><code>computed()</code></a>.</p>
-<p><code>create</code> runs once when a field is constructed, inside the field's injection context. That lets you call <code>inject()</code>, <a href="/api/core/resource"><code>resource()</code></a>, and <a href="/api/core/effect"><code>effect()</code></a> inside <code>create</code>, and ties cleanup to the field's lifecycle: when the field is destroyed, Angular destroys the injection context, and any <a href="/api/core/resource"><code>resource()</code></a>, <a href="/api/core/effect"><code>effect()</code></a>, or <a href="/api/core/DestroyRef"><code>DestroyRef</code></a> callback you registered there cleans up automatically.</p>
-<p>Because <code>create</code> itself is not reactive, any behavior that needs to respond to signal changes has to live inside an <a href="/api/core/effect"><code>effect()</code></a>, <a href="/api/core/resource"><code>resource()</code></a>, or <a href="/api/common/http/httpResource"><code>httpResource()</code></a> set up during that initial call. <code>URL_PREVIEW</code> demonstrates the pattern: the <a href="/api/common/http/httpResource"><code>httpResource()</code></a> reads the URL signal inside its request function, so the request re-runs whenever the signal changes. The schema rule (<code>metadata(path.url, URL_PREVIEW, ({value}) =&gt; value())</code>) decides what data to feed in; the managed key decides what to do with it.</p>
+  </div><p><code>create</code> 函数接收字段的 <a href="/api/forms/signals/FieldState"><code>FieldState</code></a>，以及一个 <code>Signal&lt;TAcc&gt;</code>，其中包含由该键的 <a href="/api/forms/signals/metadata"><code>metadata()</code></a> 规则贡献的数据，并返回应存放在该字段上的任意对象。返回值按原样存储：与非托管键不同，框架不会将其包装在 <a href="/api/core/computed"><code>computed()</code></a> 中。</p>
+<p><code>create</code> 在字段构造时运行一次，位于字段的注入上下文中。这让你能够调用 <code>inject()</code>、<a href="/api/core/resource"><code>resource()</code></a> 和 <a href="/api/core/effect"><code>effect()</code></a>，而且是在 <code>create</code> 内调用，并将清理与字段的生命周期绑定：当字段被销毁时，Angular 会销毁该注入上下文，你在其中注册的任何 <a href="/api/core/resource"><code>resource()</code></a>、<a href="/api/core/effect"><code>effect()</code></a> 或 <a href="/api/core/DestroyRef"><code>DestroyRef</code></a> 回调都会自动清理。</p>
+<p>由于 <code>create</code> 本身不是响应式的，任何需要响应 signal 变化的行为都必须放在该初始调用期间设置的 <a href="/api/core/effect"><code>effect()</code></a>、<a href="/api/core/resource"><code>resource()</code></a> 或 <a href="/api/common/http/httpResource"><code>httpResource()</code></a> 中。<code>URL_PREVIEW</code> 演示了这一模式：<a href="/api/common/http/httpResource"><code>httpResource()</code></a> 在其请求函数内读取 URL signal，因此每当该 signal 变化时请求都会重新运行。schema 规则（<code>metadata(path.url, URL_PREVIEW, ({value}) =&gt; value())</code>）决定要输入什么数据；托管键决定如何处理它。</p>
 
   <h3 id="using-a-managed-key-in-a-form">
     <a href="#using-a-managed-key-in-a-form" class="docs-anchor" tabindex="-1" aria-label="Link to Using a managed key in a form">Using a managed key in a form</a>
@@ -511,7 +511,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.linksForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">links</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().value.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">update</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">links</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">links, {url: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Each array item gets its own <code>URL_PREVIEW</code> resource because <a href="/api/forms/signals/applyEach"><code>applyEach</code></a> registers the schema rules against each item independently. When the user adds a link, <code>create</code> runs for the new item's field. When a link is removed (not shown here, but a common pattern), the framework tears down that field's injector along with the resource.</p>
+  </div><p>每个数组项都有各自的 <code>URL_PREVIEW</code> 资源，因为 <a href="/api/forms/signals/applyEach"><code>applyEach</code></a> 会针对每一项独立注册 schema 规则。当用户添加链接时，会为新项的字段运行 <code>create</code>。当链接被移除时（此处未展示，但属于常见模式），框架会连同资源一起拆除该字段的注入器。</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>

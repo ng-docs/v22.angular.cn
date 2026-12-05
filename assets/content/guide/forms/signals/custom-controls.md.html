@@ -16,7 +16,7 @@
         <p><strong>注意：</strong> 本指南假定你已熟悉 <a href="essentials/signal-forms">Signal Forms 基础</a>。</p>
       </div>
       <p>浏览器内置的表单控件（如 input、select、textarea）处理常见情况，但应用常常需要专门的输入。带有日历 UI 的日期选择器、带格式工具栏的富文本编辑器，或带自动完成的标签选择器都需要自定义实现。</p>
-<p>Signal Forms works with any component that implements specific interfaces. A <strong>control interface</strong> defines the properties and signals that allow your component to communicate with the form system. When your component implements one of these interfaces, the <code>[formField]</code> directive automatically connects your control to form state, validation, and data binding.</p>
+<p>Signal Forms 可与任何实现了特定接口的组件配合使用。<strong>控件接口</strong> 定义了允许你的组件与表单系统通信的属性和 signal。当你的组件实现这些接口之一时，<code>[formField]</code> 指令会自动将你的控件连接到表单状态、验证和数据绑定。</p>
 
       <div class="docs-alert docs-alert-helpful">
         <p><strong>提示：</strong>自定义 Signal 表单控件<a href="guide/forms/signals/migration#custom-controls">可用于</a> Signal 表单、响应式表单和模板驱动表单，无需任何额外的兼容代码。</p>
@@ -488,7 +488,7 @@
   <h3 id="working-with-debounceblur">
     <a href="#working-with-debounceblur" class="docs-anchor" tabindex="-1" aria-label="Link to Working with debounce(&#39;blur&#39;)">Working with <code>debounce(&#39;blur&#39;)</code></a>
   </h3>
-  <p>The <a href="api/forms/signals/debounce"><code>debounce(&#39;blur&#39;)</code></a> rule delays updates from the UI to the form model until the field is blurred, instead of applying them on every keystroke. Built-in controls report a blur to the form automatically. A custom control only participates if it emits its <code>touch</code> output in response to the native <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event" target="_blank"><code>blur</code> event</a>:</p>
+  <p><a href="api/forms/signals/debounce"><code>debounce(&#39;blur&#39;)</code></a> 规则会推迟从 UI 到表单模型的更新，直到字段失去焦点时才应用，而不是在每次按键时都应用。内置控件会自动向表单上报失焦。自定义控件只有在其响应原生 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event" target="_blank"><code>blur</code> 事件</a>并发出 <code>touch</code> 输出时才会参与：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -530,14 +530,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Emit <code>touch</code> on <code>blur</code> (when focus leaves the control), not on <code>focus</code>. If your control doesn't emit <code>touch</code>, the field is never marked as touched, and <code>debounce(&#39;blur&#39;)</code> never writes the value your control emits to the form model.</p>
+        <p><strong>重要：</strong>在 <code>blur</code>（焦点离开控件时）发出 <code>touch</code>，而不是在 <code>focus</code> 时。如果您的控件不发出 <code>touch</code>，该字段将永远不会被标记为已触碰，并且 <code>debounce(&#39;blur&#39;)</code> 也永远不会将控件发出的值写入表单模型。</p>
       </div>
       
   <h2 id="value-transformation">
     <a href="#value-transformation" class="docs-anchor" tabindex="-1" aria-label="Link to Value transformation">值转换</a>
   </h2>
   <p>控件显示的值有时与表单模型存储的值不同——日期选择器可能显示 "2024年1月15日" 而存储 "2024-01-15"，或货币输入框可能显示 "$1,234.56" 而存储 1234.56。</p>
-<p>Use <a href="/api/forms/signals/transformedValue"><code>transformedValue()</code></a> (from <code>@angular/forms/signals</code>) to keep the raw value shown in the UI in sync with the model value. It takes the control's <code>value</code> model signal plus a <code>parse</code> and a <code>format</code> function, and returns a writable signal holding the raw value:</p>
+<p>使用 <a href="/api/forms/signals/transformedValue"><code>transformedValue()</code></a>（来自 <code>@angular/forms/signals</code>）使 UI 中显示的原始值与模型值保持同步。它接收控件的 <code>value</code> 模型 signal 以及 <code>parse</code> 和 <code>format</code> 函数，并返回一个持有原始值的可写 signal：</p>
 
   <ul class="docs-list">
     <li><code>format</code> 将模型值转换为模板所渲染的原始值。</li>
@@ -563,7 +563,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    format</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">val</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> val?.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Writing to the returned signal (<code>rawValue.set(...)</code>) runs <code>parse</code> and writes the result into <code>value</code>. Whenever the model changes from elsewhere - a <code>reset()</code>, a schema rule, or another part of the app - <code>format</code> runs again and the raw value updates to match.</p>
+  </div><p>向返回的 signal 写入（<code>rawValue.set(...)</code>）会运行 <code>parse</code> 并将结果写入 <code>value</code>。每当模型从其他地方发生变化——例如 <code>reset()</code>、schema 规则或应用的其他部分——<code>format</code> 会再次运行，原始值也随之更新以保持一致。</p>
 
   <h3 id="reporting-parse-errors">
     <a href="#reporting-parse-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Reporting parse errors">Reporting parse errors</a>
@@ -608,7 +608,7 @@
   </div><p>带有解析错误的字段是无效的，它会像验证规则失败一样阻止提交。</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> Signal Forms uses the same mechanism for native inputs. When the browser cannot parse a value (for example, a partially typed date in <code>&lt;input type=&quot;date&quot;&gt;</code>), it surfaces as a <code>parse</code> error on the field. See <a href="guide/forms/signals/validation#native-html-validation">Native HTML validation</a> for details.</p>
+        <p><strong>有帮助：</strong>Signal Forms 对原生输入使用相同的机制。当浏览器无法解析某个值（例如在 <code>&lt;input type=&quot;date&quot;&gt;</code> 中部分输入的日期）时，它会在字段上以 <code>parse</code> 错误的形式呈现。详情请参阅<a href="guide/forms/signals/validation#native-html-validation">原生 HTML 验证</a>。</p>
       </div>
       
   <h3 id="resetting">
@@ -622,7 +622,7 @@
   <h2 id="validation-integration">
     <a href="#validation-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Validation integration">Validation integration</a>
   </h2>
-  <p>Controls display validation state but don't perform validation. Validation happens in the form schema - your control receives <code>invalid()</code> and <code>errors()</code> signals from the FormField directive and displays them (as shown in the StatefulInput example above).</p>
+  <p>控件只显示校验状态，不执行校验。校验发生在表单 schema 中——你的控件会从 FormField 指令接收 <code>invalid()</code> 和 <code>errors()</code> signal 并显示它们（如上面的 StatefulInput 示例所示）。</p>
 <p>FormField 指令还会传递诸如 <code>required</code>、<code>min</code>、<code>max</code>、<code>minLength</code>、<code>maxLength</code> 和 <code>pattern</code> 等校验约束值。你的控件可以使用这些来增强 UI：</p>
 <div class="docs-code">
     
@@ -658,7 +658,7 @@
   <h2 id="making-controls-reusable">
     <a href="#making-controls-reusable" class="docs-anchor" tabindex="-1" aria-label="Link to Making controls reusable">Making controls reusable</a>
   </h2>
-  <p>A custom control often carries implicit expectations about validation. An email input needs <code>required</code> and <code>email</code> rules in every form that uses it. Instead of relying on each consumer to redeclare those rules, package a companion schema alongside the control and export both from the same module:</p>
+  <p>自定义控件往往隐含对校验的期望。邮箱输入在每一个使用它的表单中都需要 <code>required</code> 和 <code>email</code> 规则。与其依赖每个使用方重新声明这些规则，不如在控件旁边打包一个配套 schema，并从同一模块中同时导出两者：</p>
 <div class="docs-code" header="email-input.ts">
     <div class="docs-code-header"><h3>email-input.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/schema">schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, email} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -676,12 +676,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">registrationForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">path</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/apply">apply</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.email, emailFieldSchema);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p><a href="/api/forms/signals/apply"><code>apply()</code></a> merges the companion schema's rules into the parent form at the specified path. The consumer can still add more rules to the same field because <a href="/api/forms/signals/apply"><code>apply()</code></a> composes with other rules rather than replacing them. See the <a href="guide/forms/signals/schemas">Schemas guide</a> for complete coverage of <a href="/api/forms/signals/schema"><code>schema()</code></a>, <a href="/api/forms/signals/apply"><code>apply()</code></a>, and conditional composition with <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a>.</p>
+  </div><p><a href="/api/forms/signals/apply"><code>apply()</code></a> 会将伴随 schema 的规则合并到指定路径处的父表单中。使用方仍然可以向同一字段添加更多规则，因为 <a href="/api/forms/signals/apply"><code>apply()</code></a> 是与其他规则组合而非替换它们。有关 <a href="/api/forms/signals/schema"><code>schema()</code></a>、<a href="/api/forms/signals/apply"><code>apply()</code></a> 以及与 <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> 进行条件组合的完整介绍，请参见 <a href="guide/forms/signals/schemas">Schemas 指南</a>。</p>
 
   <h3 id="design-considerations">
     <a href="#design-considerations" class="docs-anchor" tabindex="-1" aria-label="Link to Design considerations">Design considerations</a>
   </h3>
-  <p>The consumer's model must initialize every field with a defined value. In Signal Forms, <code>undefined</code> signifies the absence of a field and not an empty value. For a reusable email control, that means the consumer should use <code>&#39;&#39;</code> as the initial value, and not leave the property undefined. See the <a href="guide/forms/signals/models">Form Models guide</a> for details on choosing initial values.</p>
+  <p>使用方的模型必须为每个字段初始化为已定义的值。在 Signal Forms 中，<code>undefined</code> 表示字段不存在，而不是空值。对于可复用的邮箱控件，这意味着使用方应使用 <code>&#39;&#39;</code> 作为初始值，而不要让该属性保持 undefined。参见 <a href="guide/forms/signals/models">表单模型指南</a> 了解选择初始值的详细信息。</p>
 <p>In addition, controls should not register their own effects for state management. The form system manages field state through internal effects. This means that your control receives state updates through input signals. If a control needs to transform values, use <a href="/api/forms/signals/transformedValue"><code>transformedValue()</code></a> as shown in the "<a href="#value-transformation">值转换</a>" section rather than an <a href="/api/core/effect"><code>effect()</code></a>.</p>
 
   <h2 id="next-steps">

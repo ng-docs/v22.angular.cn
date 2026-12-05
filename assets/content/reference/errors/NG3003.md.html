@@ -11,8 +11,7 @@
     </a>
   </div>
     </header>
-    <p>A component, directive, or pipe that is referenced by this component would require the compiler to add an import that would lead to a cycle of imports.
-For example, consider a scenario where a <code>Parent</code> references a <code>Child</code> in its template:</p>
+    <p>被此组件引用的组件、指令或管道会要求编译器添加一个导入，而这会导致导入循环。例如，考虑 <code>Parent</code> 在其模板中引用 <code>Child</code> 的场景：</p>
 <div class="docs-code" header="parent.ts">
     <div class="docs-code-header"><h3>parent.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -39,9 +38,7 @@ For example, consider a scenario where a <code>Parent</code> references a <code>
   </div><p>由于 <code>Child</code> 在其构造函数中引用了 <code>Parent</code>，所以已经存在从 <code>child.ts</code> 到 <code>parent.ts</code> 的导入。</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> The parent component's template contains <code>&lt;child&gt;&lt;/child&gt;</code>.
-The generated code for this template must therefore contain a reference to the <code>Child</code> class.
-In order to make this reference, the compiler would have to add an import from <code>parent.ts</code> to <code>child.ts</code>, which would cause an import cycle:</p>
+        <p><strong>HELPFUL:</strong> 父组件的模板包含 <code>&lt;child&gt;&lt;/child&gt;</code>。因此，为该模板生成的代码必须包含对 <code>Child</code> 类的引用。为了建立该引用，编译器必须添加从 <code>parent.ts</code> 到 <code>child.ts</code> 的导入，这会导致导入循环：</p>
       </div>
       <div class="docs-code">
     

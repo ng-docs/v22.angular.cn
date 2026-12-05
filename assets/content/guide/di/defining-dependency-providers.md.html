@@ -23,12 +23,12 @@
   <h2 id="automatic-provision-for-non-class-dependencies">
     <a href="#automatic-provision-for-non-class-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Automatic provision for non-class dependencies">自动提供非类依赖项</a>
   </h2>
-  <p>While the <a href="/api/core/Injectable"><code>@Injectable</code></a> decorator with <code>providedIn: &#39;root&#39;</code> works great for services (classes), you might need to provide other types of values globally - like configuration objects, functions, or primitive values. Angular provides <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> for this purpose.</p>
+  <p>虽然带 <code>providedIn: &#39;root&#39;</code> 的 <a href="/api/core/Injectable"><code>@Injectable</code></a> 装饰器对服务（类）非常适用，但你可能需要全局提供其他类型的值——例如配置对象、函数或原始值。Angular 为此提供了 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a>。</p>
 
   <h3 id="what-is-an-injectiontoken">
     <a href="#what-is-an-injectiontoken" class="docs-anchor" tabindex="-1" aria-label="Link to What is an InjectionToken?">API</a>
   </h3>
-  <p>An <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> is an object that Angular's dependency injection system uses to uniquely identify values for injection. Think of it as a special key that lets you store and retrieve any type of value in Angular's DI system:</p>
+  <p><a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 是一个对象，Angular 的依赖注入系统用它来唯一标识用于注入的值。可以把它看作一把特殊的键，让你能在 Angular 的 DI 系统中存储和获取任意类型的值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -196,7 +196,7 @@
   <h3 id="example-creating-component-specific-instances">
     <a href="#example-creating-component-specific-instances" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Creating component-specific instances">示例：创建组件专属实例</a>
   </h3>
-  <p>Services with <code>providedIn: &#39;root&#39;</code> can be overridden at the component level. This ties the instance of the service to the life of a component. As a result, when the component gets destroyed, the provided service is also destroyed as well.</p>
+  <p>带有 <code>providedIn: &#39;root&#39;</code> 的服务可以在组件级别被覆盖。这会将服务的实例与组件的生命周期绑定。因此，当组件被销毁时，所提供的服务也会随之销毁。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

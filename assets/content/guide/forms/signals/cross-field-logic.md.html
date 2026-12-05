@@ -12,7 +12,7 @@
   </div>
     </header>
     <p><strong>跨字段逻辑</strong> is necessary when any rule, validation, or behavior of one field depends on another field's value or state.</p>
-<p>Signal forms provide a <strong>field context</strong> to every rule function. The field context provides access to the current field's value and state, and lets you read other fields in the form using <code>valueOf()</code>, <code>stateOf()</code>, and <code>fieldTreeOf()</code>.</p>
+<p>信号表单会为每个规则函数提供一个<strong>字段上下文</strong>。字段上下文提供对当前字段的值和状态的访问，并让你使用 <code>valueOf()</code>、<code>stateOf()</code> 和 <code>fieldTreeOf()</code> 读取表单中的其他字段。</p>
 <p>本指南深入介绍字段上下文 API，并展示常见的跨字段模式。关于单字段验证，请参阅<a href="/guide/forms/signals/validation">验证指南</a>。</p>
 
   <h2 id="understanding-the-field-context">
@@ -117,7 +117,7 @@
   <h2 id="cross-field-validation-patterns">
     <a href="#cross-field-validation-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Cross-field validation patterns">Cross-field validation patterns</a>
   </h2>
-  <p>The date range example from the previous section validates the end date against the start date. Because the rule reads <code>valueOf(schemaPath.startDate)</code>, it re-evaluates automatically whenever either date changes. In other words, a single validator is enough to keep the error state correct.</p>
+  <p>上一节的日期范围示例会依据开始日期校验结束日期。由于该规则读取 <code>valueOf(schemaPath.startDate)</code>，因此只要任一日期发生变化，它就会自动重新求值。换句话说，单个校验器就足以保持错误状态正确。</p>
 <p>但是，该单个验证器只会将错误放在结束日期字段上。如果希望范围无效时两个字段都显示错误，请为每个字段添加匹配的验证规则：</p>
 <div class="docs-code">
     
@@ -156,7 +156,7 @@
   </div><p>两个规则都利用 <code>valueOf()</code> 读取另一个字段。由于每个规则都是响应式的，更改任一日期都会自动重新计算两个验证。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> When a rule involves multiple fields, you need to decide where the error belongs: on a specific field, on multiple fields, or on the parent. In general, place the error where the user would most likely go to fix the problem.</p>
+        <p><strong>注意：</strong> 当一条规则涉及多个字段时，你需要决定错误归属于何处：某个特定字段、多个字段，还是父级。一般而言，应把错误放在用户最可能前往修复问题的位置。</p>
       </div>
       
   <h3 id="conditional-requirements">
@@ -182,7 +182,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>when</code> option receives the same field context as any other rule function, so <code>valueOf</code> works the same way. When the user switches back to <code>&#39;personal&#39;</code>, the condition re-evaluates and the requirement — along with its error — clears automatically.</p>
+  </div><p><code>when</code> 选项接收与任何其他规则函数相同的字段上下文，因此 <code>valueOf</code> 的工作方式相同。当用户切回 <code>&#39;personal&#39;</code> 时，条件会重新求值，该要求及其错误会自动清除。</p>
 <p>将 <a href="/api/forms/signals/required"><code>required()</code></a> 与 <code>when</code> 一起使用，而不是手动进行 <a href="/api/forms/signals/validate"><code>validate()</code></a> 检查，还会向字段添加正确的必填元数据，从而启用诸如为屏幕阅读器将字段标记为必填的无障碍功能。</p>
 
   <h3 id="validating-based-on-another-fields-state">
@@ -217,17 +217,17 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>stateOf()</code> call returns the other field's <a href="api/forms/signals/FieldState">field state</a>, giving you access to signals like <code>invalid()</code>, <code>touched()</code>, and <code>dirty()</code>. Because these are signals, the rule re-evaluates whenever the password field's validity changes.</p>
+  </div><p><code>stateOf()</code> 调用会返回另一个字段的<a href="api/forms/signals/FieldState">字段状态</a>，让你可以访问 <code>invalid()</code>、<code>touched()</code> 和 <code>dirty()</code> 等信号。由于这些是信号，每当密码字段的有效性发生变化时，该规则都会重新求值。</p>
 
       <div class="docs-alert docs-alert-critical">
-        <p><strong>CRITICAL:</strong> Be careful not to read state which depends on your field's validation, as that creates a circular loop. For example, a validator which checks whether the parent field is valid will create an infinite loop because the parent's validity depends on its children's validity (which includes your validator).</p>
+        <p><strong>关键：</strong>注意不要读取依赖于本字段校验的状态，因为这会形成循环。例如，一个检查父字段是否有效的校验器会创建无限循环，因为父级的有效性取决于其子级的有效性（其中包括你的校验器）。</p>
       </div>
       
   <h2 id="using-validatetree">
     <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree">Using validateTree</a>
   </h2>
-  <p>The examples so far use <a href="/api/forms/signals/validate"><code>validate()</code></a> to check individual fields. Sometimes you need to validate a group of fields where the logic is inherently about multiple fields in a group, and direct errors to specific children within it. <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> handles is ideal for these kinds of scenarios.</p>
-<p>For example, in a Sudoku puzzle, each row must contain unique numbers. This is a group-level rule: you check the entire row, then flag the specific cells that violate it. This kind of validation can't be expressed cleanly with <a href="/api/forms/signals/validate"><code>validate</code></a> on individual fields, because each cell would need to know about every other cell.</p>
+  <p>到目前为止的示例都使用 <a href="/api/forms/signals/validate"><code>validate()</code></a> 来检查单个字段。有时你需要校验一组字段，其逻辑本质上涉及组中的多个字段，并将错误指向组内的特定子字段。<a href="/api/forms/signals/validateTree"><code>validateTree</code></a> 非常适合处理这类场景。</p>
+<p>例如，在数独谜题中，每一行都必须包含不重复的数字。这是一条组级规则：你检查整行，然后标记出违反该规则的具体单元格。这种校验无法用作用于单个字段的 <a href="/api/forms/signals/validate"><code>validate</code></a> 清晰地表达，因为每个单元格都需要了解其他所有单元格。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -271,7 +271,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The validator runs on the parent field (the row), reads all cell values, counts duplicates, and returns an error for each cell that contains a repeated number. The <code>fieldTree</code> property on each error tells Angular exactly which cell should show the error. Without <code>fieldTree</code>, the errors would apply to the row itself — not where the user needs to see them.</p>
+  </div><p>验证器在父字段（即行）上运行，读取所有单元格的值，统计重复项，并为每个包含重复编号的单元格返回一个错误。每个错误上的 <code>fieldTree</code> 属性会准确告诉 Angular 哪个单元格应显示该错误。没有 <code>fieldTree</code>，错误将应用于行本身——而不是用户需要看到的位置。</p>
 <p>由于 <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> 可以返回错误数组，单个校验器可以同时标记多个单元格。每个错误都包含一个指向其目标的 <code>fieldTree</code>，因此 Angular 会将错误路由到正确的字段。</p>
 
   <h3 id="when-to-use-validatetree-vs-validate">

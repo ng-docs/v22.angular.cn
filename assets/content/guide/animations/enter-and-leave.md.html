@@ -19,7 +19,7 @@
 <li>良好的动画可以平滑地引导用户在整个工作流程中的注意力</li>
 
   </ul>
-  <p>Angular provides <code>animate.enter</code> and <code>animate.leave</code> to animate your application's elements. These two features apply enter and leave CSS classes at the appropriate times or call functions to apply animations from third party libraries. <code>animate.enter</code> and <code>animate.leave</code> are not directives. They are special API supported directly by the Angular compiler. They can be used directly on elements and also as a host binding.</p>
+  <p>Angular 提供 <code>animate.enter</code> 和 <code>animate.leave</code> 来为应用中的元素添加动画。这两个特性会在适当的时候应用 enter 和 leave CSS 类，或调用函数来应用第三方库中的动画。<code>animate.enter</code> 和 <code>animate.leave</code> 不是指令。它们是 Angular 编译器直接支持的特殊 API。它们可以直接用在元素上，也可以用作宿主绑定。</p>
 
   <h2 id="animateenter">
     <a href="#animateenter" class="docs-anchor" tabindex="-1" aria-label="Link to animate.enter"><code>animate.enter</code></a>
@@ -335,7 +335,7 @@
   <h3 id="element-removal-order">
     <a href="#element-removal-order" class="docs-anchor" tabindex="-1" aria-label="Link to Element removal order">元素移除顺序</a>
   </h3>
-  <p>There is some nuance to how <code>animate.leave</code> animations are run and when an animation will occur. <code>animate.leave</code> works if it is placed on the element that is being removed, and if <code>animate.leave</code> is placed on an element that is a <em>descendant</em> of the element being removed <em>within the same component template</em>, those child <code>animate.leave</code> animations will happen <em>before</em> the parent node is removed from the DOM. This ensures that you can confidently animate away child elements without the parent node disappearing prematurely.</p>
+  <p>关于 <code>animate.leave</code> 动画如何运行以及动画何时发生，有一些细微之处。<code>animate.leave</code> 如果放在正在被移除的元素上就会生效；如果 <code>animate.leave</code> 放在被移除元素的 <em>后代</em>（<em>在同一组件模板内</em>）元素上时，那些子 <code>animate.leave</code> 动画会<em>在父节点从 DOM 中被移除之前</em>发生。这确保你可以放心地为子元素添加离场动画，而不会让父节点过早消失。</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/animations/src/app/enter-and-leave/leave-parent.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/animations/src/app/enter-and-leave/leave-parent.ts" header="leave-parent.ts">
     <div class="docs-code-header"><h3>leave-parent.ts</h3></div>
@@ -412,7 +412,7 @@
   </div>
     </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Child animations fire only for elements within the same component template. If an element being removed contains child components, any <code>animate.leave</code> animations defined inside those child component templates will <strong>not</strong> run before the parent is removed. To animate a child component on removal, apply <code>animate.leave</code> to the child component's host element directly within the parent template instead, or programmatically handle triggering the animation in the child component and delaying the removal of the parent until that animation completes.</p>
+        <p><strong>重要：</strong> 子动画只对同一组件模板内的元素触发。如果被移除的元素包含子组件，那么在这些子组件模板内定义的任何 <code>animate.leave</code> 动画都<strong>不会</strong>在父级被移除之前运行。要在移除时对子组件添加动画，请改为直接在父模板中将 <code>animate.leave</code> 应用到子组件的宿主元素，或在程序上处理在子组件中触发动画，并延迟父组件的移除，直到该动画完成。</p>
       </div>
       
   <h2 id="event-bindings-functions-and-third-party-libraries">

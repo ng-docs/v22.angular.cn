@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>Some validation requires data from external sources like backend APIs or third-party services. Signal Forms provides two functions for asynchronous validation: <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> for HTTP-based validation and <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> for custom resource-based validation.</p>
+    <p>有些校验需要来自外部源（如后端 API 或第三方服务）的数据。Signal Forms 提供两个用于异步校验的函数：用于基于 HTTP 校验的 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a>，以及用于自定义基于资源校验的 <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a>。</p>
 
   <h2 id="when-to-use-async-validation">
     <a href="#when-to-use-async-validation" class="docs-anchor" tabindex="-1" aria-label="Link to When to use async validation">When to use async validation</a>
@@ -30,7 +30,7 @@
   <h2 id="how-async-validation-works">
     <a href="#how-async-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How async validation works">异步验证如何工作</a>
   </h2>
-  <p>Async validation runs only after all synchronous validation passes. While the validation executes, the field's <code>pending()</code> signal returns <code>true</code>. The validation can target errors to specific fields, and pending requests cancel automatically when field values change.</p>
+  <p>异步校验仅在所有同步校验通过后才会运行。校验执行期间，字段的 <code>pending()</code> 信号返回 <code>true</code>。校验可以把错误定向到特定字段，并且当字段值变化时，挂起的请求会自动取消。</p>
 <p>以下是检查用户名可用性的示例：</p>
 <div class="docs-code">
     
@@ -381,8 +381,8 @@
   <h2 id="debouncing">
     <a href="#debouncing" class="docs-anchor" tabindex="-1" aria-label="Link to Debouncing">Debouncing</a>
   </h2>
-  <p>The <a href="/api/forms/signals/debounce"><code>debounce</code></a> rule delays when a user's input is committed to the form model. You can think of it as the rule holding back values until the user pauses typing. This is useful when downstream behavior shouldn't react to every keystroke, such as expensive derived computations, validation that flashes errors mid-word, or search filters that reapply on each character.</p>
-<p>Add the <a href="/api/forms/signals/debounce"><code>debounce</code></a> rule inside a schema to delay how a form field's UI changes reach the form model. In its simplest form, <code>debounce(path, ms)</code> holds each UI change for the given number of milliseconds before writing it to the model. A new change within that window resets the timer.</p>
+  <p><a href="/api/forms/signals/debounce"><code>debounce</code></a> 规则会延迟用户输入提交到表单模型的时间。你可以把它看作是在用户暂停输入之前暂不提交值的规则。当下游行为不应对每次按键作出反应时（例如昂贵的派生计算、在单词中途闪现错误的验证，或每输入一个字符就重新应用的搜索过滤器），这会很有用。</p>
+<p>在 schema 中添加 <a href="/api/forms/signals/debounce"><code>debounce</code></a> 规则，可以延迟表单字段的 UI 变化到达表单模型。最简单形式下，<code>debounce(path, ms)</code> 会把每次 UI 变化保持给定的毫秒数，然后再写入模型。在该时间窗口内出现新的变化会重置计时器。</p>
 <p>以下示例将 <a href="/api/forms/signals/debounce"><code>debounce</code></a> 和 <a href="/api/forms/signals/validateHttp"><code>validateHttp</code></a> 应用于用户名字段，以在注册表单中将用户名可用性检查延迟到用户停止输入之后：</p>
 <div class="docs-code">
     
@@ -431,7 +431,7 @@
   <h3 id="touch-flushes-the-model">
     <a href="#touch-flushes-the-model" class="docs-anchor" tabindex="-1" aria-label="Link to Touch flushes the model">Touch flushes the model</a>
   </h3>
-  <p>Regardless of the debounce duration, the framework writes the field's <code>controlValue()</code> to the model immediately when the field becomes touched. Native inputs become touched on blur, so a user who finishes typing and tabs away doesn't have to wait for the debounce timer to expire. Custom controls can mark the field as touched in response to any event they choose.</p>
+  <p>无论防抖时长如何，字段一旦变为 touched，框架就会立即将字段的 <code>controlValue()</code> 写入模型。原生输入在失焦时变为 touched，因此用户输入完并切换离开时，无需等待防抖计时器到期。自定义控件可以响应其选择的任何事件，将字段标记为 touched。</p>
 <p>在典型情况下，这对表单提交很重要。当用户单击提交按钮时，聚焦的输入框会失焦，这会在提交处理程序运行之前触碰该字段并刷新其待定的防抖。</p>
 
   <h3 id="commit-only-on-blur">
@@ -444,7 +444,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/debounce">debounce</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.username, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blur'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>With <code>&#39;blur&#39;</code>, the model keeps its previous value while the user is typing. Sync and async validation, derived signals, and any reactive rules reading the field all see the previous value until the field becomes touched. This commonly occurs when the user blurs a native input, or when a custom control signals touch on its own.</p>
+  </div><p>使用 <code>&#39;blur&#39;</code> 时，用户在输入过程中模型会保留其先前的值。同步和异步校验、派生信号以及任何读取该字段的响应式规则，在字段变为已触碰之前看到的都是先前的值。这通常发生在用户使原生输入失焦时，或自定义控件自行发出触碰信号时。</p>
 
   <h3 id="custom-timing-logic">
     <a href="#custom-timing-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Custom timing logic">Custom timing logic</a>
@@ -479,7 +479,7 @@
   <h3 id="debouncing-a-single-async-validator">
     <a href="#debouncing-a-single-async-validator" class="docs-anchor" tabindex="-1" aria-label="Link to Debouncing a single async validator">Debouncing a single async validator</a>
   </h3>
-  <p>The <a href="/api/forms/signals/debounce"><code>debounce</code></a> rule holds back every reaction to the field, from sync validation to derived signals to async validation. However, there are times when you want the opposite: cheap sync validators like <code>required</code> or <code>email</code> running immediately for instant feedback, while only the expensive async call waits for the user to settle. Both <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> and <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> accept their own <a href="api/forms/signals/validateAsync"><code>debounce</code> option</a> that throttles just that validator:</p>
+  <p><a href="/api/forms/signals/debounce"><code>debounce</code></a> 规则会抑制对该字段的所有反应，从同步验证到派生 signal 再到异步验证。但有时你想要相反的效果：像 <code>required</code> 或 <code>email</code> 这样开销很小的同步验证器立即运行以提供即时反馈，而只有开销较大的异步调用等待用户停止输入。<a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 和 <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> 都接受各自的 <a href="api/forms/signals/validateAsync"><code>debounce</code> 选项</a>，仅对该验证器进行节流：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -524,12 +524,12 @@
       </tbody>
     </table>
   </div>
-  <p>Both options accept a duration in milliseconds. Their custom-timing callbacks differ: the form-level rule takes a <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a>, and the validator-level option takes a <a href="/api/core/DebounceTimer"><code>DebounceTimer</code></a> from <code>@angular/core</code>. The two signatures are not interchangeable.</p>
+  <p>两个选项都接受以毫秒为单位的时长。它们的自定义计时回调不同：表单级规则接受一个 <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a>，而验证器级选项接受来自 <code>@angular/core</code> 的 <a href="/api/core/DebounceTimer"><code>DebounceTimer</code></a>。这两个签名不可互换。</p>
 
   <h2 id="composing-resources-in-async-validation-with-a-factory">
     <a href="#composing-resources-in-async-validation-with-a-factory" class="docs-anchor" tabindex="-1" aria-label="Link to Composing resources in async validation with a factory">使用工厂在异步验证中组合资源</a>
   </h2>
-  <p>The built-in <a href="api/forms/signals/validateAsync"><code>debounce</code> option</a> covers throttling, but <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> exposes a deeper composition point: the <code>factory</code> function. The factory receives the params as a signal and returns a resource. Between those two points, you're free to compose whatever you need.</p>
+  <p>内置的 <a href="api/forms/signals/validateAsync"><code>debounce</code> 选项</a> 覆盖了节流场景，但 <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> 暴露了更深层的组合切入点：<code>factory</code> 函数。工厂函数以信号形式接收 params 并返回一个 resource。在这两点之间，你可以自由组合任何所需逻辑。</p>
 <p>在其最简单的形式中，工厂包装单个资源。用户名可用性检查可以作为组件类上的一个方法存在，然后按引用接入 <a href="/api/forms/signals/validateAsync"><code>validateAsync</code></a>：</p>
 <div class="docs-code">
     
@@ -560,7 +560,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>params</code> callback returns <code>undefined</code> for short usernames, signaling that validation should skip. With <code>debounce: 300</code> applied, the resource waits until the user pauses typing for 300 ms before acting on each change. It then runs the loader for valid usernames and stays idle once the debounced value settles to <code>undefined</code>.</p>
+  </div><p><code>params</code> 回调对过短的用户名返回 <code>undefined</code>，表示应跳过校验。应用 <code>debounce: 300</code> 后，资源会等到用户停止输入 300 毫秒后才对每次更改采取行动。随后它会为有效的用户名运行加载器，并在防抖后的值稳定为 <code>undefined</code> 后保持空闲。</p>
 
   <h3 id="combining-debounce-with-additional-logic">
     <a href="#combining-debounce-with-additional-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Combining debounce with additional logic">将防抖与其他逻辑结合</a>
@@ -605,7 +605,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>cache</code> lives in the factory's closure, so it persists for the field's lifetime. Once the user has typed a username the server has already checked, the loader reads from the cache instead of making a new network request.</p>
+  </div><p><code>cache</code> 存在于工厂函数的闭包中，因此其生命周期与字段相同。一旦用户输入了服务器已校验过的用户名，加载器就会从缓存读取，而不再发起新的网络请求。</p>
 
   <h2 id="understanding-pending-state">
     <a href="#understanding-pending-state" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding pending state">Understanding pending state</a>

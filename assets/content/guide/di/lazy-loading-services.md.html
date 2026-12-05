@@ -13,10 +13,10 @@
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> For lazy loading to work, the service you load must be auto-provided. Decorate it with either <code>@Injectable({providedIn: &#39;root&#39;})</code> or <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service()</code></a>. Without auto-provisioning, Angular has no way to construct the service after it loads.</p>
+        <p><strong>重要：</strong>要使懒加载正常工作，您加载的服务必须自动提供。使用 <code>@Injectable({providedIn: &#39;root&#39;})</code> 或 <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service()</code></a> 装饰它。没有自动提供，Angular 在服务加载后无法构造它。</p>
       </div>
-      <p>Angular's <a href="/api/core/injectAsync"><code>injectAsync</code></a> function lets you load a service on demand, only when it's actually needed. This is useful when a service depends on a large library or rarely used feature, and you don't want to pay for it on the initial page load.</p>
-<p>When you use <a href="/api/core/injectAsync"><code>injectAsync</code></a>, the service's code is split out by your bundler into a separate JavaScript chunk and downloaded the first time you ask for the instance. Once loaded, Angular resolves the service through the regular DI system, so it can still depend on other injectables and behaves like any other singleton.</p>
+      <p>Angular 的 <a href="/api/core/injectAsync"><code>injectAsync</code></a> 函数允许您按需加载服务，仅在真正需要时加载。当服务依赖于大型库或很少使用的功能，而您又不希望在初始页面加载时为其付出代价时，这很有用。</p>
+<p>当你使用 <a href="/api/core/injectAsync"><code>injectAsync</code></a> 时，该服务的代码会被打包器拆分为一个独立的 JavaScript 块，并在你首次请求该实例时下载。加载后，Angular 会通过常规 DI 系统解析该服务，因此它仍然可以依赖其他可注入对象，并且行为与其他单例一样。</p>
 
   <h2 id="lazily-injecting-a-service">
     <a href="#lazily-injecting-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Lazily injecting a service">Lazily injecting a service</a>
@@ -53,7 +53,7 @@
   <h2 id="prefetching-the-dependency">
     <a href="#prefetching-the-dependency" class="docs-anchor" tabindex="-1" aria-label="Link to Prefetching the dependency">预取依赖项</a>
   </h2>
-  <p>By default, the lazy chunk is only fetched when you invoke the returned function. You can start the download earlier by passing a <code>prefetch</code> trigger in the options. A trigger is any function that returns a <code>Promise</code>, when it resolves, Angular kicks off the loader.</p>
+  <p>默认情况下，只有在你调用返回的函数时才会获取懒加载代码块。你可以在选项中传入 <code>prefetch</code> 触发器来提前开始下载。触发器是任意返回 <code>Promise</code> 的函数，当它完成时，Angular 就会启动加载器。</p>
 <p>Angular 内置了 <a href="/api/core/onIdle"><code>onIdle</code></a>，这是一个等待浏览器进入空闲状态的触发器：</p>
 <div class="docs-code">
     

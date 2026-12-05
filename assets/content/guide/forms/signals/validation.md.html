@@ -230,7 +230,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The schema function runs once during form initialization. Validation rules bind to fields using the schema path parameter (such as <code>schemaPath.email</code>, <code>schemaPath.password</code>), and validation runs automatically whenever field values change.</p>
+  </div><p>schema 函数在表单初始化期间运行一次。验证规则通过 schema 路径参数（如 <code>schemaPath.email</code>、<code>schemaPath.password</code>）绑定到字段，并且每当字段值发生变化时都会自动运行验证。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>注意：</strong>schema 回调参数（这些示例中的 <code>schemaPath</code>）是一个 <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> 对象，它提供指向表单中所有字段的路径。你可以随意命名此参数。</p>
@@ -268,15 +268,15 @@
     <a href="#native-html-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Native HTML validation">Native HTML validation</a>
   </h3>
   <p>Signal Forms <strong>不会</strong>使用浏览器内置的<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank">约束校验</a>来运行校验规则。这是有意为之：Signal Forms 允许任何组件充当表单控件，而不仅仅是原生表单元素。</p>
-<p>Instead, your validation rules run entirely in Angular, and validation state is exposed through field state signals such as <code>valid()</code>, <code>invalid()</code>, and <code>errors()</code> rather than through the element's native validity state. The <a href="guide/forms/signals/form-submission"><code>FormRoot</code> directive</a> also sets the <code>novalidate</code> attribute on the form element so the browser does not block submission.</p>
-<p>When a field is bound to a native form element, some built-in validation rules mirror their constraint to the corresponding native attribute: <a href="/api/forms/signals/required"><code>required()</code></a>, <a href="/api/forms/signals/min"><code>min()</code></a>, <a href="/api/forms/signals/max"><code>max()</code></a>, <a href="/api/forms/signals/minLength"><code>minLength()</code></a>, and <a href="/api/forms/signals/maxLength"><code>maxLength()</code></a> set the <code>required</code>, <code>min</code>, <code>max</code>, <a href="/api/forms/MinLengthValidator"><code>minlength</code></a>, and <a href="/api/forms/MaxLengthValidator"><code>maxlength</code></a> attributes when the element supports them. An exception is <a href="/api/forms/signals/pattern"><code>pattern()</code></a>, which does not set the native <code>pattern</code> attribute. Signal Forms sets these attributes to control input behavior and to improve accessibility, <strong>not to trigger native validation</strong>.</p>
+<p>相反，你的校验规则完全在 Angular 中运行，校验状态通过 <code>valid()</code>、<code>invalid()</code> 和 <code>errors()</code> 等字段状态信号暴露，而不是通过元素的原生有效性状态。<a href="guide/forms/signals/form-submission"><code>FormRoot</code> 指令</a>还会在表单元素上设置 <code>novalidate</code> 属性，以便浏览器不会阻止提交。</p>
+<p>当字段绑定到原生表单元素时，一些内置验证规则会将其约束镜像到相应的原生属性：<a href="/api/forms/signals/required"><code>required()</code></a>、<a href="/api/forms/signals/min"><code>min()</code></a>、<a href="/api/forms/signals/max"><code>max()</code></a>、<a href="/api/forms/signals/minLength"><code>minLength()</code></a> 和 <a href="/api/forms/signals/maxLength"><code>maxLength()</code></a> 会在元素支持时设置 <code>required</code>、<code>min</code>、<code>max</code>、<a href="/api/forms/MinLengthValidator"><code>minlength</code></a> 和 <a href="/api/forms/MaxLengthValidator"><code>maxlength</code></a> 属性。一个例外是 <a href="/api/forms/signals/pattern"><code>pattern()</code></a>，它不会设置原生 <code>pattern</code> 属性。Signal Forms 设置这些属性是为了控制输入行为并改善无障碍性，<strong>而不是为了触发原生验证</strong>。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> There is one case where Signal Forms reads native validity state: when the browser cannot parse a native input's value (for example, a partially typed date), Signal Forms reports it as a parse error. Even then, the error surfaces through the field's <code>errors()</code> signal like any other validation error. See <a href="guide/forms/signals/custom-controls#value-transformation">值转换</a> for details.</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Do not rely on native validity features such as the <code>:valid</code> and <code>:invalid</code> CSS pseudo-classes, the element's <code>validity</code> property, or <code>validationMessage</code>. The browser may report some inputs as invalid as a side effect of the mirrored attributes (for example, a number input whose value is below its <code>min</code>), but this behavior varies by validation rule and input type and is not a supported way to observe validation state.</p>
+        <p><strong>重要：</strong> 不要依赖原生有效性特性，例如 <code>:valid</code> 和 <code>:invalid</code> CSS 伪类、元素的 <code>validity</code> 属性或 <code>validationMessage</code>。浏览器可能会因镜像属性而将某些输入报告为无效（例如，值低于 <code>min</code>），但这种行为因验证规则和输入类型而异，并不是观察验证状态的受支持方式。</p>
       </div>
       <p>To style controls based on validation state, bind classes to field state signals (see <a href="guide/forms/signals/field-state-management#conditional-error-display">字段状态管理</a>) or configure automatic status classes (see <a href="guide/forms/signals/migration#automatic-status-classes">自动状态类</a>).</p>
 
@@ -628,7 +628,7 @@ in form controls and clear native numeric controls.</li>
   <h2 id="validation-of-array-items">
     <a href="#validation-of-array-items" class="docs-anchor" tabindex="-1" aria-label="Link to Validation of array items">Validation of array items</a>
   </h2>
-  <p>Forms can include arrays of nested objects (for example, a list of order items). To apply validation rules to each item in an array, use <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> inside your schema function. <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> iterates the array path and supplies a path for each item where you can apply validators just like top-level fields.</p>
+  <p>表单可以包含嵌套对象数组（例如订单项列表）。要对数组中的每一项应用校验规则，请在 schema 函数内使用 <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a>。<a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> 会遍历数组路径，并为每一项提供一个路径，你可以在该路径上像顶层字段一样应用校验器。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -762,7 +762,7 @@ in form controls and clear native numeric controls.</li>
   </div><p>如果 email 字段为空，则只会出现 <a href="/api/forms/signals/required"><code>required()</code></a> 错误。如果用户输入「a@」，则 <a href="/api/forms/signals/email"><code>email()</code></a> 和 <a href="/api/forms/signals/minLength"><code>minLength()</code></a> 错误都会出现。所有校验规则都会运行——校验不会在第一次失败后停止。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Use the <code>touched() &amp;&amp; invalid()</code> pattern in your templates to prevent errors from appearing before users have interacted with a field. For comprehensive guidance on displaying validation errors, see the <a href="guide/forms/signals/field-state-management#conditional-error-display">Field State Management guide</a>.</p>
+        <p><strong>提示：</strong>在模板中使用 <code>touched() &amp;&amp; invalid()</code> 模式，可避免在用户与字段交互之前显示错误。有关显示验证错误的完整指导，请参阅<a href="guide/forms/signals/field-state-management#conditional-error-display">字段状态管理指南</a>。</p>
       </div>
       
   <h2 id="custom-validation-rules">
@@ -1023,7 +1023,7 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The confirmation validation rule accesses the password field value using <code>valueOf(schemaPath.password)</code> and compares it to the confirmation value. This validation rule runs reactively - if either password changes, validation reruns automatically.</p>
+  </div><p>确认验证规则使用 <code>valueOf(schemaPath.password)</code> 访问密码字段值，并将其与确认值进行比较。此验证规则以响应式方式运行——如果任一密码发生变化，验证会自动重新运行。</p>
 
   <h2 id="conditional-validation">
     <a href="#conditional-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional validation">Conditional validation</a>
@@ -1033,7 +1033,7 @@ in form controls and clear native numeric controls.</li>
 
   <ul class="docs-list">
     <li>使用 <a href="guide/forms/signals/form-logic#conditional-logic-with-applywhen"><code>applyWhen()</code></a> 基于响应式表单状态（包括其他字段的值）来激活一组规则。</li>
-<li>Use <a href="guide/forms/signals/schemas#type-narrowing-with-applywhenvalue"><code>applyWhenValue()</code></a> to apply rules based on a field's own value. When the predicate is a type guard, the rules are typed to the narrowed value, which makes it the recommended way to validate discriminated unions and other variant types.</li>
+<li>使用 <a href="guide/forms/signals/schemas#type-narrowing-with-applywhenvalue"><code>applyWhenValue()</code></a> 根据字段自身的值应用规则。当谓词是类型守卫时，规则会按收窄后的值进行类型化，这使其成为验证可辨识联合及其他变体类型的推荐方式。</li>
 
   </ul>
   <p>有关完整示例（包括可复用 schema 和可辨识联合），请参阅<a href="guide/forms/signals/schemas">Schema 与 schema 可组合性指南</a>。</p>
@@ -1117,7 +1117,7 @@ in form controls and clear native numeric controls.</li>
   <h2 id="integration-with-schema-validation-libraries">
     <a href="#integration-with-schema-validation-libraries" class="docs-anchor" tabindex="-1" aria-label="Link to Integration with schema validation libraries">与模式验证库的集成</a>
   </h2>
-  <p>Signal Forms have built-in support for libraries that conform to <a href="https://standardschema.dev/" target="_blank">Standard Schema</a> like <a href="https://zod.dev/" target="_blank">Zod</a> or <a href="https://valibot.dev/" target="_blank">Valibot</a>. The integration is provided via the <a href="/api/forms/signals/validateStandardSchema"><code>validateStandardSchema</code></a> function. This allows you to use existing schemas while maintaining Signal Forms' reactive validation benefits.</p>
+  <p>Signal Forms 内置支持遵循 <a href="https://standardschema.dev/" target="_blank">Standard Schema</a> 的库，例如 <a href="https://zod.dev/" target="_blank">Zod</a> 或 <a href="https://valibot.dev/" target="_blank">Valibot</a>。该集成通过 <a href="/api/forms/signals/validateStandardSchema"><code>validateStandardSchema</code></a> 函数提供。这让你在复用现有 schema 的同时，仍能享受 Signal Forms 响应式校验的优势。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/validateStandardSchema">validateStandardSchema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

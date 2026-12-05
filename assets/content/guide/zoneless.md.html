@@ -21,7 +21,7 @@
     <li><strong>性能提升</strong>：ZoneJS 使用 DOM 事件和异步任务作为应用状态<em>可能</em>已更新的指示器，并随后触发应用同步，以便在应用的视图上运行变更检测。ZoneJS 无法洞察应用状态是否真的发生了变化，因此这种同步被触发的频率高于必要频率。</li>
 <li><strong>改善核心网页指标</strong>：ZoneJS 会带来相当多的开销，包括负载体积和启动时间两方面。</li>
 <li><strong>改进的调试体验</strong>：ZoneJS 使代码调试更加困难。使用 ZoneJS 时，堆栈跟踪更难理解。当代码由于在 Angular Zone 之外而中断时，也很难理解。</li>
-<li><strong>Better ecosystem compatibility</strong>: ZoneJS works by patching browser APIs but does not automatically have patches for every new browser API. Some APIs, such as <code>async</code>/<code>await</code>, cannot be patched effectively and must be downleveled to work with ZoneJS. Sometimes libraries in the ecosystem are also incompatible with the way ZoneJS patches the native APIs. Removing ZoneJS as a dependency ensures better long-term compatibility by removing a source of complexity, monkey patching, and ongoing maintenance.</li>
+<li><strong>更好的生态系统兼容性</strong>：ZoneJS 通过修补浏览器 API 来工作，但并不会自动为每个新的浏览器 API 提供补丁。某些 API（例如 <code>async</code>/<code>await</code>）无法被有效修补，必须降级后才能与 ZoneJS 配合使用。有时生态系统中的库也与 ZoneJS 修补原生 API 的方式不兼容。移除 ZoneJS 依赖可以消除复杂性、猴子补丁和持续维护的来源，从而确保更好的长期兼容性。</li>
 
   </ul>
   
@@ -70,16 +70,12 @@
     <a href="#onpush-compatible-components" class="docs-anchor" tabindex="-1" aria-label="Link to OnPush-compatible components">兼容 <code>OnPush</code> 的组件</a>
   </h3>
   <p>确保组件正在使用上述正确的通知机制的一种方法是使用 <a href="/best-practices/skipping-subtrees#using-onpush">ChangeDetectionStrategy.OnPush</a>。</p>
-<p>The <code>OnPush</code> change detection strategy is not required, but it is a recommended step towards zoneless compatibility for application components. It is not always possible for library components to use <a href="/api/core/ChangeDetectionStrategy#OnPush"><code>ChangeDetectionStrategy.OnPush</code></a>.
-When a library component is a host for user-components which might use <a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a>, it cannot use <code>OnPush</code> because that would prevent the child component from being refreshed if it is not <code>OnPush</code> compatible and relies on ZoneJS to trigger change detection. Components can use the <code>Eager</code> strategy as long as they notify Angular when change detection needs to run (calling <code>markForCheck</code>, using signals, <a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a>, etc.).
-Being a host for a user component means using an API such as <a href="/api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a> and not just hosting a portion of a template from a user component (i.e. content projection or using a template ref input).</p>
+<p><code>OnPush</code> 变更检测策略不是必需的，但它是应用组件朝着无 Zone 兼容性迈出的推荐步骤。库组件并不总是能够使用 <a href="/api/core/ChangeDetectionStrategy#OnPush"><code>ChangeDetectionStrategy.OnPush</code></a>。当库组件是用户组件的宿主，而这些用户组件可能使用 <a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a> 时，它就不能使用 <code>OnPush</code>，因为如果子组件不兼容 <code>OnPush</code> 并依赖 ZoneJS 触发变更检测，那么使用 OnPush 会阻止子组件刷新。组件可以使用 <code>Eager</code> 策略，只要它们在需要运行变更检测时通知 Angular（调用 <code>markForCheck</code>、使用 signal、<a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a> 等）。作为用户组件的宿主意味着使用诸如 <a href="/api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a> 之类的 API，而不仅仅是托管用户组件模板的一部分（即内容投影或使用模板引用输入）。</p>
 
   <h3 id="remove-ngzoneonmicrotaskempty-ngzoneonunstable-ngzoneisstable-or-ngzoneonstable">
     <a href="#remove-ngzoneonmicrotaskempty-ngzoneonunstable-ngzoneisstable-or-ngzoneonstable" class="docs-anchor" tabindex="-1" aria-label="Link to Remove NgZone.onMicrotaskEmpty, NgZone.onUnstable, NgZone.isStable, or NgZone.onStable">移除 <code>NgZone.onMicrotaskEmpty</code>、<code>NgZone.onUnstable</code>、<code>NgZone.isStable</code> 或 <code>NgZone.onStable</code></a>
   </h3>
-  <p>Applications and libraries need to remove uses of <a href="/api/core/NgZone#onMicrotaskEmpty"><code>NgZone.onMicrotaskEmpty</code></a>, <a href="/api/core/NgZone#onUnstable"><code>NgZone.onUnstable</code></a>, and <a href="/api/core/NgZone#onStable"><code>NgZone.onStable</code></a>.
-These observables will never emit when an Application enables zoneless change detection.
-Similarly, <a href="/api/core/NgZone#isStable"><code>NgZone.isStable</code></a> will always be <code>true</code> and should not be used as a condition for code execution.</p>
+  <p>应用和库需要移除对 <a href="/api/core/NgZone#onMicrotaskEmpty"><code>NgZone.onMicrotaskEmpty</code></a>、<a href="/api/core/NgZone#onUnstable"><code>NgZone.onUnstable</code></a> 和 <a href="/api/core/NgZone#onStable"><code>NgZone.onStable</code></a> 的使用。当应用启用无 zone 变更检测时，这些可观察对象将永远不会发出值。同样，<a href="/api/core/NgZone#isStable"><code>NgZone.isStable</code></a> 将始终为 <code>true</code>，不应被用作代码执行的条件。</p>
 <p><a href="/api/core/NgZone#onMicrotaskEmpty"><code>NgZone.onMicrotaskEmpty</code></a> 和 <a href="/api/core/NgZone#onStable"><code>NgZone.onStable</code></a> 可观察者最常用于等待 Angular 完成变更检测后再执行任务。相反，如果需要等待一次变更检测，可以用 <a href="/api/core/afterNextRender"><code>afterNextRender</code></a> 替换它们；如果存在可能跨越多个变更检测周期的条件，则可以用 <a href="/api/core/afterEveryRender"><code>afterEveryRender</code></a> 替换。在其他情况下，使用这些可观察者是因为它们恰好很熟悉并且具有与所需内容相似的时序。可以使用更直接的 DOM API 来替代，例如当代码需要等待特定 DOM 状态时使用 <code>MutationObserver</code>（而不是通过 Angular 的渲染钩子间接等待）。</p>
 
     <div class="docs-callout docs-callout-helpful">
@@ -145,22 +141,10 @@ Similarly, <a href="/api/core/NgZone#isStable"><code>NgZone.isStable</code></a> 
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyComponent);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">whenStable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
   </div><p>为了确保测试具有与生产代码最相似的行为，请尽可能避免使用 <code>fixture.detectChanges()</code>。当 Angular 可能原本没有计划变更检测时，这将强制运行变更检测。测试应确保这些通知正在发生，并允许 Angular 处理何时同步状态，而不是手动强制其在测试中发生。</p>
-<p>For existing test suites, using <code>fixture.detectChanges()</code> is a common pattern
-and it is likely not worth the effort of converting these to
-<code>await fixture.whenStable()</code>. <a href="/api/core/testing/TestBed"><code>TestBed</code></a> will still enforce that the
-fixture's component is <code>OnPush</code> compatible and throws <code>ExpressionChangedAfterItHasBeenCheckedError</code>
-if it finds that template values were updated without a
-change notification (i.e. <code>fixture.componentInstance.someValue = &#39;newValue&#39;;</code>).
-If the component is used in production, this issue should be addressed by updating
-the component to use signals for state or call <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>.
-If the component is only used as a test wrapper and never used in an application,
-it is acceptable to use <a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a> for it and call <code>fixture.changeDetectorRef.markForCheck()</code>.</p>
+<p>对于现有的测试套件，使用 <code>fixture.detectChanges()</code> 是一种常见模式，很可能不值得将它们转换为 <code>await fixture.whenStable()</code>。<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 仍会强制要求夹具的组件与 <code>OnPush</code> 兼容，并在发现模板值在没有变更通知的情况下被更新时抛出 <code>ExpressionChangedAfterItHasBeenCheckedError</code>（即 <code>fixture.componentInstance.someValue = &#39;newValue&#39;;</code>）。如果组件用于生产环境，应通过更新组件以使用 signal 管理状态，或调用 <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a> 来解决此问题。如果该组件仅用作测试包装器，从不用于应用，则可以对它使用 <a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a> 并调用 <code>fixture.changeDetectorRef.markForCheck()</code>。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> <code>fixture.changeDetectorRef</code> belongs to the fixture's host view, so its <code>markForCheck()</code>
-doesn't refresh the template of an <code>OnPush</code> component. Your application components shouldn't need it
-in tests. If a test needs it, the component usually isn't fully reactive or
-<a href="#requirements-for-zoneless-compatibility">zoneless compatible</a>.</p>
+        <p><strong>IMPORTANT:</strong> <code>fixture.changeDetectorRef</code> 属于 fixture 的宿主视图，因此它的 <code>markForCheck()</code> 不会刷新 <code>OnPush</code> 组件的模板。你的应用组件在测试中不应需要它。如果测试需要它，通常说明该组件并未完全响应式，或未做到<a href="#requirements-for-zoneless-compatibility">无 Zone 兼容</a>。</p>
       </div>
       
   <h3 id="debug-mode-check-to-ensure-updates-are-detected">

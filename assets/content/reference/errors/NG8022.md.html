@@ -11,8 +11,7 @@
     </a>
   </div>
     </header>
-    <p>A template binds, or sets as a static attribute, a property that Signal Forms already controls on an element using the <code>[formField]</code> directive.
-The field state is the single source of truth for properties such as <code>min</code>, <code>max</code>, <code>required</code>, <code>disabled</code>, and <code>readonly</code>. Specifying them in the template conflicts with the field's schema logic.</p>
+    <p>模板绑定了某个属性，或将其设置为静态属性，而 Signal Forms 已通过 <code>[formField]</code> 指令在元素上控制该属性。字段状态是 <code>min</code>、<code>max</code>、<code>required</code>、<code>disabled</code> 和 <code>readonly</code> 等属性的唯一权威来源。在模板中指定它们会与字段的 schema 逻辑冲突。</p>
 <p>错误消息会指出绑定。其内容为"不允许绑定到 '[min]'……"或"不允许设置 'required' 特性……"。</p>
 <div class="docs-code">
     
@@ -46,7 +45,7 @@ The field state is the single source of truth for properties such as <code>min</
   <p>原生元素上有一些例外：</p>
 
   <ul class="docs-list">
-    <li><code>min</code> and <code>max</code> are allowed on <code>&lt;input&gt;</code> elements of type <code>date</code>, <code>time</code>, <code>month</code>, <code>week</code>, and <code>datetime-local</code>. On these types the limits are date or time strings like <code>2026-01-01</code>, which the numeric <a href="/api/forms/signals/min"><code>min()</code></a> and <a href="/api/forms/signals/max"><code>max()</code></a> rules can't express.</li>
+    <li><code>min</code> 和 <code>max</code> 允许用于类型为 <code>date</code>、<code>time</code>、<code>month</code>、<code>week</code> 和 <code>datetime-local</code> 的 <code>&lt;input&gt;</code> 元素。在这些类型上，限制值是诸如 <code>2026-01-01</code> 这样的日期或时间字符串，数值型的 <a href="/api/forms/signals/min"><code>min()</code></a> 和 <a href="/api/forms/signals/max"><code>max()</code></a> 规则无法表达这种限制。</li>
 <li>当 <code>type</code> 动态绑定时，也允许使用 <code>min</code> 和 <code>max</code>，因为编译器无法判断输入的类型。</li>
 <li><code>&lt;input type=&quot;radio&quot;&gt;</code> 上允许使用 <code>value</code>，因为在那里它标识选项。字段值决定选中哪个单选按钮。</li>
 

@@ -70,8 +70,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Both patterns produce the same kind of form. Passing <code>{injector}</code> is often the clearest choice when the test creates the form directly. <a href="/api/core/testing/TestBed#runInInjectionContext"><code>TestBed.runInInjectionContext()</code></a> is useful when the code under test calls <a href="/api/forms/signals/form"><code>form()</code></a> internally and you need to supply the surrounding injection context.</p>
-<p>Once the form exists, test it through field state signals. Common assertions include <code>valid()</code>, <code>invalid()</code>, <a href="/api/forms/signals/disabled"><code>disabled()</code></a>, <a href="/api/forms/signals/required"><code>required()</code></a>, and <code>errors()</code>. For most form logic, that is enough to verify the behavior without involving the DOM.</p>
+  </div><p>这两种做法产生的表单种类相同。当测试直接创建表单时，传入 <code>{injector}</code> 往往是最清晰的选择。<a href="/api/core/testing/TestBed#runInInjectionContext"><code>TestBed.runInInjectionContext()</code></a> 则在被测代码于内部调用 <a href="/api/forms/signals/form"><code>form()</code></a> 且你需要提供周围注入上下文时很有用。</p>
+<p>表单创建后，可通过字段状态信号对其进行测试。常见的断言包括 <code>valid()</code>、<code>invalid()</code>、<a href="/api/forms/signals/disabled"><code>disabled()</code></a>、<a href="/api/forms/signals/required"><code>required()</code></a> 和 <code>errors()</code>。对于大多数表单逻辑而言，这已足以在不涉及 DOM 的情况下验证行为。</p>
 
   <h2 id="testing-a-form-with-multiple-rules">
     <a href="#testing-a-form-with-multiple-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Testing a form with multiple rules">Testing a form with multiple rules</a>
@@ -121,7 +121,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>此示例展示了一个重要的测试模式：更新一个字段，然后针对另一个字段的状态进行断言。由于 Signal 表单规则是响应式的，字段的验证可能依赖于同级值、父值或其他派生条件。测试应直接验证这些关系，而非仅检查发生变化的字段。</p>
-<p>For validation-focused tests, <code>errors()</code> is usually the most useful assertion. <code>valid()</code> and <code>invalid()</code> tell you whether the field currently passes validation, but <code>errors()</code> shows which rule produced the failure. That becomes especially useful once a field has multiple validators or conditional rules.</p>
+<p>对于以校验为重点的测试，<code>errors()</code> 通常是最有用的断言。<code>valid()</code> 和 <code>invalid()</code> 告诉你该字段当前是否通过校验，而 <code>errors()</code> 则显示是哪条规则导致了失败。一旦字段具有多个校验器或条件规则，这一点就尤为有用。</p>
 <p>相同的结构适用于大多数日常表单测试：</p>
 
     <ol class="docs-ordered-list">
@@ -137,7 +137,7 @@
   <h2 id="testing-forms-bound-to-components">
     <a href="#testing-forms-bound-to-components" class="docs-anchor" tabindex="-1" aria-label="Link to Testing forms bound to components">Testing forms bound to components</a>
   </h2>
-  <p>When you need to verify behavior that depends on template bindings, user interaction through <code>dispatchEvent</code>, or custom form controls that manage their own rendering, isolated tests are not enough. You need component-bound tests to render the template so that you can interact with actual DOM elements.</p>
+  <p>当你需要验证依赖模板绑定、通过 <code>dispatchEvent</code> 进行的用户交互，或管理自身渲染的自定义表单控件的行为时，仅靠隔离测试是不够的。你需要组件绑定的测试来渲染模板，以便与真实的 DOM 元素交互。</p>
 
   <h3 id="setting-up-a-component-test">
     <a href="#setting-up-a-component-test" class="docs-anchor" tabindex="-1" aria-label="Link to Setting up a component test">Setting up a component test</a>
@@ -184,7 +184,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(fixture.componentInstance.profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">valid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Notice that the component uses <a href="/api/forms/signals/form"><code>form()</code></a> without an explicit injector because the component's own injection context provides it automatically. After each change, <code>await fixture.whenStable()</code> waits for rendering and effects to complete before asserting.</p>
+  </div><p>请注意，该组件使用了 <a href="/api/forms/signals/form"><code>form()</code></a> 而没有显式指定注入器，因为组件自身的注入上下文会自动提供。每次变更后，<code>await fixture.whenStable()</code> 会等待渲染与副作用完成，然后再进行断言。</p>
 <p>同样的模式适用于异步操作，例如异步验证器或服务器调用。在异步工作完成后调用 <code>await fixture.whenStable()</code>。</p>
 
   <h2 id="when-to-use-each-approach">

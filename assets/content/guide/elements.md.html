@@ -69,14 +69,10 @@
   <h3 id="mapping">
     <a href="#mapping" class="docs-anchor" tabindex="-1" aria-label="Link to Mapping">映射</a>
   </h3>
-  <p>A custom element <em>hosts</em> an Angular component, providing a bridge between the data and logic defined in the component and standard DOM APIs.
-Component properties and logic map directly into HTML attributes and the browser's event system.</p>
+  <p>自定义元素<em>承载</em>一个 Angular 组件，在组件中定义的数据与逻辑和标准 DOM API 之间提供桥梁。组件的属性与逻辑会直接映射到 HTML 属性和浏览器的事件系统。</p>
 
   <ul class="docs-list">
-    <li><p>The creation API parses the component looking for input properties, and defines corresponding attributes for the custom element.
-It transforms the property names to make them compatible with custom elements, which do not recognize case distinctions.
-The resulting attribute names use dash-separated lowercase.
-For example, for a component with <code>inputProp = input(&#39;&#39;, {alias: &#39;myInputProp&#39;})</code>, the corresponding custom element defines an attribute <code>my-input-prop</code>.</p>
+    <li><p>创建 API 会解析组件以查找输入属性，并为自定义元素定义相应的属性。它会转换属性名，使其兼容不识别大小写差异的自定义元素。生成的属性名使用以连字符分隔的小写形式。例如，对于具有 <code>inputProp = input(&#39;&#39;, {alias: &#39;myInputProp&#39;})</code> 的组件，相应的自定义元素会定义一个属性 <code>my-input-prop</code>。</p>
 </li>
 <li><p>组件的输出会作为 HTML <a href="https://developer.mozilla.org/docs/Web/API/CustomEvent" target="_blank">自定义事件</a>进行分派，自定义事件的名称与输出名称匹配。
   例如，对于一个具有 <code>valueChanged = output()</code> 的组件，相应的自定义元素会分派名为 "valueChanged" 的事件，并且发出的数据存储在事件的 <code>detail</code> 属性上。
@@ -89,8 +85,7 @@ For example, for a component with <code>inputProp = input(&#39;&#39;, {alias: &#
   <h2 id="example-a-popup-service">
     <a href="#example-a-popup-service" class="docs-anchor" tabindex="-1" aria-label="Link to Example: A Popup Service">范例：弹出服务</a>
   </h2>
-  <p>To add a component to an application at runtime, you can <a href="guide/components/programmatic-rendering">render it programmatically</a> with the <a href="/api/core/createComponent"><code>createComponent</code></a> API.
-With this approach, you are responsible for the surrounding infrastructure: attaching the component's host view to the <a href="/api/core/ApplicationRef"><code>ApplicationRef</code></a> so that change detection runs, setting its inputs, subscribing to its outputs, and detaching and cleaning up the view when the component is removed.</p>
+  <p>要在运行时向应用添加组件，你可以<a href="guide/components/programmatic-rendering">以编程方式渲染它</a>，所用 API 为<a href="/api/core/createComponent"><code>createComponent</code></a>。采用这种方式时，你需要自行负责周边基础设施：将组件的宿主视图附加到 <a href="/api/core/ApplicationRef"><code>ApplicationRef</code></a> 以便运行变更检测，设置其输入，订阅其输出，并在移除组件时分离和清理该视图。</p>
 <p>使用 Angular 自定义元素通过自动提供所有这些基础设施使过程更简单、更透明——你只需定义所需的事件处理类型。</p>
 <p>以下“弹出服务”范例应用定义了一个组件，你可以动态加载该组件，也可以将其转换为自定义元素。</p>
 

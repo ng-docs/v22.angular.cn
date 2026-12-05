@@ -11,8 +11,8 @@
     </a>
   </div>
     </header>
-    <p>Angular throws this error, with the message <code>unsafe value used in a resource URL context</code>, when <a href="/api/platform-browser/DomSanitizer#sanitize"><code>DomSanitizer.sanitize()</code></a> is called with <a href="/api/core/SecurityContext#RESOURCE_URL"><code>SecurityContext.RESOURCE_URL</code></a> and a value that hasn't been explicitly marked as trusted.</p>
-<p>Resource URLs are treated differently from regular URLs. Angular can sanitize a plain URL, but it can't make an arbitrary resource URL safe because resource URL attributes, like <code>&lt;iframe src&gt;</code> or <code>&lt;link href&gt;</code>, cause the browser to fetch and execute external content. So <code>sanitize()</code> rejects untrusted values rather than trying to sanitize them.</p>
+    <p>当以 <a href="/api/platform-browser/DomSanitizer#sanitize"><code>DomSanitizer.sanitize()</code></a> 调用 <a href="/api/core/SecurityContext#RESOURCE_URL"><code>SecurityContext.RESOURCE_URL</code></a> 且传入的值未被明确标记为可信时，Angular 会抛出此错误，消息为 <code>unsafe value used in a resource URL context</code>。</p>
+<p>资源 URL 的处理方式与常规 URL 不同。Angular 可以净化普通 URL，但无法使任意资源 URL 变得安全，因为像 <code>&lt;iframe src&gt;</code> 或 <code>&lt;link href&gt;</code> 这样的资源 URL 属性会导致浏览器获取并执行外部内容。因此，<code>sanitize()</code> 会拒绝不受信任的值，而不是尝试净化它们。</p>
 <p>在模板或宿主绑定中将不受信任的值绑定到这些属性之一时，会改为抛出 <a href="errors/NG0904">NG0904</a>。</p>
 
   <h2 id="debugging-the-error">
@@ -46,6 +46,6 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-critical">
-        <p><strong>CRITICAL:</strong> <code>bypassSecurityTrustResourceUrl</code> is an escape hatch, not a sanitizer. Never pass user-supplied URLs through it — that would allow an attacker to load arbitrary content, including malicious scripts. Only use it when the value is fully under your control.</p>
+        <p><strong>关键：</strong> <code>bypassSecurityTrustResourceUrl</code> 是逃生舱，而不是消毒器。绝不要把用户提供的 URL 传给它的任何变体——那会让攻击者得以加载任意内容，包括恶意脚本。只有当你完全掌控该值时才能使用它。</p>
       </div>
       <p>更多信息请参阅<a href="best-practices/security#trusting-safe-values">安全指南</a>。</p>

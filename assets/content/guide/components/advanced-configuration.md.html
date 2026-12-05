@@ -20,10 +20,7 @@
     <a href="#changedetectionstrategy" class="docs-anchor" tabindex="-1" aria-label="Link to ChangeDetectionStrategy">ChangeDetectionStrategy</a>
   </h2>
   <p><code>@Component</code> 装饰器接受一个 <code>changeDetection</code> 选项，该选项控制组件的<strong>变更检测模式</strong>。有两种变更检测模式选项。</p>
-<p><strong><a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a></strong> is an optional mode. In this mode,
-Angular checks whether the component's DOM needs an update whenever any activity may have occurred
-application-wide. Activities that trigger this checking include user interaction, network response,
-timers, and more.</p>
+<p><strong><a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a></strong> 是一种可选模式。在此模式下，只要应用范围内可能发生了任何活动，Angular 就会检查组件的 DOM 是否需要更新。触发该检查的活动包括用户交互、网络响应、定时器等。</p>
 <p><strong><a href="/api/core/ChangeDetectionStrategy#OnPush"><code>ChangeDetectionStrategy.OnPush</code></a></strong> 是默认策略（自 v22 起）。此模式减少了 Angular 需要执行的检查量。在此模式下，框架仅在以下情况下检查组件的 DOM 是否需要更新：</p>
 
   <ul class="docs-list">
@@ -33,9 +30,7 @@ timers, and more.</p>
 <li>组件模板中读取的信号发生变化。</li>
 
   </ul>
-  <p>In the first three cases, Angular <em>also</em> checks all of the component's ancestor
-components, traversing upwards through the application tree. When a signal changes, Angular only
-refreshes the components whose templates read it.</p>
+  <p>在前三种情况下，Angular <em>还会</em>检查组件的所有祖先组件，沿应用树向上遍历。当信号发生变化时，Angular 只刷新模板中读取了该信号的组件。</p>
 
   <h2 id="preservewhitespaces">
     <a href="#preservewhitespaces" class="docs-anchor" tabindex="-1" aria-label="Link to PreserveWhitespaces">PreserveWhitespaces</a>

@@ -15,7 +15,7 @@
       <div class="docs-alert docs-alert-important">
         <p><strong>重要：</strong>路由错误边界处于<a href="reference/releases#developer-preview">开发者预览</a>阶段。</p>
       </div>
-      <p>When building web applications, runtime errors can occur during component initialization, data loading, or rendering. Angular Router allows you to isolate these failures to individual routes using <strong>error boundaries</strong>, preventing a single failing component from crashing the entire application shell.</p>
+      <p>在构建 Web 应用时，运行时错误可能发生在组件初始化、数据加载或渲染过程中。Angular Router 允许你使用<strong>错误边界</strong>将这些失败隔离到各个路由，防止单个组件失败导致整个应用外壳崩溃。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>注意：</strong> 本指南介绍路由层面的错误处理。关于在组件模板的特定区域捕获错误，请参阅<a href="/guide/templates/error-boundaries">模板 <code>@boundary</code> 块指南</a>。</p>
@@ -24,7 +24,7 @@
   <h2 id="what-are-router-error-boundaries">
     <a href="#what-are-router-error-boundaries" class="docs-anchor" tabindex="-1" aria-label="Link to What are router error boundaries?">什么是路由器错误边界？</a>
   </h2>
-  <p>Router error boundaries provide declarative error handling at the route outlet level. When a component within a route throws an error—such as a failed network resource, an unexpected null reference in a template, or an error during dependency injection—Angular Router catches the error and displays a dedicated fallback component (<code>errorComponent</code>) in place of the failing view.</p>
+  <p>路由器错误边界在路由出口级别提供声明式错误处理。当路由中的组件抛出错误时——例如网络资源加载失败、模板中意外的空引用，或依赖注入期间的错误——Angular Router 会捕获该错误，并用专用的回退组件（<code>errorComponent</code>）替代失败的视图进行显示。</p>
 <p>同级出口、父布局组件和全局导航头保持完全可交互且完好无损。</p>
 
   <h2 id="configure-an-error-component">
@@ -86,7 +86,7 @@
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> If the <code>errorComponent</code> itself throws an error during its creation or rendering, the <a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> will not catch it again. The exception will bubble out of the outlet to the root <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> (or an enclosing <a href="/guide/templates/error-boundaries">template <code>@boundary</code> block</a>) to prevent infinite error loops.</p>
+        <p><strong>重要：</strong> 如果 <code>errorComponent</code> 自身在创建或渲染期间抛出错误，<a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> 不会再捕获它。该异常会从出口向外冒泡到根 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>（或某个外层<a href="/guide/templates/error-boundaries">模板 <code>@boundary</code> 块</a>），以避免无限错误循环。</p>
       </div>
       
   <h2 id="route-parameter-and-data-binding">
@@ -217,13 +217,13 @@
   <p>理解<strong>视图层错误</strong>与<strong>导航流水线错误</strong>之间的区别会很有帮助：</p>
 
   <ul class="docs-list">
-    <li><strong>View-layer errors (Error boundaries)</strong>: Occur inside component constructors, dependency injection, lifecycle hooks (<code>ngOnInit</code>), template expressions, and component <a href="/api/core/resource"><code>resource()</code></a> loaders. These are caught by <a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> and display the <code>errorComponent</code>.</li>
-<li><strong>Navigation pipeline errors (<a href="/api/router/NavigationError"><code>NavigationError</code></a>)</strong>: Occur before route activation, such as failing <code>canActivate</code> / <code>canMatch</code> guards or route <code>resolve</code> data functions. These halt the navigation transition before reaching the outlet and can be customized using <a href="/api/router/withNavigationErrorHandler"><code>withNavigationErrorHandler</code></a>.</li>
+    <li><strong>视图层错误（错误边界）</strong>：发生在组件构造函数、依赖注入、生命周期钩子（<code>ngOnInit</code>）、模板表达式以及组件的 <a href="/api/core/resource"><code>resource()</code></a> 加载器中。这些错误会被 <a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a> 捕获，并显示 <code>errorComponent</code>。</li>
+<li><strong>导航管道错误（<a href="/api/router/NavigationError"><code>NavigationError</code></a>）</strong>：发生在路由激活之前，例如 <code>canActivate</code> / <code>canMatch</code> 守卫失败或路由 <code>resolve</code> 数据函数失败。这类错误会在到达出口之前中止导航切换，并可通过 <a href="/api/router/withNavigationErrorHandler"><code>withNavigationErrorHandler</code></a> 进行自定义。</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> When an error boundary displays an <code>errorComponent</code>, <code>canDeactivate</code> guards configured for that route run when navigating away. The guard receives the active <code>errorComponent</code> instance as its <code>component</code> parameter. If your guard accesses component-specific properties or methods, verify the component type or safely handle the error component instance.</p>
+        <p><strong>注意：</strong> 当错误边界显示 <code>errorComponent</code> 时，为该路由配置的 <code>canDeactivate</code> 守卫会在导航离开时运行。该守卫会把活动的 <code>errorComponent</code> 实例作为其 <code>component</code> 参数接收。如果你的守卫访问特定于组件的属性或方法，请验证组件类型，或安全地处理错误组件实例。</p>
       </div>
       
   <h2 id="next-steps">

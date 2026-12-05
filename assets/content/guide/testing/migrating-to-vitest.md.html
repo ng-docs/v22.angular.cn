@@ -25,7 +25,7 @@
   <h3 id="1-install-dependencies">
     <a href="#1-install-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to 1. Install dependencies">1. 安装依赖</a>
   </h3>
-  <p>Install <code>vitest</code> and a DOM emulation library. While browser testing is still possible (see <a href="#5-configure-browser-mode-optional">step 5</a>), Vitest uses a DOM emulation library by default to simulate a browser environment within Node.js for faster test execution. The CLI automatically detects and uses <code>happy-dom</code> if it's installed; otherwise, it falls back to <code>jsdom</code>. You must have one of these packages installed.</p>
+  <p>安装 <code>vitest</code> 和一个 DOM 模拟库。虽然仍可以进行浏览器测试（参见<a href="#5-configure-browser-mode-optional">步骤 5</a>），但 Vitest 默认使用 DOM 模拟库在 Node.js 中模拟浏览器环境，以加快测试执行速度。如果安装了 <code>happy-dom</code>，CLI 会自动检测并使用它；否则回退到 <code>jsdom</code>。你必须安装这些包之一。</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -58,8 +58,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>unit-test</code> builder defaults to <code>&quot;tsConfig&quot;: &quot;tsconfig.spec.json&quot;</code> and <code>&quot;buildTarget&quot;: &quot;::development&quot;</code>. You can explicitly set these options if your project requires different values. For example, if the <code>development</code> build configuration is missing or you need different options for testing, you can create and use a <code>testing</code> or similarly named build configuration for <code>buildTarget</code>.</p>
-<p>The <code>@angular/build:karma</code> builder previously allowed build options (like <code>polyfills</code>, <code>assets</code>, or <code>styles</code>) to be configured directly within the <code>test</code> target. The new <code>@angular/build:unit-test</code> builder does not support this. If your test-specific build options differ from your existing <code>development</code> build configuration, you must move them to a dedicated build target configuration. If your test build options already match your <code>development</code> build configuration, no action is needed.</p>
+  </div><p><code>unit-test</code> 构建器默认使用 <code>&quot;tsConfig&quot;: &quot;tsconfig.spec.json&quot;</code> 和 <code>&quot;buildTarget&quot;: &quot;::development&quot;</code>。如果你的项目需要不同的值，你可以显式设置这些选项。例如，如果缺少 <code>development</code> 构建配置，或者你需要不同的测试选项，你可以为 <code>buildTarget</code> 创建并使用一个 <code>testing</code> 或类似名称的构建配置。</p>
+<p><code>@angular/build:karma</code> 构建器以前允许构建选项（如 <code>polyfills</code>、<code>assets</code> 或 <code>styles</code>）直接配置在 <code>test</code> 目标中。新的 <code>@angular/build:unit-test</code> 构建器不支持这种做法。如果你的测试专用构建选项与现有的 <code>development</code> 构建配置不同，必须将它们移到专用的构建目标配置中。如果你的测试构建选项已与 <code>development</code> 构建配置一致，则无需采取任何操作。</p>
 
   <h3 id="3-handle-custom-karmaconfjs-configurations">
     <a href="#3-handle-custom-karmaconfjs-configurations" class="docs-anchor" tabindex="-1" aria-label="Link to 3. Handle custom karma.conf.js configurations">3. 处理自定义 <code>karma.conf.js</code> 配置</a>
@@ -69,7 +69,7 @@
 <p>常见的迁移路径包括：</p>
 
   <ul class="docs-list">
-    <li><strong>Reporters</strong>: Karma reporters must be replaced with Vitest-compatible reporters. These can often be configured directly in your <code>angular.json</code> under the <code>test.options.reporters</code> property. For more advanced configurations, use a custom <code>vitest.config.ts</code> file.</li>
+    <li><strong>报告器</strong>：Karma 报告器必须替换为兼容 Vitest 的报告器。这些通常可以直接在 <code>angular.json</code> 的 <code>test.options.reporters</code> 属性下配置。对于更高级的配置，请使用自定义的 <code>vitest.config.ts</code> 文件。</li>
 <li><strong>插件</strong>：Karma 插件可能有对应的 Vitest 等价物，你需要找到并安装它们。请注意，代码覆盖率是 Angular CLI 的一项一等功能，可以通过 <code>ng test --coverage</code> 启用。</li>
 <li><strong>自定义浏览器启动器</strong>：这些已被 <code>angular.json</code> 中的 <code>browsers</code> 选项以及安装诸如 <code>@vitest/browser-playwright</code> 之类的浏览器提供者所取代。</li>
 
@@ -79,7 +79,7 @@
   <h3 id="4-remove-karma-and-testts-files">
     <a href="#4-remove-karma-and-testts-files" class="docs-anchor" tabindex="-1" aria-label="Link to 4. Remove Karma and test.ts files">4. Remove Karma and <code>test.ts</code> files</a>
   </h3>
-  <p>You can now delete <code>karma.conf.js</code> and <code>src/test.ts</code> from your project and uninstall the Karma-related packages. The following commands are based on the packages installed in a new Angular CLI project; your project may have other Karma-related packages to remove.</p>
+  <p>现在你可以从项目中删除 <code>karma.conf.js</code> 和 <code>src/test.ts</code>，并卸载与 Karma 相关的包。以下命令基于新 Angular CLI 项目中安装的包；你的项目可能还有其他需要移除的 Karma 相关包。</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -254,7 +254,7 @@
   </h3>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> While using a custom configuration enables advanced options, the Angular team does not provide direct support for the specific contents of the configuration file or for any third-party plugins used within it. The CLI will also override certain properties (<code>test.projects</code>, <code>test.include</code>) to ensure proper operation.</p>
+        <p><strong>重要：</strong>虽然使用自定义配置可以启用高级选项，但 Angular 团队不直接支持配置文件的具体内容，也不支持其中使用的任何第三方插件。CLI 还会覆盖某些属性（<code>test.projects</code>、<code>test.include</code>）以确保正常运行。</p>
       </div>
       <p>你可以提供自定义的 Vitest 配置文件来覆盖默认设置。有关可用选项的完整列表，请参阅官方的 <a href="https://vitest.dev/config/" target="_blank">Vitest 文档</a>。</p>
 <p><strong>1. 直接路径：</strong>

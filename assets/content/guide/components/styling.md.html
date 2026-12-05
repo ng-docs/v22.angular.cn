@@ -70,7 +70,7 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
     <a href="#ng-deep" class="docs-anchor" tabindex="-1" aria-label="Link to ::ng-deep"><code>::ng-deep</code></a>
   </h4>
   <p>Angular 的模拟封装模式支持一个自定义伪类 <code>::ng-deep</code>。<strong>Angular 团队强烈不建议新的 <code>::ng-deep</code> 用法</strong>。这些 API 仅保留用于向后兼容。</p>
-<p>When a selector contains <code>::ng-deep</code>, Angular stops applying view-encapsulation boundaries after that point in the selector. Any part of the selector that follows <code>::ng-deep</code> can match elements outside the component’s template.</p>
+<p>当选择器包含 <code>::ng-deep</code> 时，Angular 会在选择器的该位置之后停止应用视图封装边界。<code>::ng-deep</code> 之后的任何部分都可以匹配组件模板之外的元素。</p>
 <p>例如：</p>
 
   <ul class="docs-list">
@@ -98,9 +98,7 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
   <h3 id="viewencapsulationexperimentalisolatedshadowdom">
     <a href="#viewencapsulationexperimentalisolatedshadowdom" class="docs-anchor" tabindex="-1" aria-label="Link to ViewEncapsulation.ExperimentalIsolatedShadowDom">ViewEncapsulation.ExperimentalIsolatedShadowDom</a>
   </h3>
-  <p>Behaves as above, except this mode strictly guarantees that <em>only</em> that component's styles apply to elements in the
-component's template. Global styles cannot affect elements in a shadow tree and styles inside the
-shadow tree cannot affect elements outside of that shadow tree.</p>
+  <p>行为与上述相同，但此模式严格保证<em>只有</em>该组件的样式会作用于该组件模板中的元素。全局样式无法影响 shadow 树中的元素，shadow 树内部的样式也无法影响该 shadow 树之外的元素。</p>
 
   <h3 id="viewencapsulationnone">
     <a href="#viewencapsulationnone" class="docs-anchor" tabindex="-1" aria-label="Link to ViewEncapsulation.None">ViewEncapsulation.None</a>
@@ -126,12 +124,7 @@ shadow tree cannot affect elements outside of that shadow tree.</p>
   <h2 id="namespacing-css-custom-properties">
     <a href="#namespacing-css-custom-properties" class="docs-anchor" tabindex="-1" aria-label="Link to Namespacing CSS custom properties">Namespacing CSS custom properties</a>
   </h2>
-  <p>Angular can add a prefix to the CSS custom properties (also called CSS variables) that your
-component styles declare and read. Custom properties inherit down the DOM tree, so when something
-outside your application defines a custom property such as <code>--primary-color</code> on an ancestor
-element, your components read that value. This matters when your application shares a page with another
-application or with markup you do not control. Angular does not namespace custom properties until
-you ask it to, and an application that owns its page does not need namespacing.</p>
+  <p>Angular 可以为组件样式声明和读取的 CSS 自定义属性（也称为 CSS 变量）添加前缀。自定义属性会沿 DOM 树向下继承，因此当应用之外的某个东西在祖先元素上定义了诸如 <code>--primary-color</code> 的自定义属性时，你的组件会读取该值。当你的应用与另一个应用或你无法控制的标记共享页面时，这一点很重要。Angular 不会主动为自定义属性添加命名空间，而拥有自己页面的应用也不需要命名空间。</p>
 <p>要将组件样式中的自定义属性限定到你的应用，请将 <a href="api/platform-browser/provideCssVarNamespacing"><code>provideCssVarNamespacing</code></a> 添加到应用的 providers 中。它会使用应用的 <a href="api/core/APP_ID"><code>APP_ID</code></a> 作为命名空间：</p>
 <div class="docs-code" header="app.config.ts">
     <div class="docs-code-header"><h3>app.config.ts</h3></div>
@@ -141,28 +134,10 @@ you ask it to, and an application that owns its page does not need namespacing.<
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/core/APP_ID">APP_ID</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useValue: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'my-app'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/provideCssVarNamespacing">provideCssVarNamespacing</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>Angular prefixes the custom properties in your component styles with that namespace followed by an
-underscore, so <code>--primary-color</code> becomes <code>--my-app_primary-color</code>. The prefix applies to
-declarations, <code>var()</code> references, <code>@property</code> rules, and style bindings such as
-<code>[style.--primary-color]</code>, including the style bindings a component declares in its <code>host</code> object.</p>
-<p><a href="/api/core/APP_ID"><code>APP_ID</code></a> is <code>ng</code> unless you set it, so give each application on the page its own <a href="/api/core/APP_ID"><code>APP_ID</code></a>.
-Otherwise, the applications share a prefix and collide again. To use a namespace that differs from
-the application id, pass it to <a href="/api/platform-browser/provideCssVarNamespacing"><code>provideCssVarNamespacing</code></a>. Angular appends the underscore itself:
-<code>provideCssVarNamespacing(&#39;my-app_&#39;)</code> produces <code>--my-app__primary-color</code>.</p>
-<p>Angular namespaces the styles it compiles into a component: the <code>styles</code> and <code>styleUrl</code> of the
-component, the styles you <a href="#defining-styles-in-templates">write in a <code>&lt;style&gt;</code> element</a> in its
-template, stylesheets its template references with a relative <code>&lt;link rel=&quot;stylesheet&quot;&gt;</code>, and
-the styles of a component that uses <a href="/api/core/ViewEncapsulation#None"><code>ViewEncapsulation.None</code></a>. Angular does not namespace a stylesheet the browser
-loads at runtime, such as a global stylesheet your build configuration lists or an
-<a href="#referencing-external-style-files">external style</a> that your build does not inline.</p>
-<p>Namespacing applies to every component Angular compiles, including the components of the libraries
-you install. When a library's styles read a custom property that a global stylesheet defines, such
-as the properties of a theme, the reference no longer matches, the browser uses the <code>var()</code>
-fallback if there is one or otherwise
-<a href="https://www.w3.org/TR/css-variables-1/#invalid-variables" target="_blank">the property's inherited or initial value</a>,
-and nothing reports an error. Before you enable namespacing in an
-existing application, review the custom properties that cross between your global stylesheets and
-your components.</p>
+  </div><p>Angular 会为组件样式中的自定义属性加上该命名空间和一条下划线作为前缀，因此 <code>--primary-color</code> 会变成 <code>--my-app_primary-color</code>。该前缀适用于 声明、<code>var()</code> 引用、<code>@property</code> 规则以及 <code>[style.--primary-color]</code> 等样式绑定，包括组件在其 <code>host</code> 对象中声明的样式绑定。</p>
+<p><a href="/api/core/APP_ID"><code>APP_ID</code></a> 除非你设置，否则为 <code>ng</code>，因此请为页面上的每个应用指定各自的 <a href="/api/core/APP_ID"><code>APP_ID</code></a>。 否则，这些应用会共享前缀并再次发生冲突。要使用与应用 id 不同的命名空间，请将其传给 <a href="/api/platform-browser/provideCssVarNamespacing"><code>provideCssVarNamespacing</code></a>。Angular 会自行追加下划线： <code>provideCssVarNamespacing(&#39;my-app_&#39;)</code> 产生 <code>--my-app__primary-color</code>。</p>
+<p>Angular 会为其编译进组件的样式添加命名空间：组件的 <code>styles</code> 和 <code>styleUrl</code>，你在其模板中 <a href="#defining-styles-in-templates">以 <code>&lt;style&gt;</code> 元素</a> 编写的样式、其模板以相对 <code>&lt;link rel=&quot;stylesheet&quot;&gt;</code> 引用的样式表，以及使用 <a href="/api/core/ViewEncapsulation#None"><code>ViewEncapsulation.None</code></a> 的组件的样式。Angular 不会为浏览器在运行时加载的样式表添加命名空间，例如构建配置中列出的全局样式表，或<a href="#referencing-external-style-files">外部样式</a>（你的构建不会将其内联）。</p>
+<p>命名空间适用于 Angular 编译的每个组件，包括你安装的库中的组件。当库的样式读取全局样式表定义的自定义属性（例如主题的属性）时，引用将不再匹配，浏览器会使用 <code>var()</code> 的回退值（如果有的话），否则使用 <a href="https://www.w3.org/TR/css-variables-1/#invalid-variables" target="_blank">该属性的继承值或初始值</a>，并且不会有任何错误报告。在现有应用中启用命名空间之前，请检查全局样式表与组件之间交叉使用的自定义属性。</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>重要：</strong> Angular 仅在其编译的样式和绑定中重写自定义属性名。其他所有地方都保留你写入的名称，并且没有任何东西会报告这种不匹配。</p>
@@ -181,9 +156,7 @@ your components.</p>
   <h3 id="opting-out-of-namespacing">
     <a href="#opting-out-of-namespacing" class="docs-anchor" tabindex="-1" aria-label="Link to Opting out of namespacing">Opting out of namespacing</a>
   </h3>
-  <p>To declare or read a custom property that Angular does not namespace, such as one defined in a
-global stylesheet, prefix its name with <code>--global--</code>. Angular removes <code>--global</code> and leaves the
-remaining <code>--</code> and the rest of the name unchanged:</p>
+  <p>要声明或读取 Angular 不会添加命名空间的自定义属性（例如在全局样式表中定义的属性），请在其名称前加上 <code>--global--</code>。Angular 会移除 <code>--global</code>，并保持剩余的 <code>--</code> 和名称其余部分不变：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">:host</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -191,11 +164,7 @@ remaining <code>--</code> and the rest of the name unchanged:</p>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  --global--accent-color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">navy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">var</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">--global--brand-color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Write two hyphens after <code>global</code>. A single hyphen, as in <code>--global-brand-color</code>, does not opt out,
-and Angular namespaces that name like any other. Avoid names that start with <code>--global-</code> followed
-by anything but a second hyphen; a future major version is planned to reject them at build time.
-Angular removes <code>--global</code> in every application, including applications that never configure a
-namespace.</p>
+  </div><p>在 <code>global</code> 之后写两个连字符。单个连字符（如 <code>--global-brand-color</code>）不会选择退出， Angular 会像处理其他任何名称一样为其添加命名空间。避免使用以 <code>--global-</code> 开头且 后面不是第二个连字符的名称；计划在未来的主版本中在构建时拒绝它们。 Angular 会在每个应用中移除 <code>--global</code>，包括从未配置 命名空间的应用。</p>
 
   <h3 id="using-namespaced-properties-in-typescript">
     <a href="#using-namespaced-properties-in-typescript" class="docs-anchor" tabindex="-1" aria-label="Link to Using namespaced properties in TypeScript">Using namespaced properties in TypeScript</a>
@@ -223,6 +192,4 @@ namespace.</p>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.host.style.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setProperty</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.cssVarNamespacer.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'--primary-color'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), color);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Use the plain name for a property you declared with <code>--global--</code>, since Angular never namespaces
-those. For everything else, <code>namespace</code> returns the name unchanged when an application configures
-no namespace, so a library can call it for the custom properties its own styles declare.</p>
+  </div><p>对于用 <code>--global--</code> 声明的属性，请使用其朴素名称，因为 Angular 从不为这些属性添加命名空间。对于其他所有情况，当应用未配置命名空间时，<code>namespace</code> 会原样返回名称，因此库可以针对其自身样式所声明的自定义属性调用它。</p>

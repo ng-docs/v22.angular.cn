@@ -57,7 +57,7 @@
 
     <div class="docs-callout docs-callout-critical">
       <h3>不要在服务端渲染（SSR）环境中使用 <a href="/api/common/http/withXhr"><code>withXhr</code></a></h3>
-      <p>XHR support on the server is <strong>deprecated</strong> and is intended to be removed in Angular 23. The underlying <code>xhr2</code> library does not safely handle redirects: it can forward <code>Authorization</code> headers on cross-origin redirects and is susceptible to denial-of-service (DoS) via redirect loops. For SSR applications, use the default <code>fetch</code> backend instead.</p>
+      <p>服务端的 XHR 支持<strong>已弃用</strong>，并计划在 Angular 23 中移除。底层的 <code>xhr2</code> 库无法安全地处理重定向：它会在跨源重定向时转发 <code>Authorization</code> 头，并且容易受到通过重定向循环发起的拒绝服务（DoS）攻击。对于 SSR 应用，请改用默认的 <code>fetch</code> 后端。</p>
 
     </div>
     
@@ -79,7 +79,7 @@
     <a href="#withrequestsmadeviaparent" class="docs-anchor" tabindex="-1" aria-label="Link to withRequestsMadeViaParent()"><code>withRequestsMadeViaParent()</code></a>
   </h3>
   <p>默认情况下，当你在给定注入器中使用 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 配置 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 时，此配置将覆盖父注入器中可能存在的任何 <code>HttpClient</code> 配置。</p>
-<p>When you add <a href="/api/common/http/withRequestsMadeViaParent"><code>withRequestsMadeViaParent()</code></a>, <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> is configured to instead pass requests up to the <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> instance in the parent injector, once they've passed through any configured interceptors at this level. This is useful if you want to <em>add</em> interceptors in a child injector while still sending the request through the parent injector's interceptors.</p>
+<p>当你添加 <a href="/api/common/http/withRequestsMadeViaParent"><code>withRequestsMadeViaParent()</code></a> 时，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 会被配置为在请求通过此层配置的任何拦截器之后，改为将请求向上传递给父注入器中的 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 实例。如果你希望在子注入器中<em>添加</em>拦截器，同时仍让请求经过父注入器的拦截器，这会很有用。</p>
 
       <div class="docs-alert docs-alert-critical">
         <p><strong>关键：</strong>你必须在当前注入器之上配置一个 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 实例，否则此选项无效，当你尝试使用它时会遇到运行时错误。</p>

@@ -12,13 +12,13 @@
   </div>
     </header>
     <p>结构型指令是应用于 <code>&lt;ng-template&gt;</code> 元素的指令，它们有条件地或重复地渲染 <code>&lt;ng-template&gt;</code> 的内容。</p>
-<p>For everyday conditional and repeated rendering, use Angular's built-in <a href="guide/templates/control-flow">control flow blocks</a> (<code>@if</code>, <code>@for</code>, and <code>@switch</code>). Write a structural directive when you need reusable rendering behavior that control flow doesn't cover, such as gating content behind a permission check or providing a template with data from an external source.</p>
+<p>对于日常的条件渲染和重复渲染，请使用 Angular 内置的<a href="guide/templates/control-flow">控制流块</a>（<code>@if</code>、<code>@for</code> 和 <code>@switch</code>）。当你需要控制流无法覆盖的可复用渲染行为时（例如根据权限检查来门控内容，或为模板提供来自外部数据源的数据），请编写结构型指令。</p>
 
   <h2 id="example-use-case">
     <a href="#example-use-case" class="docs-anchor" tabindex="-1" aria-label="Link to Example use case">用例范例</a>
   </h2>
-  <p>This guide uses a directive called <code>SelectDirective</code> as its running example. The directive fetches data from a given data source and renders its template when that data is available. It is named after the SQL keyword <code>SELECT</code> and matched with an attribute selector, <code>[select]</code>.</p>
-<p><code>SelectDirective</code> has an input naming the data source to use, called <code>selectFrom</code>. The <code>select</code> prefix for this input is important for the <a href="#structural-directive-shorthand">shorthand syntax</a>. The directive instantiates its <code>&lt;ng-template&gt;</code> with a template context providing the selected data.</p>
+  <p>本指南以一个名为 <code>SelectDirective</code> 的指令作为贯穿全文的示例。该指令从给定的数据源获取数据，并在数据可用时渲染其模板。它的名字取自 SQL 关键字 <code>SELECT</code>，并通过属性选择器 <code>[select]</code> 进行匹配。</p>
+<p><code>SelectDirective</code> 有一个用于指定数据源的输入，名为 <code>selectFrom</code>。该输入的 <code>select</code> 前缀对于<a href="#structural-directive-shorthand">简写语法</a>很重要。该指令会用提供所选数据的模板上下文来实例化其 <code>&lt;ng-template&gt;</code>。</p>
 <p>直接在 <code>&lt;ng-template&gt;</code> 上使用该指令如下所示：</p>
 <div class="docs-code">
     
@@ -59,7 +59,7 @@
   <h2 id="one-structural-directive-per-element">
     <a href="#one-structural-directive-per-element" class="docs-anchor" tabindex="-1" aria-label="Link to One structural directive per element">每个元素一个结构型指令</a>
   </h2>
-  <p>You can only apply one structural directive per element when using the shorthand syntax. This is because there is only one <code>&lt;ng-template&gt;</code> element onto which that directive gets unwrapped. Multiple directives would require multiple nested <code>&lt;ng-template&gt;</code>, and it's unclear which directive should be first. <code>&lt;ng-container&gt;</code> can be used to create wrapper layers when multiple structural directives need to be applied around the same physical DOM element or component, which allows the user to define the nested structure.</p>
+  <p>使用简写语法时，每个元素只能应用一个结构型指令。这是因为只会有一个 <code>&lt;ng-template&gt;</code> 元素用于展开该指令。多个指令将需要多个嵌套的 <code>&lt;ng-template&gt;</code>，而且不清楚哪个指令应放在最前面。<code>&lt;ng-container&gt;</code> 可用于在同一物理 DOM 元素或组件周围应用多个结构型指令时创建包装层，从而允许用户定义嵌套结构。</p>
 
   <h2 id="creating-a-structural-directive">
     <a href="#creating-a-structural-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a structural directive">创建结构型指令</a>
@@ -99,7 +99,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p><code>selectFrom</code> 输入指定了该指令读取的数据源。它使用 <a href="guide/components/inputs#required-inputs"><code>input.required()</code></a>，因为如果没有数据源，该指令无法做任何有用的事。</p>
-<p>When Angular initializes the directive, it loads the data and then renders the template by calling <code>createEmbeddedView()</code>. The second argument is the template's <em>context object</em>: values the template can bind to with <code>let</code> declarations. Assigning the data to the <code>$implicit</code> key makes it the default value that <code>let-data</code> (or <code>let data</code> in shorthand) receives.</p>
+<p>当 Angular 初始化该指令时，它会加载数据，然后通过调用 <code>createEmbeddedView()</code> 渲染模板。第二个参数是模板的<em>上下文对象</em>：模板可以通过 <code>let</code> 声明绑定到的值。将数据赋给 <code>$implicit</code> 键会使它成为 <code>let-data</code>（或简写形式 <code>let data</code>）接收的默认值。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>注意：</strong>此示例在指令初始化时仅渲染一次模板。当绑定的数据源变化时，它不会重新渲染。</p>

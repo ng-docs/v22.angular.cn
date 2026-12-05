@@ -25,7 +25,7 @@
   <h4 id="provider-scope-mismatch">
     <a href="#provider-scope-mismatch" class="docs-anchor" tabindex="-1" aria-label="Link to Provider scope mismatch">提供者作用域不匹配</a>
   </h4>
-  <p>When you provide a service in a component's <code>providers</code> array, Angular creates an instance in that component's injector. This instance is only available to that component and its children. Parent components and sibling components cannot access it because they use different injectors.</p>
+  <p>当你在组件的 <code>providers</code> 数组中提供服务时，Angular 会在该组件的注入器中创建一个实例。该实例仅对该组件及其子组件可用。父组件和兄弟组件无法访问它，因为它们使用的是不同的注入器。</p>
 <div class="docs-code" header="child-view.ts">
     <div class="docs-code-header"><h3>child-view.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -67,7 +67,7 @@
   <h4 id="services-and-lazy-loaded-routes">
     <a href="#services-and-lazy-loaded-routes" class="docs-anchor" tabindex="-1" aria-label="Link to Services and lazy-loaded routes">服务与惰性加载路由</a>
   </h4>
-  <p>When you provide a service in a lazy-loaded route's <code>providers</code> array, Angular creates a child injector for that route. This injector and its services only become available after the route loads. Components in the eagerly-loaded parts of your application cannot access these services because they use different injectors that exist before the lazy-loaded injector is created.</p>
+  <p>当你在懒加载路由的 <code>providers</code> 数组中提供服务时，Angular 会为该路由创建一个子注入器。此注入器及其服务只有在路由加载后才可用。应用急切加载部分中的组件无法访问这些服务，因为它们使用的是在懒加载注入器创建之前就已存在的不同注入器。</p>
 <div class="docs-code" header="feature.routes.ts">
     <div class="docs-code-header"><h3>feature.routes.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -95,7 +95,7 @@
   </div><p>惰性加载的路由会创建子注入器，只有在路由加载后才可用。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> By default, route injectors and their services persist even after navigating away from the route. They are not destroyed until the application is closed. For automatic cleanup of unused route injectors, see <a href="guide/routing/customizing-route-behavior#automatic-cleanup-of-unused-route-injectors">customizing route behavior</a>.</p>
+        <p><strong>注意：</strong>默认情况下，路由注入器及其服务在离开该路由后仍会保留。直到应用关闭它们才会被销毁。要自动清理未使用的路由注入器，请参阅<a href="guide/routing/customizing-route-behavior#automatic-cleanup-of-unused-route-injectors">自定义路由行为</a>。</p>
       </div>
       <p><strong>解决方案：</strong>对于需要跨惰性加载边界共享的服务，请使用 <a href="/api/core/Service"><code>@Service</code></a>。</p>
 <div class="docs-code docs-code-prefer" header="Provide at root for shared services">
@@ -116,7 +116,7 @@
   <h4 id="providing-in-component-instead-of-root">
     <a href="#providing-in-component-instead-of-root" class="docs-anchor" tabindex="-1" aria-label="Link to Providing in component instead of root">在组件中提供而非根</a>
   </h4>
-  <p>When you add a service to a component's <code>providers</code> array, Angular creates a new instance of that service for each instance of the component. Each component gets its own separate service instance, which means changes in one component don't affect the service instance in other components. This is often unexpected when you want shared state across your application.</p>
+  <p>当你把服务添加到组件的 <code>providers</code> 数组时，Angular 会为组件的每个实例创建该服务的新实例。每个组件都获得自己独立的服务实例，这意味着一个组件中的更改不会影响其他组件中的服务实例。当你希望在整个应用中共享状态时，这通常是意料之外的。</p>
 <div class="docs-code docs-code-avoid" header="Component-level provider creates multiple instances">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>Component-level provider creates multiple instances</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -196,7 +196,7 @@
   <h4 id="using-inject-in-lifecycle-hooks">
     <a href="#using-inject-in-lifecycle-hooks" class="docs-anchor" tabindex="-1" aria-label="Link to Using inject() in lifecycle hooks">Using inject() in lifecycle hooks</a>
   </h4>
-  <p>When you call the <code>inject()</code> function inside lifecycle hooks like <code>ngOnInit()</code>, <code>ngAfterViewInit()</code>, or <code>ngOnDestroy()</code>, Angular throws an error because these methods run outside the injection context. The injection context is only available during the synchronous execution of class construction, which happens before lifecycle hooks are called.</p>
+  <p>当你在 <code>ngOnInit()</code>、<code>ngAfterViewInit()</code> 或 <code>ngOnDestroy()</code> 等生命周期钩子中调用 <code>inject()</code> 函数时，Angular 会抛出错误，因为这些方法在注入上下文之外运行。注入上下文仅在类构造的同步执行期间可用，而类构造发生在生命周期钩子被调用之前。</p>
 <div class="docs-code docs-code-avoid" header="inject() in ngOnInit">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span><h3>inject() in ngOnInit</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -386,12 +386,12 @@
   <h3 id="injectiontoken-issues">
     <a href="#injectiontoken-issues" class="docs-anchor" tabindex="-1" aria-label="Link to InjectionToken issues">InjectionToken 问题</a>
   </h3>
-  <p>When using <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> for non-class dependencies, developers often encounter problems related to token identity, type safety, and provider configuration. These issues usually stem from how JavaScript handles object identity and how TypeScript infers types.</p>
+  <p>在为非类依赖使用 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 时，开发者常常遇到与令牌身份、类型安全和提供者配置相关的问题。这些问题通常源于 JavaScript 处理对象身份的方式，以及 TypeScript 推断类型的方式。</p>
 
   <h4 id="token-identity-confusion">
     <a href="#token-identity-confusion" class="docs-anchor" tabindex="-1" aria-label="Link to Token identity confusion">Token identity confusion</a>
   </h4>
-  <p>When you create a new <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> instance, JavaScript creates a unique object in memory. Even if you create another <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> with the exact same description string, it's a completely different object. Angular uses the token object's identity (not its description) to match providers with injection points, so tokens with the same description but different object identities cannot access each other's values.</p>
+  <p>当你创建一个新的 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 实例时，JavaScript 会在内存中创建一个唯一对象。即使你创建另一个具有完全相同描述字符串的 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a>，它也是完全不同的对象。Angular 使用令牌对象的身份（而不是其描述）来匹配提供者与注入点，因此描述相同但对象身份不同的令牌无法访问彼此的值。</p>
 <div class="docs-code" header="config.token.ts">
     <div class="docs-code-header"><h3>config.token.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -546,7 +546,7 @@
   <h3 id="using-angular-devtools">
     <a href="#using-angular-devtools" class="docs-anchor" tabindex="-1" aria-label="Link to Using Angular DevTools">Using Angular DevTools</a>
   </h3>
-  <p>Angular DevTools includes an injector tree inspector that visualizes the entire injector hierarchy and shows which providers are available at each level. For installation and general usage, see the <a href="tools/devtools/injectors">Angular DevTools injector documentation</a>.</p>
+  <p>Angular DevTools 包含一个注入器树检查器，可可视化整个注入器层次结构，并显示每个级别可用的提供者。有关安装和一般用法，请参阅 <a href="tools/devtools/injectors">Angular DevTools 注入器文档</a>。</p>
 <p>调试 DI 问题时，使用 DevTools 回答以下问题：</p>
 
   <ul class="docs-list">

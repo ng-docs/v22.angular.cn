@@ -12,12 +12,12 @@
   </div>
     </header>
     <p>当由 <code>Observable</code> 支持的资源——<a href="/ecosystem/rxjs-interop#using-rxresource-for-async-data"><code>rxResource</code></a> 或 <a href="/api/common/http/httpResource"><code>httpResource</code></a>——完成（complete）时从未发送值或错误，就会发生此错误。</p>
-<p>A resource always needs to end up with <em>something</em>: a value it loaded, or an error explaining what went wrong. An Observable that just completes silently doesn't give Angular either of those, so Angular doesn't know what to put in the resource — and it throws this error instead.</p>
+<p>资源最终总需要落到<em>某个结果</em>上：要么是它加载到的值，要么是说明出了什么问题的错误。一个只是静默完成的 Observable 无法给 Angular 提供这两者中的任何一个，因此 Angular 不知道该往资源里放什么——于是抛出此错误。</p>
 
   <h2 id="with-httpresource">
     <a href="#with-httpresource" class="docs-anchor" tabindex="-1" aria-label="Link to With httpResource">With <code>httpResource</code></a>
   </h2>
-  <p><a href="/api/common/http/httpResource"><code>httpResource</code></a> doesn't give you an Observable to write yourself — it makes the HTTP call internally through <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> and completes once the response comes back. So if you're seeing this error from <a href="/api/common/http/httpResource"><code>httpResource</code></a>, the request itself isn't the problem; something sitting in front of it is swallowing the response before it gets there.</p>
+  <p><a href="/api/common/http/httpResource"><code>httpResource</code></a> 不会给你一个可自行编写的 Observable——它会在内部通过 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 发起 HTTP 调用，并在响应返回后完成。因此，如果你从 <a href="/api/common/http/httpResource"><code>httpResource</code></a> 看到此错误，问题并不在请求本身；而是位于其前面的某个环节在响应到达之前将其吞掉了。</p>
 <p>最常见的嫌疑对象是一个 <a href="/api/common/http/HttpInterceptor"><code>HttpInterceptor</code></a>：它捕获错误后不再重新发出任何内容，这与下面的 <code>EMPTY</code> 错误相同，只是它位于拦截器中而非你自己的代码里：</p>
 <div class="docs-code">
     
@@ -32,7 +32,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Fix it the same way as you would in an interceptor pipeline generally: let the error propagate (drop the <code>catchError</code>), or replace it with something that actually resolves the request, like <code>of(new HttpResponse({body: fallbackValue}))</code>.</p>
+  </div><p>按照拦截器管道中的一般做法修复：让错误继续传播（移除 <code>catchError</code>），或将其替换为真正能解决请求的内容，例如 <code>of(new HttpResponse({body: fallbackValue}))</code>。</p>
 
   <h2 id="with-rxresource">
     <a href="#with-rxresource" class="docs-anchor" tabindex="-1" aria-label="Link to With rxResource">With <code>rxResource</code></a>
@@ -53,7 +53,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      catchError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> EMPTY</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Another common way this happens: combining several Observables (with <code>merge</code>, <code>race</code>, and similar) where one of them can complete on its own before ever emitting, without a <code>startWith(...)</code> to guarantee an initial value. If none of the combined sources ever emits before they've all completed, the combined stream completes empty too.</p>
+  </div><p>另一种常见情形是：组合多个 Observable（使用 <code>merge</code>、<code>race</code> 等），其中某个 Observable 可能在从未发出值之前就自行完成，且没有 <code>startWith(...)</code> 来保证初始值。如果组合源中没有任何一个在全部完成之前发出过值，那么组合流也会以空值完成。</p>
 <p>选择适合你情况的修复方式：</p>
 <p><strong>让错误通过。</strong> If you don't need to handle the error yourself, just remove the <code>catchError</code> — the resource will end up in its <code>error</code> state, which you can already check with <code>userResource.error()</code>.</p>
 <div class="docs-code">
@@ -73,13 +73,13 @@
   <h2 id="where-youll-actually-see-this-error">
     <a href="#where-youll-actually-see-this-error" class="docs-anchor" tabindex="-1" aria-label="Link to Where you'll actually see this error">Where you'll actually see this error</a>
   </h2>
-  <p>The error isn't thrown when the resource is created, and not necessarily where the request completes either. It's thrown the next time something reads the resource's value — for example <code>userResource.value()</code> in a template binding. That can make it look like the bug is somewhere else in your app, when the real cause is upstream (the <code>stream</code> completing empty, or an interceptor swallowing the response).</p>
-<p>If nothing in your code checks the resource's status before reading <code>.value()</code>, this error can bubble all the way up to Angular's global <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>, the same as any other uncaught error thrown while rendering a template.</p>
+  <p>错误不会在创建资源时抛出，也未必在请求完成处抛出。它会在下一次有代码读取资源的值时抛出——例如在模板绑定中的 <code>userResource.value()</code>。这可能让你以为 bug 在应用的其他位置，而真正的原因在上游（<code>stream</code> 完成为空，或拦截器吞掉了响应）。</p>
+<p>如果代码中在读取 <code>.value()</code> 之前没有任何地方检查资源的状态，此错误会一路冒泡到 Angular 全局的 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>，与渲染模板时抛出的其他任何未捕获错误一样。</p>
 <p>减少此问题的两种方法，按从最推荐到最不推荐排列：</p>
 
     <ol class="docs-ordered-list">
       <li><strong>从根源修复</strong>，使用上述方法之一，使资源永远不会陷入这种状态。</li>
-<li><strong>Guard reads of <code>.value()</code></strong> as defense in depth, in case something you don't fully control (a third-party interceptor or service, for example) ever completes empty unexpectedly. Check <code>.hasValue()</code> or <code>.status()</code> before reading <code>.value()</code>, for example with <code>@if (userResource.hasValue()) { {{ userResource.value() }} }</code>, instead of reading <code>.value()</code> unconditionally.</li>
+<li><strong>对 <code>.value()</code> 的读取进行防护</strong>，作为纵深防御，以防你无法完全控制的东西（例如第三方拦截器或服务）意外地空完成。在读取 <code>.value()</code> 之前检查 <code>.hasValue()</code> 或 <code>.status()</code>，例如使用 <code>@if (userResource.hasValue()) { {{ userResource.value() }} }</code>，而不是无条件读取 <code>.value()</code>。</li>
 
     </ol>
     

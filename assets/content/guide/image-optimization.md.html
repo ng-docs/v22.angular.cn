@@ -257,7 +257,7 @@
   <p>如果您的图像应该是响应式的（即根据视口大小增长和缩小），那么您将需要定义一个 <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes" target="_blank"><code>sizes</code> 属性</a> 以生成 <code>srcset</code>。</p>
 <p>如果您以前没有使用过 <code>sizes</code>，一个好的开始是根据视口宽度进行设置。例如，如果您的 CSS 导致图像填充 100% 的视口宽度，请将 <code>sizes</code> 设置为 <code>100vw</code>，浏览器将选择 <code>srcset</code> 中最接近视口宽度的图像（在考虑像素密度之后）。如果您的图像仅可能占据屏幕的一半（例如：在侧边栏中），请将 <code>sizes</code> 设置为 <code>50vw</code>，以确保浏览器选择较小的图像。等等。</p>
 <p>如果您发现以上内容未涵盖您期望的图像行为，请参阅有关<a href="#advanced-sizes-values">高级 sizes 值</a>的文档。</p>
-<p>Note that for lazy-loaded images, <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> automatically prepends <code>&quot;auto&quot;</code> to the provided <code>sizes</code> value. This is an optimization that increases the accuracy of srcset selection on browsers which support <code>sizes=&quot;auto&quot;</code>, and is ignored by browsers which do not. Images that are not lazy-loaded, such as <code>priority</code> images, keep the <code>sizes</code> value as provided.</p>
+<p>请注意，对于懒加载图片，<a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 会自动在提供的 <code>sizes</code> 值前添加 <code>&quot;auto&quot;</code>。这一优化提高了支持 <code>sizes=&quot;auto&quot;</code> 的浏览器上 srcset 选择的准确性，而不支持的浏览器会忽略它。非懒加载的图片（例如 <code>priority</code> 图片）会保留所提供的 <code>sizes</code> 值。</p>
 <p>默认情况下，响应式断点为：</p>
 <p><code>[16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840]</code></p>
 <p>如果您想自定义这些断点，可以使用 <a href="/api/common/IMAGE_CONFIG"><code>IMAGE_CONFIG</code></a> 提供者来实现：</p>
@@ -300,7 +300,7 @@
     <a href="#controlling-image-decoding" class="docs-anchor" tabindex="-1" aria-label="Link to Controlling image decoding">高级 'sizes' 值</a>
   </h3>
   <p>您可能希望在不同尺寸的屏幕上以不同的宽度显示图像。此模式的一个常见示例是基于网格或列的布局，该布局在移动设备上渲染单列，在较大设备上渲染两列。您可以使用 <code>sizes</code> 属性以“媒体查询”语法捕获此行为，如下所示：</p>
-<p>You can override the default <code>auto</code> for non-priority images by explicitly setting the <code>decoding</code> attribute. Priority images always use <code>decoding=&quot;sync&quot;</code>.<br><a href="https://developer.mozilla.org/docs/Web/HTML/Element/img#decoding" target="_blank">See the documentation for the standard image <code>decoding</code> attribute for details</a>.</p>
+<p>你可以通过显式设置 <code>decoding</code> 属性来覆盖非优先图片默认的 <code>auto</code>。优先图片始终使用 <code>decoding=&quot;sync&quot;</code>。<br><a href="https://developer.mozilla.org/docs/Web/HTML/Element/img#decoding" target="_blank">有关标准图片 <code>decoding</code> 属性的详细信息，请参阅文档</a>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Default: decoding is 'auto' --&gt;</span></span>
@@ -431,7 +431,7 @@
   <h3 id="custom-loaders">
     <a href="#custom-loaders" class="docs-anchor" tabindex="-1" aria-label="Link to Custom Loaders">自定义加载器范例</a>
   </h3>
-  <p>To use a <strong>custom loader</strong>, provide your loader function as a value for the <a href="/api/common/IMAGE_LOADER"><code>IMAGE_LOADER</code></a> DI token. In the example below, the custom loader function returns a URL starting with <code>https://example.com</code> that includes <code>src</code>, <code>width</code>, and <code>height</code> as URL parameters.</p>
+  <p>要使用<strong>自定义加载器</strong>，请将你的加载器函数作为 <a href="/api/common/IMAGE_LOADER"><code>IMAGE_LOADER</code></a> DI 令牌的值提供。在下面的示例中，自定义加载器函数返回一个以 <code>https://example.com</code> 开头、并将 <code>src</code>、<code>width</code> 和 <code>height</code> 作为 URL 参数的 URL。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -442,7 +442,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
-  </div><p>A loader function for the <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> directive takes an object with the <a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> type (from <code>@angular/common</code>) as its argument and returns the absolute URL of the image asset. The <a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> object contains the <code>src</code> property, and optional <code>width</code>, <code>height</code>, and <code>loaderParams</code> properties.</p>
+  </div><p><a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 指令的加载器函数接受一个类型为 <a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a>（来自 <code>@angular/common</code>）的对象作为参数，并返回图像资产的绝对 URL。<a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> 对象包含 <code>src</code> 属性，以及可选的 <code>width</code>、<code>height</code> 和 <code>loaderParams</code> 属性。</p>
 
       <div class="docs-alert docs-alert-note">
         <p>常见问题解答</p>

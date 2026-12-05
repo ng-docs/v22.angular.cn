@@ -35,7 +35,7 @@
   <h3 id="an-event-is-handled-by-a-component-with-eager-change-detection">
     <a href="#an-event-is-handled-by-a-component-with-eager-change-detection" class="docs-anchor" tabindex="-1" aria-label="Link to An event is handled by a component with Eager change detection">事件由使用 <code>Eager</code> 变更检测的组件处理</a>
   </h3>
-  <p>If Angular handles an event within a component with the <code>Eager</code> strategy, the framework executes change detection on the entire component tree. Angular will skip descendant component subtrees with roots using <code>OnPush</code>, which have not received new inputs.</p>
+  <p>如果 Angular 以 <code>Eager</code> 策略处理组件内的事件，框架会对整个组件树执行变更检测。Angular 会跳过那些根使用 <code>OnPush</code> 且未接收到新输入的后代组件子树。</p>
 <p>例如，如果我们将 <code>MainComponent</code> 的变更检测策略设置为 <code>OnPush</code>，并且用户与根为 <code>MainComponent</code> 的子树之外的组件进行交互，除非 <code>MainComponent</code> 接收到新的输入，否则 Angular 将检查下图中的所有粉红色组件（<code>AppComponent</code>、<code>HeaderComponent</code>、<code>SearchComponent</code>、<code>ButtonComponent</code>）：</p>
 graph TD;
     app[AppComponent] --- header[HeaderComponent];

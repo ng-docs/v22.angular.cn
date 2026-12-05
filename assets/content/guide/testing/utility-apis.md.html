@@ -13,7 +13,7 @@
     </header>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> While this guide is being updated for Vitest, some descriptions and examples of utility APIs are currently presented within the context of Karma/Jasmine. We are actively working to provide Vitest equivalents and updated guidance where applicable.</p>
+        <p><strong>注意：</strong> 本指南正在为 Vitest 更新，目前部分实用 API 的描述和示例仍以 Karma/Jasmine 为背景呈现。我们正积极在适用处提供 Vitest 的等价方案和更新后的指导。</p>
       </div>
       <p>本页介绍了最有用的 Angular 测试特性。</p>
 <p>Angular 测试工具包括 <a href="/api/core/testing/TestBed"><code>TestBed</code></a>、<a href="/api/core/testing/ComponentFixture"><code>ComponentFixture</code></a> 以及一些控制测试环境的函数。
@@ -84,7 +84,7 @@
       <tbody>
         <tr>
 <td align="left"><code>configureTestingModule</code></td>
-<td align="left">The testing shims establish the <a href="guide/testing">initial test environment</a> and a default testing module. The default testing module is configured with basic declaratives and some Angular service substitutes that every tester needs. <br /> Call <code>configureTestingModule</code> to refine the testing module configuration for a particular set of tests by adding and removing imports, declarations (of components, directives, and pipes), and providers.</td>
+<td align="left">测试垫片会建立 <a href="guide/testing">初始测试环境</a> 和一个默认测试模块。默认测试模块配置了基本的声明以及每个测试人员都需要的一些 Angular 服务替身。 <br> 调用 <code>configureTestingModule</code>，通过添加和移除导入、声明（组件、指令和管道）以及提供者，为特定测试集细化测试模块配置。</td>
 </tr>
 <tr>
 <td align="left"><code>compileComponents</code></td>
@@ -193,7 +193,7 @@
 </tr>
 <tr>
 <td align="left"><code>autoDetectChanges</code></td>
-<td align="left">Set this to <code>true</code> when you want the fixture to detect changes automatically. <br /> When autodetect is <code>true</code>, the test fixture calls <code>detectChanges</code> immediately after creating the component. Then it listens for pertinent zone events and calls <code>detectChanges</code> accordingly. When your test code modifies component property values directly, you probably still have to call <code>fixture.detectChanges</code> to trigger data binding updates. <br /> The default is <code>true</code> with zoneless change detection (the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> default) and <code>false</code> with Zone-based change detection.</td>
+<td align="left">当你希望测试夹具自动检测变更时，将此设置为 <code>true</code>。<br> 当 autodetect 为 <code>true</code> 时，测试夹具会在创建组件后立即调用 <code>detectChanges</code>。然后它会监听相关的 zone 事件并相应地调用 <code>detectChanges</code>。当测试代码直接修改组件属性值时，你可能仍需调用 <code>fixture.detectChanges</code> 来触发数据绑定更新。<br> 默认值为 <code>true</code>（<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 的默认值），而在基于 Zone 的变更检测下为 <code>false</code>。</td>
 </tr>
 <tr>
 <td align="left"><code>checkNoChanges</code></td>
@@ -272,7 +272,7 @@
 </tr>
 <tr>
 <td align="left"><code>triggerEventHandler</code></td>
-<td align="left">Triggers the event by its name if there is a corresponding listener in the element's <code>listeners</code> collection. The second parameter is the <em>event object</em> expected by the handler. <br /> If the event lacks a listener or there's some other problem, consider calling <code>nativeElement.dispatchEvent(eventObject)</code>.</td>
+<td align="left">如果元素的 <code>listeners</code> 集合中存在对应的监听器，则按事件名称触发该事件。第二个参数是处理器期望的<em>事件对象</em>。<br> 如果事件缺少监听器或存在其他问题，可考虑调用 <code>nativeElement.dispatchEvent(eventObject)</code>。</td>
 </tr>
 <tr>
 <td align="left"><code>listeners</code></td>

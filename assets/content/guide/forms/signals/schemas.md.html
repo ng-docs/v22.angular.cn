@@ -12,8 +12,8 @@
   </div>
     </header>
     <p>Signal Forms 采用两层架构，将<em>表单如何构建</em>与<em>表单在运行时如何表现</em>分离开来。</p>
-<p>When you pass a schema function to <a href="/api/forms/signals/form"><code>form()</code></a>, that function <em>runs once</em> during form creation. Its job is to set up the form's logic tree by declaring which fields have validation, which fields are disabled, and which fields depend on other fields. This is the <strong>structural layer</strong> of your form.</p>
-<p>Inside a schema function, you call rule functions such as <a href="/api/forms/signals/disabled"><code>disabled()</code></a> and <a href="/api/forms/signals/validate"><code>validate()</code></a>. These rule functions accept reactive logic that recomputes whenever the signals they reference change. Conditional rules like <a href="/api/forms/signals/disabled"><code>disabled()</code></a> and <a href="/api/forms/signals/required"><code>required()</code></a> accept optional configuration, including a <code>when</code> function that activates the rule. Together, these form the <strong>behavioral layer</strong> of your form during runtime.</p>
+<p>当你向 <a href="/api/forms/signals/form"><code>form()</code></a> 传入 schema 函数时，该函数会在表单创建期间<em>运行一次</em>。它的职责是通过声明哪些字段有校验、哪些字段被禁用、哪些字段依赖其他字段来建立表单的逻辑树。这就是表单的<strong>结构层</strong>。</p>
+<p>在 schema 函数内部，你会调用规则函数，例如 <a href="/api/forms/signals/disabled"><code>disabled()</code></a> 和 <a href="/api/forms/signals/validate"><code>validate()</code></a>。这些规则函数接受响应式逻辑，只要它们引用的 signal 发生变化就会重新计算。像 <a href="/api/forms/signals/disabled"><code>disabled()</code></a> 和 <a href="/api/forms/signals/required"><code>required()</code></a> 这样的条件规则接受可选配置，包括一个激活该规则的 <code>when</code> 函数。这些共同构成了表单在运行时的<strong>行为层</strong>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">contactForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.contactModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -32,7 +32,7 @@
     D --> G
     E --> G
     F --> B2["Nested schema function runs ONCE"]
-    B2 --> G<p>This distinction is important when you compose schemas because functions like <a href="/api/forms/signals/apply"><code>apply()</code></a>, <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a>, and <a href="/api/forms/signals/schema"><code>schema()</code></a> all operate at the structural layer. Schemas control <em>which</em> rules exist and <em>whether</em> they're active, while rule functions define <em>what</em> those rules evaluate.</p>
+    B2 --> G<p>当你组合 schema 时，这一区别很重要，因为 <a href="/api/forms/signals/apply"><code>apply()</code></a>、<a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> 和 <a href="/api/forms/signals/schema"><code>schema()</code></a> 等函数都在结构层上运作。schema 控制存在<em>哪些</em>规则以及它们<em>是否</em>生效，而规则函数定义这些规则<em>评估什么</em>。</p>
 
   <h2 id="create-reusable-schemas-with-schema">
     <a href="#create-reusable-schemas-with-schema" class="docs-anchor" tabindex="-1" aria-label="Link to Create reusable schemas with schema()">Create reusable schemas with <code>schema()</code></a>
@@ -51,7 +51,7 @@
   </div><p><a href="/api/forms/signals/schema"><code>schema()</code></a> 函数包装一个函数，并将其转换为可复用的 <code>Schema&lt;T&gt;</code> 对象。与任何 schema 函数一样，它<em>每个表单运行一次</em>，但该对象本身可以根据需要在任意多个表单之间共享。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> If rules only appear in one place, an inline schema function works just as well. Use <a href="/api/forms/signals/schema"><code>schema()</code></a> when you want to reuse the same schema across multiple forms or apply the same schema to multiple paths. Reusable <a href="/api/forms/signals/Schema"><code>Schema</code></a> objects are cached per form compilation.</p>
+        <p><strong>提示：</strong> 如果规则只出现在一个地方，内联 schema 函数同样适用。当你希望在多个表单间复用同一 schema，或将同一 schema 应用到多个路径时，请使用 <a href="/api/forms/signals/schema"><code>schema()</code></a>。可复用的 <a href="/api/forms/signals/Schema"><code>Schema</code></a> 对象会按表单编译缓存。</p>
       </div>
       
   <h3 id="using-the-schema-with-apply">
@@ -100,7 +100,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The logic function receives a <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a>, which provides access to <code>value</code>, <code>valueOf</code>, <code>stateOf</code>, and other reactive helpers. Because it's reactive, the condition is re-evaluated whenever the signals it reads change. When the condition becomes <code>false</code>, the rules inside the schema deactivate. When it becomes <code>true</code> again, they reactivate.</p>
+  </div><p>该逻辑函数接收一个 <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a>，它提供对 <code>value</code>、<code>valueOf</code>、<code>stateOf</code> 以及其他响应式辅助方法的访问。由于它是响应式的，因此每当其读取的信号发生变化时，条件都会被重新评估。当条件变为 <code>false</code> 时，schema 内的规则会停用。当它再次变为 <code>true</code> 时，这些规则会重新激活。</p>
 <p>schema 本身仍然是结构性的——schema 函数在表单创建时运行一次。该条件控制这些规则是否<em>生效</em>，而不是它们是否<em>存在</em>。</p>
 <p>在条件模式中，使用传递给该模式函数的作用域路径参数。来自外部模式的路径在嵌套模式内无效。</p>
 
@@ -134,7 +134,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The logic function accesses <code>valueOf(schemaPath.country)</code> even though the path argument is <code>schemaPath.address</code>. This is because the <code>valueOf</code> helper can access any field in the form, not just fields within the scoped path.</p>
+        <p><strong>注意：</strong> 尽管路径参数是 <code>schemaPath.address</code>，逻辑函数仍访问了 <code>valueOf(schemaPath.country)</code>。这是因为 <code>valueOf</code> 辅助函数可以访问表单中的任何字段，而不仅限于作用域路径内的字段。</p>
       </div>
       <p>此模式保持验证逻辑模块化——每个国家的地址规则位于各自的模式中，表单根据用户的选择决定激活哪一个。</p>
 
@@ -148,7 +148,7 @@
   </div><div class="docs-code" header="applyWhenValue — condition receives the value directly">
     <div class="docs-code-header"><h3>applyWhenValue — condition receives the value directly</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/applyWhenValue">applyWhenValue</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.payment, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">payment</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> payment.type </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'credit-card'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, creditCardSchema);</span></span></code></pre>
-  </div><p>The main advantage of <a href="/api/forms/signals/applyWhenValue"><code>applyWhenValue()</code></a> is TypeScript type guard support. When the condition function is a type guard, the schema's type parameter narrows to the guarded type. This is especially useful for discriminated unions, where each variant has different fields that need different rules.</p>
+  </div><p><a href="/api/forms/signals/applyWhenValue"><code>applyWhenValue()</code></a> 的主要优势是支持 TypeScript 类型守卫。当条件函数是类型守卫时，schema 的类型参数会收窄为被守卫的类型。这对可辨识联合尤其有用，因为每个变体都有需要不同规则的不同字段。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/applyWhenValue">applyWhenValue</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -190,7 +190,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(payment.routingNumber);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Without the type guard, TypeScript would not know which fields are available inside each schema function. The type narrowing ensures that accessing <code>payment.cardNumber</code> is type-safe in the credit card branch and <code>payment.accountNumber</code> is type-safe in the bank transfer branch.</p>
+  </div><p>如果没有类型守卫，TypeScript 就无法知道每个 schema 函数内部有哪些字段可用。类型收窄确保在信用卡分支中访问 <code>payment.cardNumber</code> 是类型安全的，且在银行转账分支中访问 <code>payment.accountNumber</code> 也是类型安全的。</p>
 
   <h2 id="array-items-with-applyeach">
     <a href="#array-items-with-applyeach" class="docs-anchor" tabindex="-1" aria-label="Link to Array items with applyEach()">Array items with <code>applyEach()</code></a>

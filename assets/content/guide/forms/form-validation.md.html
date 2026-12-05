@@ -443,8 +443,7 @@ Here is the rest of the directive to help you get an idea of how it all comes to
 
   <ul class="docs-list">
     <li><code>validate()</code> 函数必须返回 Promise 或可观察者，</li>
-<li>The observable returned must be finite, meaning that it must complete at some point.
-To convert an infinite observable into a finite one, pipe the observable through a filtering operator such as <code>first</code>, <code>last</code>, <code>take</code>, or <code>takeUntil</code>.</li>
+<li>返回的可观察对象必须是有限的，也就是说它必须在某个时刻完成。要将无限的可观察对象转换为有限的，请通过 <code>first</code>、<code>last</code>、<code>take</code> 或 <code>takeUntil</code> 等过滤操作符管道处理该可观察对象。</li>
 
   </ul>
   <p>异步验证发生在同步验证之后，并且仅在同步验证成功时执行。
@@ -489,8 +488,7 @@ To convert an infinite observable into a finite one, pipe the observable through
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>在实际应用中，<code>ActorsService</code> 将负责向演员数据库发出 HTTP 请求，以检查角色是否可用。
 从验证器的角度来看，服务的实际实现并不重要，因此该范例可以仅针对 <code>ActorsService</code> 接口进行编码。</p>
-<p>As the validation begins, the <code>UniqueRoleValidator</code> delegates to the <code>ActorsService</code> <code>isRoleTaken()</code> method with the current control value.
-At this point the control is marked as <code>pending</code> and remains in this state until the observable chain returned from the <a href="/api/forms/signals/validate"><code>validate()</code></a> method completes.</p>
+<p>校验开始时，<code>UniqueRoleValidator</code> 会用当前控件的值委托调用 <code>ActorsService</code> 的 <code>isRoleTaken()</code> 方法。此时控件被标记为 <code>pending</code>，并保持该状态，直到 <a href="/api/forms/signals/validate"><code>validate()</code></a> 方法返回的可观察对象链完成。</p>
 <p><code>isRoleTaken()</code> 方法调度一个 HTTP 请求，该请求检查角色是否可用，并返回 <code>Observable&lt;boolean&gt;</code> 作为结果。
 <code>validate()</code> 方法通过 <code>map</code> 操作符管道化响应，并将其转换为验证结果。</p>
 <p>然后，该方法像任何验证器一样，在表单有效时返回 <code>null</code>，在无效时返回 <a href="/api/forms/ValidationErrors"><code>ValidationErrors</code></a>。
@@ -508,9 +506,7 @@ At this point the control is marked as <code>pending</code> and remains in this 
     <div class="docs-code-header"><h3>actor-form-reactive.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">roleValidator </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(UniqueRoleValidator);</span></span></code></pre>
   </div><p>然后，将验证器函数直接传递给 <a href="/api/forms/FormControl"><code>FormControl</code></a> 以应用它。</p>
-<p>In the following example, the <a href="/api/forms/signals/validate"><code>validate</code></a> function of <code>UniqueRoleValidator</code> is applied to <code>roleControl</code> by passing it to the control's <code>asyncValidators</code> option and binding it to the instance of <code>UniqueRoleValidator</code> that was injected into <code>ActorFormReactiveComponent</code>.
-The value of <code>asyncValidators</code> can be either a single async validator function, or an array of functions.
-To learn more about <a href="/api/forms/FormControl"><code>FormControl</code></a> options, see the <a href="api/forms/AbstractControlOptions">AbstractControlOptions</a> API reference.</p>
+<p>在以下示例中，<a href="/api/forms/signals/validate"><code>validate</code></a> 函数来自 <code>UniqueRoleValidator</code>，它被应用于 <code>roleControl</code>：方法是将其传给控件的 <code>asyncValidators</code> 选项，并绑定到 <code>UniqueRoleValidator</code> 的实例，该实例已注入到 <code>ActorFormReactiveComponent</code>。<code>asyncValidators</code> 的值可以是单个异步验证器函数，也可以是函数数组。要详细了解 <a href="/api/forms/FormControl"><code>FormControl</code></a> 选项，请参阅 <a href="api/forms/AbstractControlOptions">AbstractControlOptions</a> API 参考。</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.2.ts" header="actor-form-reactive.component.ts">
     <div class="docs-code-header"><h3>actor-form-reactive.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> roleControl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
@@ -575,14 +571,12 @@ To learn more about <a href="/api/forms/FormControl"><code>FormControl</code></a
   <h2 id="managing-validators-dynamically-in-reactive-forms">
     <a href="#managing-validators-dynamically-in-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Managing validators dynamically in reactive forms">在响应式表单中动态管理验证器</a>
   </h2>
-  <p>In complex reactive forms, you may need to add, remove, or modify validators based on user input or application state.
-Angular provides several methods on <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a> to manage validators at runtime without recreating form controls.</p>
+  <p>在复杂的响应式表单中，您可能需要根据用户输入或应用状态添加、移除或修改验证器。Angular 在 <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a> 上提供了若干方法，可在运行时管理验证器而无需重新创建表单控件。</p>
 
   <h3 id="adding-and-removing-validators">
     <a href="#adding-and-removing-validators" class="docs-anchor" tabindex="-1" aria-label="Link to Adding and removing validators">添加和移除验证器</a>
   </h3>
-  <p>The <a href="api/forms/AbstractControl#addValidators"><code>addValidators</code></a> and <a href="api/forms/AbstractControl#removeValidators"><code>removeValidators</code></a> methods allow you to modify a control's validators after initialization.
-Angular matches validators by reference, so you must pass the same function to <code>removeValidators</code> that you passed to <code>addValidators</code>.</p>
+  <p><a href="api/forms/AbstractControl#addValidators"><code>addValidators</code></a> 和 <a href="api/forms/AbstractControl#removeValidators"><code>removeValidators</code></a> 方法允许您在初始化后修改控件的验证器。Angular 按引用匹配验证器，因此您传给 <code>removeValidators</code> 的函数必须与传给 <code>addValidators</code> 的相同。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private readonly usPostalCode </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pattern</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">^</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\d</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">{5}$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>

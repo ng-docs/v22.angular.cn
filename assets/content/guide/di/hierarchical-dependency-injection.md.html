@@ -64,7 +64,7 @@
   
     <div class="docs-callout docs-callout-helpful">
       <h3>Tree-shaking and @Service()</h3>
-      <p>Using the <a href="/api/core/Service"><code>@Service()</code></a> decorator is preferable to using the <a href="/api/core/ApplicationConfig"><code>ApplicationConfig</code></a> <code>providers</code> array. With <a href="/api/core/Service"><code>@Service</code></a>, optimization tools can perform tree-shaking, which removes services that your application isn't using. This results in smaller bundle sizes.</p>
+      <p>使用 <a href="/api/core/Service"><code>@Service()</code></a> 装饰器优于使用 <a href="/api/core/ApplicationConfig"><code>ApplicationConfig</code></a> 的 <code>providers</code> 数组。使用 <a href="/api/core/Service"><code>@Service</code></a> 时，优化工具可以执行 tree-shaking，移除应用未使用的服务。这能减小打包体积。</p>
 <p>摇树优化和 @Injectable()</p>
 
     </div>
@@ -104,10 +104,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, appConfig);</span></span></code></pre>
   </div><p>在 <code>root</code> 之上还有两个注入器，一个是额外的 <a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a>，另一个是 <code>NullInjector()</code>。</p>
-<p>The <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication()</code></a> method also creates (or reuses) the platform injector, which contains platform-specific dependencies.
-This allows multiple applications to share a platform configuration.
-For example, a browser has only one URL bar, no matter how many applications you have running.
-You can configure additional platform-specific providers at the platform level by supplying <code>extraProviders</code> using the <a href="/api/platform-browser/platformBrowser"><code>platformBrowser()</code></a> function.</p>
+<p><a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication()</code></a> 方法还会创建（或复用）平台注入器，其中包含平台特定的依赖。这允许多个应用共享一个平台配置。例如，无论运行多少个应用，浏览器都只有一个地址栏。你可以使用 <code>extraProviders</code> 配置额外的平台特定提供者，所用函数为 <a href="/api/platform-browser/platformBrowser"><code>platformBrowser()</code></a>。</p>
 <p><a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication()</code></a> 方法创建平台注入器的子注入器，该子注入器由 <code>ApplicationConfig</code> 实例配置。
 这就是 <code>root</code> <a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a>。</p>
 <p><a href="/api/platform-browser-dynamic/platformBrowserDynamic"><code>platformBrowserDynamic()</code></a> 方法创建一个由 <code>PlatformModule</code> 配置的注入器，其中包含平台特定的依赖项。
@@ -260,9 +257,7 @@ Angular 就不会再查找同一服务的另一个提供者。</p>
   <h3 id="skipself">
     <a href="#skipself" class="docs-anchor" tabindex="-1" aria-label="Link to skipSelf"><code>skipSelf</code></a>
   </h3>
-  <p><code>skipSelf</code> is the opposite of <code>self</code>.
-With <code>skipSelf</code>, Angular starts its search for a service in the parent <code>ElementInjector</code>, rather than in the current one.
-So if the parent <code>ElementInjector</code> were using the fern <code><span class="docs-emoji">🌿</span></code> value for <code>emoji</code>, but you had maple leaf <code><span class="docs-emoji">🍁</span></code> in the component's <code>providers</code> array, Angular would ignore maple leaf <code><span class="docs-emoji">🍁</span></code> and use fern <code><span class="docs-emoji">🌿</span></code>.</p>
+  <p><code>skipSelf</code> 与 <code>self</code> 相反。使用 <code>skipSelf</code> 时，Angular 会从父级 <code>ElementInjector</code> 而不是当前注入器开始搜索服务。因此，如果父级 <code>ElementInjector</code> 为 <code>emoji</code> 使用了蕨类 <code><span class="docs-emoji">🌿</span></code> 值，而你的组件 <code>providers</code> 数组中用的是枫叶 <code><span class="docs-emoji">🍁</span></code>，那么 Angular 会忽略枫叶 <code><span class="docs-emoji">🍁</span></code> 而使用蕨类 <code><span class="docs-emoji">🌿</span></code>。</p>
 <p>在此示例中，有一个父提供者，注入服务将返回该值；但是，使用 <code>self</code> 和 <code>optional</code> 注入服务将返回 <code>null</code>，因为 <code>self</code> 告诉注入器停止在当前宿主元素中搜索。</p>
 <div class="docs-code" header="leaf.service.ts">
     <div class="docs-code-header"><h3>leaf.service.ts</h3></div>
@@ -388,9 +383,7 @@ So if the parent <code>ElementInjector</code> were using the fern <code><span cl
       </tbody>
     </table>
   </div>
-  <p>In the examples below, you will see the logical tree of an Angular application.
-To illustrate how the injector works in the context of templates, the logical tree will represent the HTML structure of the application.
-For example, the logical tree will show that <code>&lt;child-component&gt;</code> is a direct child of <code>&lt;parent-component&gt;</code>.</p>
+  <p>在下面的示例中，你将看到 Angular 应用的逻辑树。为了说明注入器在模板上下文中如何工作，逻辑树将表示应用的 HTML 结构。例如，逻辑树将显示 <code>&lt;child-component&gt;</code> 是 <code>&lt;parent-component&gt;</code> 的直接子级。</p>
 <p>In the logical tree, you will see special attributes: <code>@Provide</code>, <a href="/api/core/Inject"><code>@Inject</code></a>, and <a href="/api/core/ApplicationConfig"><code>详情</code></a>.
 These aren't real attributes but are here to demonstrate what is going on under the hood.</p>
 
@@ -554,10 +547,7 @@ These aren't real attributes but are here to demonstrate what is going on under 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>When <code>&lt;app-child&gt;</code> requests the <code>FlowerService</code>, the injector begins its search at the <code>&lt;#VIEW&gt;</code> belonging to <code>&lt;app-child&gt;</code> (<code>&lt;#VIEW&gt;</code> is included because it is injected from <a href="/api/core/Component"><code>@Component()</code></a>) and ends with <code>&lt;app-child&gt;</code>.
-In this case, the <code>FlowerService</code> is resolved in the <code>providers</code> array with sunflower <code><span class="docs-emoji">🌻</span></code> of the <code>&lt;app-child&gt;</code>.
-The injector doesn't have to look any further in the injector tree.
-It stops as soon as it finds the <code>FlowerService</code> and never sees the red hibiscus <code><span class="docs-emoji">🌺</span></code>.</p>
+  </div><p>当 <code>&lt;app-child&gt;</code> 请求 <code>FlowerService</code> 时，注入器从 <code>&lt;#VIEW&gt;</code>（该视图属于 <code>&lt;app-child&gt;</code>）开始搜索（之所以包含 <code>&lt;#VIEW&gt;</code> 是因为它从 <a href="/api/core/Component"><code>@Component()</code></a> 注入），并以 <code>&lt;app-child&gt;</code> 结束。在这种情况下，<code>FlowerService</code> 会在 <code>providers</code> 数组中解析为向日葵 <code><span class="docs-emoji">🌻</span></code>，属于 <code>&lt;app-child&gt;</code>。注入器无需在注入器树中继续查找。它一找到 <code>FlowerService</code> 就停止，永远不会看到红色木槿 <code><span class="docs-emoji">🌺</span></code>。</p>
 
   <h3 id="using-the-viewproviders-array">
     <a href="#using-the-viewproviders-array" class="docs-anchor" tabindex="-1" aria-label="Link to Using the viewProviders array">下一步是将绑定添加到 <code>ChildComponent</code> 模板。</a>
@@ -639,18 +629,13 @@ It stops as soon as it finds the <code>FlowerService</code> and never sees the r
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Just as with the <code>FlowerService</code> example, the <code>AnimalService</code> is provided in the <code>&lt;app-child&gt;</code> <a href="/api/core/Component"><code>@Component()</code></a> decorator.
-This means that since the injector first looks in the <code>ElementInjector</code> of the component, it finds the <code>AnimalService</code> value of dog <code><span class="docs-emoji">🐶</span></code>.
-It doesn't need to continue searching the <code>ElementInjector</code> tree, nor does it need to search the <code>ModuleInjector</code>.</p>
+  </div><p>正如 <code>FlowerService</code> 示例那样，<code>AnimalService</code> 在 <code>&lt;app-child&gt;</code> 的 <a href="/api/core/Component"><code>@Component()</code></a> 装饰器中提供。 这意味着，由于注入器首先查找组件的 <code>ElementInjector</code>，它会找到 <code>AnimalService</code> 值，也就是 dog <code><span class="docs-emoji">🐶</span></code> 对应的值。 它无需继续搜索 <code>ElementInjector</code> 树，也无需搜索 <code>ModuleInjector</code>。</p>
 
   <h3 id="providers-vs-viewproviders">
     <a href="#providers-vs-viewproviders" class="docs-anchor" tabindex="-1" aria-label="Link to providers vs. viewProviders">此外，将相同的绑定添加到 <code>AppComponent</code> 模板：</a>
   </h3>
-  <p>The <code>viewProviders</code> field is conceptually similar to <code>providers</code>, but there is one notable difference.
-Providers in <code>viewProviders</code> are only visible inside the component's own view — content projected into the component via <code>&lt;ng-content&gt;</code> cannot see them.</p>
-<p>To see the difference between using <code>providers</code> and <code>viewProviders</code>, add another component to the example and call it <code>Inspector</code>.
-<code>Inspector</code> will be a child of the <code>Child</code>.
-In <code>inspector.ts</code>, inject the <code>FlowerService</code> and <code>AnimalService</code> during property initialization:</p>
+  <p><code>viewProviders</code> 字段在概念上类似于 <code>providers</code>，但有一个显著区别。<code>viewProviders</code> 中的提供者仅在组件自己的视图内部可见——通过 <code>&lt;ng-content&gt;</code> 投影到组件中的内容无法看到它们。</p>
+<p>要查看使用 <code>providers</code> 与 <code>viewProviders</code> 的区别，请向示例中再添加一个组件，命名为 <code>Inspector</code>。<code>Inspector</code> 将是 <code>Child</code> 的子级。在 <code>inspector.ts</code> 中，在属性初始化期间注入 <code>FlowerService</code> 和 <code>AnimalService</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -699,13 +684,8 @@ In <code>inspector.ts</code>, inject the <code>FlowerService</code> and <code>An
 <span class="line"><span></span></span>
 <span class="line"><span>Emoji from FlowerService: 🌻</span></span>
 <span class="line"><span>Emoji from AnimalService: 🐶</span></span></code></pre>
-  </div><p>These four bindings demonstrate the difference between <code>providers</code> and <code>viewProviders</code>.
-Remember that the dog emoji <code><span class="docs-emoji">🐶</span></code> is declared inside the <code>&lt;#VIEW&gt;</code> of <code>Child</code> and isn't visible to the projected content.
-Instead, the projected content sees the whale <code><span class="docs-emoji">🐳</span></code>.</p>
-<p>You might wonder why the projected <code>&lt;app-inspector&gt;</code> can still see <code><span class="docs-emoji">🐳</span></code>, which is the root-provided <code>AnimalService</code>.
-The reason is that Angular DI tracks <strong>where a component was declared</strong>, not where it ends up being rendered.
-<code>&lt;app-inspector&gt;</code> lives in <code>App</code>'s template, inside <code>App</code>'s <code>&lt;#VIEW&gt;</code>, so its lookup never goes through <code>Child</code>'s <code>&lt;#VIEW&gt;</code>.
-Projecting it into <code>Child</code> cuts off access to <code>Child</code>'s <code>viewProviders</code> (<code><span class="docs-emoji">🐶</span></code>), but the root <code>AnimalService</code> (<code><span class="docs-emoji">🐳</span></code>) is still reachable up the tree.</p>
+  </div><p>这四个绑定演示了 <code>providers</code> 与 <code>viewProviders</code> 之间的区别。请记住，狗的表情符号 <code><span class="docs-emoji">🐶</span></code> 是在 <code>Child</code> 的 <code>&lt;#VIEW&gt;</code> 内声明的，对投影内容不可见。相反，投影内容看到的是鲸鱼 <code><span class="docs-emoji">🐳</span></code>。</p>
+<p>你可能想知道，为什么被投影的 <code>&lt;app-inspector&gt;</code> 仍能看到 <code><span class="docs-emoji">🐳</span></code>，即根级提供的 <code>AnimalService</code>。原因在于 Angular DI 跟踪的是 <strong>组件声明的位置</strong>，而不是它最终被渲染的位置。<code>&lt;app-inspector&gt;</code> 位于 <code>App</code> 的模板中，即在 <code>App</code> 的 <code>&lt;#VIEW&gt;</code> 内，因此它的查找永远不会经过 <code>Child</code> 的 <code>&lt;#VIEW&gt;</code>。将它投影到 <code>Child</code> 会切断对 <code>Child</code> 的 <code>viewProviders</code>（<code><span class="docs-emoji">🐶</span></code>）的访问，但根 <code>AnimalService</code>（<code><span class="docs-emoji">🐳</span></code>）仍然可以沿树向上访问。</p>
 <p>然而，在下一个输出部分中，<code>Inspector</code> 是 <code>Child</code> 的实际子组件，<code>Inspector</code> 位于 <code>&lt;#VIEW&gt;</code> 内，因此当它请求 <code>AnimalService</code> 时，它看到的是狗 <code><span class="docs-emoji">🐶</span></code>。</p>
 <p>接下来，将以下内容添加到 <code>app.component.html</code> 以利用内容投影。</p>
 <div class="docs-code">
@@ -739,8 +719,7 @@ Projecting it into <code>Child</code> cuts off access to <code>Child</code>'s <c
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The projected <code>&lt;app-inspector&gt;</code> gets <code><span class="docs-emoji">🐳</span></code> because <code><span class="docs-emoji">🐶</span></code> belongs to <code>Child</code>'s view and projected content can't reach it.
-<code><span class="docs-emoji">🐳</span></code> is accessible because <code>&lt;app-inspector&gt;</code> was declared in <code>App</code>'s template, so it can still walk up to the root <code>AnimalService</code>.</p>
+  </div><p>被投影的 <code>&lt;app-inspector&gt;</code> 得到的是 <code><span class="docs-emoji">🐳</span></code>，因为 <code><span class="docs-emoji">🐶</span></code> 属于 <code>Child</code> 的视图，被投影的内容无法访问到它。<code><span class="docs-emoji">🐳</span></code> 之所以可访问，是因为 <code>&lt;app-inspector&gt;</code> 声明在 <code>App</code> 的模板中，因此它仍能向上访问到根级 <code>AnimalService</code>。</p>
 <p>直接位于 <code>Child</code> 模板内部（未被投影）的 <code>&lt;app-inspector&gt;</code> 获得 <code><span class="docs-emoji">🐶</span></code>——它位于 <code>&lt;#VIEW&gt;</code> 内部，因此无需跨越边界。</p>
 
   <h3 id="giving-projected-content-access-to-a-view-injector">
@@ -771,7 +750,7 @@ Projecting it into <code>Child</code> cuts off access to <code>Child</code>'s <c
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p><code>Child</code> now creates <code>&lt;app-inspector&gt;</code> at the outlet using its own injector, so <code>AnimalService</code> resolves to the dog <code><span class="docs-emoji">🐶</span></code> even though the markup is written in <code>App</code>'s template. The cost is a little extra markup on both sides compared with <code>&lt;ng-content&gt;</code>.</p>
+  </div><p><code>Child</code> 现在使用自己的注入器在出口处创建 <code>&lt;app-inspector&gt;</code>，因此即使标记写在 <code>App</code> 的模板中，<code>AnimalService</code> 也会解析为狗 <code><span class="docs-emoji">🐶</span></code>。与 <code>&lt;ng-content&gt;</code> 相比，代价是两侧都多了一点标记。</p>
 
   <h3 id="visibility-of-provided-tokens">
     <a href="#visibility-of-provided-tokens" class="docs-anchor" tabindex="-1" aria-label="Link to Visibility of provided tokens">现在，浏览器渲染以下内容，为简洁起见，省略了之前的示例：</a>
@@ -779,15 +758,11 @@ Projecting it into <code>Child</code> cuts off access to <code>Child</code>'s <c
   <p>这四个绑定演示了 <code>providers</code> 和 <code>viewProviders</code> 之间的区别。
 请记住，小狗表情符号 <code><span class="docs-emoji">🐶</span></code> 在 <code>ChildComponent</code> 的 <code>&lt;#VIEW&gt;</code> 内部声明，并且对于投影内容是不可见的。
 相反，投影内容看到的是鲸鱼 <code><span class="docs-emoji">🐳</span></code>。</p>
-<p>To alter where the injector starts looking for <code>FlowerService</code>, add <code>skipSelf</code> to the <code>&lt;app-child&gt;</code> <code>inject()</code> invocation where <code>FlowerService</code> is injected.
-This invocation is a property initializer in <code>&lt;app-child&gt;</code> as shown in <code>child.ts</code>:</p>
+<p>要改变注入器查找 <code>FlowerService</code> 的起点，请在注入 <code>FlowerService</code> 的 <code>&lt;app-child&gt;</code> <code>inject()</code> 调用中添加 <code>skipSelf</code>。该调用是 <code>&lt;app-child&gt;</code> 中的属性初始化器，如 <code>child.ts</code> 所示：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">flower </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService, {skipSelf: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>With <code>skipSelf</code>, the <code>&lt;app-child&gt;</code> injector doesn't look to itself for the <code>FlowerService</code>.
-Instead, the injector starts looking for the <code>FlowerService</code> at the <code>ElementInjector</code> of the <code>&lt;app-root&gt;</code>, where it finds nothing.
-Then, it goes back to the <code>&lt;app-child&gt;</code> <code>ModuleInjector</code> and finds the red hibiscus <code><span class="docs-emoji">🌺</span></code> value, which is available because <code>&lt;app-child&gt;</code> and <code>&lt;app-root&gt;</code> share the same <code>ModuleInjector</code>.
-The UI renders the following:</p>
+  </div><p>使用 <code>skipSelf</code>，<code>&lt;app-child&gt;</code> 注入器不会向自身查找 <code>FlowerService</code>。相反，注入器会在 <code>FlowerService</code> 所在的 <code>ElementInjector</code>（即 <code>&lt;app-root&gt;</code> 的注入器）处查找，在那里什么也没找到。然后，它回到 <code>&lt;app-child&gt;</code> <code>ModuleInjector</code>，并找到红色木槿 <code><span class="docs-emoji">🌺</span></code> 值，之所以可用是因为 <code>&lt;app-child&gt;</code> 和 <code>&lt;app-root&gt;</code> 共享同一个 <code>ModuleInjector</code>。UI 渲染结果如下：</p>
 <div class="docs-code" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Emoji from FlowerService: 🌺</span></span></code></pre>
@@ -832,8 +807,7 @@ The UI renders the following:</p>
 然后，它返回到 <code>&lt;app-child&gt;</code> 的 <code>ModuleInjector</code> 并找到红色芙蓉花 <code><span class="docs-emoji">🌺</span></code> 值，该值可用，因为 <code>&lt;app-child&gt;</code> 和 <code>&lt;app-root&gt;</code> 共享同一个 <code>ModuleInjector</code>。
 UI 渲染以下内容：</a>
   </h3>
-  <p>Remember, <code>&lt;app-child&gt;</code> provides the <code>AnimalService</code> in the <code>viewProviders</code> array with the value of dog <code><span class="docs-emoji">🐶</span></code>.
-Because the injector has only to look at the <code>ElementInjector</code> of the <code>&lt;app-child&gt;</code> for the <code>AnimalService</code>, it never sees the whale <code><span class="docs-emoji">🐳</span></code>.</p>
+  <p>请记住，<code>&lt;app-child&gt;</code> 在 <code>viewProviders</code> 数组中提供了 <code>AnimalService</code>，其值为狗 <code><span class="docs-emoji">🐶</span></code>。由于注入器只需查看 <code>&lt;app-child&gt;</code> 的 <code>ElementInjector</code> 来获取 <code>AnimalService</code>，它永远不会看到鲸鱼 <code><span class="docs-emoji">🐳</span></code>。</p>
 <p>尽管 <code>&lt;app-child&gt;</code> 提供了向日葵 <code><span class="docs-emoji">🌻</span></code>，但应用渲染的是红色芙蓉花 <code><span class="docs-emoji">🌺</span></code>，因为 <code>skipSelf</code> 导致当前注入器 (<code>app-child</code>) 跳过自身并查找其父级。</p>
 <div class="docs-code">
     
@@ -868,9 +842,7 @@ Because the injector has only to look at the <code>ElementInjector</code> of the
   <h3 id="host-and-viewproviders">
     <a href="#host-and-viewproviders" class="docs-anchor" tabindex="-1" aria-label="Link to host and viewProviders"><code>skipSelf</code> 和 <code>viewProviders</code></a>
   </h3>
-  <p>If you just use <code>host</code> for the injection of <code>AnimalService</code>, the result is dog <code><span class="docs-emoji">🐶</span></code> because the injector finds the <code>AnimalService</code> in the <code>&lt;app-child&gt;</code> <code>&lt;#VIEW&gt;</code> itself.
-The <code>Child</code> configures the <code>viewProviders</code> so that the dog emoji is provided as <code>AnimalService</code> value.
-You can also see <code>host</code> the <code>inject()</code>:</p>
+  <p>如果你只使用 <code>host</code> 来注入 <code>AnimalService</code>，结果是 dog <code><span class="docs-emoji">🐶</span></code>，因为注入器在 <code>&lt;app-child&gt;</code> 的 <code>&lt;#VIEW&gt;</code> 自身中找到了 <code>AnimalService</code>。<code>Child</code> 配置了 <code>viewProviders</code>，使 dog emoji 作为 <code>AnimalService</code> 的值提供。你还可以在 <code>host</code> 中看到 <code>inject()</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -937,8 +909,7 @@ You can also see <code>host</code> the <code>inject()</code>:</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p><code>skipSelf</code>, causes the injector to start its search for the <code>AnimalService</code> at the <code>&lt;app-root&gt;</code>, not the <code>&lt;app-child&gt;</code>, where the request originates, and <code>host</code> stops the search at the <code>&lt;app-root&gt;</code> <code>&lt;#VIEW&gt;</code>.
-Since <code>AnimalService</code> is provided by way of the <code>viewProviders</code> array, the injector finds hedgehog <code><span class="docs-emoji">🦔</span></code> in the <code>&lt;#VIEW&gt;</code>.</p>
+  </div><p><code>skipSelf</code> 会使注入器从 <code>&lt;app-root&gt;</code> 而不是请求发起的 <code>&lt;app-child&gt;</code> 开始搜索 <code>AnimalService</code>，而 <code>host</code> 会在 <code>&lt;app-root&gt;</code> 的 <code>&lt;#VIEW&gt;</code> 处停止搜索。由于 <code>AnimalService</code> 是通过 <code>viewProviders</code> 数组提供的，注入器会在 hedgehog <code><span class="docs-emoji">🦔</span></code> 中把它找出来，而它位于该 <code>&lt;#VIEW&gt;</code> 中。</p>
 
   <h2 id="example-elementinjector-use-cases">
     <a href="#example-elementinjector-use-cases" class="docs-anchor" tabindex="-1" aria-label="Link to Example: ElementInjector use cases">接下来，将 <code>skipSelf</code> 与 <code>host</code> 一起添加到 <code>child.component.ts</code> 中 <code>AnimalService</code> 注入的 <code>inject()</code> 中。
@@ -950,11 +921,8 @@ Since <code>AnimalService</code> is provided by way of the <code>viewProviders</
   <h3 id="scenario-service-isolation">
     <a href="#scenario-service-isolation" class="docs-anchor" tabindex="-1" aria-label="Link to Scenario: service isolation">但是，在 <code>AppComponent</code> 的 <code>viewProviders</code> 数组中提供的 <code>AnimalService</code> 是可见的。</a>
   </h3>
-  <p>Architectural reasons may lead you to restrict access to a service to the application domain where it belongs.
-For example, consider we build a <code>VillainsList</code> that displays a list of villains.
-It gets those villains from a <code>VillainsService</code>.</p>
-<p>If you provide <code>VillainsService</code> in the root <code>AppModule</code>, it will make <code>VillainsService</code> visible everywhere in the application.
-If you later modify the <code>VillainsService</code>, you could break something in other components that started depending on this service by accident.</p>
+  <p>出于架构原因，您可能希望将服务的访问限制在其所属的应用领域内。例如，假设我们要构建一个显示反派列表的 <code>VillainsList</code>。它从 <code>VillainsService</code> 获取这些反派。</p>
+<p>如果你在根 <code>AppModule</code> 中提供 <code>VillainsService</code>，就会让 <code>VillainsService</code> 在整个应用中随处可见。如果你之后修改 <code>VillainsService</code>，可能会破坏其他组件中偶然开始依赖该服务的某些功能。</p>
 <p>相反，你应该像这样在 <code>VillainsList</code> 的 <code>providers</code> 元数据中提供 <code>VillainsService</code>：</p>
 <div class="docs-code">
     
@@ -965,8 +933,7 @@ If you later modify the <code>VillainsService</code>, you could break something 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> VillainsList</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><p>通过在 <code>VillainsList</code> 元数据中（且仅在此处）提供 <code>VillainsService</code>，该服务仅在 <code>VillainsList</code> 及其子组件树中可用。</p>
-<p><code>VillainsService</code> is a singleton with respect to <code>VillainsList</code> because that is where it is declared.
-As long as <code>VillainsList</code> does not get destroyed it will be the same instance of <code>VillainsService</code> but if there are multiple instances of <code>VillainsList</code>, then each instance of <code>VillainsList</code> will have its own instance of <code>VillainsService</code>.</p>
+<p>相对于 <code>VillainsList</code> 而言，<code>VillainsService</code> 是单例，因为它是在那里声明的。只要 <code>VillainsList</code> 未被销毁，它就会是同一个 <code>VillainsService</code> 实例；但如果有多个 <code>VillainsList</code> 实例，那么每个 <code>VillainsList</code> 实例都将拥有自己的 <code>VillainsService</code> 实例。</p>
 
   <h3 id="scenario-multiple-edit-sessions">
     <a href="#scenario-multiple-edit-sessions" class="docs-anchor" tabindex="-1" aria-label="Link to Scenario: multiple edit sessions">如果在根 <code>AppModule</code> 中提供 <code>VillainsService</code>，它将使 <code>VillainsService</code> 在应用的任何地方都可见。
@@ -985,10 +952,7 @@ As long as <code>VillainsList</code> does not get destroyed it will be the same 
 <li>为了演示该场景，请想象一个 <code>HeroListComponent</code>，它显示超级英雄的列表。</li>
 
   </ul>
-  <p>Suppose that the <code>HeroTaxReturnEditor</code> had logic to manage and restore changes.
-That would be a straightforward task for a hero tax return.
-In the real world, with a rich tax return data model, the change management would be tricky.
-You could delegate that management to a helper service, as this example does.</p>
+  <p>假设 <code>HeroTaxReturnEditor</code> 具有管理和恢复更改的逻辑。对于一份英雄退税单来说，这将是一项简单的任务。在现实世界中，面对丰富的退税单数据模型，变更管理会变得棘手。你可以像本示例那样，将这种管理委托给一个辅助服务。</p>
 <p>每个纳税申报表组件都具有以下特征：</p>
 <div class="docs-code">
     
@@ -1068,19 +1032,14 @@ You could delegate that management to a helper service, as this example does.</p
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    setTimeout</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.message </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <em>tax-return-to-edit</em> arrives by way of the <code>taxReturn</code> signal input.
-An <a href="/api/core/effect"><code>effect</code></a> initializes the component's own instance of the <code>HeroTaxReturnService</code> with the incoming return whenever the input changes.
-The service's getter always returns what the service says is the current state of the hero.
-The component also asks the service to save and restore this tax return.</p>
+  </div><p><em>tax-return-to-edit</em> 通过 <code>taxReturn</code> signal 输入传入。 每当输入变化时，<a href="/api/core/effect"><code>effect</code></a> 会用传入的返回值初始化组件自己的 <code>HeroTaxReturnService</code> 实例。 该服务的 getter 始终返回服务所声明的英雄当前状态。 组件还会请求该服务保存并恢复此纳税申报表。</p>
 <p><code>HeroTaxReturnService</code> 缓存单个 <code>HeroTaxReturn</code>，跟踪对该申报表的更改，并且可以保存或恢复它。
 它还委托给应用范围内的单例 <code>HeroService</code>，它通过依赖注入获得该服务。</p>
 <p>为避免这种情况，请使用组件元数据中的 <code>providers</code> 属性配置 <code>HeroTaxReturnEditor</code> 的组件级注入器来提供该服务。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [HeroTaxReturnService];</span></span></code></pre>
-  </div><p>The <code>HeroTaxReturnEditor</code> has its own provider of the <code>HeroTaxReturnService</code>.
-Recall that every component <em>instance</em> has its own injector.
-Providing the service at the component level ensures that <em>every</em> instance of the component gets a private instance of the service. This makes sure that no tax return gets overwritten.</p>
+  </div><p><code>HeroTaxReturnEditor</code> 拥有自己的 <code>HeroTaxReturnService</code> 提供者。回想一下，每个组件<em>实例</em>都有自己的注入器。在组件级别提供服务可确保该组件的<em>每个</em>实例都获得一个私有的服务实例。这可以确保没有退税单会被覆盖。</p>
 
       <div class="docs-alert docs-alert-helpful">
         <p><em>待编辑的报税表</em>通过 <a href="/api/core/input"><code>input</code></a> 属性传入，该属性通过 getter 和 setter 实现。

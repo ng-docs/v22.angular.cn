@@ -14,14 +14,14 @@
     <p>测试 Angular 应用有助于检查它是否按预期工作。单元测试对于及早发现错误、确保代码质量和促进安全重构至关重要。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> This guide covers the default testing setup for new Angular CLI projects, which uses Vitest. If you are migrating an existing project from Karma, see the <a href="guide/testing/migrating-to-vitest">Migrating from Karma to Vitest guide</a>. Karma is still supported; for more information, see the <a href="guide/testing/karma">Karma testing guide</a>.</p>
+        <p><strong>注意：</strong> 本指南介绍新建 Angular CLI 项目的默认测试配置，该配置使用 Vitest。如果你要把现有项目从 Karma 迁移，请参阅<a href="guide/testing/migrating-to-vitest">从 Karma 迁移到 Vitest 指南</a>。Karma 仍然受支持；更多信息请参阅<a href="guide/testing/karma">Karma 测试指南</a>。</p>
       </div>
       
   <h2 id="set-up-for-testing">
     <a href="#set-up-for-testing" class="docs-anchor" tabindex="-1" aria-label="Link to Set up for testing">为测试做准备</a>
   </h2>
   <p>Angular CLI 会下载并安装使用 <a href="https://vitest.dev" target="_blank">Vitest 测试框架</a>测试 Angular 应用所需的一切。新项目默认包含 <code>vitest</code> 和 <code>jsdom</code>。</p>
-<p>Vitest runs your unit tests in a Node.js environment. To simulate the browser's DOM, Vitest uses a library called <code>jsdom</code>. This allows for faster test execution by avoiding the overhead of launching a browser. You can swap <code>jsdom</code> for an alternative like <code>happy-dom</code> by installing it and uninstalling <code>jsdom</code>. Currently, <code>jsdom</code> and <code>happy-dom</code> are the supported DOM emulation libraries.</p>
+<p>Vitest 在 Node.js 环境中运行你的单元测试。为了模拟浏览器的 DOM，Vitest 使用一个名为 <code>jsdom</code> 的库。这通过避免启动浏览器的开销来加快测试执行速度。你可以通过安装替代库并卸载 <code>jsdom</code>，用 <code>happy-dom</code> 等替代库替换 <code>jsdom</code>。目前支持 <code>jsdom</code> 和 <code>happy-dom</code> 这两种 DOM 模拟库。</p>
 <p>使用 CLI 创建的项目可以立即测试。运行 <a href="cli/test"><code>ng test</code></a> 命令：</p>
 <div class="docs-code shell">
     
@@ -90,7 +90,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> When creating new TypeScript files for test setup or providers, like <code>src/test-providers.ts</code>, ensure they are included in your project's test TypeScript configuration file (typically <code>tsconfig.spec.json</code>). This allows the TypeScript compiler to properly process these files during testing.</p>
+        <p><strong>HELPFUL:</strong> 为测试设置或 provider 创建新的 TypeScript 文件时（例如 <code>src/test-providers.ts</code>），请确保将它们包含在项目的测试 TypeScript 配置文件（通常是 <code>tsconfig.spec.json</code>）中。这样 TypeScript 编译器就能在测试期间正确处理这些文件。</p>
       </div>
       
   <h3 id="advanced-vitest-configuration">
@@ -99,7 +99,7 @@
   <p>对于高级用例，你可以使用 <code>angular.json</code> 中的 <code>runnerConfig</code> 选项提供自定义 Vitest 配置文件。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> While using a custom configuration enables advanced options, the Angular team does not provide support for the contents of the configuration file or for any third-party plugins. The CLI will also override certain properties (<code>test.projects</code>, <code>test.include</code>) to ensure proper integration.</p>
+        <p><strong>IMPORTANT:</strong> 虽然使用自定义配置可以启用高级选项，但 Angular 团队不为配置文件的内容或任何第三方插件提供支持。CLI 还会覆盖某些属性（<code>test.projects</code>、<code>test.include</code>）以确保正确集成。</p>
       </div>
       <p>你可以创建一个 Vitest 配置文件（例如 <code>vitest-base.config.mts</code>），并在 <code>angular.json</code> 中引用它：</p>
 <div class="docs-code">
@@ -139,7 +139,7 @@
   </h2>
   <p>虽然默认 Node.js 环境对大多数单元测试更快，你也可以在真实浏览器中运行测试。这对于依赖浏览器特定 API（如渲染）的测试或调试很有用。</p>
 <p>要在浏览器中运行测试，你必须先安装浏览器提供程序。请参阅<a href="https://vitest.dev/guide/browser" target="_blank">官方文档</a>了解有关 Vitest 浏览器模式的更多信息。</p>
-<p>Once the provider is installed, you can run your tests in the browser by configuring the <code>browsers</code> option in <code>angular.json</code> or by using the <code>--browsers</code> CLI flag. Tests run in a headed browser by default. If the <code>CI</code> environment variable is set, headless mode is used instead. To explicitly control headless mode, you can suffix the browser name with <code>Headless</code> (e.g., <code>chromiumHeadless</code>).</p>
+<p>安装 provider 后，你可以通过在 <code>angular.json</code> 中配置 <code>browsers</code> 选项或使用 <code>--browsers</code> CLI 标志来在浏览器中运行测试。默认情况下，测试在带界面的浏览器中运行。如果设置了 <code>CI</code> 环境变量，则改用无头模式。要显式控制无头模式，你可以在浏览器名称后添加 <code>Headless</code>（例如 <code>chromiumHeadless</code>）。</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Example for Playwright (headed)</span></span>

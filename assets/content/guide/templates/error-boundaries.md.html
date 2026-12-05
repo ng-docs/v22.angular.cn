@@ -21,7 +21,7 @@
   <h2 id="catching-errors-with-boundary-and-error">
     <a href="#catching-errors-with-boundary-and-error" class="docs-anchor" tabindex="-1" aria-label="Link to Catching errors with @boundary and @error">使用 <code>@boundary</code> 和 <code>@error</code> 捕获错误</a>
   </h2>
-  <p>The <code>@boundary</code> block wraps a section of your template. If any component or directive inside this boundary throws an error during initialization or change detection, the framework catches the error and renders the <code>@error</code> block instead.</p>
+  <p><code>@boundary</code> 块包裹模板中的某个区域。如果该边界内的任何组件或指令在初始化或变更检测期间抛出错误，框架会捕获该错误并改为渲染 <code>@error</code> 块。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -69,7 +69,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;An unexpected error occurred: {{ $error.message }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Order your <code>@error</code> blocks from most specific to least specific, as Angular evaluates the <code>when</code> clauses in order and uses the first one that evaluates to true. A final <code>@error</code> block without a <code>when</code> clause acts as a catch-all fallback.</p>
+  </div><p>请将 <code>@error</code> 块按从最具体到最不具体的顺序排列，因为 Angular 会按顺序求值 <code>when</code> 子句，并使用第一个求值为 true 的子句。最后不带 <code>when</code> 子句的 <code>@error</code> 块充当兜底。</p>
 
   <h2 id="global-error-handler-integration">
     <a href="#global-error-handler-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Global error handler integration">Global error handler integration</a>
@@ -120,4 +120,4 @@
   <h2 id="dynamic-views-and-programmatic-error-handling">
     <a href="#dynamic-views-and-programmatic-error-handling" class="docs-anchor" tabindex="-1" aria-label="Link to Dynamic views and programmatic error handling">Dynamic views and programmatic error handling</a>
   </h2>
-  <p>Error handling isn't limited to template syntax. If you are creating components or embedded views dynamically, you can use the <code>onError</code> option to handle errors. See the <a href="guide/components/programmatic-rendering#handling-rendering-errors">Handling rendering errors</a> section in the programmatic rendering guide for more information.</p>
+  <p>错误处理并不限于模板语法。如果你正在动态创建组件或内嵌视图，可以使用 <code>onError</code> 选项来处理错误。更多信息请参阅编程式渲染指南中的<a href="guide/components/programmatic-rendering#handling-rendering-errors">处理渲染错误</a>小节。</p>

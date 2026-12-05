@@ -41,7 +41,7 @@
   <h2 id="fetching-other-types-of-data">
     <a href="#fetching-other-types-of-data" class="docs-anchor" tabindex="-1" aria-label="Link to Fetching other types of data">获取其他类型的数据</a>
   </h2>
-  <p>By default, <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> assumes that servers will return JSON data. When interacting with a non-JSON API, you can tell <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> what response type to expect when making the request. This is done with the <code>responseType</code> option.</p>
+  <p>默认情况下，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 假定服务器会返回 JSON 数据。当与非 JSON API 交互时，你可以在发起请求时告诉 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 期望的响应类型。这通过 <code>responseType</code> 选项完成。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -271,11 +271,11 @@
   <h2 id="receiving-raw-progress-events">
     <a href="#receiving-raw-progress-events" class="docs-anchor" tabindex="-1" aria-label="Link to Receiving raw progress events">API</a>
   </h2>
-  <p>In addition to the response body or response object, <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> can also return a stream of raw <em>events</em> corresponding to specific moments in the request lifecycle. These events include when the request is sent, when the response header is returned, and when the body is complete. These events can also include <em>progress events</em> that report upload and download status for large request or response bodies.</p>
+  <p>除了响应体或响应对象之外，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 还可以返回与请求生命周期中特定时刻对应的原始 <em>事件</em> 流。这些事件包括请求发出时、响应头返回时以及响应体完成时。这些事件还可以包括 <em>进度事件</em>，用于报告大型请求或响应体的上传和下载状态。</p>
 <p>进度事件默认是禁用的（因为它们有性能开销），但可以通过 <code>reportUploadProgress</code> 和 <code>reportDownloadProgress</code> 选项启用。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The default fetch backend of <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> does not support <em>upload</em> progress events and throws an error if you set <code>reportUploadProgress</code>. If your app needs upload progress events, configure <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> with <a href="/api/common/http/withXhr"><code>withXhr()</code></a> in <code>provideHttpClient(...)</code>.</p>
+        <p><strong>注意：</strong><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 的默认 fetch 后端不支持<em>上传</em>进度事件，如果您设置 <code>reportUploadProgress</code> 就会抛出错误。如果您的应用需要上传进度事件，请在 <code>provideHttpClient(...)</code> 中使用 <a href="/api/common/http/withXhr"><code>withXhr()</code></a> 配置 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>。</p>
       </div>
       <p>如果传递给请求方法的选项对象是字面量对象，则会自动发生这种情况；但是，如果要将请求选项提取到变量或辅助方法中，则可能需要显式地将其指定为字面量，例如 <code>observe: 'events' as const</code>。</p>
 <div class="docs-code">
@@ -354,7 +354,7 @@
 <li>你可以使用 <code>catchError</code> 操作符将错误响应转换为 UI 的值。此值可以告知 UI 显示错误页面或值，并在必要时捕获错误的原因。</li>
 
   </ul>
-  <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> captures all of the above kinds of errors in an <a href="/api/common/http/HttpErrorResponse"><code>HttpErrorResponse</code></a> which it returns through the <code>Observable</code>'s error channel. Network and timeout errors have a <code>status</code> code of <code>0</code>. For timeouts, the <code>error</code> is a <code>DOMException</code> named <code>TimeoutError</code>; for network errors, it is the error thrown by <code>fetch</code> (or a <a href="https://developer.mozilla.org/docs/Web/API/ProgressEvent" target="_blank"><code>ProgressEvent</code></a> when using <a href="/api/common/http/withXhr"><code>withXhr()</code></a>). Backend errors have the failing <code>status</code> code returned by the backend, and the error response as the <code>error</code>. Inspect the response to identify the error's cause and the appropriate action to handle the error.</p>
+  <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 会将上述所有类型的错误捕获到 <a href="/api/common/http/HttpErrorResponse"><code>HttpErrorResponse</code></a> 中，并通过 <code>Observable</code> 的错误通道返回。网络和超时错误的 <code>status</code> 代码为 <code>0</code>。对于超时，<code>error</code> 是一个名为 <code>DOMException</code> 的 <code>TimeoutError</code>；对于网络错误，它是 <code>fetch</code> 抛出的错误（或 <a href="https://developer.mozilla.org/docs/Web/API/ProgressEvent" target="_blank"><code>ProgressEvent</code></a>，在使用 <a href="/api/common/http/withXhr"><code>withXhr()</code></a> 时）。后端错误的 <code>status</code> 代码为后端返回的失败状态码，错误响应作为 <code>error</code>。检查响应以确定错误的原因以及处理该错误的适当操作。</p>
 <p>超时</p>
 <p>要为请求设置超时，可以在其他请求选项中将 <code>timeout</code> 选项设置为毫秒数。如果在指定时间内后端请求未完成，则请求将被中止并发出错误。</p>
 <p><strong>注意：</strong>超时仅适用于后端 HTTP 请求本身。它不是整个请求处理链的超时。因此，此选项不受拦截器引入的任何延迟影响。</p>
@@ -362,7 +362,7 @@
   <h3 id="timeouts">
     <a href="#timeouts" class="docs-anchor" tabindex="-1" aria-label="Link to Timeouts">高级 fetch 选项</a>
   </h3>
-  <p>To set a timeout for a request, you can set the <code>timeout</code> option to a number of milliseconds along with other request options. If the backend request does not complete within the specified time, the request will be aborted and an error will be emitted.</p>
+  <p>要为请求设置超时，可以将 <code>timeout</code> 选项设为毫秒数，并与其他请求选项一起传入。如果后端请求未在指定时间内完成，该请求将被中止并发出错误。</p>
 
       <div class="docs-alert docs-alert-note">
         <p>Fetch 选项</p>
@@ -528,7 +528,7 @@
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> During SSR on Node.js, <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> uses Node.js's <a href="https://nodejs.org/api/globals.html#fetch" target="_blank">Undici-based Fetch implementation</a>. <a href="https://undici.nodejs.org/#cors" target="_blank">Undici does not enforce browser CORS checks</a>, so <code>mode: &#39;same-origin&#39;</code> does not restrict server-side requests. Validate user-influenced URLs against an allowlist.</p>
+        <p><strong>重要：</strong> 在 Node.js 上进行 SSR 期间，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 使用 Node.js 的<a href="https://nodejs.org/api/globals.html#fetch" target="_blank">基于 Undici 的 Fetch 实现</a>。<a href="https://undici.nodejs.org/#cors" target="_blank">Undici 不执行浏览器 CORS 检查</a>，因此 <code>mode: &#39;same-origin&#39;</code> 不会限制服务端请求。请根据白名单校验受用户影响的 URL。</p>
       </div>
       
   <h4 id="redirect-handling">
@@ -650,7 +650,7 @@
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> During SSR on Node.js, <code>credentials: &#39;include&#39;</code> does not automatically forward cookies from the incoming browser request. The <code>credentials</code> option does not remove <code>Cookie</code> or <code>Authorization</code> headers that you add explicitly. <a href="https://undici.nodejs.org/#forbidden-and-safelisted-header-names" target="_blank">Undici permits some headers that browsers forbid</a>, so only forward credential headers to trusted origins.</p>
+        <p><strong>重要：</strong>在 Node.js 上进行 SSR 期间，<code>credentials: &#39;include&#39;</code> 不会自动转发来自传入浏览器请求的 cookie。<code>credentials</code> 选项不会移除你显式添加的 <code>Cookie</code> 或 <code>Authorization</code> 头。<a href="https://undici.nodejs.org/#forbidden-and-safelisted-header-names" target="_blank">Undici 允许某些浏览器禁止的头</a>，因此请仅将凭据头转发到受信任的来源。</p>
       </div>
       
   <h4 id="referrer">
@@ -692,7 +692,7 @@
   <h4 id="referrer-policy">
     <a href="#referrer-policy" class="docs-anchor" tabindex="-1" aria-label="Link to Referrer policy">引用者策略</a>
   </h4>
-  <p>The <code>referrerPolicy</code> option controls how much referrer information—the URL of the page making the request—is sent along with an HTTP request. This setting affects both privacy and analytics, allowing you to balance data visibility with security considerations.</p>
+  <p>referrerPolicy 选项控制随 HTTP 请求发送多少 referrer 信息——即发起请求的页面的 URL。该设置同时影响隐私和分析，让你能够在数据可见性与安全考量之间取得平衡。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Send no referrer information regardless of the current page</span></span>
@@ -747,7 +747,7 @@
       </div>
       
       <div class="docs-alert docs-alert-critical">
-        <p><strong>CRITICAL:</strong> During SSR, the Fetch implementation reads the entire response body to verify <code>integrity</code> before returning a response, as required by the <a href="https://fetch.spec.whatwg.org/#concept-main-fetch" target="_blank">Fetch Standard</a>. Angular enforces <a href="/guide/ssr#configuring-the-response-body-size-limit"><code>maxResponseBodySize</code></a> only after Fetch returns a response, so this limit does not constrain the data buffered during integrity verification.</p>
+        <p><strong>关键：</strong>在 SSR 期间，Fetch 实现会按照 <a href="https://fetch.spec.whatwg.org/#concept-main-fetch" target="_blank">Fetch 标准</a>的要求，在返回响应之前读取整个响应体以校验 <code>integrity</code>。Angular 仅在 Fetch 返回响应后才强制执行 <a href="/guide/ssr#configuring-the-response-body-size-limit"><code>maxResponseBodySize</code></a>，因此该限制无法约束在完整性校验期间缓冲的数据。</p>
       </div>
       
       <div class="docs-alert docs-alert-tip">
@@ -772,13 +772,13 @@
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> When the injector providing <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> (using the default fetch backend) is destroyed—such as when an SSR request is aborted or a child <a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> is destroyed—Angular aborts in-flight requests without emitting <code>complete</code> or <code>error</code>. If you await a request with <code>firstValueFrom</code> or <code>lastValueFrom</code>, the returned <code>Promise</code> stays unsettled and any subsequent <code>finally</code> block will not run. To avoid leaking external resources such as locks or connections, register cleanup with <a href="api/core/DestroyRef#onDestroy"><code>DestroyRef.onDestroy()</code></a> or pipe <a href="ecosystem/rxjs-interop/take-until-destroyed"><code>takeUntilDestroyed()</code></a> before converting the <code>Observable</code> to a <code>Promise</code>.</p>
+        <p><strong>重要：</strong> 当提供 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>（使用默认 fetch 后端）的注入器被销毁时——例如 SSR 请求被中止，或子 <a href="/api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> 被销毁——Angular 会中止进行中的请求，而不会发出 <code>complete</code> 或 <code>error</code>。如果你用 <code>firstValueFrom</code> 或 <code>lastValueFrom</code> 等待请求，返回的 <code>Promise</code> 会一直处于未敲定状态，后续的任何 <code>finally</code> 块都不会运行。为避免泄漏锁或连接等外部资源，请使用 <a href="api/core/DestroyRef#onDestroy"><code>DestroyRef.onDestroy()</code></a> 或 <a href="ecosystem/rxjs-interop/take-until-destroyed"><code>takeUntilDestroyed()</code></a> 注册清理，然后再将 <code>Observable</code> 转换为 <code>Promise</code>。</p>
       </div>
       
   <h2 id="best-practices">
     <a href="#best-practices" class="docs-anchor" tabindex="-1" aria-label="Link to Best practices">最佳实践</a>
   </h2>
-  <p>While <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> can be injected and used directly from components, generally we recommend you create reusable, injectable services which isolate and encapsulate data access logic. For example, this <code>UserService</code> encapsulates the logic to request data for a user by their id:</p>
+  <p>虽然 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 可以直接注入并在组件中使用，但通常我们建议你创建可复用的、可注入的服务，以隔离和封装数据访问逻辑。例如，下面这个 <code>UserService</code> 封装了按用户 id 请求其数据的逻辑：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>

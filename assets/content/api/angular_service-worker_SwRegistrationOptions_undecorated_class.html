@@ -16,12 +16,7 @@
 如果省略 <code>&lt;timeout&gt;</code>，则仅在应用稳定后才注册 ServiceWorker。</p>
 
   <ul class="docs-list">
-    <li><code>registerWhenStable:&lt;timeout&gt;</code>: Register as soon as the application stabilizes (no pending
-  micro-/macro-tasks) but no later than <code>&lt;timeout&gt;</code> milliseconds. If the app hasn't
-  stabilized after <code>&lt;timeout&gt;</code> milliseconds (for example, due to a recurrent asynchronous
-  task), the ServiceWorker will be registered anyway.
-  <code>&lt;timeout&gt;</code> is required. Without it, the ServiceWorker is registered immediately
-  instead of waiting for the application to stabilize.</li>
+    <li><code>registerWhenStable:&lt;timeout&gt;</code>：应用一稳定下来（没有待处理的微任务/宏任务）就立即注册，但不晚于 <code>&lt;timeout&gt;</code> 毫秒。如果应用在 <code>&lt;timeout&gt;</code> 毫秒后仍未稳定（例如由于反复出现的异步任务），ServiceWorker 仍会被注册。<code>&lt;timeout&gt;</code> 是必需的。没有它，ServiceWorker 会立即注册，而不是等待应用稳定。</li>
 <li><code>registerWithDelay:&lt;timeout&gt;</code>：延迟 <code>&lt;timeout&gt;</code> 毫秒后注册。例如，使用 <code>registerWithDelay:5000</code> 在 5 秒后注册 ServiceWorker。如果省略 <code>&lt;timeout&gt;</code>，则默认为 <code>0</code>，这将尽快注册 ServiceWorker，但仍然是异步的，一旦所有待处理的微任务完成。</li>
 <li>一个 Observable 工厂函数：一个返回 <code>Observable</code> 的函数。
   该函数将在运行时用于获取和订阅 <code>Observable</code>，并且 ServiceWorker 将在发出第一个值后立即注册。</li>

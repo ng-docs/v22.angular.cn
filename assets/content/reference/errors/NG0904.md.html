@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>Angular throws this error, with the message <code>unsafe value used in a resource URL context</code>, when a template or host binding sets an attribute that loads an external resource — like <code>&lt;iframe src&gt;</code> or <code>&lt;link href&gt;</code> — to a value that hasn't been explicitly marked as trusted.</p>
+    <p>当模板或宿主绑定把加载外部资源的属性——例如 <code>&lt;iframe src&gt;</code> 或 <code>&lt;link href&gt;</code>——设置为一个未被明确标记为可信的值时，Angular 会抛出此错误，消息为 <code>unsafe value used in a resource URL context</code>。</p>
 <p>资源 URL 与常规 URL 的处理方式不同。Angular 可以对普通 URL 进行清理，但无法使任意资源 URL 安全，因为这些特性会导致浏览器获取并执行外部内容。因此 Angular 会拒绝不受信任的值，而非尝试清理它们。</p>
 <p>触发此检查的特性是：</p>
 
@@ -96,6 +96,6 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-critical">
-        <p><strong>CRITICAL:</strong> <code>bypassSecurityTrustResourceUrl</code> is an escape hatch, not a sanitizer. Never pass user-supplied URLs through it — that would allow an attacker to load arbitrary content, including malicious scripts. Only use it when the value is fully under your control.</p>
+        <p><strong>关键：</strong> <code>bypassSecurityTrustResourceUrl</code> 是逃生舱，而不是消毒器。绝不要把用户提供的 URL 传给它的任何变体——那会让攻击者得以加载任意内容，包括恶意脚本。只有当你完全掌控该值时才能使用它。</p>
       </div>
       <p>更多信息请参阅<a href="best-practices/security#trusting-safe-values">安全指南</a>。</p>

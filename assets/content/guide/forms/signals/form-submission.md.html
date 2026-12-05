@@ -26,7 +26,7 @@
 <li><strong>处理结果</strong> —— 如果操作返回错误，它们会被路由到目标字段。如果未返回任何内容，则提交将被视为成功。</li>
 
     </ol>
-    <p>The <a href="/api/forms/signals/submit"><code>submit()</code></a> function returns a <code>Promise&lt;boolean&gt;</code> that resolves to <code>true</code> when the action completes without errors, and <code>false</code> when validation fails, the action returns errors, or a submission is already in progress. If the action throws, the promise rejects with that error.</p>
+    <p><a href="/api/forms/signals/submit"><code>submit()</code></a> 函数返回一个 <code>Promise&lt;boolean&gt;</code>：当 action 无错误地完成时解析为 <code>true</code>；当校验失败、action 返回错误或已有提交正在进行时解析为 <code>false</code>。如果 action 抛出异常，则该 promise 会以该错误拒绝。</p>
 
   <h2 id="setting-up-form-submission-with-formroot">
     <a href="#setting-up-form-submission-with-formroot" class="docs-anchor" tabindex="-1" aria-label="Link to Setting up form submission with FormRoot">使用 <code>FormRoot</code> 设置表单提交</a>
@@ -100,13 +100,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <code>action</code> function runs only when no validation rules have failed. By default, pending async validators do not block submission (see <a href="#controlling-validation-gating-with-ignorevalidators">Controlling validation gating</a> for more details). The action receives the field tree and a <code>detail</code> object with <code>root</code> and <code>submitted</code> field trees, which is useful when submitting a sub-form.</p>
-<p>After validation passes, the action itself may still fail due to scenarios such as a network error or duplicate entry. In those cases, you can surface the failure by returning the error(s). On the other hand, to indicate success, you only need to return <code>null</code> or <code>undefined</code>, or call an empty <code>return</code>.</p>
+  </div><p><code>action</code> 函数仅在没有校验规则失败时运行。默认情况下，待处理的异步校验器不会阻止提交（更多详情请参见<a href="#controlling-validation-gating-with-ignorevalidators">控制校验门控</a>）。该 action 接收字段树以及一个包含 <code>root</code> 和 <code>submitted</code> 字段树的 <code>detail</code> 对象，这在提交子表单时很有用。</p>
+<p>校验通过后，操作本身仍可能因网络错误或重复条目等场景而失败。在这些情况下，你可以通过返回错误来暴露失败。另一方面，要表示成功，你只需返回 <code>null</code> 或 <code>undefined</code>，或调用空的 <code>return</code>。</p>
 
   <h2 id="showing-submission-state-with-submitting">
     <a href="#showing-submission-state-with-submitting" class="docs-anchor" tabindex="-1" aria-label="Link to Showing submission state with submitting()">Showing submission state with <code>submitting()</code></a>
   </h2>
-  <p>When you need to track whether the form is in the process of submitting, Signal Forms provides a <code>submitting()</code> signal that returns <code>true</code> while the <code>action</code> function is running. Use it to show loading indicators or disable the submit button to prevent duplicate submissions.</p>
+  <p>当你需要跟踪表单是否正在提交时，Signal Forms 提供了 <code>submitting()</code> 信号，它在 <code>action</code> 函数运行期间返回 <code>true</code>。可以用它显示加载指示器，或禁用提交按钮以防止重复提交。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/forms/signals/submit">submit</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"contactForm().submitting()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -183,7 +183,7 @@
   <h2 id="handling-invalid-submissions-with-oninvalid">
     <a href="#handling-invalid-submissions-with-oninvalid" class="docs-anchor" tabindex="-1" aria-label="Link to Handling invalid submissions with onInvalid">Handling invalid submissions with <code>onInvalid</code></a>
   </h2>
-  <p>When validation fails, the <code>action</code> function does not run. If you need to respond to a failed submission attempt — such as scrolling to the first error, showing a toast, or focusing an invalid field — use the <code>onInvalid</code> callback.</p>
+  <p>校验失败时，<code>action</code> 函数不会运行。如果你需要响应提交失败 —— 例如滚动到第一个错误、显示提示浮层或聚焦到无效字段 —— 请使用 <code>onInvalid</code> 回调。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">contactForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -254,7 +254,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>Use <code>&#39;none&#39;</code> when your form has async validators (such as checking username availability) and you need all validation to complete before submitting. Use <code>&#39;all&#39;</code> for draft-saving scenarios where you want to persist data regardless of validation state.</p>
+  </div><p>当表单具有异步验证器（例如检查用户名是否可用）并且需要所有验证完成后再提交时，请使用 <code>&#39;none&#39;</code>。对于无论验证状态如何都要保存数据的草稿保存场景，请使用 <code>&#39;all&#39;</code>。</p>
 
   <h2 id="manual-submission-with-submit">
     <a href="#manual-submission-with-submit" class="docs-anchor" tabindex="-1" aria-label="Link to Manual submission with submit()">Manual submission with <code>submit()</code></a>
@@ -312,7 +312,7 @@
   <h2 id="handling-side-effects">
     <a href="#handling-side-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Handling side effects">处理副作用</a>
   </h2>
-  <p>The <a href="/api/forms/signals/submit"><code>submit()</code></a> function returns a <code>Promise&lt;boolean&gt;</code> — <code>true</code> when the action completes without errors, <code>false</code> when validation fails, the action returns errors, or a submission is already in progress. If the action throws, the promise rejects. Use this to trigger side effects like navigation or notifications.</p>
+  <p><a href="/api/forms/signals/submit"><code>submit()</code></a> 函数返回 <code>Promise&lt;boolean&gt;</code> —— 当操作无错误完成时为 <code>true</code>，当校验失败、操作返回错误或已有提交正在进行时为 <code>false</code>。如果操作抛出异常，该 promise 会被拒绝。可用它来触发导航或通知等副作用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">async </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSave</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -351,7 +351,7 @@
   <h2 id="concurrent-submissions">
     <a href="#concurrent-submissions" class="docs-anchor" tabindex="-1" aria-label="Link to Concurrent submissions">并发提交</a>
   </h2>
-  <p>When a submission is in progress, subsequent calls to <a href="/api/forms/signals/submit"><code>submit()</code></a> for the same form or any of its descendants return <code>false</code> immediately without running the action. This prevents duplicate submissions and side effects if a user triggers the submit action multiple times quickly.</p>
+  <p>当提交正在进行时，对同一表单或其任一子表单的后续 <a href="/api/forms/signals/submit"><code>submit()</code></a> 调用会立即返回 <code>false</code>，而不执行 action。这样可以防止用户在短时间内多次触发提交操作时产生重复提交和副作用。</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>

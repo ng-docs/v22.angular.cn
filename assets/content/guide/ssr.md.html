@@ -197,7 +197,7 @@
     <a href="#parameterized-routes" class="docs-anchor" tabindex="-1" aria-label="Link to Parameterized routes">参数化路由</a>
   </h4>
   <p>对于每个使用 <a href="api/ssr/RenderMode#Prerender" title="API reference"></a><a href="/api/ssr/RenderMode#Prerender"><code>RenderMode.Prerender</code></a> 的路由，您可以指定一个 <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> 函数。此函数允许您控制哪些特定参数会生成单独的预渲染文档。</p>
-<p>The <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> function returns a <code>Promise</code> that resolves to an array of objects. Each object is a key-value map of route parameter name to value. For example, if you define a route like <code>post/:id</code>, <code>getPrerenderParams </code> could return the array <code>[{id: &#39;123&#39;}, {id: &#39;456&#39;}]</code>, and thus render separate documents for <code>post/123</code> and <code>post/456</code>.</p>
+<p><a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> 函数返回一个 <code>Promise</code>，它解析为一个对象数组。每个对象都是路由参数名到值的键值映射。例如，如果你定义像 <code>post/:id</code> 这样的路由，<code>getPrerenderParams </code> 可以返回数组 <code>[{id: &#39;123&#39;}, {id: &#39;456&#39;}]</code>，从而为 <code>post/123</code> 和 <code>post/456</code> 渲染出不同的文档。</p>
 <p><a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> 的主体可以使用 Angular 的 <a href="api/core/inject" title="API reference"><code>inject</code></a> 函数来注入依赖项并执行任何工作以确定要预渲染的路由。这通常包括发出请求以获取数据来构建参数值数组。</p>
 <p>您还可以将此函数与通配符路由（例如 <code>/**</code>）一起使用，其中参数名将是 <code>"**"</code>，返回值将是路径的片段，例如 <code>foo/bar</code>。这些可以与其他参数（例如 <code>/post/:id/**</code>）结合使用以处理更复杂的路由配置。</p>
 <div class="docs-code" header="app.routes.server.ts">
@@ -292,7 +292,7 @@
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Avoid using <a href="/api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> in templates with <code>@if</code> or other conditionals to render different content on server and client. This causes hydration mismatches and layout shifts, negatively impacting user experience and <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals</a>. Instead, use <a href="/api/core/afterNextRender"><code>afterNextRender</code></a> for browser-specific initialization and keep rendered content consistent across platforms.</p>
+        <p><strong>重要：</strong> 避免在模板中把 <a href="/api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> 与 <code>@if</code> 或其他条件语句一起使用，来在服务端和客户端渲染不同内容。这会导致水合不匹配和布局偏移，对用户体验和 <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals</a> 产生负面影响。相反，请使用 <a href="/api/core/afterNextRender"><code>afterNextRender</code></a> 进行特定于浏览器的初始化，并保持渲染内容在各平台间一致。</p>
       </div>
       
   <h2 id="setting-providers-on-the-server">
@@ -494,7 +494,7 @@
   <h3 id="configuring-the-response-body-size-limit">
     <a href="#configuring-the-response-body-size-limit" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring the response body size limit">Configuring the response body size limit</a>
   </h3>
-  <p>When <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> uses the default fetch backend during server-side rendering, Angular limits each response body to 1 MB. This limit prevents the server from buffering unexpectedly large responses during rendering. If a response exceeds the configured limit, the request fails with the <a href="errors/NG02825">NG02825</a> error.</p>
+  <p>在服务端渲染期间，当 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 使用默认 fetch 后端时，Angular 会将每个响应体限制为 1 MB。该限制可防止服务器在渲染期间缓冲意外巨大的响应。如果响应超过配置的限制，请求会以 <a href="errors/NG02825">NG02825</a> 错误失败。</p>
 <p>如果你的应用程序在服务端渲染期间需要获取更大的响应，请在 <code>provideServerRendering</code> 选项中设置 <code>maxResponseBodySize</code>：</p>
 <div class="docs-code">
     
@@ -515,18 +515,18 @@
   </div><p><code>maxResponseBodySize</code> 以字节为单位配置，全局应用于使用 fetch 后端的服务端 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 请求。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Keep this limit as small as your application allows. Increasing it lets server-side requests buffer larger response bodies, which can increase memory use and denial-of-service risk. Prefer moving large downloads outside server rendering.</p>
+        <p><strong>重要：</strong> 请将此限制设为应用所能承受的最小值。增大该值会使服务端请求缓冲更大的响应体，从而增加内存占用和拒绝服务攻击的风险。建议将大文件下载移出服务端渲染。</p>
       </div>
       
       <div class="docs-alert docs-alert-critical">
-        <p><strong>CRITICAL:</strong> During SSR, the Fetch implementation reads the entire response body to verify <code>integrity</code> before returning a response, as required by the <a href="https://fetch.spec.whatwg.org/#concept-main-fetch" target="_blank">Fetch Standard</a>. Angular enforces <a href="/guide/ssr#configuring-the-response-body-size-limit"><code>maxResponseBodySize</code></a> only after Fetch returns a response, so this limit does not constrain the data buffered during integrity verification.</p>
+        <p><strong>关键：</strong>在 SSR 期间，Fetch 实现会按照 <a href="https://fetch.spec.whatwg.org/#concept-main-fetch" target="_blank">Fetch 标准</a>的要求，在返回响应之前读取整个响应体以校验 <code>integrity</code>。Angular 仅在 Fetch 返回响应后才强制执行 <a href="/guide/ssr#configuring-the-response-body-size-limit"><code>maxResponseBodySize</code></a>，因此该限制无法约束在完整性校验期间缓冲的数据。</p>
       </div>
       
   <h3 id="configuring-the-caching-options">
     <a href="#configuring-the-caching-options" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring the caching options">API</a>
   </h3>
-  <p>You can customize how Angular caches HTTP responses during server‑side rendering (SSR) and reuses them during hydration by configuring <a href="/api/common/http/HttpTransferCacheOptions"><code>HttpTransferCacheOptions</code></a>.<br>This configuration is provided globally using <a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> inside <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a>.</p>
-<p>By default, <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> caches all <code>HEAD</code>, <code>QUERY</code> and <code>GET</code> requests which don't contain <code>Authorization</code>, <code>Proxy-Authorization</code>, or <code>Cookie</code> headers and are not sent with <code>withCredentials</code> or Fetch API <code>credentials</code> modes that can send credentials. Angular also skips transfer cache when a request or response includes <code>Cache-Control</code> directives that forbid caching (<code>no-store</code>, <code>no-cache</code>, or <code>private</code>), or when the Fetch API <code>cache</code> option is set to <code>no-store</code> or <code>no-cache</code>. Responses that carry a <code>Set-Cookie</code> header are also skipped. You can override the request filtering settings by using <a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> in the hydration configuration.</p>
+  <p>通过配置 <a href="/api/common/http/HttpTransferCacheOptions"><code>HttpTransferCacheOptions</code></a>，你可以自定义 Angular 在服务端渲染（SSR）期间缓存 HTTP 响应并在水合（hydration）期间复用它们的方式。<br>该配置通过在 <a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> 中全局提供，而后者位于 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a> 内部。</p>
+<p>默认情况下，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 会缓存所有 <code>HEAD</code>、<code>QUERY</code> 和 <code>GET</code> 请求，这些请求不包含 <code>Authorization</code>、<code>Proxy-Authorization</code> 或 <code>Cookie</code> 头，并且未使用 <code>withCredentials</code> 或 Fetch API 的 <code>credentials</code> 模式发送（这些模式可以发送凭据）。当请求或响应包含禁止缓存的 <code>Cache-Control</code> 指令（<code>no-store</code>、<code>no-cache</code> 或 <code>private</code>）时，或当 Fetch API 的 <code>cache</code> 选项设置为 <code>no-store</code> 或 <code>no-cache</code> 时，Angular 也会跳过传输缓存。带有 <code>Set-Cookie</code> 头的响应也会被跳过。你可以在 hydration 配置中使用 <a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> 来覆盖请求过滤设置。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -561,7 +561,7 @@
       <div class="docs-alert docs-alert-important">
         <p><strong>重要：</strong>避免包含认证 token 等敏感请求头。它们可能在请求之间泄露特定用户的数据。</p>
       </div>
-      <p>Including <code>Cache-Control</code> in <code>includeHeaders</code> only makes that header available on the hydrated response. Angular already evaluates <code>Cache-Control</code> headers automatically when deciding whether a request or response is eligible for transfer cache.</p>
+      <p>在 <code>includeHeaders</code> 中包含 <code>Cache-Control</code> 只会让该标头出现在水合响应上。Angular 在判断请求或响应是否符合传输缓存条件时，已经会自动评估 <code>Cache-Control</code> 标头。</p>
 
   <h3 id="includepostrequests">
     <a href="#includepostrequests" class="docs-anchor" tabindex="-1" aria-label="Link to includePostRequests"><code>includePostRequests</code></a>
@@ -599,7 +599,7 @@
   <h3 id="includenoncacheablerequests">
     <a href="#includenoncacheablerequests" class="docs-anchor" tabindex="-1" aria-label="Link to includeNonCacheableRequests"><code>includeNonCacheableRequests</code></a>
   </h3>
-  <p>Determines whether requests and responses containing <code>Cache-Control</code> directives that forbid caching (<code>no-store</code>, <code>no-cache</code>, or <code>private</code>), responses with a <code>Set-Cookie</code> header, or requests using Fetch API <code>cache</code> options (<code>no-store</code> or <code>no-cache</code>), are eligible for caching.<br>By default, these are excluded to respect HTTP caching controls.</p>
+  <p>确定包含禁止缓存的 <code>Cache-Control</code> 指令（<code>no-store</code>、<code>no-cache</code> 或 <code>private</code>）的请求和响应、带 <code>Set-Cookie</code> 头的响应，或使用 Fetch API <code>cache</code> 选项（<code>no-store</code> 或 <code>no-cache</code>）的请求是否有资格被缓存。<br>默认情况下，这些会被排除，以遵循 HTTP 缓存控制。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -667,10 +667,10 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">httpClient.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/sensitive-data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {transferCache: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p><code>HttpTransferCache</code> does not cache requests or responses that explicitly opt out of caching. Angular skips transfer cache entries when a request includes a <code>Cache-Control</code> header with <code>no-store</code>, <code>no-cache</code>, or <code>private</code>, or when the request uses the Fetch API <code>cache</code> option set to <code>no-store</code> or <code>no-cache</code>. Responses with <code>Cache-Control: no-store</code>, <code>Cache-Control: no-cache</code>, or <code>Cache-Control: private</code> are also not stored in the transfer cache. Responses that include a <code>Set-Cookie</code> header are likewise not stored, as they typically carry user-specific state.</p>
+  </div><p><code>HttpTransferCache</code> 不会缓存明确选择退出缓存的请求或响应。当请求的 <code>Cache-Control</code> 头包含 <code>no-store</code>、<code>no-cache</code> 或 <code>private</code> 时，或当请求将 Fetch API 的 <code>cache</code> 选项设置为 <code>no-store</code> 或 <code>no-cache</code> 时，Angular 会跳过传输缓存条目。带有 <code>Cache-Control: no-store</code>、<code>Cache-Control: no-cache</code> 或 <code>Cache-Control: private</code> 的响应也不会存储到传输缓存中。包含 <code>Set-Cookie</code> 头的响应同样不会被存储，因为它们通常携带用户特定的状态。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> If your application uses different HTTP origins to make API calls on the server and on the client, the <a href="/api/common/http/HTTP_TRANSFER_CACHE_ORIGIN_MAP"><code>HTTP_TRANSFER_CACHE_ORIGIN_MAP</code></a> token allows you to establish a mapping between those origins, so that <code>HttpTransferCache</code> feature can recognize those requests as the same ones and reuse the data cached on the server during hydration on the client.</p>
+        <p><strong>注意：</strong> 如果你的应用在服务端和客户端使用不同的 HTTP 源进行 API 调用，<a href="/api/common/http/HTTP_TRANSFER_CACHE_ORIGIN_MAP"><code>HTTP_TRANSFER_CACHE_ORIGIN_MAP</code></a> token 允许你建立这些源之间的映射，以便 <code>HttpTransferCache</code> 功能能在客户端水合期间将这些请求识别为相同的请求，并复用服务端缓存的数据。</p>
       </div>
       
   <h2 id="configuring-a-server">

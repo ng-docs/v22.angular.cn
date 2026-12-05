@@ -75,14 +75,9 @@
     <a href="#resolve-circular-dependencies-with-a-forward-reference" class="docs-anchor" tabindex="-1" aria-label="Link to Resolve circular dependencies with a forward reference">API</a>
   </h2>
   <p>在 TypeScript 中，类声明的顺序很重要。在定义类之前不能直接引用它。</p>
-<p>This isn't usually a problem, especially if you adhere to the recommended <em>one class per file</em> rule.
-However, in some cases, circular references are unavoidable.
-For example, if class 'A' refers to class 'B' and class 'B' refers to class 'A', one of them must be defined first.</p>
+<p>这通常不是问题，尤其是当你遵循推荐的<em>每个文件一个类</em>规则时。然而在某些情况下，循环引用是无法避免的。例如，如果类 'A' 引用类 'B'，而类 'B' 又引用类 'A'，那么其中一个必须先定义。</p>
 <p>Angular 通过使用 <a href="/api/core/Component"><code>@Component</code></a> 或 <a href="/api/core/Directive"><code>@Directive</code></a> 的注入令牌 <a href="/api/core/ElementRef"><code>ElementRef</code></a> 来暴露其底层元素：</p>
-<p>You face a similar problem when a class makes <em>a reference to itself</em>.
-For example, in its <code>providers</code> array.
-The <code>providers</code> array is a property of the <a href="/api/core/Component"><code>@Component()</code></a> decorator function, which must appear before the class definition.
-Such circular references can be resolved using <a href="/api/core/forwardRef"><code>forwardRef</code></a>.</p>
+<p>当类<em>引用自身</em>时，你会遇到类似的问题。例如，在它的 <code>providers</code> 数组中。<code>providers</code> 数组是 <a href="/api/core/Component"><code>@Component()</code></a> 装饰器函数的属性，而该装饰器必须出现在类定义之前。此类循环引用可以使用 <a href="/api/core/forwardRef"><code>forwardRef</code></a> 解决。</p>
 <div class="docs-code" header="app.component.ts">
     <div class="docs-code-header"><h3>app.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>

@@ -20,7 +20,7 @@
   <h2 id="why-is-hydration-important">
     <a href="#why-is-hydration-important" class="docs-anchor" tabindex="-1" aria-label="Link to Why is hydration important?">为什么水合很重要？</a>
   </h2>
-  <p>Hydration improves application performance by avoiding extra work to re-create DOM nodes. Instead, Angular tries to match existing DOM elements to the application's structure at runtime and reuses DOM nodes when possible. This results in a performance improvement that can be measured using <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals (CWV)</a> statistics, such as reducing the First Input Delay (<a href="https://web.dev/fid/" target="_blank">FID</a>) and Largest Contentful Paint (<a href="https://web.dev/lcp/" target="_blank">LCP</a>), as well as Cumulative Layout Shift (<a href="https://web.dev/cls/" target="_blank">CLS</a>). Improving these numbers also affects things like SEO performance.</p>
+  <p>Hydration 通过避免重新创建 DOM 节点的额外工作来提升应用性能。相反，Angular 会尝试在运行时将现有 DOM 元素与应用结构匹配，并在可能时复用 DOM 节点。这会带来可衡量的性能提升，可通过 <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals (CWV)</a> 统计指标来衡量，例如减少首次输入延迟（<a href="https://web.dev/fid/" target="_blank">FID</a>）和最大内容绘制（<a href="https://web.dev/lcp/" target="_blank">LCP</a>），以及累积布局偏移（<a href="https://web.dev/cls/" target="_blank">CLS</a>）。改善这些数字也会影响 SEO 性能等方面。</p>
 <p>如果未启用水合，服务器端渲染的 Angular 应用将销毁并重新渲染应用的 DOM，这可能会导致可见的 UI 闪烁。 这种重新渲染可能会对 <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals</a>（如 <a href="https://web.dev/lcp/" target="_blank">LCP</a>）产生负面影响，并导致布局偏移。 启用水合功能可以复用现有 DOM 并防止闪烁。</p>
 
   <h2 id="how-do-you-enable-hydration-in-angular">
@@ -204,7 +204,7 @@
   <h3 id="debugging-application-stability">
     <a href="#debugging-application-stability" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging Application Stability">Debugging Application Stability</a>
   </h3>
-  <p>The <a href="/api/core/provideStabilityDebugging"><code>provideStabilityDebugging</code></a> utility helps identify why your application fails to stabilize. This utility is provided by default in dev mode when using <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a>. You can also add it manually to the application providers for use in production bundles or when using SSR without hydration, for example. The feature logs information to the console if the application takes longer than expected to stabilize.</p>
+  <p><a href="/api/core/provideStabilityDebugging"><code>provideStabilityDebugging</code></a> 实用工具可帮助查明应用为何无法稳定下来。当使用 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> 时，此工具在开发模式下默认提供。你也可以手动将其添加到应用提供者中，以便用于生产构建或在不使用 hydration 的 SSR 场景中。如果应用稳定所需时间超过预期，该特性会向控制台记录信息。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/provideStabilityDebugging">provideStabilityDebugging</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -214,10 +214,10 @@
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideStabilityDebugging">provideStabilityDebugging</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>When enabled, the utility logs pending tasks (<a href="/api/core/PendingTasks"><code>PendingTasks</code></a>) to the console. If your application uses Zone.js, you can also import <code>zone.js/plugins/task-tracking</code> to see which macrotasks are keeping the Angular Zone from stabilizing. This plugin provides the stack trace of the macrotask creation, effectively helping you identify the source of the delay.</p>
+  </div><p>启用后，该工具会将未完成的任务（<a href="/api/core/PendingTasks"><code>PendingTasks</code></a>）记录到控制台。如果你的应用使用 Zone.js，你还可以导入 <code>zone.js/plugins/task-tracking</code>，以查看哪些宏任务使 Angular Zone 无法稳定。此插件提供宏任务创建时的堆栈跟踪，有效帮助你确定延迟的来源。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Angular does not remove the zone.js task tracking plugin or this utility from production bundles. Use them only for temporary debugging of stability issues during development, including for optimized production builds.</p>
+        <p><strong>重要：</strong> Angular 不会从生产构建包中移除 zone.js 任务跟踪插件或此工具。请仅在开发期间将它们用于稳定性问题的临时调试，包括针对优化后的生产构建。</p>
       </div>
       
   <h2 id="i18n">
@@ -265,7 +265,7 @@
 <p>要修复这些错误：</p>
 
   <ul class="docs-list">
-    <li>Add <code>ngSkipHydration</code> to the component host around the changed content. Add it in the template where you write that content, like this: <code>&lt;app-contact ngSkipHydration&gt;&lt;a href=&quot;tel:...&quot;&gt;...&lt;/a&gt;&lt;/app-contact&gt;</code>. Angular then renders this content again in the browser, and this removes the changes. You can use this attribute only on component host elements, so you can't add it to the <code>&lt;a&gt;</code> element. Read more in <a href="#how-to-skip-hydration-for-particular-components">how to skip hydration</a>.</li>
+    <li>将 <code>ngSkipHydration</code> 添加到发生更改的内容周围的组件宿主上。在你编写该内容的模板中添加它，如下所示：<code>&lt;app-contact ngSkipHydration&gt;&lt;a href=&quot;tel:...&quot;&gt;...&lt;/a&gt;&lt;/app-contact&gt;</code>。随后 Angular 会在浏览器中重新渲染此内容，从而移除这些更改。你只能将此属性用于组件宿主元素，因此无法将其添加到 <code>&lt;a&gt;</code> 元素。更多信息请参阅 <a href="#how-to-skip-hydration-for-particular-components">如何跳过 hydration</a>。</li>
 <li>关闭应用的 CDN 功能。在 Cloudflare 中，在安全设置中关闭 <a href="https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/" target="_blank">电子邮件地址混淆</a>，或使用<a href="https://developers.cloudflare.com/rules/configuration-rules/settings/" target="_blank">配置规则</a>为应用的域名关闭该功能。</li>
 
   </ul>

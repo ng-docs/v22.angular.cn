@@ -72,11 +72,8 @@
   <h2 id="manual-deployment-to-a-remote-server">
     <a href="#manual-deployment-to-a-remote-server" class="docs-anchor" tabindex="-1" aria-label="Link to Manual deployment to a remote server">手动部署到远程服务器</a>
   </h2>
-  <p>To manually deploy your application, create a production build and deploy the output artifacts to your hosting environment.
-By default, <code>ng build</code> uses the <code>production</code> configuration.
-If you have customized your build configurations, you may want to confirm <a href="tools/cli/deployment#production-optimizations">production optimizations</a> are being applied before deploying.</p>
-<p><code>ng build</code> outputs the built artifacts to <code>dist/my-app/</code> by default, however this path can be configured with the <code>outputPath</code> option in the <code>@angular/build:application</code> builder.
-What you deploy depends on how your application is rendered:</p>
+  <p>要手动部署应用，请创建生产构建，并将输出产物部署到你的托管环境。默认情况下，<code>ng build</code> 使用 <code>production</code> 配置。如果你自定义了构建配置，可能需要在部署前确认已应用<a href="tools/cli/deployment#production-optimizations">生产优化</a>。</p>
+<p><code>ng build</code> 默认将构建产物输出到 <code>dist/my-app/</code>，但该路径可以通过 <code>@angular/build:application</code> 构建器中的 <code>outputPath</code> 选项进行配置。部署什么取决于应用如何渲染：</p>
 
   <ul class="docs-list">
     <li><strong>静态托管（客户端渲染或 <code>outputMode: &quot;static&quot;</code>）：</strong>将 <code>dist/my-app/browser/</code> 目录复制到 Web 服务器或内容分发网络 (CDN)，并将其配置为提供该目录。</li>
@@ -109,7 +106,7 @@ Angular 路由器执行<em>客户端</em>导航，并且不请求新的 HTML 页
 有些服务器将此回退行为称为“单页应用”(SPA) 模式。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> When you prerender your application with <code>outputMode: &quot;static&quot;</code>, configure your server to use <code>index.csr.html</code> as the fallback instead of <code>index.html</code>. The build writes the host page to <code>index.csr.html</code>, whereas <code>index.html</code> (if generated) contains the prerendered content for the root route (<code>/</code>).</p>
+        <p><strong>IMPORTANT:</strong> 当你使用 <code>outputMode: &quot;static&quot;</code> 预渲染应用时，请将服务器配置为使用 <code>index.csr.html</code> 作为回退，而不是 <code>index.html</code>。构建会将宿主页面写入 <code>index.csr.html</code>，而 <code>index.html</code>（如果生成）则包含根路由（<code>/</code>）的预渲染内容。</p>
       </div>
       <p>浏览器加载应用后，Angular 路由器将读取 URL 以确定它在哪个页面上，并正确显示 <code>/users/42</code>。</p>
 <p>对于“真正的” 404 页面（例如 <code>http://my-app.test/does-not-exist</code>），服务器不需要任何额外的配置。

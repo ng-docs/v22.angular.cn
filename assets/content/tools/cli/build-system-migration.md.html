@@ -26,8 +26,7 @@
 如果使用自定义构建器，请参阅该构建器的文档，以了解可能的迁移选项。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The existing webpack-based build system and <code>browser</code> builder are deprecated.
-Applications can temporarily continue to use the <code>browser</code> builder and projects can opt-out of migrating during an update, but the Angular team recommends migrating to the new build system.</p>
+        <p><strong>重要：</strong> 现有的基于 webpack 的构建系统和 <code>browser</code> 构建器已废弃。应用可以暂时继续使用 <code>browser</code> 构建器，项目也可以在更新时选择不迁移，但 Angular 团队建议迁移到新的构建系统。</p>
       </div>
       
   <h2 id="for-new-applications">
@@ -49,12 +48,7 @@ Prior to migrating, please consider reviewing the <a href="#known-issues">以 <a
   <h3 id="automated-migration-recommended">
     <a href="#automated-migration-recommended" class="docs-anchor" tabindex="-1" aria-label="Link to Automated migration (Recommended)">自动化迁移（推荐）</a>
   </h3>
-  <p>The automated migration will adjust both the application configuration within <code>angular.json</code> as well as code and stylesheets to remove previous webpack-specific feature usage.
-While many changes can be automated and most applications will not require any further changes, each application is unique and there may be some manual changes required.
-After the migration, please attempt a build of the application as there could be new errors that will require adjustments within the code.
-The errors will attempt to provide solutions to the problem when possible and the later sections of this guide describe some of the more common situations that you may encounter.
-When updating to a new major version via <code>ng update</code>, you will be asked to execute the migration.
-This migration is entirely optional and can also be run manually at anytime after an update via the following command:</p>
+  <p>自动迁移会同时调整 <code>angular.json</code> 中的应用配置，以及代码和样式表，以移除先前特定于 webpack 的功能用法。虽然许多更改可以自动化，且大多数应用不需要进一步更改，但每个应用都是独特的，可能需要一些手动更改。迁移之后，请尝试构建应用，因为可能会出现需要调整代码的新错误。错误会尽可能提供问题的解决方案，本指南后面的章节描述了你可能遇到的一些更常见的情况。通过 <code>ng update</code> 更新到新的主版本时，系统会要求你执行迁移。此迁移完全是可选的，也可以在更新后随时通过以下命令手动运行：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/cli</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --name</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> use-application-builder</span></span></code></pre>
@@ -91,9 +85,7 @@ This migration is entirely optional and can also be run manually at anytime afte
   <h4 id="manual-migration-to-the-compatibility-builder">
     <a href="#manual-migration-to-the-compatibility-builder" class="docs-anchor" tabindex="-1" aria-label="Link to Manual migration to the compatibility builder">手动迁移到兼容性构建器</a>
   </h4>
-  <p>A builder named <code>browser-esbuild</code> is available within the <code>@angular-devkit/build-angular</code> package that applications using the <code>browser</code> builder already depend on.
-You can try out the new build system for applications that use the <code>browser</code> builder.
-If using a custom builder, please refer to the documentation for that builder on possible migration options.</p>
+  <p>名为 <code>browser-esbuild</code> 的构建器可在 <code>@angular-devkit/build-angular</code> 包中使用，而使用 <code>browser</code> 构建器的应用已经依赖该包。 你可以在使用 <code>browser</code> 构建器的应用中试用新的构建系统。 如果使用自定义构建器，请参阅该构建器的文档了解可能的迁移选项。</p>
 <p>实现兼容性选项是为了最大限度地减少最初迁移应用所需的更改量。
 这是通过备用构建器 (<code>browser-esbuild</code>) 提供的。
 你可以更新任何应用目标的 <code>build</code> 目标以迁移到新的构建体系。</p>
@@ -265,10 +257,7 @@ Vite 提供了<a href="https://vite.dev/guide/dep-pre-bundling" target="_blank">
 但是，新的应用构建体系还提供了 <code>browser</code> 构建器中没有的其他特性。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The new features of the <code>application</code> builder described here are incompatible with the <code>@angular-devkit/build-angular:karma</code> test builder by default because it is using the <code>browser</code> builder internally.
-Users can opt-in to use the <code>application</code> builder by setting the <code>builderMode</code> option to <code>application</code> for that builder.
-The <code>@angular/build:karma</code> and <code>@angular/build:unit-test</code> builders always use the <code>application</code> builder.
-If you notice any issues, please report them <a href="https://github.com/angular/angular-cli/issues" target="_blank">here</a>.</p>
+        <p><strong>重要：</strong> 这里描述的 <code>application</code> 构建器的新特性默认与 <code>@angular-devkit/build-angular:karma</code> 测试构建器不兼容，因为它内部使用的是 <code>browser</code> 构建器。用户也可以选择使用 <code>application</code> 构建器：将该构建器的 <code>builderMode</code> 选项设置为 <code>application</code>，即可使用该构建器。<code>@angular/build:karma</code> 和 <code>@angular/build:unit-test</code> 构建器始终使用 <code>application</code> 构建器。如果你发现任何问题，请在 <a href="https://github.com/angular/angular-cli/issues" target="_blank">此处</a> 报告。</p>
       </div>
       
   <h3 id="build-time-value-replacement-with-define">
@@ -403,8 +392,7 @@ CLI 将合并来自命令行的 <code>--define</code> 值和来自 <code>angular
 相反，项目可以使用 <code>empty</code>，然后可以将 CSS 文件添加到 <code>styles</code> 构建选项或使用其他注入方法。</li>
 
   </ul>
-  <p>An additional requirement to use import attributes is that the TypeScript <code>module</code> option must be set to <code>esnext</code> or <code>preserve</code> to allow TypeScript to successfully build the application code.
-New projects use <code>preserve</code> by default, so no change is needed.</p>
+  <p>使用 import attributes 的额外要求是，TypeScript 的 <code>module</code> 选项必须设为 <code>esnext</code> 或 <code>preserve</code>，才能让 TypeScript 成功构建应用代码。新项目默认使用 <code>preserve</code>，因此无需改动。</p>
 <p>对于如上面的代码注释中所示的生产环境构建，哈希将自动添加到路径中以实现长期缓存。</p>
 <div class="docs-code">
     
@@ -552,19 +540,16 @@ New projects use <code>preserve</code> by default, so no change is needed.</p>
   <h3 id="order-dependent-side-effectful-imports-in-lazy-modules">
     <a href="#order-dependent-side-effectful-imports-in-lazy-modules" class="docs-anchor" tabindex="-1" aria-label="Link to Order-dependent side-effectful imports in lazy modules">惰性模块中依赖顺序的有副作用导入</a>
   </h3>
-  <p>Import statements that are dependent on a specific ordering and are also used in multiple lazy modules can cause top-level statements to be executed out of order.
-This is not common as it depends on the usage of side-effectful modules and does not apply to the <code>polyfills</code> option.
-This is caused by a <a href="https://github.com/evanw/esbuild/issues/399" target="_blank">defect</a> in the underlying bundler but will be addressed in a future update.</p>
+  <p>依赖于特定顺序并且在多个懒加载模块中使用的导入语句，可能导致顶层语句以错误的顺序执行。 这不常见，因为它取决于有副作用的模块的使用，并且不适用于 <code>polyfills</code> 选项。 这是由底层打包器的<a href="https://github.com/evanw/esbuild/issues/399" target="_blank">缺陷</a>引起的，将在未来的更新中解决。</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Avoiding the use of modules with non-local side effects (outside of polyfills) is recommended whenever possible regardless of the build system being used and avoids this particular issue. Modules with non-local side effects can have a negative effect on both application size and runtime performance as well.</p>
+        <p><strong>重要：</strong>无论使用哪种构建系统，都建议尽可能避免使用具有非局部副作用的模块（polyfill 除外），这样可以避免这一特定问题。具有非局部副作用的模块还会对应用大小和运行时性能产生负面影响。</p>
       </div>
       
   <h3 id="output-location-changes">
     <a href="#output-location-changes" class="docs-anchor" tabindex="-1" aria-label="Link to Output location changes">输出位置变更</a>
   </h3>
-  <p>By default, after a successful build by the application builder the bundle is located in a <code>dist/&lt;project-name&gt;/browser</code> directory (instead of <code>dist/&lt;project-name&gt;</code> for the browser builder).
-This might break some of the toolchains that rely the previous location. In this case, you can <a href="reference/configs/workspace-config#output-path-configuration">configure the output path</a> to suit your needs.</p>
+  <p>默认情况下，应用构建器成功构建后，打包产物位于 <code>dist/&lt;project-name&gt;/browser</code> 目录中（浏览器构建器则位于 <code>dist/&lt;project-name&gt;</code>）。这可能会破坏一些依赖先前位置的工具链。在这种情况下，你可以<a href="reference/configs/workspace-config#output-path-configuration">配置输出路径</a>以满足你的需求。</p>
 
   <h2 id="bug-reports">
     <a href="#bug-reports" class="docs-anchor" tabindex="-1" aria-label="Link to Bug reports">错误报告</a>

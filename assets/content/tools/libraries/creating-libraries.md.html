@@ -29,10 +29,7 @@
       <h3>命名你的库</h3>
       <p>如果要稍后在 npm 等公共包注册表中发布库，则应在选择库的名称时格外小心。
 请参阅<a href="tools/libraries/creating-libraries#publishing-your-library">发布你的库</a>。</p>
-<p>Avoid using a name that is prefixed with <code>ng-</code>, such as <code>ng-library</code>.
-The <code>ng-</code> prefix is a reserved keyword used by the Angular framework and its libraries.
-The <code>ngx-</code> prefix is preferred as a convention used to denote that the library is suitable for use with Angular.
-It is also an excellent indication to consumers of the registry to differentiate between libraries of different JavaScript frameworks.</p>
+<p>避免使用以 <code>ng-</code> 为前缀的名称，例如 <code>ng-library</code>。<code>ng-</code> 前缀是 Angular 框架及其库使用的保留关键字。<code>ngx-</code> 前缀更受推荐，这一约定用于表示该库适合与 Angular 配合使用。它也能很好地向注册表的使用者表明区别，以便区分不同 JavaScript 框架的库。</p>
 
     </div>
     <p><code>ng generate</code> 命令会在你的工作区中创建 <code>projects/my-lib</code> 文件夹，其中包含一个组件。</p>
@@ -235,8 +232,7 @@ For example, a <code>&quot;./button&quot;</code> export makes <code>my-lib/butto
   <p>使用 Angular CLI 和 npm 包管理器来构建和发布你的库作为 npm 包。</p>
 <p>The Angular CLI uses the <code>@angular/build:library</code> builder to compile your code into packages in the <a href="tools/libraries/angular-package-format">Angular Package Format</a> that you can publish to npm.
 See <a href="tools/libraries/creating-libraries#publishing-libraries">确保库版本兼容性</a> for information on the supported distribution formats and guidance on how to choose the right format for your library.</p>
-<p>You should always build libraries for distribution using the <code>production</code> configuration (the default configuration for <code>ng build</code>).
-This ensures that generated output uses the appropriate optimizations and the correct package format for npm.</p>
+<p>您应始终使用 <code>production</code> 配置（<code>ng build</code> 的默认配置）构建用于分发的库。这可确保生成的输出使用适当的优化以及适用于 npm 的正确包格式。</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span>
@@ -246,9 +242,7 @@ This ensures that generated output uses the appropriate optimizations and the co
   <h2 id="managing-assets-in-a-library">
     <a href="#managing-assets-in-a-library" class="docs-anchor" tabindex="-1" aria-label="Link to Managing assets in a library">管理库中的资产</a>
   </h2>
-  <p>In your Angular library, the distributable can include additional assets like theming files, Sass mixins, or documentation (like a changelog).
-By default, the library builder copies <code>README.md</code> and <code>LICENSE*</code> files from the root of your library to the output directory, and inlines assets referenced via relative <code>url()</code> paths in component stylesheets as data URLs.
-To copy additional files as part of the build, configure the <a href="reference/configs/workspace-config#assets-configuration"><code>assets</code> option</a> on your library's <code>build</code> target in <code>angular.json</code>:</p>
+  <p>在你的 Angular 库中，可分发包可以包含主题文件、Sass mixin 或文档（如变更日志）等附加资源。默认情况下，库构建器会将库根目录下的 <code>README.md</code> 和 <code>LICENSE*</code> 文件复制到输出目录，并将组件样式表中通过相对 <code>url()</code> 路径引用的资源以内联 data URL 的形式嵌入。要在构建过程中复制其他文件，请配置 <a href="reference/configs/workspace-config#assets-configuration"><code>assets</code> 选项</a>，作用于库的 <code>build</code> 目标（位于 <code>angular.json</code> 中）：</p>
 <div class="docs-code" header="angular.json">
     <div class="docs-code-header"><h3>angular.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -412,7 +406,7 @@ TypeScript 路径映射<em>不应</em>指向库源码 <code>.ts</code> 文件。
   </div><p><strong>Full-Ivy</strong></p>
 
   <ul class="docs-list">
-    <li><code>preserveSymlinks: true</code>: Instructs the build system to follow the symlinks created by your package manager's linking command instead of resolving to the symlink's original location. This is essential to avoid multiple copies of the dependent node packages.</li>
+    <li><code>preserveSymlinks: true</code>：指示构建系统跟随包管理器的链接命令所创建的符号链接，而不是解析到符号链接的原始位置。这对于避免依赖的 node 包出现多份副本至关重要。</li>
 <li>对于发布到 npm，请使用 partial-Ivy 格式，因为它在 Angular 的补丁版本之间是稳定的。</li>
 <li>如果要发布到 npm，请避免使用 full-Ivy 代码编译库，因为生成的 Ivy 指令不是 Angular 公共 API 的一部分，因此可能会在补丁版本之间发生更改。</li>
 
@@ -459,18 +453,14 @@ Angular 不支持为应用使用更早的版本。</p>
     <a href="#ensuring-library-version-compatibility" class="docs-anchor" tabindex="-1" aria-label="Link to Ensuring library version compatibility">webpack.config.mjs</a>
   </h2>
   <p><strong>提示：</strong> Angular CLI 会自动集成 linker 插件，因此，如果你的库的使用者正在使用 CLI，他们可以从 npm 安装 Ivy 原生库，而无需任何额外的配置。</p>
-<p>If you intend to publish your library to npm, build with the <code>production</code> configuration, which sets <code>&quot;compilationMode&quot;: &quot;partial&quot;</code> by default to emit partial-Ivy code.
-This partial format is stable between different versions of Angular, so is safe to publish to npm.
-Code with this format is processed during the application build using the same version of the Angular compiler, ensuring that the application and all of its libraries use a single version of Angular.</p>
+<p>如果打算将库发布到 npm，请使用 <code>production</code> 配置进行构建，该配置默认设置 <code>&quot;compilationMode&quot;: &quot;partial&quot;</code> 以生成 partial-Ivy 代码。这种 partial 格式在不同 Angular 版本之间保持稳定，因此可以安全地发布到 npm。此格式的代码会在应用构建期间使用相同版本的 Angular 编译器进行处理，确保应用及其所有库使用单一 Angular 版本。</p>
 <p>如果要发布到 npm，请避免用完整的 Ivy 代码编译库，因为生成的 Ivy 指令依赖于编译器 ABI，而 ABI 可能在次要版本之间发生变化。</p>
 <p>如果你以前从未在 npm 上发布过包，必须先创建一个用户账号。更多信息请参阅 <a href="https://docs.npmjs.com/getting-started/publishing-npm-packages" target="_blank">发布 npm 包</a>。</p>
 
   <h2 id="consuming-partial-ivy-code-outside-the-angular-cli">
     <a href="#consuming-partial-ivy-code-outside-the-angular-cli" class="docs-anchor" tabindex="-1" aria-label="Link to Consuming partial-Ivy code outside the Angular CLI">Consuming partial-Ivy code outside the Angular CLI</a>
   </h2>
-  <p>An application installs many Angular libraries from npm into its <code>node_modules</code> directory.
-However, the code in these libraries cannot be bundled directly along with the built application as it is not fully compiled.
-To finish compilation, use the Angular linker.</p>
+  <p>应用会从 npm 将许多 Angular 库安装到其 <code>node_modules</code> 目录中。然而，这些库中的代码无法与构建后的应用一起直接打包，因为它尚未完全编译。要完成编译，请使用 Angular linker。</p>
 <p>对于不使用 Angular CLI 的应用，linker 以 <a href="https://babeljs.io" target="_blank">Babel</a> 插件的形式提供。该插件需从 <code>@angular/compiler-cli/linker/babel</code> 导入。</p>
 <p>Angular linker Babel 插件支持构建缓存，意味着无论其他 npm 操作如何，库只需由 linker 处理一次。</p>
 <p>将插件集成到自定义 <a href="https://webpack.js.org" target="_blank">webpack</a> 构建中的示例：把该链接器注册为 <a href="https://babeljs.io" target="_blank">Babel</a> 插件，并使用 <a href="https://webpack.js.org/loaders/babel-loader/#options" target="_blank">babel-loader</a>。</p>

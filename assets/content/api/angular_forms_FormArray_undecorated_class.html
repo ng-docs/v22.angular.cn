@@ -323,10 +323,7 @@
     </ol>
     <p>如果未提供路径，则此方法检查当前控件上的错误。</p>
 </div></div></div></div></div><div id="root" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3><a class="docs-anchor" href="#root">root</a></h3><code><a href="/api/forms/AbstractControl">AbstractControl</a>&lt;any, any, any></code></header><div class="docs-reference-card-body"><div class="docs-reference-card-item"><div><p>描述</p></div></div></div></div></div></div><div class="docs-reference-section"><h2 id="description" class="docs-reference-section-heading"><a class="docs-anchor" href="#description" aria-label="Link to 描述 section" tabindex="-1">描述</a></h2><div><p>跟踪一组 <a href="/api/forms/FormControl"><code>FormControl</code></a>、<a href="/api/forms/FormGroup"><code>FormGroup</code></a> 或 <a href="/api/forms/FormArray"><code>FormArray</code></a> 实例的值和有效性状态。</p>
-<p>A <a href="/api/forms/FormArray"><code>FormArray</code></a> aggregates the values of each child <a href="/api/forms/FormControl"><code>FormControl</code></a> into an array.
-It calculates its status by reducing the status values of its children. For example, if one of
-the controls in a <a href="/api/forms/FormArray"><code>FormArray</code></a> is invalid, the entire array becomes invalid. Similarly, if all
-controls in a <a href="/api/forms/FormArray"><code>FormArray</code></a> are disabled, the entire array becomes disabled.</p>
+<p><a href="/api/forms/FormArray"><code>FormArray</code></a> 会将每个子 <a href="/api/forms/FormControl"><code>FormControl</code></a> 的值聚合成一个数组。它通过归约其子级的状态值来计算自身状态。例如，如果 <a href="/api/forms/FormArray"><code>FormArray</code></a> 中的某个控件无效，则整个数组也会无效。同样，如果 <a href="/api/forms/FormArray"><code>FormArray</code></a> 中的所有控件都被禁用，则整个数组也会被禁用。</p>
 <p>这两种类型的验证器可以分别作为第二和第三个参数单独传入，也可以作为选项对象的一部分一起传入。</p>
 <p>为表单数组中的所有控件设置 updateOn 属性（Property）。</p></div></div><div class="docs-reference-section"><h2 id="usage-notes" class="docs-reference-section-heading"><a class="docs-anchor" href="#usage-notes" aria-label="Link to 用法说明 section" tabindex="-1">用法说明</a></h2><div>
   <h3 id="create-an-array-of-form-controls">
@@ -357,10 +354,7 @@ controls in a <a href="/api/forms/FormArray"><code>FormArray</code></a> are disa
   <h3 id="set-the-updateon-property-for-all-controls-in-a-form-array">
     <a href="#set-the-updateon-property-for-all-controls-in-a-form-array" class="docs-anchor" tabindex="-1" aria-label="Link to Set the updateOn property for all controls in a form array">为表单数组中的所有控件设置 updateOn 属性</a>
   </h3>
-  <p>The options object is used to set a default value for each child
-control's <code>updateOn</code> property. If you set <code>updateOn</code> to <code>&#39;blur&#39;</code> at the
-array level, all child controls default to 'blur', unless the child
-has explicitly specified a different <code>updateOn</code> value.</p>
+  <p>该选项对象用于为每个子控件的 <code>updateOn</code> 属性设置默认值。如果你在数组层级将 <code>updateOn</code> 设为 <code>&#39;blur&#39;</code>，则所有子控件默认使用「blur」，除非某个子控件显式指定了不同的 <code>updateOn</code> 值。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> arr</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormArray">FormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
@@ -370,9 +364,5 @@ has explicitly specified a different <code>updateOn</code> value.</p>
   <h3 id="adding-or-removing-controls-from-a-form-array">
     <a href="#adding-or-removing-controls-from-a-form-array" class="docs-anchor" tabindex="-1" aria-label="Link to Adding or removing controls from a form array">在表单数组中添加或移除控件</a>
   </h3>
-  <p>To change the controls in the array, use the <code>push</code>, <code>insert</code>, <code>removeAt</code> or <code>clear</code> methods
-in <a href="/api/forms/FormArray"><code>FormArray</code></a> itself. These methods ensure the controls are properly tracked in the
-form's hierarchy. Do not modify the array of <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a>s used to instantiate
-the <a href="/api/forms/FormArray"><code>FormArray</code></a> directly, as that result in strange and unexpected behavior such
-as broken change detection.</p>
+  <p>要更改数组中的控件，请使用 <code>push</code>、<code>insert</code>、<code>removeAt</code> 或 <code>clear</code> 方法，即直接在 <a href="/api/forms/FormArray"><code>FormArray</code></a> 本身上操作。 这些方法可确保控件在 表单的层级结构中被正确跟踪。请勿直接修改用于实例化 <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a> 的 <a href="/api/forms/FormArray"><code>FormArray</code></a> 数组，因为那样会导致奇怪且意外的行为，例如 变更检测损坏。</p>
 </div></div></div>

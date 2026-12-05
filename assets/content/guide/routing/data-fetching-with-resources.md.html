@@ -148,14 +148,14 @@
   </div><p>更改不相关查询参数（例如 <code>?sort=desc</code> 或 <code>?page=2</code>）的导航会使 <code>category</code> 保持不变，因此资源不会重新获取。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Read specific properties, such as <code>ctx.params()[&#39;id&#39;]</code>, instead of returning an entire parameters object, such as <code>ctx.params()</code>. The router creates a new object on every navigation, so returning the whole object refetches the resource even when the individual values are unchanged.</p>
+        <p><strong>TIP:</strong> 读取特定属性（如 <code>ctx.params()[&#39;id&#39;]</code>），而不是返回整个参数对象（如 <code>ctx.params()</code>）。路由器在每次导航时都会创建新对象，因此即使各个值未发生变化，返回整个对象也会重新获取资源。</p>
       </div>
       
   <h2 id="parallel-execution">
     <a href="#parallel-execution" class="docs-anchor" tabindex="-1" aria-label="Link to Parallel execution">Parallel execution</a>
   </h2>
   <p>数据解析器按从父路由到子路由的顺序依次执行。如果父路由解析器耗时 200ms、子路由解析器耗时 300ms、孙路由解析器耗时 200ms，则导航会被阻塞 700ms。</p>
-<p>Route resources across the matched route hierarchy run concurrently, so the same navigation completes in 300ms, the time of the slowest resource. Resources that depend on data from an ancestor route also set up immediately instead of waiting; see <a href="#chaining-a-resource-off-an-ancestor-resource">Chaining a resource off an ancestor resource</a>.</p>
+<p>匹配的路由层级中的路由资源会并发运行，因此同一次导航在 300ms 内完成，即最慢资源的耗时。依赖祖先路由数据的资源也会立即建立而无需等待；参见<a href="#chaining-a-resource-off-an-ancestor-resource">将资源链接到祖先资源</a>。</p>
 ---
 displayMode: compact
 config:
@@ -282,7 +282,7 @@ gantt
   <h3 id="chaining-a-resource-off-an-ancestor-resource">
     <a href="#chaining-a-resource-off-an-ancestor-resource" class="docs-anchor" tabindex="-1" aria-label="Link to Chaining a resource off an ancestor resource">Chaining a resource off an ancestor resource</a>
   </h3>
-  <p>A child route frequently needs data from an ancestor route before it can load its own data. Instead of waiting for the ancestor route to finish loading, chain the child's <code>params</code> function off the ancestor resource with <a href="/guide/signals/resource#chaining-resources"><code>chain()</code></a>. Angular passes a context object that contains <code>chain</code> to every <code>params</code> function:</p>
+  <p>子路由在加载自身数据之前，经常需要祖先路由的数据。与其等待祖先路由完成加载，不如使用 <a href="/guide/signals/resource#chaining-resources"><code>chain()</code></a> 将子路由的 <code>params</code> 函数链接到祖先资源上。Angular 会向每个 <code>params</code> 函数传递一个包含 <code>chain</code> 的上下文对象：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Resource">Resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -319,20 +319,20 @@ gantt
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Never destructure or invoke <code>ctx.resources()</code> directly in the outer <code>resources</code> function body (for example, <code>const {user} = ctx.resources()</code>). Because ancestor routes initialize in parallel and can do so asynchronously, ancestor resources are not available during route setup. Calling <code>ctx.resources()</code> synchronously outside a reactive context throws an error and fails the navigation. Always read <code>ctx.resources()</code> reactively inside a resource's <code>params</code> function.</p>
+        <p><strong>重要：</strong> 绝不要直接解构或调用 <code>ctx.resources()</code> 于外层 <code>resources</code> 函数体中（例如 <code>const {user} = ctx.resources()</code>）。由于祖先路由会并行初始化，且可能异步完成，祖先资源在路由设置期间不可用。在响应式上下文之外同步调用 <code>ctx.resources()</code> 会抛出错误并使导航失败。请始终在资源的 <code>ctx.resources()</code> 函数内以响应式方式读取 <code>params</code>。</p>
       </div>
       
       <div class="docs-alert docs-alert-note">
         <p><strong>注意：</strong> 由于 <code>ctx.resources()</code> 的类型是 <code>Resource&lt;unknown&gt;</code> 的记录，在读取继承的资源时，请将其转换为它的值类型（例如 <code>as Resource&lt;User&gt;</code>）。</p>
       </div>
-      <p><code>chain()</code> also propagates the state of the ancestor resource. If the ancestor errors, the chained resource errors with a <a href="/api/core/ResourceDependencyError"><code>ResourceDependencyError</code></a>, and the router cancels the navigation when that chained resource is blocking. If the ancestor is <code>idle</code>, the chained resource becomes <code>idle</code>.</p>
+      <p><code>chain()</code> 也会传播祖先资源的状态。如果祖先出错，链式资源会以 <a href="/api/core/ResourceDependencyError"><code>ResourceDependencyError</code></a> 出错；当该链式资源处于阻塞状态时，路由器会取消导航。如果祖先处于 <code>idle</code>，链式资源也会变为 <code>idle</code>。</p>
 
   <h2 id="blocking-and-non-blocking-resources">
     <a href="#blocking-and-non-blocking-resources" class="docs-anchor" tabindex="-1" aria-label="Link to Blocking and non-blocking resources">Blocking and non-blocking resources</a>
   </h2>
   <p>默认情况下，从 <code>resources</code> 返回的每个资源都是阻塞的：路由器会等到数据完全加载后才激活路由和组件。</p>
-<p>For a blocking resource, the router binds the resolved value to the component input, so the input type is <code>T</code> instead of <code>Resource&lt;T&gt;</code>. The component never observes a <code>loading</code> state because the router blocks navigation until the resource loads, and it never observes an <code>error</code> state because the router cancels the navigation when the resource errors.</p>
-<p>To handle loading states in the UI instead, wrap the resource in <a href="/api/router/nonBlocking"><code>nonBlocking()</code></a>. The router activates the component immediately and binds the full <code>Resource&lt;T&gt;</code> object to the component input, which gives you access to <code>isLoading()</code>, <code>error()</code>, and the other resource signals.</p>
+<p>对于阻塞式资源，路由器会把解析后的值绑定到组件输入，因此输入类型是 <code>T</code> 而非 <code>Resource&lt;T&gt;</code>。组件永远不会观察到 <code>loading</code> 状态，因为路由器会阻塞导航直到资源加载完成；它也永远不会观察到 <code>error</code> 状态，因为资源出错时路由器会取消导航。</p>
+<p>如果改为在 UI 中处理加载状态，可以用 <a href="/api/router/nonBlocking"><code>nonBlocking()</code></a> 包裹该资源。路由器会立即激活组件，并把完整的 <code>Resource&lt;T&gt;</code> 对象绑定到组件输入，让你可以访问 <code>isLoading()</code>、<code>error()</code> 以及其他资源信号。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Resource">Resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -440,11 +440,11 @@ gantt
     <a href="#transitional-states-during-pending-navigations" class="docs-anchor" tabindex="-1" aria-label="Link to Transitional states during pending navigations">Transitional states during pending navigations</a>
   </h2>
   <p>当导航正在进行时，路由器会冻结它在 <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> 上公开的资源，从而隐藏中间的 <code>loading</code> 和 <code>reloading</code> 状态。</p>
-<p>If you navigate from <code>/user/1</code> to <code>/user/2</code> and the router reuses the <code>UserProfile</code> component, the component keeps rendering the data from <code>/user/1</code> until <code>/user/2</code> resolves. The router then unfreezes the resources and the UI transitions directly to the new data with no loading flash.</p>
-<p>The router exposes these resources as read-only, even when the <code>resources</code> function returns a writable resource such as <a href="/api/core/resource"><code>resource()</code></a>. You can read the resource signals and call <code>reload()</code>, but not <code>set()</code> or <code>update()</code>. A <code>reload()</code> call during an active navigation or during rollback recovery returns <code>false</code> so that it cannot interrupt the router's transition tracking.</p>
+<p>如果你从 <code>/user/1</code> 导航到 <code>/user/2</code>，而路由器复用了 <code>UserProfile</code> 组件，那么该组件会继续渲染来自 <code>/user/1</code> 的数据，直到 <code>/user/2</code> 解析完成。随后路由器会解冻资源，UI 直接过渡到新数据，不会出现加载闪烁。</p>
+<p>路由器会将这些资源公开为只读，即使 <code>resources</code> 函数返回的是可写资源（如 <a href="/api/core/resource"><code>resource()</code></a>）也是如此。你可以读取资源 signal 并调用 <code>reload()</code>，但不能调用 <code>set()</code> 或 <code>update()</code>。在活动导航期间或回滚恢复期间调用 <code>reload()</code> 会返回 <code>false</code>，以便它不会中断路由器的过渡跟踪。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Freezing applies only to the resources that the router exposes on <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a>. The raw resources available through <code>ctx.resources()</code> always report their live state, which is what allows a chained resource to react to an ancestor resource during a navigation.</p>
+        <p><strong>注意：</strong> 冻结仅适用于路由器在 <a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> 上暴露的资源。通过 <code>ctx.resources()</code> 获取的原始资源始终报告其实时状态，这正是链式资源能够在导航过程中对祖先资源作出反应的原因。</p>
       </div>
       
   <h3 id="rollback-recovery-on-cancellation">
@@ -454,6 +454,6 @@ gantt
 <p>由于参数变回原值，资源可能会自动触发新的加载以获取旧参数的数据。为防止已可见的数据闪现加载状态，路由器会在 UI 中保留先前的资源快照，直到资源在恢复的状态下稳定。</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Forward the <code>abortSignal</code> provided by the resource loader to your asynchronous calls (like <code>fetch</code>). When the router rolls back parameters or supersedes navigations, the pending request is cleanly aborted: <code>loader: ({params: id, abortSignal}) =&gt; fetchUser(id, {signal: abortSignal})</code>.</p>
+        <p><strong>TIP:</strong> 将资源加载器提供的 <code>abortSignal</code> 转发给你的异步调用（如 <code>fetch</code>）。当路由器回滚参数或取代先前的导航时，挂起的请求会被干净地中止：<code>loader: ({params: id, abortSignal}) =&gt; fetchUser(id, {signal: abortSignal})</code>。</p>
       </div>
       

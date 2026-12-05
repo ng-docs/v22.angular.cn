@@ -13,12 +13,7 @@
     </header>
     <p>如果 <code>myapp</code> 是包含项目可分发文件的目录，那么通常会在语言环境目录中为不同的语言环境提供不同的版本。
 例如，你的法语版本位于 <code>myapp/fr</code> 目录中，而西班牙语版本位于 <code>myapp/es</code> 目录中。</p>
-<p>The HTML <code>base</code> tag with the <code>href</code> attribute specifies the base URI, or URL, for relative links.
-If you set the <code>&quot;localize&quot;</code> option in <a href="reference/configs/workspace-config" title="Angular workspace configuration | Angular"><code>angular.json</code></a> workspace build configuration file to <code>true</code> or to an array of locale IDs, the CLI adjusts the base <code>href</code> for each version of the application.
-To adjust the base <code>href</code> for each version of the application, the CLI uses the configured <code>&quot;subPath&quot;</code> as the URL segment for the locale.
-If you don't set <code>&quot;subPath&quot;</code>, it defaults to the locale ID.
-Specify the <code>&quot;subPath&quot;</code> for each locale in your <a href="reference/configs/workspace-config" title="Angular workspace configuration | Angular"><code>angular.json</code></a> workspace build configuration file.
-The following example displays <code>&quot;subPath&quot;</code> set to an empty string.</p>
+<p>HTML <code>base</code> 标签与 <code>href</code> 属性一起指定相对链接的基础 URI（或 URL）。如果将 <code>&quot;localize&quot;</code> 选项（位于 <a href="reference/configs/workspace-config" title="Angular workspace configuration | Angular"><code>angular.json</code></a> 工作区构建配置文件中）设置为 <code>true</code> 或区域设置 ID 数组，CLI 会为应用的每个版本调整基础 <code>href</code>。要调整基础 <code>href</code>，CLI 会使用配置的 <code>&quot;subPath&quot;</code> 作为该区域设置的 URL 段。如果未设置 <code>&quot;subPath&quot;</code>，则默认为区域设置 ID。请为每个区域设置指定 <code>&quot;subPath&quot;</code>，位置是 <a href="reference/configs/workspace-config" title="Angular workspace configuration | Angular"><code>angular.json</code></a> 工作区构建配置文件中。以下示例显示 <code>&quot;subPath&quot;</code> 设置为空字符串。</p>
 <div class="docs-code" path="adev/src/content/examples/i18n/angular.json" header="angular.json">
     <div class="docs-code-header"><h3>angular.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
@@ -146,9 +141,7 @@ Because no server chooses a language, your hosting setup handles redirects and n
   <h3 id="output-layout">
     <a href="#output-layout" class="docs-anchor" tabindex="-1" aria-label="Link to Output layout">Output layout</a>
   </h3>
-  <p>The CLI writes each locale to its own directory in <code>browser/</code>.
-Each directory contains the prerendered HTML, the bundles, and a copy of the <code>public/</code> files for that locale.
-The <code>lang</code> attribute and the <code>&lt;base href&gt;</code> of the prerendered pages match the locale.</p>
+  <p>CLI 会将每个 locale 写入 <code>browser/</code> 下各自的目录。每个目录包含预渲染的 HTML、打包产物，以及该 locale 对应的 <code>public/</code> 文件副本。预渲染页面的 <code>lang</code> 属性和 <code>&lt;base href&gt;</code> 与该 locale 相匹配。</p>
 <p>以下布局假设源语言环境从根路径提供，如下一节所述。</p>
 <div class="docs-code">
     
@@ -186,15 +179,9 @@ The <code>lang</code> attribute and the <code>&lt;base href&gt;</code> of the pr
   <h3 id="redirect-users-to-their-language">
     <a href="#redirect-users-to-their-language" class="docs-anchor" tabindex="-1" aria-label="Link to Redirect users to their language">Redirect users to their language</a>
   </h3>
-  <p>Static output does not redirect based on the <code>Accept-Language</code> HTTP header.
-Configure your host to redirect based on that header.
-The <a href="#nginx-example">Nginx</a> and <a href="#apache-example">Apache</a> examples assume that every locale, including the default, lives in its own subdirectory.
-If you serve the source locale from the root, adapt them to redirect <code>/</code> only for the other locales.</p>
+  <p>静态输出不会根据 <code>Accept-Language</code> HTTP 头进行重定向。请配置你的主机以根据该头进行重定向。<a href="#nginx-example">Nginx</a> 和 <a href="#apache-example">Apache</a> 示例假定每个语言区域（包括默认区域）都位于各自的子目录中。如果你从根路径提供源语言区域，请调整它们，使其仅对其他语言区域重定向 <code>/</code>。</p>
 
   <h3 id="not-found-pages">
     <a href="#not-found-pages" class="docs-anchor" tabindex="-1" aria-label="Link to Not-found pages">Not-found pages</a>
   </h3>
-  <p>The CLI does not prerender a page for the <code>**</code> wildcard route.
-To get a not-found page, declare a concrete route such as <code>404</code> and make sure your server routes prerender it.
-Each locale then gets its own page, for example <code>/404/index.html</code> and <code>/tr/404/index.html</code>.
-Configure your host to serve the page that matches the locale path of the missing URL, for example with <code>error_page</code> in Nginx or <code>ErrorDocument</code> in Apache.</p>
+  <p>CLI 不会为 <code>**</code> 通配路由预渲染页面。要获得未找到页面，请声明一个具体的路由，例如 <code>404</code>，并确保服务器路由会预渲染它。这样每个区域设置都会有自己的页面，例如 <code>/404/index.html</code> 和 <code>/tr/404/index.html</code>。配置主机以提供与缺失 URL 的区域路径相匹配的页面，例如使用 Nginx 中的 <code>error_page</code> 或 Apache 中的 <code>ErrorDocument</code>。</p>

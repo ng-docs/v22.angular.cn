@@ -83,7 +83,7 @@
   </h2>
   <p>除了组件之外，你还可以将 <code>hostDirectives</code> 添加到其他指令。这实现了多种行为的传递聚合。</p>
 <p>以下示例定义了两个指令 <a href="/api/aria/menu/Menu"><code>Menu</code></a> 和 <code>Tooltip</code>，然后在 <code>MenuWithTooltip</code> 中组合它们的行为。最后，它将 <code>MenuWithTooltip</code> 应用于 <code>SpecializedMenuWithTooltip</code>。</p>
-<p>When <code>SpecializedMenuWithTooltip</code> is used in a template, it creates instances of all of <a href="/api/aria/menu/Menu"><code>Menu</code></a>, <code>Tooltip</code>, and <code>MenuWithTooltip</code>. Each of these directives' host bindings apply to the host element of <code>SpecializedMenuWithTooltip</code>.</p>
+<p>当在模板中使用 <code>SpecializedMenuWithTooltip</code> 时，它会创建 <a href="/api/aria/menu/Menu"><code>Menu</code></a>、<code>Tooltip</code> 和 <code>MenuWithTooltip</code> 的实例。这些指令各自的主机绑定都会应用到 <code>SpecializedMenuWithTooltip</code> 的主机元素上。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -179,7 +179,7 @@
     <a href="#template-match-takes-precedence" class="docs-anchor" tabindex="-1" aria-label="Link to Template match takes precedence">Template match takes precedence</a>
   </h4>
   <p>如果一个指令通过<strong>模板选择器</strong>匹配某个元素一次，同时又作为<strong>宿主指令</strong>出现，Angular 只保留模板匹配，丢弃所有宿主指令匹配。</p>
-<p>The mental model is that a host directive match represents <code>Partial&lt;YourDirective&gt;</code>, a partial application where only the inputs and outputs explicitly listed in <code>hostDirectives</code> are exposed, while a template match represents the full directive with its complete public API.</p>
+<p>可以这样理解：宿主指令匹配代表 <code>Partial&lt;YourDirective&gt;</code>，即一个部分应用，只暴露 <code>hostDirectives</code> 中显式列出的输入和输出；而模板匹配则代表拥有完整公开 API 的完整指令。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[hoverable]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -199,7 +199,7 @@
   <h4 id="multiple-host-directive-matches-are-merged">
     <a href="#multiple-host-directive-matches-are-merged" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple host directive matches are merged">Multiple host directive matches are merged</a>
   </h4>
-  <p>If the same directive appears <strong>more than once as a host directive</strong>, for example, when two directives both declare a common dependency in their <code>hostDirectives</code>, Angular merges all instances into a single directive instance. The input and output mappings from all instances are combined.</p>
+  <p>如果同一个指令<strong>作为宿主指令出现不止一次</strong>，例如两个指令都在各自的 <code>hostDirectives</code> 中声明了同一个公共依赖，Angular 会把所有实例合并为单个指令实例。来自所有实例的输入和输出映射会被合并。</p>
 <p>这解决了宿主指令组合中的经典<a href="https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem" target="_blank">菱形问题</a>：</p>
 <div class="docs-code">
     

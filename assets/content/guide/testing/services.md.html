@@ -32,7 +32,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> b;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>To test this service, configure a <a href="/api/core/testing/TestBed"><code>TestBed</code></a>, which is Angular's testing utility for creating an isolated testing environment for each test. It sets up dependency injection and lets you retrieve service instances — simulating how Angular wires things together in a real application.</p>
+  </div><p>要测试该服务，请配置一个 <a href="/api/core/testing/TestBed"><code>TestBed</code></a>，它是 Angular 的测试工具，用于为每个测试创建隔离的测试环境。它会搭建依赖注入，并允许你检索服务实例——模拟 Angular 在真实应用中如何把各部分连接起来。</p>
 <div class="docs-code" header="calculator.spec.ts">
     <div class="docs-code-header"><h3>calculator.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/testing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -61,7 +61,7 @@
   <h2 id="testing-services-with-dependencies">
     <a href="#testing-services-with-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Testing services with dependencies">测试带依赖项的服务</a>
   </h2>
-  <p>Most services depend on other services to run properly. By default, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> provides the real implementations of these dependencies, which means your tests exercise the actual code paths your application uses. Sometimes, however, a dependency may be complex, slow, or unpredictable. In those cases, you can substitute it with a controlled replacement.</p>
+  <p>大多数服务依赖其他服务才能正常运行。默认情况下，<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 会提供这些依赖的真实实现，这意味着你的测试会执行应用实际使用的代码路径。然而，有时某个依赖可能很复杂、很慢或不可预测。在这些情况下，你可以用受控的替代品替换它。</p>
 <p>考虑一个依赖 <code>TaxCalculator</code> 来计算订单最终价格的 <code>OrderTotal</code> 服务：</p>
 <div class="docs-code" header="tax-calculator.ts">
     <div class="docs-code-header"><h3>tax-calculator.ts</h3></div>
@@ -86,7 +86,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> subtotal </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.taxCalculator.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">calculate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(subtotal);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In this example, <code>OrderTotal</code> uses <code>inject()</code> to request <code>TaxCalculator</code> from Angular's dependency injection system. By default, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> provides the real <code>TaxCalculator</code> which is perfect for simple calculations like this. However, if <code>TaxCalculator</code> involved complex logic, network requests, or unpredictable results, you might want to substitute it with a controlled replacement.</p>
+  </div><p>在此示例中，<code>OrderTotal</code> 使用 <code>inject()</code> 从 Angular 的依赖注入系统请求 <code>TaxCalculator</code>。默认情况下，<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 会提供真实的 <code>TaxCalculator</code>，这对于像这样简单的计算来说非常合适。然而，如果 <code>TaxCalculator</code> 涉及复杂逻辑、网络请求或不可预测的结果，你可能希望用受控的替代品替换它。</p>
 
   <h3 id="replacing-a-dependency-with-a-stub">
     <a href="#replacing-a-dependency-with-a-stub" class="docs-anchor" tabindex="-1" aria-label="Link to Replacing a dependency with a stub">用桩替换依赖项</a>
@@ -125,12 +125,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(service.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">total</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">100</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">105</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>With this stub, whenever <code>OrderTotal</code> requests <code>TaxCalculator</code>, the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> knows to use the <code>taxCalculatorStub</code> instead. Because the stub always returns 5, the test verifies that <code>OrderTotal</code> correctly adds the tax value to the subtotal regardless of whether the tax rate changes in <code>TaxCalculator</code>.</p>
+  </div><p>有了这个 stub，每当 <code>OrderTotal</code> 请求 <code>TaxCalculator</code> 时，<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 就知道改用 <code>taxCalculatorStub</code>。由于 stub 始终返回 5，测试可以验证：无论 <code>TaxCalculator</code> 中的税率如何变化，<code>OrderTotal</code> 都能正确地将税额加到小计上。</p>
 
   <h3 id="verifying-interactions-with-spies">
     <a href="#verifying-interactions-with-spies" class="docs-anchor" tabindex="-1" aria-label="Link to Verifying interactions with spies">Verifying interactions with spies</a>
   </h3>
-  <p>A stub controls what a dependency returns, but sometimes you also need to verify that a service called its dependency with the correct arguments. This can be accomplished with spies, which track how a function is called. With Vitest, this functionality is built into <code>vi.fn()</code> and lets you assert on interactions between services.</p>
+  <p>测试替身（stub）控制依赖返回什么，但有时你还需要验证某个服务是否以正确的参数调用了其依赖。这可以通过间谍（spy）来实现，它们会跟踪函数的调用方式。在 Vitest 中，此功能内置于 <code>vi.fn()</code>，可让你对服务之间的交互进行断言。</p>
 <div class="docs-code" header="order-total.spec.ts">
     <div class="docs-code-header"><h3>order-total.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/testing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

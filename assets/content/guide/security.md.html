@@ -218,9 +218,7 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>default-src 'self'; style-src 'self' 'nonce-randomNonceGoesHere'; script-src 'self' 'nonce-randomNonceGoesHere';</span></span></code></pre>
-  </div><p>When serving your Angular application, the server should include a randomly-generated nonce in the HTTP header for each request.
-You must provide this nonce to Angular so that the framework can render <code>&lt;style&gt;</code> elements.
-You can set the nonce for Angular in one of the following ways:</p>
+  </div><p>在提供 Angular 应用服务时，服务器应在每个请求的 HTTP 头中包含一个随机生成的 nonce。你必须把这个 nonce 提供给 Angular，以便框架能够渲染 <code>&lt;style&gt;</code> 元素。你可以通过以下方式之一为 Angular 设置该 nonce：</p>
 
     <ol class="docs-ordered-list">
       <li>使用 <a href="/api/core/CSP_NONCE"><code>CSP_NONCE</code></a> 注入令牌提供 nonce。如果您在运行时可以访问 nonce 并希望能够缓存 <code>index.html</code>，请使用此方法。</li>
@@ -252,7 +250,7 @@ You can set the nonce for Angular in one of the following ways:</p>
     </div>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> If you want to <a href="/tools/cli/build#critical-css-inlining">inline the critical CSS</a> of your application, you can not use the <a href="/api/core/CSP_NONCE"><code>CSP_NONCE</code></a> token, and should prefer the <code>security.autoCsp</code> option in the <a href="reference/configs/workspace-config#extra-build-and-test-options">workspace configuration</a> or set the <code>ngCspNonce</code> attribute on the root application element.</p>
+        <p><strong>注意：</strong>如果您想要<a href="/tools/cli/build#critical-css-inlining">内联应用的临界 CSS</a>，则不能使用 <a href="/api/core/CSP_NONCE"><code>CSP_NONCE</code></a> 令牌，而应优先使用<a href="reference/configs/workspace-config#extra-build-and-test-options">工作区配置</a>中的 <code>security.autoCsp</code> 选项，或在根应用元素上设置 <code>ngCspNonce</code> 属性。</p>
       </div>
       <p>详情</p>
 
@@ -277,7 +275,7 @@ You can set the nonce for Angular in one of the following ways:</p>
 <tr>
 <td align="left"><code>Angular 本身仅需要这些设置即可正常运行。
 随着项目的增长，你可能需要扩展 CSP 设置以适应特定于你的应用的额外特性。</code></td>
-<td align="left">Allows the page to load JavaScript from the same origin (<code>&#39;self&#39;</code>) and scripts inserted by the Angular CLI with the <code>nonce-randomNonceGoesHere</code>. Required only when you enable critical CSS inlining or subresource integrity (which injects an import map to validate dynamically imported chunks), both of which add inline scripts to <code>index.html</code>.</td>
+<td align="left">允许页面从同源（<code>&#39;self&#39;</code>）加载 JavaScript，以及加载 Angular CLI 使用 <code>nonce-randomNonceGoesHere</code> 插入的脚本。仅当你启用关键 CSS 内联或子资源完整性（后者会注入一个 import map 以校验动态导入的块）时才需要，这两者都会向 <code>index.html</code> 添加内联脚本。</td>
 </tr>
 
       </tbody>
@@ -290,20 +288,17 @@ You can set the nonce for Angular in one of the following ways:</p>
   <h4 id="static-hosting-without-per-response-nonces">
     <a href="#static-hosting-without-per-response-nonces" class="docs-anchor" tabindex="-1" aria-label="Link to Static hosting without per-response nonces">Static hosting without per-response nonces</a>
   </h4>
-  <p>If your hosting environment or CDN can replace a placeholder token in cached HTML at the edge (for example, using SSI, ESI, or an edge function), you can build <code>index.html</code> with a placeholder in <code>ngCspNonce</code> (such as <code>&lt;app ngCspNonce=&quot;__CSP_NONCE__&quot;&gt;&lt;/app&gt;</code>) and replace it with a unique nonce on each response.</p>
+  <p>如果你的托管环境或 CDN 能够在边缘替换缓存 HTML 中的占位符令牌（例如使用 SSI、ESI 或边缘函数），你可以构建 <code>index.html</code> 并在 <code>ngCspNonce</code> 中使用占位符（如 <code>&lt;app ngCspNonce=&quot;__CSP_NONCE__&quot;&gt;&lt;/app&gt;</code>），然后在每次响应时将其替换为唯一的 nonce。</p>
 <p>如果你将应用部署到静态主机，且该主机会原样提供 <code>index.html</code> 而不进行边缘转换，请不要硬编码静态 nonce。而应使用以下方法之一：</p>
 
   <h5 id="hash-inline-scripts-with-autocsp">
     <a href="#hash-inline-scripts-with-autocsp" class="docs-anchor" tabindex="-1" aria-label="Link to Hash inline scripts with autoCsp">Hash inline scripts with <code>autoCsp</code></a>
   </h5>
-  <p>Set the <code>security.autoCsp</code> option to <code>true</code> in the <a href="reference/configs/workspace-config#extra-build-and-test-options">workspace configuration</a>.
-At build time, the Angular CLI computes a hash of every inline script in <code>index.html</code>, including the scripts added by critical CSS inlining and subresource integrity.
-The CLI replaces the <code>&lt;script src&gt;</code> elements with a hashed loader script and adds a <code>&lt;meta&gt;</code> tag at the start of <code>&lt;head&gt;</code>:</p>
+  <p>将 <code>security.autoCsp</code> 选项设置为 <code>true</code>，具体在 <a href="reference/configs/workspace-config#extra-build-and-test-options">工作区配置</a> 中。 构建时，Angular CLI 会计算 <code>index.html</code> 中每个内联脚本的哈希，包括由关键 CSS 内联和子资源完整性添加的脚本。 CLI 会把 <code>&lt;script src&gt;</code> 元素替换为带哈希的加载脚本，并在 <code>&lt;head&gt;</code> 开头添加一个 <code>&lt;meta&gt;</code> 标签：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>script-src 'strict-dynamic' 'sha256-...' https: 'unsafe-inline'; object-src 'none'; base-uri 'self';</span></span></code></pre>
-  </div><p>Because hashes depend only on the content of the scripts, <code>index.html</code> remains valid for every visitor and can be cached.
-Browsers that support hashes and <code>&#39;strict-dynamic&#39;</code> ignore the <code>https:</code> and <code>&#39;unsafe-inline&#39;</code> fallback sources.</p>
+  </div><p>由于哈希仅取决于脚本的内容，<code>index.html</code> 对每位访问者都保持有效，因此可以被缓存。支持哈希和 <code>&#39;strict-dynamic&#39;</code> 的浏览器会忽略 <code>https:</code> 和 <code>&#39;unsafe-inline&#39;</code> 回退来源。</p>
 <p>由 <code>autoCsp</code> 生成的策略有以下限制：</p>
 
   <ul class="docs-list">
@@ -317,8 +312,7 @@ Browsers that support hashes and <code>&#39;strict-dynamic&#39;</code> ignore th
   <h5 id="avoid-inline-scripts">
     <a href="#avoid-inline-scripts" class="docs-anchor" tabindex="-1" aria-label="Link to Avoid inline scripts">Avoid inline scripts</a>
   </h5>
-  <p>The Angular CLI only adds inline scripts to <code>index.html</code> for critical CSS inlining and subresource integrity (which emits an import map to carry integrity metadata for dynamic module imports).
-If you set <code>optimization.styles.inlineCritical</code> to <code>false</code> and leave <code>subresourceIntegrity</code> disabled, <code>index.html</code> does not contain inline scripts. You can then configure a <code>Content-Security-Policy</code> header with <code>script-src &#39;self&#39;</code>.</p>
+  <p>Angular CLI 只会为了关键 CSS 内联和子资源完整性（会发出一个 import map，为动态模块导入携带完整性元数据）而向 <code>index.html</code> 添加内联脚本。如果将 <code>optimization.styles.inlineCritical</code> 设为 <code>false</code> 并保持 <code>subresourceIntegrity</code> 处于禁用状态，<code>index.html</code> 就不会包含内联脚本。此时你可以配置一个 <code>Content-Security-Policy</code> 响应头，并使用 <code>script-src &#39;self&#39;</code>。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>注意：</strong> 禁用关键 CSS 内联会拖慢应用的首次渲染，而禁用子资源完整性则会移除脚本完整性校验。</p>
@@ -327,9 +321,7 @@ If you set <code>optimization.styles.inlineCritical</code> to <code>false</code>
   <h5 id="configure-styles-for-static-hosting">
     <a href="#configure-styles-for-static-hosting" class="docs-anchor" tabindex="-1" aria-label="Link to Configure styles for static hosting">Configure styles for static hosting</a>
   </h5>
-  <p>Angular inserts <code>&lt;style&gt;</code> elements for component styles at runtime, and critical CSS inlining adds a <code>&lt;style&gt;</code> element to <code>index.html</code>.
-Neither <code>autoCsp</code> nor disabling inline scripts covers these styles. Without a per-response nonce, allow them by adding <code>&#39;unsafe-inline&#39;</code> to <code>style-src</code>.
-For example, if your build avoids inline scripts, configure your host to send the following header:</p>
+  <p>Angular 会在运行时为组件样式插入 <code>&lt;style&gt;</code> 元素，而关键 CSS 内联会向 <code>index.html</code> 添加一个 <code>&lt;style&gt;</code> 元素。 <code>autoCsp</code> 和禁用内联脚本都无法覆盖这些样式。如果没有按响应生成的 nonce，请通过向 <code>style-src</code> 添加 <code>&#39;unsafe-inline&#39;</code> 来允许它们。 例如，如果你的构建避免了内联脚本，请配置你的主机发送以下响应头：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>default-src 'self'; style-src 'self' 'unsafe-inline';</span></span></code></pre>
@@ -605,7 +597,7 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
   <h3 id="configuring-trusted-proxy-headers">
     <a href="#configuring-trusted-proxy-headers" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring trusted proxy headers">配置受信任的代理头</a>
   </h3>
-  <p>By default, Angular ignores the standard <code>Forwarded</code> header and all <code>X-Forwarded-*</code> headers. If your application is behind a trusted reverse proxy (like a load balancer) that sets these headers, you can configure Angular to trust them.</p>
+  <p>默认情况下，Angular 会忽略标准的 <code>Forwarded</code> 头以及所有 <code>X-Forwarded-*</code> 头。如果你的应用位于会设置这些头的可信反向代理（如负载均衡器）之后，你可以配置 Angular 信任它们。</p>
 <p>如果信任 <code>Forwarded</code> 标头，则会提取其 <code>host</code> 和 <code>proto</code> 参数，并优先于相应的 <code>x-forwarded-host</code> 和 <code>x-forwarded-proto</code> 标头。</p>
 <p>你可以在初始化应用引擎时配置 <code>trustProxyHeaders</code>：</p>
 <div class="docs-code">
@@ -627,11 +619,10 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> NG_TRUST_PROXY_HEADERS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"X-FORWARDED-HOST,X-FORWARDED-PREFIX"</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Only enable <code>trustProxyHeaders</code> if your application is behind a trusted proxy that strictly validates or overrides these headers. Otherwise, attackers can spoof these headers to cause <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">Server-Side Request Forgery (SSRF)</a> attacks.</p>
+        <p><strong>重要：</strong>仅当您的应用位于会严格验证或覆盖这些标头的可信代理之后时，才启用 <code>trustProxyHeaders</code>。否则，攻击者可以伪造这些标头，从而发起<a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">服务端请求伪造（SSRF）</a>攻击。</p>
       </div>
       
   <h2 id="auditing-angular-applications">
     <a href="#auditing-angular-applications" class="docs-anchor" tabindex="-1" aria-label="Link to Auditing Angular applications">审计 Angular 应用</a>
   </h2>
-  <p>Angular applications must follow the same security principles as regular web applications, and must be audited as such.
-Angular-specific APIs that should be audited in a security review, such as the <a href="#trusting-safe-values"><em>bypassSecurityTrust</em></a> methods, are marked in the documentation as security sensitive.</p>
+  <p>Angular 应用必须遵循与普通 Web 应用相同的安全原则，并且必须按此原则进行审计。Angular 专有的、应在安全审查中审计的 API（例如 <a href="#trusting-safe-values"><em>bypassSecurityTrust</em></a> 系列方法）在文档中标记为安全敏感。</p>

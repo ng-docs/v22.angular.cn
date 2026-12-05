@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>Signal Forms' field state allows you to react to user interactions by providing reactive signals for validation status (such as <code>valid</code>, <code>invalid</code>, <code>errors</code>), interaction tracking (such as <code>touched</code>, <code>dirty</code>), and availability (such as <code>disabled</code>, <code>hidden</code>).</p>
+    <p>Signal Forms 的字段状态让你能够对用户交互做出反应，它为校验状态（如 <code>valid</code>、<code>invalid</code>、<code>errors</code>）、交互跟踪（如 <code>touched</code>、<code>dirty</code>）和可用性（如 <code>disabled</code>、<code>hidden</code>）提供响应式 signal。</p>
 
   <h2 id="understanding-field-state">
     <a href="#understanding-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding field state">Understanding field state</a>
@@ -21,7 +21,7 @@
   <h3 id="accessing-field-state">
     <a href="#accessing-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing field state">访问字段状态</a>
   </h3>
-  <p>When you call any field in the field tree as a function (like <a href="api/forms/signals/FieldState"><code>form.email()</code></a>), it returns a <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> object containing reactive signals that track the field's validation, interaction, and availability state. For example, the <code>invalid()</code> signal tells you whether the field has validation errors:</p>
+  <p>当你把字段树中的任意字段作为函数调用时（如 <a href="api/forms/signals/FieldState"><code>form.email()</code></a>），它会返回一个 <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> 对象，其中包含跟踪该字段校验、交互和可用性状态的响应式信号。例如，<code>invalid()</code> 信号会告诉你该字段是否存在校验错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -134,7 +134,7 @@
   <p>验证状态信号告诉你字段是否有效以及它包含哪些错误。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> This guide focuses on <strong>using</strong> validation state in your templates and logic (such as reading <code>valid()</code>, <code>invalid()</code>, <code>errors()</code> to display feedback). For information on <strong>defining</strong> validation rules and creating custom validators, see the <a href="guide/forms/signals/validation">Validation guide</a>.</p>
+        <p><strong>注意：</strong> 本指南侧重于在模板和逻辑中<strong>使用</strong>校验状态（例如读取 <code>valid()</code>、<code>invalid()</code>、<code>errors()</code> 以显示反馈）。有关<strong>定义</strong>校验规则和创建自定义校验器的信息，请参阅<a href="guide/forms/signals/validation">校验指南</a>。</p>
       </div>
       
   <h3 id="checking-validity">
@@ -182,7 +182,7 @@
       </tbody>
     </table>
   </div>
-  <p>When checking validity in code, use <code>invalid()</code> instead of <code>!valid()</code> if you want to distinguish between "has errors" and "validation pending." The reason for this is that both <code>valid()</code> and <code>invalid()</code> can be <code>false</code> simultaneously when async validation is pending because the field isn't valid yet since validation not complete and is also isn't invalid since no errors have been found yet.</p>
+  <p>在代码中检查有效性时，如果你想区分「有错误」和「验证待定」，请使用 <code>invalid()</code> 而不是 <code>!valid()</code>。原因是，当异步验证待定时，<code>valid()</code> 和 <code>invalid()</code> 可能同时为 <code>false</code>，因为验证尚未完成所以字段还不有效，而由于尚未发现错误所以也还不无效。</p>
 
   <h3 id="reading-validation-errors">
     <a href="#reading-validation-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Reading validation errors">读取验证错误</a>
@@ -281,8 +281,8 @@
   <h3 id="touched-state">
     <a href="#touched-state" class="docs-anchor" tabindex="-1" aria-label="Link to Touched state">touched 状态</a>
   </h3>
-  <p>The <code>touched()</code> signal tracks whether a user has focused and then blurred a field, or whether the field has been marked as touched programmatically. Only interactive fields can become touched; hidden, disabled, and readonly fields don't become touched from user interactions or <code>markAsTouched()</code>.</p>
-<p>When you need a section-level action to reveal validation errors within that section, call <code>markAsTouched()</code> on the section field. The default value of <code>skipDescendants</code> is <code>false</code>, so the call marks the section field and each descendant field as touched.</p>
+  <p><code>touched()</code> 信号跟踪用户是否曾聚焦然后失焦某个字段，或该字段是否被以编程方式标记为 touched。只有可交互字段才会变为 touched；隐藏、禁用和只读字段不会因用户交互或 <code>markAsTouched()</code> 而变为 touched。</p>
+<p>当你需要某个分区级操作来揭示该分区内的校验错误时，请在该分区字段上调用 <code>markAsTouched()</code>。<code>skipDescendants</code> 的默认值为 <code>false</code>，因此该调用会将分区字段及每个后代字段都标记为已触碰。</p>
 <p>例如，结账流程可以在允许用户继续下一步之前验证配送部分：</p>
 <div class="docs-code">
     
@@ -341,7 +341,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.showPayment.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When <code>continueToPayment()</code> calls <code>markAsTouched()</code> on <code>checkoutForm.shipping()</code>, it uses the default <code>skipDescendants: false</code> behavior. Angular marks <code>shipping</code>, <code>shipping.name</code>, and <code>shipping.address</code> as touched, so the child <code>touched() &amp;&amp; invalid()</code> error messages become visible before the whole form is submitted.</p>
+  </div><p>当 <code>continueToPayment()</code> 对 <code>checkoutForm.shipping()</code> 调用 <code>markAsTouched()</code> 时，它使用默认的 <code>skipDescendants: false</code> 行为。Angular 会将 <code>shipping</code>、<code>shipping.name</code> 和 <code>shipping.address</code> 标记为 touched，因此在提交整个表单之前，子字段的 <code>touched() &amp;&amp; invalid()</code> 错误消息就会显示出来。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>注意：</strong>仅当接收该调用的字段应变为已触碰、而不改变其后代的触碰状态时，才传入 <code>{skipDescendants: true}</code>。</p>
@@ -350,7 +350,7 @@
   <h3 id="dirty-state">
     <a href="#dirty-state" class="docs-anchor" tabindex="-1" aria-label="Link to Dirty state">Dirty state</a>
   </h3>
-  <p>Forms often need to detect whether data has actually changed - for example, to warn users about unsaved changes or to enable a save button only when necessary. The <code>dirty()</code> signal tracks whether the user has modified the field.</p>
+  <p>表单常常需要检测数据是否确实发生了变化 —— 例如提醒用户有未保存的更改，或仅在必要时启用保存按钮。<code>dirty()</code> 信号会跟踪用户是否修改了该字段。</p>
 <p>当用户修改交互式字段的值时，<code>dirty()</code> signal 会变为 <code>true</code>，并且即使值被改回与初始值一致，它仍保持 <code>true</code>：</p>
 <div class="docs-code">
     
@@ -389,11 +389,11 @@
       <tbody>
         <tr>
 <td><code>touched()</code></td>
-<td>User has focused and blurred an interactive field, or the field was marked as touched programmatically</td>
+<td>用户已聚焦并失焦某个交互式字段，或该字段被以编程方式标记为已触碰</td>
 </tr>
 <tr>
 <td><code>dirty()</code></td>
-<td>User has modified an interactive field (even if they never blurred it, and even if the current value matches the initial value)</td>
+<td>用户已修改某个交互式字段（即使从未失焦，即使当前值与初始值相同）</td>
 </tr>
 
       </tbody>
@@ -477,7 +477,7 @@
 <li><code>value()</code> - 一个信号，包含规则所应用字段的值</li>
 
   </ul>
-  <p>Disabled fields don't contribute to the parent form's validation state. Even if a disabled field would be invalid, the parent form can still be valid. The <a href="/api/forms/signals/disabled"><code>disabled()</code></a> state affects interactivity and validation, but does not change the field's value.</p>
+  <p>被禁用的字段不会影响父表单的校验状态。即使被禁用的字段本身无效，父表单仍然可以是有效的。<a href="/api/forms/signals/disabled"><code>disabled()</code></a> 状态会影响交互性和校验，但不会改变字段的值。</p>
 
   <h3 id="hidden-fields">
     <a href="#hidden-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Hidden fields">隐藏字段</a>
@@ -953,13 +953,13 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Send data to server</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When you use <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> with a form that has a <code>submission</code> option, submitting the form automatically calls the <a href="/api/forms/signals/submit"><code>submit()</code></a> function, which marks all fields as touched (revealing validation errors) and executes your <code>action</code> callback if the form is valid.</p>
-<p>You can also submit a form manually, without using the directive, by calling <code>submit(this.registrationForm)</code>. When explicitly calling the <a href="/api/forms/signals/submit"><code>submit</code></a> function like this, you can pass a <a href="/api/forms/signals/FormSubmitOptions"><code>FormSubmitOptions</code></a> to override the default <code>submission</code> logic for the form: <code>submit(this.registrationForm, {action: () =&gt; /* ... */ })</code>.</p>
+  </div><p>当您将 <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 与具有 <code>submission</code> 选项的表单一起使用时，提交表单会自动调用 <a href="/api/forms/signals/submit"><code>submit()</code></a> 函数，该函数会将所有字段标记为已触碰（显示验证错误），并在表单有效时执行您的 <code>action</code> 回调。</p>
+<p>你也可以不使用该指令，通过调用 <code>submit(this.registrationForm)</code> 手动提交表单。像这样显式调用 <a href="/api/forms/signals/submit"><code>submit</code></a> 函数时，你可以传入一个 <a href="/api/forms/signals/FormSubmitOptions"><code>FormSubmitOptions</code></a>，以覆盖表单默认的 <code>submission</code> 逻辑：<code>submit(this.registrationForm, {action: () =&gt; /* ... */ })</code>。</p>
 
   <h4 id="resetting-forms-after-submission">
     <a href="#resetting-forms-after-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Resetting forms after submission">提交后重置表单</a>
   </h4>
-  <p>After successfully submitting a form, you may want to return it to its initial state - clearing both user interaction history and field values. The <code>reset()</code> method clears the touched and dirty flags. You can also pass an optional value to <code>reset()</code> to update the model data:</p>
+  <p>成功提交表单后，你可能希望将其恢复为初始状态——同时清除用户交互记录和字段值。<code>reset()</code> 方法会清除 touched 和 dirty 标志。你还可以向 <code>reset()</code> 传入一个可选值来更新模型数据：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Contact</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -1068,8 +1068,8 @@
   <h3 id="custom-controls">
     <a href="#custom-controls" class="docs-anchor" tabindex="-1" aria-label="Link to Custom controls">自定义控件</a>
   </h3>
-  <p>By default, calling <code>focusBoundControl()</code> on a custom control focuses the control's host element, which usually cannot receive focus. A custom control can contain multiple native inputs. For example, a date picker can contain separate day, month, and year fields. As a result, Angular cannot determine which element should receive focus or what action to perform.</p>
-<p>To support programmatic focus in a custom control, implement a <code>focus()</code> method. When <code>focusBoundControl()</code> is called on the field state associated with a custom control, Angular calls the control's <code>focus()</code> method if one is present.</p>
+  <p>默认情况下，对自定义控件调用 <code>focusBoundControl()</code> 会聚焦该控件的宿主元素，而宿主元素通常无法获得焦点。一个自定义控件可能包含多个原生输入。例如，日期选择器可能包含单独的日、月、年字段。因此，Angular 无法确定哪个元素应获得焦点，或应执行什么操作。</p>
+<p>为了在自定义控件中支持以编程方式聚焦，请实现 <code>focus()</code> 方法。当对与自定义控件关联的字段状态调用 <code>focusBoundControl()</code> 时，如果该控件存在 <code>focus()</code> 方法，Angular 会调用它。</p>
 <p>考虑一个自定义密码输入框：</p>
 <div class="docs-code">
     

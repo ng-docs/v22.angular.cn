@@ -40,10 +40,7 @@
   <h3 id="entering-and-leaving-elements">
     <a href="#entering-and-leaving-elements" class="docs-anchor" tabindex="-1" aria-label="Link to Entering and Leaving Elements">进入和离开元素</a>
   </h3>
-  <p>Not all elements can be queried via the <code>:enter</code> and <code>:leave</code> tokens, the only ones
-that can are those that Angular assumes can enter/leave based on their own logic
-(if their insertion/removal is simply a consequence of that of their parent they
-should be queried via a different token in their parent's <code>:enter</code>/<code>:leave</code> transitions).</p>
+  <p>并非所有元素都能通过 <code>:enter</code> 和 <code>:leave</code> 令牌进行查询，唯一可以的是那些 Angular 假定能根据自身逻辑进入/离开的元素（如果它们的插入/移除只是其父级插入/移除的结果，则应在父级的 <code>:enter</code>/<code>:leave</code> 过渡中通过不同的令牌进行查询）。</p>
 <p>Angular 假定可以基于自身逻辑进入/离开的元素（因此也是唯一可通过 <code>:enter</code> 和 <code>:leave</code> token 查询的元素）是：</p>
 
   <ul class="docs-list">
@@ -51,9 +48,7 @@ should be queried via a different token in their parent's <code>:enter</code>/<c
 <li>Those that have a structural directive (which, under the hood, are a subset of the above ones)</li>
 
   </ul>
-  <div class="docs-alert docs-alert-helpful"><p> Note that elements will be successfully queried via <code>:enter</code>/<code>:leave</code> even if their
- insertion/removal is not done manually via <code>ViewContainerRef</code>or caused by their structural
- directive (e.g. they enter/exit alongside their parent).</p>
+  <div class="docs-alert docs-alert-helpful"><p>请注意，即使元素的插入/移除不是通过 <code>ViewContainerRef</code> 手动完成，也不是由其结构指令导致（例如它们随父元素一同进入/退出），这些元素仍能通过 <code>:enter</code>/<code>:leave</code> 被成功查询到。</p>
 </div><div class="docs-alert docs-alert-important"><p>前面所述内容有一个例外：除了根据自身逻辑进入/离开的元素之外，带有动画触发器的元素在其父元素也离开时，始终可以通过 <code>:leave</code> 查询到。</p>
 </div>
   <h3 id="usage-example">

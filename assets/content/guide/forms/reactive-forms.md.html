@@ -283,7 +283,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (submit event)">
     <div class="docs-code-header"><h3>profile-editor.component.html (submit event)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroupDirective">formGroup</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"profileForm"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (ngSubmit)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onSubmit()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>The <code>onSubmit()</code> method in the <code>ProfileEditor</code> component captures the current value of <code>profileForm</code>. Use <a href="/api/core/output"><code>output()</code></a> to keep the form encapsulated and to provide the form value outside the component. The following example uses <code>console.warn</code> to log a message to the browser console.</p>
+  </div><p><code>ProfileEditor</code> 组件中的 <code>onSubmit()</code> 方法会捕获 <code>profileForm</code> 的当前值。使用 <a href="/api/core/output"><code>output()</code></a> 可以保持表单的封装性，并向组件外部提供表单值。下面的示例使用 <code>console.warn</code> 向浏览器控制台记录一条消息。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (submit method)">
     <div class="docs-code-header"><h3>profile-editor.component.ts (submit method)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSubmit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -504,7 +504,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
     <a href="#generate-form-controls" class="docs-anchor" tabindex="-1" aria-label="Link to Generate form controls">生成表单控件</a>
   </h3>
   
-      <p>The <a href="/api/forms/FormBuilder"><code>FormBuilder</code></a> service has four methods: <code>control()</code>, <code>group()</code>, <code>record()</code>, and <code>array()</code>. These are factory methods for generating instances in your component classes including form controls, form groups, form records, and form arrays. Use the <code>group</code> method to create the <code>profileForm</code> controls.</p>
+      <p><a href="/api/forms/FormBuilder"><code>FormBuilder</code></a> 服务有四个方法：<code>control()</code>、<code>group()</code>、<code>record()</code> 和 <code>array()</code>。它们是在组件类中生成实例的工厂方法，涵盖表单控件、表单组、表单记录和表单数组。使用 <code>group</code> 方法创建 <code>profileForm</code> 控件。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (form builder)">
     <div class="docs-code-header"><h3>profile-editor.component.ts (form builder)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -723,7 +723,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
     <a href="#display-the-form-array-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Display the form array in the template">在模板中显示表单数组</a>
   </h3>
   
-      <p>To attach the aliases from your form model, you must add it to the template. Similar to the <a href="/api/forms/FormGroupName"><code>formGroupName</code></a> input provided by <a href="/api/forms/FormGroupName"><code>FormGroupName</code></a>, <a href="/api/forms/FormArrayName"><code>formArrayName</code></a> binds communication from the form array instance to the template with <a href="/api/forms/FormArrayName"><code>FormArrayName</code></a>.</p>
+      <p>要附加表单模型中的别名，必须将其添加到模板中。与 <a href="/api/forms/FormGroupName"><code>FormGroupName</code></a> 提供的 <a href="/api/forms/FormGroupName"><code>formGroupName</code></a> 输入类似，<a href="/api/forms/FormArrayName"><code>formArrayName</code></a> 通过 <a href="/api/forms/FormArrayName"><code>FormArrayName</code></a> 将表单数组实例的通信绑定到模板。</p>
 <p>在 <code>&lt;div&gt;</code> 关闭 <code>formGroupName</code> 元素后，添加以下模板 HTML。</p>
 <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (aliases form array template)">
     <div class="docs-code-header"><h3>profile-editor.component.html (aliases form array template)</h3></div>
@@ -743,7 +743,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
 <p>每次添加新的别名实例时，新的表单数组实例都会根据索引提供其控件。这使你可以在计算根控件的状态和值时跟踪每个单独的控件。</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> In zoneless applications, mutating a reactive forms model (for example calling <a href="/api/forms/FormArray#push"><code>FormArray.push()</code></a>) does not automatically schedule component change detection. If your template depends on structural model changes such as <code>aliases.controls</code>, make sure the component notifies Angular to run change detection, for example by bridging a forms observable to <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>:</p>
+        <p><strong>注意：</strong> 在无 Zone 应用中，修改响应式表单模型（例如调用 <a href="/api/forms/FormArray#push"><code>FormArray.push()</code></a>）不会自动调度组件变更检测。如果你的模板依赖于诸如 <code>aliases.controls</code> 之类的结构模型变化，请确保组件通知 Angular 运行变更检测，例如通过将 forms observable 桥接到 <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>：</p>
       </div>
       <div class="docs-code">
     
@@ -805,8 +805,7 @@ See the <a href="guide/forms">表单概览</a> for detailed comparisons between 
   <h2 id="unified-control-state-change-events">
     <a href="#unified-control-state-change-events" class="docs-anchor" tabindex="-1" aria-label="Link to Unified control state change events">响应式表单 API 概览</a>
   </h2>
-  <p>All form controls expose a single unified stream of <strong>control state change events</strong> through the <code>events</code> observable on <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a> (<a href="/api/forms/FormControl"><code>FormControl</code></a>, <a href="/api/forms/FormGroup"><code>FormGroup</code></a>, <a href="/api/forms/FormArray"><code>FormArray</code></a>, and <a href="/api/forms/FormRecord"><code>FormRecord</code></a>).
-This unified stream lets you react to <strong>value</strong>, <strong>status</strong>, <strong>pristine</strong>, <strong>touched</strong>, and <strong>reset</strong> state changes, as well as <strong>form-level actions</strong> such as <strong>submit</strong>, allowing you to handle all updates with a single subscription instead of wiring multiple observables.</p>
+  <p>所有表单控件都暴露单一的、统一的 <strong>控件状态变更事件</strong> 流，可通过 <code>events</code> 可观察对象获取，适用于 <a href="/api/forms/AbstractControl"><code>AbstractControl</code></a>（<a href="/api/forms/FormControl"><code>FormControl</code></a>、<a href="/api/forms/FormGroup"><code>FormGroup</code></a>、<a href="/api/forms/FormArray"><code>FormArray</code></a> 和 <a href="/api/forms/FormRecord"><code>FormRecord</code></a>）。这个统一的流让你可以响应 <strong>值</strong>、<strong>状态</strong>、<strong>原始</strong>、<strong>已触碰</strong> 和 <strong>重置</strong> 状态变更，以及 <strong>表单级操作</strong>，例如 <strong>提交</strong>，让你只需一次订阅即可处理所有更新，而无需连接多个可观察对象。</p>
 
   <h3 id="event-types">
     <a href="#event-types" class="docs-anchor" tabindex="-1" aria-label="Link to Event types">事件类型</a>
@@ -974,7 +973,7 @@ This unified stream lets you react to <strong>value</strong>, <strong>status</st
   <h3 id="understanding-event-emission">
     <a href="#understanding-event-emission" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding event emission">Understanding event emission</a>
   </h3>
-  <p>By default <code>emitEvent: true</code>, any change to a control emits events through the <code>valueChanges</code> and <code>statusChanges</code> observables. Setting <code>emitEvent: false</code> suppresses these emissions, which is useful when setting values programmatically without triggering reactive behavior like auto-save, avoiding circular updates between controls, or performing bulk updates where events should emit only once at the end.</p>
+  <p>默认情况下为 <code>emitEvent: true</code>，对控件的任何更改都会通过 <code>valueChanges</code> 和 <code>statusChanges</code> 可观察对象发出事件。将 <code>emitEvent: false</code> 可抑制这些发射，适用于以编程方式设置值而不触发自动保存等响应式行为、避免控件之间出现循环更新，或执行批量更新且事件只应在末尾发射一次的场景。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -1000,7 +999,7 @@ This unified stream lets you react to <strong>value</strong>, <strong>status</st
   <h3 id="understanding-propagation-control">
     <a href="#understanding-propagation-control" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding propagation control">Understanding propagation control</a>
   </h3>
-  <p>By default <code>onlySelf: false</code>, updates cascade to parent controls, recalculating their values and validation status. Setting <code>onlySelf: true</code> isolates the update to the current control, preventing parent notification. This is useful for batch operations where you want to manually trigger the parent update once.</p>
+  <p>默认情况下 <code>onlySelf: false</code>，更新会级联到父控件，重新计算它们的值和校验状态。设置 <code>onlySelf: true</code> 会将更新隔离在当前控件内，阻止通知父控件。这对于希望手动触发一次父控件更新的批量操作很有用。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updatePostalCodeValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(country: string) {</span></span>

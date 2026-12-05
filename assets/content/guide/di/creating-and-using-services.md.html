@@ -109,7 +109,7 @@
   </h3>
   <p>如果你需要控制单例的创建方式，例如根据环境换入不同的实现，请传入一个 <code>factory</code> 函数。</p>
 <p>该工厂会在<a href="guide/di/dependency-injection-context">注入上下文</a>中运行，因此你可以在其中使用 <a href="api/core/inject"><code>inject()</code></a> 读取其他依赖。</p>
-<p>The following <code>Analytics</code> service is a no-op locally so events don't pollute the console during development. In production, the factory reads an <code>ANALYTICS_ENABLED</code> token and returns a <code>GoogleAnalytics</code> subclass that forwards events to the real tracker:</p>
+<p>下面的 <code>Analytics</code> 服务在本地是空实现，这样开发期间事件就不会污染控制台。在生产环境中，工厂会读取 <code>ANALYTICS_ENABLED</code> 令牌，并返回一个将事件转发给真实跟踪器的 <code>GoogleAnalytics</code> 子类：</p>
 <div class="docs-code" header="src/app/analytics.ts">
     <div class="docs-code-header"><h3>src/app/analytics.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

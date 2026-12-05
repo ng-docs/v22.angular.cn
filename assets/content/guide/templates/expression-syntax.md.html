@@ -318,13 +318,12 @@
   <h3 id="safe-navigation-migration">
     <a href="#safe-navigation-migration" class="docs-anchor" tabindex="-1" aria-label="Link to Safe navigation migration">Safe navigation migration</a>
   </h3>
-  <p>Prior to Angular 22, the optional chaining operator (<code>?.</code>) returned <code>null</code> when the left-hand side is <code>null</code> or <code>undefined</code>, whereas standard JavaScript's <code>?.</code> returns <code>undefined</code>.
-Since Angular 22, the optional chaining operator behavior in Angular expressions is aligned with the standard JavaScript behavior.</p>
+  <p>在 Angular 22 之前，可选链运算符（<code>?.</code>）在左侧为 <code>null</code> 或 <code>undefined</code> 时返回 <code>null</code>，而标准 JavaScript 的 <code>?.</code> 返回 <code>undefined</code>。自 Angular 22 起，Angular 表达式中可选链运算符的行为已与标准 JavaScript 行为对齐。</p>
 <p>在迁移到 v22 期间，<code>ng update</code> schematic 会向现有表达式添加 <code>$safeNavigationMigration</code> 函数，以保留之前的行为。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ $safeNavigationMigration(foo?.bar) }}</span></span></code></pre>
-  </div><p><code>$safeNavigationMigration</code> is a <strong>temporary migration aid only</strong>. It instructs the compiler to compile the wrapped safe-navigation expression using the legacy null-returning semantics rather than the standard JavaScript <code>?.</code> semantics. It is not a real function and cannot be called from TypeScript.</p>
+  </div><p><code>$safeNavigationMigration</code> <strong>仅是临时的迁移辅助手段</strong>。它指示编译器使用旧式返回 null 的语义而非标准 JavaScript <code>?.</code> 语义来编译被包裹的安全导航表达式。它不是真正的函数，无法从 TypeScript 中调用。</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>注意：</strong>建议迁移表达式，使其不再依赖 <code>null</code> 与 <code>undefined</code> 的区别，以便可以移除 <code>$safeNavigationMigration</code>。此函数可能会在 Angular 的未来版本中移除。</p>
