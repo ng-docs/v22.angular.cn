@@ -1,0 +1,80 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Invalid Injection Token</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0204.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>This error occurs when Angular cannot resolve a dependency for a class during dependency injection. This most commonly affects classes using constructor injection, where Angular relies on TypeScript metadata to determine parameter types.</p>
+<p>The most common causes are:</p>
+
+    <ol class="docs-ordered-list">
+      <li>A service class is missing the <a href="/api/core/Service"><code>@Service()</code></a> or the <a href="/api/core/Injectable"><code>@Injectable</code></a> decorator</li>
+<li>An <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> lacks a proper provider definition</li>
+<li>无法解析构造函数参数</li>
+
+    </ol>
+    
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> The <code>inject()</code> function takes an explicit token, so the "unresolvable parameter" scenario does not apply to it directly. However, if the injected class itself is missing <a href="/api/core/Service"><code>@Service()</code></a> and has its own constructor dependencies, the error can still occur.</p>
+      </div>
+      
+  <h2 id="common-scenarios">
+    <a href="#common-scenarios" class="docs-anchor" tabindex="-1" aria-label="Link to Common scenarios">Common scenarios</a>
+  </h2>
+  
+  <h3 id="missing-service-decorator">
+    <a href="#missing-service-decorator" class="docs-anchor" tabindex="-1" aria-label="Link to Missing @Service() decorator">Missing <code>@Service()</code> decorator</a>
+  </h3>
+  <p>When a class has constructor dependencies but lacks the <a href="/api/core/Service"><code>@Service()</code></a> decorator, Angular cannot resolve its parameters:</p>
+<div class="docs-code" header="Missing @Service() decorator">
+    <div class="docs-code-header"><h3>Missing @Service() decorator</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserClient</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> http</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/HttpClient">HttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {} </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Angular can't resolve this</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>Add the <a href="/api/core/Service"><code>@Service()</code></a> decorator to fix this:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserClient</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> http</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/HttpClient">HttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="unresolvable-constructor-parameters">
+    <a href="#unresolvable-constructor-parameters" class="docs-anchor" tabindex="-1" aria-label="Link to Unresolvable constructor parameters">Unresolvable constructor parameters</a>
+  </h3>
+  <p>This error also appears when Angular cannot determine the type of a constructor parameter:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DataStore</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Angular can't resolve 'config' without a provider</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>Ensure all constructor parameters either have providers configured or use <a href="/api/core/Optional"><code>@Optional()</code></a> for optional dependencies.</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
+  </h2>
+  <p>The error message includes details about which token could not be resolved:</p>
+
+  <ul class="docs-list">
+    <li><code>Can&#39;t resolve all parameters for X: (?, ?, ?)</code> — The <code>?</code> marks indicate unresolvable parameters. Check that the class has <a href="/api/core/Service"><code>@Service</code></a> or <a href="/api/core/Injectable"><code>@Injectable()</code></a> and all dependencies have providers.</li>
+<li><code>Token X is missing a ɵprov definition</code> — An <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> was used without configuring a provider. Register the token with a value using <code>{provide: TOKEN, useValue: ...}</code> or add a default factory to the token definition.</li>
+
+  </ul>
+  <p>Work backwards from the error's stack trace to identify where the problematic injection occurs, then verify that:</p>
+
+    <ol class="docs-ordered-list">
+      <li>The class has a <a href="/api/core/Service"><code>@Service</code></a> or <a href="/api/core/Injectable"><code>@Injectable()</code></a> decorator</li>
+<li>所有构造函数参数都有已注册的提供者</li>
+<li>Any <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> has a configured provider or default value</li>
+
+    </ol>
+    

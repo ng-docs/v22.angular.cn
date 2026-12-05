@@ -1,0 +1,91 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Migration from <code>@Injectable</code> to <code>@Service</code></h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/migrations/injectable-to-service.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>This schematic converts eligible <a href="/api/core/Injectable"><code>@Injectable</code></a> classes to the <a href="/api/core/Service"><code>@Service</code></a> decorator, an ergonomic shorthand for <code>@Injectable({providedIn: &#39;root&#39;})</code>.
+It is available as of v22.1, and only migrates classes that are considered safe to migrate.</p>
+<p>使用以下命令运行原理图：</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:service</span></span></code></pre>
+  </div><p>A class declared with <code>providedIn: &#39;root&#39;</code> becomes a <a href="/api/core/Service"><code>@Service</code></a> with no options.</p>
+
+  <h4 id="before">
+    <a href="#before" class="docs-anchor" tabindex="-1" aria-label="Link to Before">一个可注入的服务，提供用于创建控件实例的工厂方法。</a>
+  </h4>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({providedIn: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h4 id="after">
+    <a href="#after" class="docs-anchor" tabindex="-1" aria-label="Link to After">FormRecord</a>
+  </h4>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>A class declared without options is not provided automatically, so the migration keeps that behavior with <code>autoProvided: false</code>.
+You remain responsible for adding it to a <code>providers</code> array, as before.</p>
+
+  <h4 id="no-options-before">
+    <a href="#no-options-before" class="docs-anchor" tabindex="-1" aria-label="Link to Before">一个可注入的服务，提供用于创建控件实例的工厂方法。</a>
+  </h4>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h4 id="no-options-after">
+    <a href="#no-options-after" class="docs-anchor" tabindex="-1" aria-label="Link to After">FormRecord</a>
+  </h4>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({autoProvided: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>For more details, see <a href="guide/di/creating-and-using-services#opting-out-of-automatic-provisioning">Opting out of automatic provisioning</a>.</p>
+
+  <h2 id="configuration-options">
+    <a href="#configuration-options" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration options">配置选项</a>
+  </h2>
+  
+  <h3 id="--path">--path</h3>
+  <p>By default, the migration updates your whole Angular CLI workspace, including test files.
+You can limit the migration to a specific sub-directory using this option.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:service</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --path</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> src/app/sub-component</span></span></code></pre>
+  </div>
+  <h2 id="limitations">
+    <a href="#limitations" class="docs-anchor" tabindex="-1" aria-label="Link to Limitations">局限性</a>
+  </h2>
+  <p>To avoid introducing breakages into your app, the schematic skips a class when:</p>
+
+  <ul class="docs-list">
+    <li>The class, or the closest ancestor in your own source that defines a constructor, injects dependencies through its constructor.</li>
+<li>The <a href="/api/core/Injectable"><code>@Injectable</code></a> decorator receives any option other than <code>providedIn</code>.</li>
+<li>The <code>providedIn</code> option is set to anything other than <code>&#39;root&#39;</code>.</li>
+
+  </ul>
+  <p>When every <a href="/api/core/Injectable"><code>@Injectable</code></a> in a file migrates, the migration removes the <a href="/api/core/Injectable"><code>Injectable</code></a> import.
+A file with both migrated and skipped classes keeps both imports.</p>
+<p>If the migration reports that it did not find any files to migrate, it did not change any file.
+Either it found no <a href="/api/core/Injectable"><code>@Injectable</code></a> class it could convert, or the code is already migrated.
+Constructor injection is the most common reason for a skip, and you can run the <a href="reference/migrations/inject-function">migration to the <code>inject</code> function</a> first, then run this one again.</p>

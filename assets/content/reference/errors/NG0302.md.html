@@ -1,0 +1,58 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">找不到管道</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0302.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    
+    
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=maI2u6Sxk9M&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="Play video"
+        data-video-src="https://www.youtube.com/embed/maI2u6Sxk9M"
+        
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/maI2u6Sxk9M/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <p>Angular 找不到具有此名称的管道。</p>
+<p>模板中引用的<a href="guide/templates/pipes">管道</a>未被正确命名或声明。</p>
+<p>要使用管道，请执行以下操作：</p>
+
+  <ul class="docs-list">
+    <li>确保模板中使用的名称与管道装饰器中定义的名称匹配。</li>
+<li>将管道添加到组件的 <code>imports</code> 数组中，或者，如果管道设置了 <code>standalone: false</code>，则添加管道所属的 <a href="/api/core/NgModule"><code>NgModule</code></a>。</li>
+
+  </ul>
+  
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
+  </h2>
+  <p>使用管道名称来追踪管道的声明和使用位置。</p>
+<p>要解决此错误，请执行以下操作：</p>
+
+  <ul class="docs-list">
+    <li>如果管道是某个 <a href="/api/core/NgModule"><code>NgModule</code></a> 的本地管道，请在管道的装饰器中为其指定一个唯一名称，并在该 <a href="/api/core/NgModule"><code>NgModule</code></a> 中声明它。</li>
+<li>如果管道是独立的，或者声明在另一个 <a href="/api/core/NgModule"><code>NgModule</code></a> 中，请将其添加到独立组件或当前 <a href="/api/core/NgModule"><code>NgModule</code></a> 的 <code>imports</code> 字段中。</li>
+
+  </ul>
+  <p>如果你最近添加了导入或声明，则可能需要重启服务器才能看到这些更改。</p>

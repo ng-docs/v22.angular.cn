@@ -1,0 +1,107 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">将表单连接到模板</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tutorials/signal-forms/steps/2-connect-form-template/README.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+     need to connect your form to the template using the <code>[formField]</code> directive. This creates two-way data binding between your form model and the input elements.</p>
+<p>在本课中，你将学习如何：</p>
+
+  <ul class="docs-list">
+    <li>Import the <a href="/api/forms/signals/FormField"><code>FormField</code></a> directive</li>
+<li>Use the <code>[formField]</code> directive to bind form fields to inputs</li>
+<li>将文本输入框和复选框连接到表单</li>
+<li>在模板中显示表单字段值</li>
+
+  </ul>
+  <p>Let's wire up the template!</p>
+<hr />
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-the-formfield-directive">
+    <a href="#import-the-formfield-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Import the FormField directive">Import the FormField directive</a>
+  </h3>
+  
+      <p>Import the <a href="/api/forms/signals/FormField"><code>FormField</code></a> directive from <code>@angular/forms/signals</code> and add it to your component's imports array:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/FormField">FormField</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./app.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./app.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/FormField">FormField</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="bind-the-email-field">
+    <a href="#bind-the-email-field" class="docs-anchor" tabindex="-1" aria-label="Link to Bind the email field">Bind the email field</a>
+  </h3>
+  
+      <p>In your template, add the <code>[formField]</code> directive to the email input:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loginForm.email"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>The <code>loginForm.email</code> expression accesses the email field from your form.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="bind-the-password-field">
+    <a href="#bind-the-password-field" class="docs-anchor" tabindex="-1" aria-label="Link to Bind the password field">Bind the password field</a>
+  </h3>
+  
+      <p>Add the <code>[formField]</code> directive to the password input:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"password"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loginForm.password"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="bind-the-checkbox-field">
+    <a href="#bind-the-checkbox-field" class="docs-anchor" tabindex="-1" aria-label="Link to Bind the checkbox field">Bind the checkbox field</a>
+  </h3>
+  
+      <p>Add the <code>[formField]</code> directive to the checkbox input:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"checkbox"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loginForm.rememberMe"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-the-form-values">
+    <a href="#display-the-form-values" class="docs-anchor" tabindex="-1" aria-label="Link to Display the form values">Display the form values</a>
+  </h3>
+  
+      <p>Below the form, there's a debug section to show current form values. Display each field value using <code>.value()</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Email: {{ loginForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Password: {{ loginForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">password</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '••••••••'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '(empty)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Remember me: {{ loginForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">rememberMe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Yes'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'No'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>表单字段值是信号，因此显示的值会随你的输入自动更新。</p>
+
+    form to the template and displayed the form values. The <code>[formField]</code> directive handles two-way data binding automatically - as you type, the <code>loginModel</code> signal updates, and the displayed values update immediately.</p>
+<p>Next, you'll learn <a href="/tutorials/signal-forms/3-add-validation">how to add validation to your form</a>!</p>

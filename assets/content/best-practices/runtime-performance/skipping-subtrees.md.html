@@ -1,0 +1,124 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">跳过组件子树</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/best-practices/runtime-performance/skipping-subtrees.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    下，JavaScript 使用可变数据结构，你可以从多个不同的组件中引用它们。Angular 会在你的整个组件树上运行变更检测，以确保你的数据结构的最新的状态反映在 DOM 中。</p>
+<p>对于大多数应用来说，变更检测已经足够快了。然而，当应用具有特别大的组件树时，在整个应用上运行变更检测可能会导致性能问题。你可以通过配置变更检测仅在组件树的子集上运行来解决此问题。</p>
+
+  <h2 id="using-onpush">使用 <code>OnPush</code></h2>
+  <p>OnPush is the default change detection strategy in Angular (since v22). It instructs Angular to run change detection for a component subtree <strong>only</strong> when:</p>
+
+  <ul class="docs-list">
+    <li>The root component of the subtree receives new inputs as the result of a template binding. Angular compares the current and past value of the input with <code>Object.is</code>.</li>
+<li>Angular 在子树的根组件或其任何子组件中处理事件（例如，使用事件绑定、输出绑定或 <a href="/api/core/HostListener"><code>@HostListener</code></a>），无论它们是否使用 OnPush 变更检测。</li>
+<li>A component in the subtree is marked for check, for example with <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ComponentRef.setInput</code></a> or by <a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a>.</li>
+<li>子树中组件模板里读取的信号发生变化。Angular 随后只刷新读取该信号的组件。</li>
+
+  </ul>
+  
+  <h2 id="common-change-detection-scenarios">
+    <a href="#common-change-detection-scenarios" class="docs-anchor" tabindex="-1" aria-label="Link to Common change detection scenarios">常见的变更检测场景</a>
+  </h2>
+  <p>本节检查几个常见的变更检测场景，以阐明 Angular 的行为。</p>
+
+  <h3 id="an-event-is-handled-by-a-component-with-eager-change-detection">
+    <a href="#an-event-is-handled-by-a-component-with-eager-change-detection" class="docs-anchor" tabindex="-1" aria-label="Link to An event is handled by a component with Eager change detection">An event is handled by a component with <code>Eager</code> change detection</a>
+  </h3>
+  <p>If Angular handles an event within a component with the <code>Eager</code> strategy, the framework executes change detection on the entire component tree. Angular will skip descendant component subtrees with roots using <code>OnPush</code>, which have not received new inputs.</p>
+<p>例如，如果我们将 <code>MainComponent</code> 的变更检测策略设置为 <code>OnPush</code>，并且用户与根为 <code>MainComponent</code> 的子树之外的组件进行交互，除非 <code>MainComponent</code> 接收到新的输入，否则 Angular 将检查下图中的所有粉红色组件（<code>AppComponent</code>、<code>HeaderComponent</code>、<code>SearchComponent</code>、<code>ButtonComponent</code>）：</p>
+graph TD;
+    app[AppComponent] --- header[HeaderComponent];
+    app --- main["MainComponent (OnPush)"];
+    header --- search[SearchComponent];
+    header --- button[ButtonComponent];
+    main --- login["LoginComponent (OnPush)"];
+    main --- details[DetailsComponent];
+    event>Event] --- search
+
+class app checkedNode
+class header checkedNode
+class button checkedNode
+class search checkedNode
+class event eventNode
+  <h2 id="an-event-is-handled-by-a-component-with-onpush">
+    <a href="#an-event-is-handled-by-a-component-with-onpush" class="docs-anchor" tabindex="-1" aria-label="Link to An event is handled by a component with OnPush">AppComponent</a>
+  </h2>
+  <p>HeaderComponent</p>
+<p>MainComponent (OnPush)</p>
+graph TD;
+    app[AppComponent] --- header[HeaderComponent];
+    app --- main["MainComponent (OnPush)"];
+    header --- search[SearchComponent];
+    header --- button[ButtonComponent];
+    main --- login["LoginComponent (OnPush)"];
+    main --- details[DetailsComponent];
+    event>Event] --- main
+
+class app checkedNode
+class header checkedNode
+class button checkedNode
+class search checkedNode
+class main checkedNode
+class details checkedNode
+class event eventNode
+  <h2 id="an-event-is-handled-by-a-descendant-of-a-component-with-onpush">
+    <a href="#an-event-is-handled-by-a-descendant-of-a-component-with-onpush" class="docs-anchor" tabindex="-1" aria-label="Link to An event is handled by a descendant of a component with OnPush">SearchComponent</a>
+  </h2>
+  <p>ButtonComponent</p>
+<p>LoginComponent (OnPush)</p>
+graph TD;
+    app[AppComponent] --- header[HeaderComponent];
+    app --- main["MainComponent (OnPush)"];
+    header --- search[SearchComponent];
+    header --- button[ButtonComponent];
+    main --- login["LoginComponent (OnPush)"];
+    main --- details[DetailsComponent];
+    event>Event] --- login
+
+class app checkedNode
+class header checkedNode
+class button checkedNode
+class search checkedNode
+class login checkedNode
+class main checkedNode
+class details checkedNode
+class event eventNode
+  <h2 id="new-inputs-to-component-with-onpush">
+    <a href="#new-inputs-to-component-with-onpush" class="docs-anchor" tabindex="-1" aria-label="Link to New inputs to component with OnPush">DetailsComponent</a>
+  </h2>
+  <p>Event</p>
+<p>事件由具有 OnPush 的组件处理</p>
+graph TD;
+    app[AppComponent] --- header[HeaderComponent];
+    app --- main["MainComponent (OnPush)"];
+    header --- search[SearchComponent];
+    header --- button[ButtonComponent];
+    main --- login["LoginComponent (OnPush)"];
+    main --- details[DetailsComponent];
+    event>Parent passes new input to MainComponent]
+
+class app checkedNode
+class header checkedNode
+class button checkedNode
+class search checkedNode
+class main checkedNode
+class details checkedNode
+class event eventNode
+  <h2 id="edge-cases">
+    <a href="#edge-cases" class="docs-anchor" tabindex="-1" aria-label="Link to Edge cases">如果 Angular 在具有 OnPush 策略的组件中处理事件，则该框架将在整个组件树内执行变更检测。Angular 将忽略根组件使用 OnPush 的组件子树，这些子树未接收到新输入，并且位于处理事件的组件之外。</a>
+  </h2>
+  
+  <ul class="docs-list">
+    <li>例如，如果 Angular 在 <code>MainComponent</code> 中处理事件，则该框架将在整个组件树中运行变更检测。Angular 将忽略根为 <code>LoginComponent</code> 的子树，因为它具有 <code>OnPush</code> 并且事件发生在它的作用域之外。</li>
+<li>AppComponent</li>
+
+  </ul>
+  

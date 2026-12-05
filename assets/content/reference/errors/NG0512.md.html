@@ -1,0 +1,27 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Hydration Missing Text</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0512.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>This error is similar to the <a href="errors/NG0500">error NG0500</a>, but it means Angular's hydration process expected a text node at a specific spot in the DOM and found nothing there. Check the <a href="errors/NG0500">error NG0500</a> page for causes related to direct DOM manipulation.</p>
+
+  <h2 id="a-common-cause-the-server-html-changed-before-hydration">
+    <a href="#a-common-cause-the-server-html-changed-before-hydration" class="docs-anchor" tabindex="-1" aria-label="Link to A common cause: the server HTML changed before hydration">A common cause: the server HTML changed before hydration</a>
+  </h2>
+  <p>Hydration reuses the text nodes that server-side rendering produced. If something removes or merges those text nodes before the browser runs the application, the node Angular looks for is gone.</p>
+<p>Common sources are an HTML minifier, a proxy or CDN that rewrites the response, a browser extension, or application code that writes text with <code>innerHTML</code> outside of Angular.</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
+  </h2>
+  <p>See the <a href="errors/NG0500">error NG0500</a> for tips on debugging causes related to direct DOM manipulation.</p>
+<p>Compare the HTML that the server sent with the HTML that the browser received. Use the page source rather than the element inspector, because the inspector shows the DOM after hydration already ran. If the text is present in the server response but missing in the browser, look for a tool in between that rewrites the HTML.</p>
+<p>If you do not control the HTML for a component, you can add the <code>ngSkipHydration</code> attribute to its host node as a last resort. This disables hydration for that component and its children, and should be considered a bug that needs to be fixed.</p>

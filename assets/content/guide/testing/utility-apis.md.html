@@ -1,0 +1,329 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">测试实用工具 API</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/testing/utility-apis.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+        
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> While this guide is being updated for Vitest, some descriptions and examples of utility APIs are currently presented within the context of Karma/Jasmine. We are actively working to provide Vitest equivalents and updated guidance where applicable.</p>
+      </div>
+      <p>本页介绍了最有用的 Angular 测试特性。</p>
+<p>Angular 测试工具包括 <a href="/api/core/testing/TestBed"><code>TestBed</code></a>、<a href="/api/core/testing/ComponentFixture"><code>ComponentFixture</code></a> 以及一些控制测试环境的函数。
+<a href="#testbed-api-summary"></a><a href="/api/core/testing/TestBed"><code>TestBed</code></a> 和 <a href="#component-fixture-api-summary"></a><a href="/api/core/testing/ComponentFixture"><code>ComponentFixture</code></a> 类将单独介绍。</p>
+<p>下面是独立函数的摘要，按实用程序排序：</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">函数</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">[<code>inject</code>]</td>
+<td align="left">将一个或多个服务从当前的 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 注入器注入到测试函数中。它不能注入由组件本身提供的服务。请参阅关于 <a href="guide/testing/components-scenarios#get-injected-services">debugElement.injector</a> 的讨论。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/core/testing/getTestBed"><code>getTestBed</code></a></td>
+<td align="left">获取 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 的当前实例。通常是不必要的，因为 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 类的静态类方法通常已足够。 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 实例公开了一些很少使用但无法作为静态方法访问的成员。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>For handling complex asynchronous scenarios or testing legacy Zone.js-based applications, see the <a href="guide/testing/zone-js-testing-utilities">Zone.js Testing Utilities</a> guide.</p>
+
+  <h2 id="testbed-class-summary"><code>TestBed</code> 类摘要</h2>
+  <p><a href="/api/core/testing/TestBed"><code>TestBed</code></a> 类是主要的 Angular 测试工具之一。
+它的 API 非常庞大，在您一点一点地探索它之前可能会让人不知所措。
+在尝试理解整个 API 之前，请先阅读本指南的开头部分以掌握基础知识。</p>
+<p>传递给 <code>configureTestingModule</code> 的模块定义是 <a href="/api/core/NgModule"><code>@NgModule</code></a> 元数据属性的一个子集。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/testing/TestModuleMetadata">TestModuleMetadata</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  providers</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[];</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  declarations</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[];</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  imports</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[];</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  schemas</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Array</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/SchemaMetadata">SchemaMetadata</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[]&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>每个覆盖方法都接受一个 <code>MetadataOverride&lt;T&gt;</code>，其中 <code>T</code> 是适合该方法的元数据类型，即 <a href="/api/core/NgModule"><code>@NgModule</code></a>、<a href="/api/core/Component"><code>@Component</code></a>、<a href="/api/core/Directive"><code>@Directive</code></a> 或 <a href="/api/core/Pipe"><code>@Pipe</code></a> 的参数。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/testing/MetadataOverride">MetadataOverride</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  add</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Partial</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  remove</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Partial</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  set</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Partial</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p><a href="/api/core/testing/TestBed"><code>TestBed</code></a> API 由静态类方法组成，这些方法更新或引用 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 的<em>全局</em>实例。</p>
+<p>在内部，所有静态方法都覆盖当前运行时 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 实例的方法，该实例也由 <a href="/api/core/testing/getTestBed"><code>getTestBed()</code></a> 函数返回。</p>
+<p>在 <code>beforeEach()</code> <em>内部</em>调用 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 方法，以确保在每个单独的测试之前都有一个全新的开始。</p>
+<p>以下是最重要的静态方法，按实用程序排序。</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">方法</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>configureTestingModule</code></td>
+<td align="left">The testing shims establish the <a href="guide/testing">initial test environment</a> and a default testing module. The default testing module is configured with basic declaratives and some Angular service substitutes that every tester needs. <br /> Call <code>configureTestingModule</code> to refine the testing module configuration for a particular set of tests by adding and removing imports, declarations (of components, directives, and pipes), and providers.</td>
+</tr>
+<tr>
+<td align="left"><code>compileComponents</code></td>
+<td align="left">Compile the testing module asynchronously after you've finished configuring it. You <strong>must</strong> call this method if <em>any</em> of the testing module components have asynchronously loaded resources (like @defer blocks).</td>
+</tr>
+<tr>
+<td align="left"><code>createComponent&lt;T&gt;</code></td>
+<td align="left">根据当前的 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 配置创建一个类型为 <code>T</code> 的组件实例。调用 <a href="/api/core/createComponent"><code>createComponent</code></a> 后，<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 配置将在当前 spec 的持续时间内被冻结。</td>
+</tr>
+<tr>
+<td align="left"><code>overrideComponent</code></td>
+<td align="left">替换给定组件类的元数据，该组件类可能深深地嵌套在内部模块中。</td>
+</tr>
+<tr>
+<td align="left"><code>overrideDirective</code></td>
+<td align="left">替换给定指令类的元数据，该指令类可能深深地嵌套在内部模块中。</td>
+</tr>
+<tr>
+<td align="left"><code>overridePipe</code></td>
+<td align="left">替换给定管道类的元数据，该管道类可能深深地嵌套在内部模块中。</td>
+</tr>
+<tr>
+<td align="left"><code>overrideModule</code></td>
+<td align="left">替换给定 <a href="/api/core/NgModule"><code>NgModule</code></a> 的元数据。请注意，模块可以导入其他模块。<code>overrideModule</code> 方法可以深入到当前测试模块以修改这些内部模块之一。</td>
+</tr>
+<tr>
+<td align="left"><code>inject</code></td>
+<td align="left">Retrieve a service from the current <a href="/api/core/testing/TestBed"><code>TestBed</code></a> injector. The <code>inject</code> function is often adequate for this purpose. But <code>inject</code> throws an error if it can't provide the service. <br /> What if the service is optional? <br /> The <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject()</code></a> method takes an optional second parameter, the object to return if Angular can't find the provider (<code>null</code> in this example): <code>expect(TestBed.inject(NotProvided, null)).toBeNull();</code> After calling <a href="/api/core/testing/TestBed#inject"><code>TestBed.inject</code></a>, the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration is frozen for the duration of the current spec.</td>
+</tr>
+<tr>
+<td align="left"><code>initTestEnvironment</code></td>
+<td align="left">Initialize the testing environment for the entire test run. <br /> The testing shims call it for you so there is rarely a reason for you to call it yourself. <br /> Call this method <em>exactly once</em>. To change this default in the middle of a test run, call <code>resetTestEnvironment</code> first. <br /> Specify a default Angular testing module and a <a href="/api/core/PlatformRef"><code>PlatformRef</code></a>. Alternatives for non-browser platforms are available in the general form <code>@angular/platform-&lt;platform_name&gt;/testing</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>resetTestEnvironment</code></td>
+<td align="left">Reset the initial test environment, including the default testing module.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>A few of the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> instance methods are not covered by static <a href="/api/core/testing/TestBed"><code>TestBed</code></a> <em>class</em> methods.
+These are rarely needed.</p>
+
+  <h2 id="the-componentfixture">
+    <a href="#the-componentfixture" class="docs-anchor" tabindex="-1" aria-label="Link to The ComponentFixture">The <code>ComponentFixture</code></a>
+  </h2>
+  <p>inject</p>
+<p>The <a href="/api/core/testing/ComponentFixture"><code>ComponentFixture</code></a> properties and methods provide access to the component, its DOM representation, and aspects of its Angular environment.</p>
+
+  <h3 id="componentfixture-properties">
+    <a href="#componentfixture-properties" class="docs-anchor" tabindex="-1" aria-label="Link to ComponentFixture properties"><code>ComponentFixture</code> properties</a>
+  </h3>
+  <p>initTestEnvironment</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">详情</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>componentInstance</code></td>
+<td align="left"><code>TestBed</code> 的一些实例方法没有被静态 <code>TestBed</code> <em>类</em>方法覆盖。
+这些方法很少需要。</td>
+</tr>
+<tr>
+<td align="left"><code>debugElement</code></td>
+<td align="left"><code>TestBed.createComponent&lt;T&gt;</code> 创建组件 <code>T</code> 的实例，并返回该组件的强类型化 <a href="/api/core/testing/ComponentFixture"><code>ComponentFixture</code></a>。</td>
+</tr>
+<tr>
+<td align="left"><code>nativeElement</code></td>
+<td align="left"><code>ComponentFixture</code> 属性</td>
+</tr>
+<tr>
+<td align="left"><code>changeDetectorRef</code></td>
+<td align="left">The <a href="/api/core/ChangeDetectorRef"><code>ChangeDetectorRef</code></a> of the component's host view, not of the component itself. See <a href="guide/zoneless#using-zoneless-in-testbed">Using Zoneless in <code>TestBed</code></a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="componentfixture-methods">详情</h3>
+  <p>The <em>fixture</em> methods cause Angular to perform certain tasks on the component tree.
+Call these methods to trigger Angular behavior in response to simulated user action.</p>
+<p>由 <a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent</code></a> 创建的组件类的实例。</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">方法</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>detectChanges</code></td>
+<td align="left">组件根目录下的原生 DOM 元素。</td>
+</tr>
+<tr>
+<td align="left"><code>autoDetectChanges</code></td>
+<td align="left">Set this to <code>true</code> when you want the fixture to detect changes automatically. <br /> When autodetect is <code>true</code>, the test fixture calls <code>detectChanges</code> immediately after creating the component. Then it listens for pertinent zone events and calls <code>detectChanges</code> accordingly. When your test code modifies component property values directly, you probably still have to call <code>fixture.detectChanges</code> to trigger data binding updates. <br /> The default is <code>true</code> with zoneless change detection (the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> default) and <code>false</code> with Zone-based change detection.</td>
+</tr>
+<tr>
+<td align="left"><code>checkNoChanges</code></td>
+<td align="left"><em>fixture</em> 方法使 Angular 对组件树执行某些任务。
+调用这些方法以响应模拟的用户操作来触发 Angular 行为。</td>
+</tr>
+<tr>
+<td align="left"><code>isStable</code></td>
+<td align="left">方法</td>
+</tr>
+<tr>
+<td align="left"><code>whenStable</code></td>
+<td align="left">detectChanges</td>
+</tr>
+<tr>
+<td align="left"><code>destroy</code></td>
+<td align="left">触发组件销毁。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h4 id="debugelement">
+    <a href="#debugelement" class="docs-anchor" tabindex="-1" aria-label="Link to DebugElement"><code>DebugElement</code></a>
+  </h4>
+  <p>checkNoChanges</p>
+<p>执行变更检测运行，以确保没有待处理的变更。如果有，则抛出异常。</p>
+<p>isStable</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">如果此测试夹具当前<em>稳定</em>，则返回 <code>true</code>。如果存在尚未完成的异步任务，则返回 <code>false</code>。</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>nativeElement</code></td>
+<td align="left">destroy</td>
+</tr>
+<tr>
+<td align="left"><code>query</code></td>
+<td align="left">DebugElement</td>
+</tr>
+<tr>
+<td align="left"><code>queryAll</code></td>
+<td align="left">从由 <code>fixture.debugElement</code> 返回的测试根组件的 <a href="/api/core/DebugElement"><code>DebugElement</code></a>，你可以遍历（并查询）fixture 的整个元素和组件子树。</td>
+</tr>
+<tr>
+<td align="left"><code>injector</code></td>
+<td align="left">宿主依赖注入器。例如，根元素的组件实例注入器。</td>
+</tr>
+<tr>
+<td align="left"><code>componentInstance</code></td>
+<td align="left">元素自身的组件实例（如果有）。</td>
+</tr>
+<tr>
+<td align="left"><code>context</code></td>
+<td align="left">query</td>
+</tr>
+<tr>
+<td align="left"><code>children</code></td>
+<td align="left">queryAll</td>
+</tr>
+<tr>
+<td align="left"><code>parent</code></td>
+<td align="left">injector</td>
+</tr>
+<tr>
+<td align="left"><code>name</code></td>
+<td align="left">元素标签名（如果它是元素）。</td>
+</tr>
+<tr>
+<td align="left"><code>triggerEventHandler</code></td>
+<td align="left">Triggers the event by its name if there is a corresponding listener in the element's <code>listeners</code> collection. The second parameter is the <em>event object</em> expected by the handler. <br /> If the event lacks a listener or there's some other problem, consider calling <code>nativeElement.dispatchEvent(eventObject)</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>listeners</code></td>
+<td align="left">children</td>
+</tr>
+<tr>
+<td align="left"><code>providerTokens</code></td>
+<td align="left">parent</td>
+</tr>
+<tr>
+<td align="left"><code>references</code></td>
+<td align="left">triggerEventHandler</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>如果元素的 <code>listeners</code> 集合中存在相应的侦听器，则按名称触发事件。第二个参数是处理程序期望的<em>事件对象</em>。请参阅 <a href="guide/testing/components-scenarios#trigger-event-handler">triggerEventHandler</a>。<br> 如果事件缺少侦听器或存在其他问题，请考虑调用 <code>nativeElement.dispatchEvent(eventObject)</code>。</p>
+<p>listeners</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Filter for DebugElements with a #content reference</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> contentRefs</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> el.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">queryAll</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">de</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> de.references[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'content'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]);</span></span></code></pre>
+  </div><p>providerTokens</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">此组件的注入器查找令牌。包括组件本身以及组件在其 <code>providers</code> 元数据中列出的令牌。</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="/api/platform-browser/By#all"><code>By.all</code></a></td>
+<td align="left">references</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/platform-browser/By#css"><code>By.css(selector)</code></a></td>
+<td align="left"><code>DebugElement.query(predicate)</code> 和 <code>DebugElement.queryAll(predicate)</code> 方法接受一个谓词，该谓词会过滤源元素的子树以匹配 <code>DebugElement</code>。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/platform-browser/By#directive"><code>By.directive(directive)</code></a></td>
+<td align="left">app/demo/demo.testbed.spec.ts</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Can find DebugElement either by css selector or by directive</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> h2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.debugElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/By">By</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">css</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'h2'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> directive</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.debugElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/By">By</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">directive</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Highlight));</span></span></code></pre>
+  </div>

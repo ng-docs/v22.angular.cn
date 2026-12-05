@@ -1,0 +1,243 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">组件测试基础知识</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/testing/components-basics.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    ngular 应用的所有其他部分不同，组件将 HTML 模板和 TypeScript 类结合在一起。
+组件实际上是模板和类<em>协同工作</em>的产物。
+为了充分地测试组件，你应该测试它们是否按预期协同工作。</p>
+<p>此类测试需要像 Angular 那样在浏览器 DOM 中创建组件的宿主元素，并根据组件模板的描述，研究组件类与 DOM 之间的交互。</p>
+<p>Angular 的 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 促进了此类测试，你将在后续章节中看到。
+但在许多情况下，<em>单独测试组件类</em>，而不涉及 DOM，可以以一种直接、更明显的方式验证组件的大部分行为。</p>
+
+  <h2 id="component-dom-testing">
+    <a href="#component-dom-testing" class="docs-anchor" tabindex="-1" aria-label="Link to Component DOM testing">组件 DOM 测试</a>
+  </h2>
+  <p>组件不仅仅是它的类。
+组件还会与 DOM 和其他组件交互。
+仅凭类本身无法告诉你组件是否会正确渲染、响应用户输入和手势，或者与其父组件和子组件集成。</p>
+
+  <ul class="docs-list">
+    <li><code>Lightswitch.clicked()</code> 是否绑定到任何东西，以便用户可以调用它？</li>
+<li><code>Lightswitch.message</code> 是否显示？</li>
+<li>Can the user actually select the hero displayed by the <code>DashboardHero</code> component?</li>
+<li>英雄的名字是否按预期显示（例如大写）？</li>
+<li>Is the welcome message displayed by the template of the <code>Welcome</code> component?</li>
+
+  </ul>
+  <p>对于前面阐明的简单组件来说，这些可能不是令人困扰的问题。
+但是，许多组件与其模板中描述的 DOM 元素具有复杂的交互，导致 HTML 随着组件状态的变化而出现和消失。</p>
+<p>要回答这类问题，你必须创建与组件关联的 DOM 元素，必须检查 DOM 以确认组件状态在适当的时候正确显示，并且必须模拟用户与屏幕的交互，以确定这些交互是否会导致组件按预期运行。</p>
+<p>要编写这类测试，你将使用 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 的附加功能以及其他测试辅助工具。</p>
+
+  <h3 id="cli-generated-tests">
+    <a href="#cli-generated-tests" class="docs-anchor" tabindex="-1" aria-label="Link to CLI-generated tests">CLI 生成的测试</a>
+  </h3>
+  <p>默认情况下，当你要求 CLI 生成新组件时，它会为你创建一个初始测试文件。</p>
+<p>For example, the following CLI command generates a <code>Banner</code> component in the <code>app/banner</code> folder (with inline template and styles):</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> component</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> banner</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --inline-template</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --inline-style</span></span></code></pre>
+  </div><p>It also generates an initial test file for the component, <code>banner.spec.ts</code>, that looks like this:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/ComponentFixture">ComponentFixture</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/testing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {Banner} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './banner'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">describe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Banner'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> component</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Banner</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/testing/ComponentFixture">ComponentFixture</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Banner</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  beforeEach</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    fixture </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Banner);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.componentInstance;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">whenStable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should create'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(component).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBeTruthy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="reduce-the-setup">
+    <a href="#reduce-the-setup" class="docs-anchor" tabindex="-1" aria-label="Link to Reduce the setup">减少建立过程</a>
+  </h3>
+  <p>此文件中只有最后三行实际测试了组件，它们所做的只是断言 Angular 可以创建该组件。</p>
+<p>文件的其余部分是样板建立代码，用于预测更高级的测试，如果组件演变为实质性的东西，这些测试<em>可能</em>会变得必要。</p>
+<p>你将在以下各节中了解这些高级测试特性。
+现在，你可以大幅缩减此测试文件的大小，使其更易于管理：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">describe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Banner (minimal)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should create'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Banner);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> component</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.componentInstance;</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(component).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBeDefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>稍后，你将调用 <a href="/api/core/testing/TestBed#configureTestingModule"><code>TestBed.configureTestingModule()</code></a> 并传入 imports、providers 和更多声明来满足你的测试需求。
+可选的 <code>override</code> 方法可以进一步微调配置的各个方面。</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> <a href="/api/core/testing/TestBed#compileComponents"><code>TestBed.compileComponents</code></a> is only required when <code>@defer</code> blocks are used in the tested components.</p>
+      </div>
+      
+  <h3 id="createcomponent">createComponent()</h3>
+  <p>配置完 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 后，调用其 <a href="/api/core/createComponent"><code>createComponent()</code></a> 方法。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Banner);</span></span></code></pre>
+  </div><p><a href="/api/core/testing/TestBed#createComponent"><code>TestBed.createComponent()</code></a> creates an instance of the <code>Banner</code> component, adds a corresponding element to the test-runner DOM, and returns a <a href="#componentfixture"><code>ComponentFixture</code></a>.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要：</strong>调用 <a href="/api/core/createComponent"><code>createComponent</code></a> 后，请勿重新配置 <a href="/api/core/testing/TestBed"><code>TestBed</code></a>。</p>
+      </div>
+      <p><a href="/api/core/createComponent"><code>createComponent</code></a> 方法会冻结当前的 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 定义，使其无法进行进一步配置。</p>
+<p>You cannot call any more <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration methods, not <code>configureTestingModule()</code>, nor any of the <code>override...</code> methods.
+If you try, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> throws an error.</p>
+
+  <h3 id="componentfixture">
+    <a href="#componentfixture" class="docs-anchor" tabindex="-1" aria-label="Link to ComponentFixture"><code>ComponentFixture</code></a>
+  </h3>
+  <p><a href="api/core/testing/ComponentFixture">ComponentFixture</a> 是一个测试工具，用于与已创建的组件及其对应的元素进行交互。</p>
+<p>通过 fixture 访问组件实例，并用断言确认其存在：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> component</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.componentInstance;</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(component).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBeDefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
+  </div>
+  <h3 id="beforeeach">beforeEach()</h3>
+  <p>You will add more tests as this component evolves.
+Rather than duplicate the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration for each test, you refactor to pull the setup into a <code>beforeEach()</code> and some supporting variables:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">describe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Banner (with beforeEach)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> component</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Banner</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/testing/ComponentFixture">ComponentFixture</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Banner</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  beforeEach</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    fixture </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Banner);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.componentInstance;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">whenStable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// necessary to wait for the initial rendering</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should create'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(component).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBeDefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>HELPFUL:</strong> By awaiting the initial rendering in the <code>beforeEach</code> with <code>await fixture.whenStable</code> the single tests synchronous.</p>
+      </div>
+      <p>现在添加一个测试，该测试从 <code>fixture.nativeElement</code> 获取组件的元素，并查找预期的文本。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should contain "banner works!"'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> bannerElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HTMLElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.nativeElement;</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(bannerElement.textContent).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toContain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'banner works!'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="create-a-setup-function">
+    <a href="#create-a-setup-function" class="docs-anchor" tabindex="-1" aria-label="Link to create a setup function">create a <code>setup</code> function</a>
+  </h3>
+  <p>As an alternative to <code>beforeEach</code>, you can also create a setup function that you will call in every test.
+A setup function has the advantage of being customizable via parameters.</p>
+<p>以下是设置函数的示例：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> setup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">providers</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Provider">Provider</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[])</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/testing/ComponentFixture">ComponentFixture</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Banner</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({providers});</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Banner);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="nativeelement">
+    <a href="#nativeelement" class="docs-anchor" tabindex="-1" aria-label="Link to nativeElement"><code>nativeElement</code></a>
+  </h3>
+  <p><code>ComponentFixture.nativeElement</code> 的值类型为 <code>any</code>。
+稍后你会遇到 <code>DebugElement.nativeElement</code>，它的类型也是 <code>any</code>。</p>
+<p>Angular can't know at compile time what kind of HTML element the <code>nativeElement</code> is or if it even is an HTML element.
+The application might be running on a <em>non-browser platform</em>, such as the server or a node environment, where the element might have a diminished API or not exist at all.</p>
+<p>本指南中的测试旨在在浏览器中运行，因此 <code>nativeElement</code> 值将始终是 <code>HTMLElement</code> 或其派生类之一。</p>
+<p>知道它某种类型的 <code>HTMLElement</code>，请使用标准 HTML <code>querySelector</code> 更深入地探查元素树。</p>
+<p>这是另一个测试，它调用 <code>HTMLElement.querySelector</code> 来获取段落元素并查找 banner 文本：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should have &lt;p&gt; with "banner works!"'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> bannerElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HTMLElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.nativeElement;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> p</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> bannerElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'p'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(p.textContent).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toEqual</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'banner works!'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="debugelement">
+    <a href="#debugelement" class="docs-anchor" tabindex="-1" aria-label="Link to DebugElement"><code>DebugElement</code></a>
+  </h3>
+  <p>Angular 的 <em>fixture</em> 通过 <code>fixture.nativeElement</code> 直接提供组件的元素。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> bannerElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HTMLElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.nativeElement;</span></span></code></pre>
+  </div><p>这实际上是一个便捷方法，实现为 <code>fixture.debugElement.nativeElement</code>。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> bannerDe</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/DebugElement">DebugElement</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.debugElement;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> bannerEl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HTMLElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> bannerDe.nativeElement;</span></span></code></pre>
+  </div><p>这种迂回的元素路径是有充分理由的。</p>
+<p><code>nativeElement</code> 的属性取决于运行时环境。
+你可能正在<em>非浏览器</em>平台上运行这些测试，该平台没有 DOM 或其 DOM 模拟不支持完整的 <code>HTMLElement</code> API。</p>
+<p>Angular 依赖 <a href="/api/core/DebugElement"><code>DebugElement</code></a> 抽象，以在<em>所有支持的平台</em>上安全地工作。
+Angular 不创建 HTML 元素树，而是创建 <a href="/api/core/DebugElement"><code>DebugElement</code></a> 树，该树包装了运行时平台的<em>原生元素</em>。
+<code>nativeElement</code> 属性会解开 <a href="/api/core/DebugElement"><code>DebugElement</code></a> 并返回特定于平台的元素对象。</p>
+<p>由于本指南的示例测试旨在仅在浏览器中运行，因此这些测试中的 <code>nativeElement</code> 始终是一个 <code>HTMLElement</code>，你可以在测试中探索其熟悉的方法和属性。</p>
+<p>这是之前的测试，使用 <code>fixture.debugElement.nativeElement</code> 重新实现：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should find the &lt;p&gt; with fixture.debugElement.nativeElement'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> bannerDe</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/DebugElement">DebugElement</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.debugElement;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> bannerEl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HTMLElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> bannerDe.nativeElement;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> p</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> bannerEl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'p'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(p.textContent).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toEqual</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'banner works!'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p><a href="/api/core/DebugElement"><code>DebugElement</code></a> 还有其他在测试中有用的方法和属性，你将在本指南的其他地方看到。</p>
+<p>你从 Angular 核心库导入 <a href="/api/core/DebugElement"><code>DebugElement</code></a> 符号。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/DebugElement">DebugElement</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+  <h3 id="bycss">By.css()</h3>
+  <p>尽管本指南中的测试都在浏览器中运行，但有些应用可能至少在某些时候会在不同的平台上运行。</p>
+<p>例如，作为一种让应用在网络连接不良的设备上启动更快的策略，组件可能首先在服务器上渲染。服务器端渲染器可能不支持完整的 HTML 元素 API。如果它不支持 <code>querySelector</code>，则之前的测试可能会失败。</p>
+<p><a href="/api/core/DebugElement"><code>DebugElement</code></a> 提供了适用于所有支持平台的查询方法。
+这些查询方法接受一个<em>谓词</em>函数，当 <a href="/api/core/DebugElement"><code>DebugElement</code></a> 树中的节点匹配选择标准时，该函数返回 <code>true</code>。</p>
+<p>你借助从运行时平台库导入的 <a href="/api/platform-browser/By"><code>By</code></a> 类来创建<em>谓词</em>。
+这是浏览器平台的 <a href="/api/platform-browser/By"><code>By</code></a> 导入：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/By">By</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>下面的示例使用 <a href="/api/core/DebugElement#query"><code>DebugElement.query()</code></a> 和浏览器的 <a href="/api/platform-browser/By#css"><code>By.css</code></a> 方法重新实现了先前的测试。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should find the &lt;p&gt; with fixture.debugElement.query(By.css)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> bannerDe</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/DebugElement">DebugElement</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.debugElement;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> paragraphDe</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> bannerDe.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/By">By</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">css</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'p'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> p</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HTMLElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> paragraphDe.nativeElement;</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(p.textContent).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toEqual</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'banner works!'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>一些值得注意的观察结果：</p>
+
+  <ul class="docs-list">
+    <li><a href="/api/platform-browser/By#css"><code>By.css()</code></a> 静态方法使用 <a href="https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors" title="CSS 选择器" target="_blank">标准 CSS 选择器</a>选择 <a href="/api/core/DebugElement"><code>DebugElement</code></a> 节点。</li>
+<li>查询返回段落的 <a href="/api/core/DebugElement"><code>DebugElement</code></a>。</li>
+<li>你必须解包该结果才能获得段落元素。</li>
+
+  </ul>
+  <p>当你通过 CSS 选择器进行过滤，并且只测试浏览器<em>原生元素</em>的属性时，<a href="/api/platform-browser/By#css"><code>By.css</code></a> 方法可能有点大材小用。</p>
+<p>使用标准的 <code>HTMLElement</code> 方法（如 <code>querySelector()</code> 或 <code>querySelectorAll()</code>）进行过滤通常更直接和清晰。</p>

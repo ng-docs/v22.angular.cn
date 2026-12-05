@@ -1,0 +1,290 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Migrating from Karma to Vitest</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/testing/migrating-to-vitest.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>The Angular CLI uses <a href="https://vitest.dev/" target="_blank">Vitest</a> as the default unit test runner for new projects. This guide provides instructions for migrating an existing project from Karma and Jasmine to Vitest.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> Migrating an existing project to Vitest is considered experimental. This process also requires the use of the <code>application</code> build system, which is the default for all newly created projects.</p>
+      </div>
+      
+  <h2 id="manual-migration-steps">
+    <a href="#manual-migration-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Manual migration steps">Manual migration steps</a>
+  </h2>
+  <p>使用自动重构原理图之前，你必须手动更新项目以使用 Vitest 测试运行器。</p>
+
+  <h3 id="1-install-dependencies">
+    <a href="#1-install-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to 1. Install dependencies">1. Install dependencies</a>
+  </h3>
+  <p>Install <code>vitest</code> and a DOM emulation library. While browser testing is still possible (see <a href="#5-configure-browser-mode-optional">step 5</a>), Vitest uses a DOM emulation library by default to simulate a browser environment within Node.js for faster test execution. The CLI automatically detects and uses <code>happy-dom</code> if it's installed; otherwise, it falls back to <code>jsdom</code>. You must have one of these packages installed.</p>
+<div class="docs-code-multifile" style="display: none">
+    <div class="docs-code shell" header="npm">
+    <div class="docs-code-header"><h3>npm</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --save-dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vitest</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jsdom</span></span></code></pre>
+  </div><div class="docs-code shell" header="yarn">
+    <div class="docs-code-header"><h3>yarn</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">yarn</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vitest</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jsdom</span></span></code></pre>
+  </div><div class="docs-code shell" header="pnpm">
+    <div class="docs-code-header"><h3>pnpm</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -D</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vitest</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jsdom</span></span></code></pre>
+  </div><div class="docs-code shell" header="bun">
+    <div class="docs-code-header"><h3>bun</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bun</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vitest</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jsdom</span></span></code></pre>
+  </div>
+    </div>
+  <h3 id="2-update-angularjson">
+    <a href="#2-update-angularjson" class="docs-anchor" tabindex="-1" aria-label="Link to 2. Update angular.json">2. Update <code>angular.json</code></a>
+  </h3>
+  <p>In your <code>angular.json</code> file, find the <code>test</code> target for your project and change the <code>builder</code> to <code>@angular/build:unit-test</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "your-project-name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "test"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:unit-test"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>The <code>unit-test</code> builder defaults to <code>&quot;tsConfig&quot;: &quot;tsconfig.spec.json&quot;</code> and <code>&quot;buildTarget&quot;: &quot;::development&quot;</code>. You can explicitly set these options if your project requires different values. For example, if the <code>development</code> build configuration is missing or you need different options for testing, you can create and use a <code>testing</code> or similarly named build configuration for <code>buildTarget</code>.</p>
+<p>The <code>@angular/build:karma</code> builder previously allowed build options (like <code>polyfills</code>, <code>assets</code>, or <code>styles</code>) to be configured directly within the <code>test</code> target. The new <code>@angular/build:unit-test</code> builder does not support this. If your test-specific build options differ from your existing <code>development</code> build configuration, you must move them to a dedicated build target configuration. If your test build options already match your <code>development</code> build configuration, no action is needed.</p>
+
+  <h3 id="3-handle-custom-karmaconfjs-configurations">
+    <a href="#3-handle-custom-karmaconfjs-configurations" class="docs-anchor" tabindex="-1" aria-label="Link to 3. Handle custom karma.conf.js configurations">3. Handle custom <code>karma.conf.js</code> configurations</a>
+  </h3>
+  <p>Custom configurations in <code>karma.conf.js</code> are not automatically migrated. Before deleting your <code>karma.conf.js</code> file, review it for any custom settings that need to be migrated.</p>
+<p>Many Karma options have equivalents in Vitest that can be set in a custom Vitest configuration file (e.g., <code>vitest.config.ts</code>) and linked to your <code>angular.json</code> via the <code>runnerConfig</code> option.</p>
+<p>常见的迁移路径包括：</p>
+
+  <ul class="docs-list">
+    <li><strong>Reporters</strong>: Karma reporters must be replaced with Vitest-compatible reporters. These can often be configured directly in your <code>angular.json</code> under the <code>test.options.reporters</code> property. For more advanced configurations, use a custom <code>vitest.config.ts</code> file.</li>
+<li><strong>Plugins</strong>: Karma plugins may have Vitest equivalents that you will need to find and install. Note that code coverage is a first-class feature in the Angular CLI and can be enabled with <code>ng test --coverage</code>.</li>
+<li><strong>Custom Browser Launchers</strong>: These are replaced by the <code>browsers</code> option in <code>angular.json</code> and the installation of a browser provider like <code>@vitest/browser-playwright</code>.</li>
+
+  </ul>
+  <p>For other settings, consult the official <a href="https://vitest.dev/config/" target="_blank">Vitest documentation</a>.</p>
+
+  <h3 id="4-remove-karma-and-testts-files">
+    <a href="#4-remove-karma-and-testts-files" class="docs-anchor" tabindex="-1" aria-label="Link to 4. Remove Karma and test.ts files">4. Remove Karma and <code>test.ts</code> files</a>
+  </h3>
+  <p>You can now delete <code>karma.conf.js</code> and <code>src/test.ts</code> from your project and uninstall the Karma-related packages. The following commands are based on the packages installed in a new Angular CLI project; your project may have other Karma-related packages to remove.</p>
+<div class="docs-code-multifile" style="display: none">
+    <div class="docs-code shell" header="npm">
+    <div class="docs-code-header"><h3>npm</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> uninstall</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-chrome-launcher</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-coverage</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine-html-reporter</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jasmine-core</span></span></code></pre>
+  </div><div class="docs-code shell" header="yarn">
+    <div class="docs-code-header"><h3>yarn</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">yarn</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> remove</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-chrome-launcher</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-coverage</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine-html-reporter</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jasmine-core</span></span></code></pre>
+  </div><div class="docs-code shell" header="pnpm">
+    <div class="docs-code-header"><h3>pnpm</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> remove</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-chrome-launcher</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-coverage</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine-html-reporter</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jasmine-core</span></span></code></pre>
+  </div><div class="docs-code shell" header="bun">
+    <div class="docs-code-header"><h3>bun</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bun</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> remove</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-chrome-launcher</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-coverage</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> karma-jasmine-html-reporter</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jasmine-core</span></span></code></pre>
+  </div>
+    </div>
+  <h3 id="5-configure-browser-mode-optional">
+    <a href="#5-configure-browser-mode-optional" class="docs-anchor" tabindex="-1" aria-label="Link to 5. Configure browser mode (optional)">5. Configure browser mode (optional)</a>
+  </h3>
+  <p>If you need to run tests in a real browser, you must install a browser provider and configure your <code>angular.json</code>.</p>
+<p><strong>Install a browser provider:</strong></p>
+<p>根据你的需求选择以下浏览器提供者之一：</p>
+
+  <ul class="docs-list">
+    <li><strong>Playwright</strong>: <code>@vitest/browser-playwright</code> for Chromium, Firefox, and WebKit.</li>
+<li><strong>WebdriverIO</strong>: <code>@vitest/browser-webdriverio</code> for Chrome, Firefox, Safari, and Edge.</li>
+<li><strong>Preview</strong>: <code>@vitest/browser-preview</code> for WebContainer environments (like StackBlitz).</li>
+
+  </ul>
+  <div class="docs-code-multifile" style="display: none">
+    <div class="docs-code shell" header="npm">
+    <div class="docs-code-header"><h3>npm</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --save-dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @vitest/browser-playwright</span></span></code></pre>
+  </div><div class="docs-code shell" header="yarn">
+    <div class="docs-code-header"><h3>yarn</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">yarn</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @vitest/browser-playwright</span></span></code></pre>
+  </div><div class="docs-code shell" header="pnpm">
+    <div class="docs-code-header"><h3>pnpm</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -D</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @vitest/browser-playwright</span></span></code></pre>
+  </div><div class="docs-code shell" header="bun">
+    <div class="docs-code-header"><h3>bun</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bun</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @vitest/browser-playwright</span></span></code></pre>
+  </div>
+    </div><p><strong>Update <code>angular.json</code> for browser mode:</strong></p>
+<p>Add the <code>browsers</code> option to your <code>test</code> target's options. The browser name depends on the provider you installed (e.g., <code>chromium</code> for Playwright, <code>chrome</code> for WebdriverIO).</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "your-project-name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "test"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:unit-test"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "browsers"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"chromium"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>Headless mode is enabled automatically if the <code>CI</code> environment variable is set or if a browser name includes "Headless" (e.g., <code>ChromeHeadless</code>). Otherwise, tests will run in a headed browser.</p>
+
+  <h2 id="automated-test-refactoring-with-schematics">
+    <a href="#automated-test-refactoring-with-schematics" class="docs-anchor" tabindex="-1" aria-label="Link to Automated test refactoring with schematics">Automated test refactoring with schematics</a>
+  </h2>
+  
+      <div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> The <code>refactor-jasmine-vitest</code> schematic is experimental and may not cover all possible test patterns. Always review the changes made by the schematic.</p>
+      </div>
+      <p>The Angular CLI provides the <code>refactor-jasmine-vitest</code> schematic to automatically refactor your Jasmine tests to use Vitest.</p>
+
+  <h3 id="overview">
+    <a href="#overview" class="docs-anchor" tabindex="-1" aria-label="Link to Overview">概览</a>
+  </h3>
+  <p>The schematic automates the following transformations in your test files (<code>.spec.ts</code>):</p>
+
+  <ul class="docs-list">
+    <li>Converts <code>fit</code> and <code>fdescribe</code> to <code>it.only</code> and <code>describe.only</code>.</li>
+<li>Converts <code>xit</code> and <code>xdescribe</code> to <code>it.skip</code> and <code>describe.skip</code>.</li>
+<li>Converts <code>spyOn</code> calls to the equivalent <code>vi.spyOn</code>.</li>
+<li>Replaces <code>jasmine.objectContaining</code> with <code>expect.objectContaining</code>.</li>
+<li>Replaces <code>jasmine.any</code> with <code>expect.any</code>.</li>
+<li>Replaces <code>jasmine.createSpy</code> with <code>vi.fn</code>.</li>
+<li>Updates <code>beforeAll</code>, <code>beforeEach</code>, <code>afterAll</code>, and <code>afterEach</code> to their Vitest equivalents.</li>
+<li>Converts <code>fail()</code> to Vitest's <code>expect.fail()</code>.</li>
+<li>调整断言以匹配 Vitest API</li>
+<li>为无法自动转换的代码添加 TODO 注释</li>
+
+  </ul>
+  <p>The schematic <strong>does not</strong> perform the following actions:</p>
+
+  <ul class="docs-list">
+    <li>It does not install <code>vitest</code> or other related dependencies.</li>
+<li>It does not change your <code>angular.json</code> to use the Vitest builder or migrate any build options (like <code>polyfills</code> or <code>styles</code>) from the <code>test</code> target.</li>
+<li>It does not remove <code>karma.conf.js</code> or <code>test.ts</code> files.</li>
+<li>It does not handle complex or nested spy scenarios, which may require manual refactoring.</li>
+
+  </ul>
+  
+  <h3 id="running-the-schematic">
+    <a href="#running-the-schematic" class="docs-anchor" tabindex="-1" aria-label="Link to Running the schematic">Running the schematic</a>
+  </h3>
+  <p>Once your project is configured for Vitest, you can run the schematic to refactor your test files.</p>
+<p>To refactor <strong>all</strong> test files in your default project, run:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> g</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @schematics/angular:refactor-jasmine-vitest</span></span></code></pre>
+  </div>
+  <h3 id="options">
+    <a href="#options" class="docs-anchor" tabindex="-1" aria-label="Link to Options">选项</a>
+  </h3>
+  <p>You can use the following options to customize the schematic's behavior:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">类型</th>
+<th align="left">描述</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>--project &lt;name&gt;</code></td>
+<td align="left">Specify the project to refactor in a multi-project workspace. <br> 范例： <code>--project=my-lib</code></td>
+</tr>
+<tr>
+<td align="left"><code>--include &lt;path&gt;</code></td>
+<td align="left">Refactor only a specific file or directory. <br> 范例： <code>--include=src/app/app.component.spec.ts</code></td>
+</tr>
+<tr>
+<td align="left"><code>--file-suffix &lt;suffix&gt;</code></td>
+<td align="left">Specify a different file suffix for test files. <br> 范例： <code>--file-suffix=.test.ts</code></td>
+</tr>
+<tr>
+<td align="left"><code>--add-imports</code></td>
+<td align="left">Add explicit <code>vitest</code> imports if you have disabled globals in your Vitest configuration.</td>
+</tr>
+<tr>
+<td align="left"><code>--verbose</code></td>
+<td align="left">See detailed logging of all transformations applied.</td>
+</tr>
+<tr>
+<td align="left"><code>--browser-mode</code></td>
+<td align="left">如果你打算在浏览器模式下运行测试。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="after-migrating">
+    <a href="#after-migrating" class="docs-anchor" tabindex="-1" aria-label="Link to After migrating">After migrating</a>
+  </h3>
+  <p>原理图完成后，良好的做法是：</p>
+
+    <ol class="docs-ordered-list">
+      <li><strong>Run your tests</strong>: Execute <code>ng test</code> to ensure that all tests still pass after the refactoring.</li>
+<li><strong>Review the changes</strong>: Look over the changes made by the schematic, paying close attention to any complex tests, especially those with intricate spies or mocks, as they may require further manual adjustments.</li>
+
+    </ol>
+    <p>The <code>ng test</code> command builds the application in <em>watch mode</em> and launches the configured runner. Watch mode is enabled by default when using an interactive terminal and not running on CI.</p>
+
+  <h2 id="configuration">
+    <a href="#configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration">配置</a>
+  </h2>
+  <p>The Angular CLI takes care of the Vitest configuration for you, constructing the full configuration in memory based on options in <code>angular.json</code>.</p>
+
+  <h3 id="custom-vitest-configuration">
+    <a href="#custom-vitest-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Custom Vitest configuration">Custom Vitest configuration</a>
+  </h3>
+  
+      <div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> While using a custom configuration enables advanced options, the Angular team does not provide direct support for the specific contents of the configuration file or for any third-party plugins used within it. The CLI will also override certain properties (<code>test.projects</code>, <code>test.include</code>) to ensure proper operation.</p>
+      </div>
+      <p>You can provide a custom Vitest configuration file to override the default settings. For a full list of available options, see the official <a href="https://vitest.dev/config/" target="_blank">Vitest documentation</a>.</p>
+<p><strong>1. Direct path:</strong>
+Provide a direct path to a Vitest configuration file in your <code>angular.json</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "your-project-name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "test"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:unit-test"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">"runnerConfig"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"vitest.config.ts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><strong>2. Automatic search for base configuration:</strong>
+If you set <code>runnerConfig</code> to <code>true</code>, the builder will automatically search for a shared <code>vitest-base.config.*</code> file in your project and workspace roots.</p>
+
+  <h2 id="zonejs-vitest-patch">
+    <a href="#zonejs-vitest-patch" class="docs-anchor" tabindex="-1" aria-label="Link to zone.js Vitest patch"><code>zone.js</code> Vitest patch</a>
+  </h2>
+  <p>In order to use functions like <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a>, <a href="/api/core/testing/flush"><code>flush</code></a> or <a href="/api/core/testing/waitForAsync"><code>waitForAsync</code></a>, or to enable your existing tests to work with them, you can add <code>zone.js/plugins/vitest-patch</code> to your test target polyfills in <code>angular.json</code>.</p>
+<p>Regardless, we strongly recommend you start planning to convert your existing test suites to native <code>async</code> and Vitest fake timers, since this is the established approach.</p>
+<p>See <a href="/guide/testing/components-scenarios#async-test-with-a-vitest-fake-timers">an example here</a> for fake timers usage with Vitest.</p>
+
+  <h2 id="bug-reports">
+    <a href="#bug-reports" class="docs-anchor" tabindex="-1" aria-label="Link to Bug reports">错误报告</a>
+  </h2>
+  <p>请在 <a href="https://github.com/angular/angular-cli/issues" target="_blank">GitHub</a> 上报告问题和功能请求。</p>
+<p>请尽可能提供一个最小化的复现示例，以帮助团队解决问题。</p>

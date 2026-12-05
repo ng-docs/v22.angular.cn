@@ -1,0 +1,52 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Zone.js Testing Utilities</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/testing/zone-js-testing-utilities.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>This guide describes testing utilities primarily used for managing and controlling async tasks in unit tests. These utilities are essentially the Zone.js-specific mock clock utilities, particularly relevant for controlling the flow of asynchronous operations within tests.</p>
+<p>For general Angular testing utilities, including <a href="/api/core/testing/TestBed"><code>TestBed</code></a> and <a href="/api/core/testing/ComponentFixture"><code>ComponentFixture</code></a>, see the <a href="guide/testing/utility-apis">测试实用工具 API</a> guide.</p>
+<p>以下是 Zone.js 特定函数的摘要：</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">函数</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="/api/core/testing/waitForAsync"><code>waitForAsync</code></a></td>
+<td align="left">Tracks async tasks and completes the tests only once there are no longer any micro or macrotasks remaining in the test zone.</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a></td>
+<td align="left">Runs the body of a test (<code>it</code>) within a special <em>fakeAsync test zone</em>, enabling a linear control flow coding style.</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/core/testing/tick"><code>tick</code></a></td>
+<td align="left">Simulates the passage of time and the completion of pending asynchronous activities by flushing both <em>timer</em> and <em>micro-task</em> queues within the <em>fakeAsync test zone</em>. The curious, dedicated reader might enjoy this lengthy blog post, <a href="https://jakearchibald.com/2015/tasks-microtasks-queues-and-schedules" target="_blank">"<em>Tasks, microtasks, queues and schedules</em>"</a>. Accepts an optional argument that moves the virtual clock forward by the specified number of milliseconds, clearing asynchronous activities scheduled within that timeframe.</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/core/testing/discardPeriodicTasks"><code>discardPeriodicTasks</code></a></td>
+<td align="left">Discards any periodic tasks (e.g. <code>setInterval</code>) that were created inside the <a href="/api/core/testing/fakeAsync"><code>fakeAsync</code></a> Zone.</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/core/testing/flushMicrotasks"><code>flushMicrotasks</code></a></td>
+<td align="left">当 <a href="/api/core/testing/fakeAsync"><code>fakeAsync()</code></a> 测试以待处理的<em>微任务</em>（例如未解析的 Promise）结束时，测试将失败并显示清晰的错误消息。<br> 通常情况下，测试应等待微任务完成。当预期存在待处理微任务时，请调用 <a href="/api/core/testing/flushMicrotasks"><code>flushMicrotasks</code></a> 来清空<em>微任务</em>队列并避免错误。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  

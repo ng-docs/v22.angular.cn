@@ -1,0 +1,62 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">验证表单</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tutorials/learn-angular/steps/18-forms-validation/README.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+      <p>使用表单时，另一个常见的场景是需要验证输入，以确保提交的数据正确。</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p>注意：在深入指南中了解有关<a href="/guide/forms/reactive-forms#validating-form-input">验证表单输入</a>的更多信息。</p>
+      </div>
+      <p>在本活动中，你将学习如何使用响应式表单验证表单。</p>
+<hr>
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-validators">
+    <a href="#import-validators" class="docs-anchor" tabindex="-1" aria-label="Link to Import Validators">导入 Validators</a>
+  </h3>
+  
+      <p>Angular provides a set of validation tools. To use them, first update the component to import <a href="/api/forms/Validators"><code>验证器</code></a> from <code>@angular/forms</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">验证器</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+    "true"></span>
+      
+  <h3 id="add-validation-to-form">
+    <a href="#add-validation-to-form" class="docs-anchor" tabindex="-1" aria-label="Link to Add validation to form">为表单添加验证</a>
+  </h3>
+  
+      <p>Every <a href="/api/forms/FormControl"><code>FormControl</code></a> can be passed the <a href="/api/forms/Validators"><code>验证器</code></a> you want to use for validating the <a href="/api/forms/FormControl"><code>FormControl</code></a> values. For example, if you want to make the <code>name</code> field in <code>profileForm</code> required then use <a href="/api/forms/Validators#required"><code>Validators.required</code></a>.
+For the <code>email</code> field in our Angular form, we want to ensure it's not left empty and follows a valid email address structure. We can achieve this by combining the <a href="/api/forms/Validators#required"><code>Validators.required</code></a> and <a href="/api/forms/Validators#email"><code>Validators.email</code></a> validators in an array.
+Update the <code>name</code> and <code>email</code> <a href="/api/forms/FormControl"><code>FormControl</code></a>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  name: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">验证器</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  email: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">验证器</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">验证器</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.email]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+    eck form validation in template">在模板中检查表单验证</a>
+  </h3>
+  
+      <p>To determine if a form is valid, the <a href="/api/forms/FormGroup"><code>FormGroup</code></a> class has a <code>valid</code> property.
+You can use this property to dynamically bind attributes. Update the submit <code>button</code> to be enabled based on the validity of the form.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/forms/signals/submit">submit</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"!profileForm.valid"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Submit&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+    表单文档</a>。</p>

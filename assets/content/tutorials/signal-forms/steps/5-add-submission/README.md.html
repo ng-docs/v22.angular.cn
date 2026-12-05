@@ -1,0 +1,94 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">添加表单提交</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tutorials/signal-forms/steps/5-add-submission/README.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+     <p>Finally, let's learn how to handle form submission. You'll learn how to use the <a href="/api/forms/signals/submit"><code>submit()</code></a> function to run async operations when the form is valid, and disable the submit button when the form has errors.</p>
+<p>在此活动中，你将学习如何：</p>
+
+  <ul class="docs-list">
+    <li>Import the <a href="/api/forms/signals/submit"><code>submit()</code></a> function</li>
+<li>创建提交处理方法</li>
+<li>Use <a href="/api/forms/signals/submit"><code>submit()</code></a> to run logic only when valid</li>
+<li>根据表单状态禁用提交按钮</li>
+
+  </ul>
+  <p>Let's complete the form!</p>
+<hr />
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-the-submit-function">
+    <a href="#import-the-submit-function" class="docs-anchor" tabindex="-1" aria-label="Link to Import the submit function">Import the submit function</a>
+  </h3>
+  
+      <p>Import the <a href="/api/forms/signals/submit"><code>submit</code></a> function from <code>@angular/forms/signals</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/FormField">FormField</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, email, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/submit">submit</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-the-onsubmit-method">
+    <a href="#add-the-onsubmit-method" class="docs-anchor" tabindex="-1" aria-label="Link to Add the onSubmit method">Add the onSubmit method</a>
+  </h3>
+  
+      <p>In your component class, add an <code>onSubmit()</code> method that handles form submission:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSubmit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(event: Event) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  event.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">preventDefault</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/submit">submit</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginForm, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> credentials</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">loginModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Logging in with:'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, credentials);</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Add your login logic here</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>The <a href="/api/forms/signals/submit"><code>submit()</code></a> function only runs your async callback if the form is valid. It also handles the form's submission state automatically.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="bind-the-submit-handler-to-the-form">
+    <a href="#bind-the-submit-handler-to-the-form" class="docs-anchor" tabindex="-1" aria-label="Link to Bind the submit handler to the form">Bind the submit handler to the form</a>
+  </h3>
+  
+      <p>In your template, bind the <code>onSubmit()</code> method to the form's submit event:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/submit">submit</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onSubmit($event)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="disable-the-button-when-form-is-invalid">
+    <a href="#disable-the-button-when-form-is-invalid" class="docs-anchor" tabindex="-1" aria-label="Link to Disable the button when form is invalid">Disable the button when form is invalid</a>
+  </h3>
+  
+      <p>Update the submit button to be disabled when the form is invalid:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="/api/forms/signals/submit">submit</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loginForm().invalid()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Log in&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>This prevents submission when the form has validation errors.</p>
+
+    </li>
+    
+    </ol>
+    <p>恭喜！你已使用 Signal 表单构建了一个完整的登录表单。</p>
+<p>Ready to see what you've learned and explore advanced topics? Continue to <a href="/tutorials/signal-forms/6-next-steps">the next steps</a>!</p>

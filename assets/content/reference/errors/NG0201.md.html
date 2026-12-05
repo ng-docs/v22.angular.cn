@@ -1,0 +1,48 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">未找到提供者</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0201.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+       
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=lAlOryf1-WU&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="Play video"
+        data-video-src="https://www.youtube.com/embed/lAlOryf1-WU"
+        
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/lAlOryf1-WU/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <p>当你尝试注入一个服务，但没有声明相应的提供者时，你会看到这个错误。提供者是一种映射表，它提供一个值，你可以将该值注入到你的应用中的类的构造函数中。</p>
+<p>在我们的<a href="guide/di">依赖注入指南</a>中阅读更多关于提供者的信息。</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
+  </h2>
+  <p>Work backwards from the object where the error states that a provider is missing: <code>No provider for &lt;token&gt; found</code>. This is commonly thrown in services, which require non-existing providers.</p>
+<p>To fix the error ensure that your service is registered in the list of providers of an <a href="/api/core/NgModule"><code>NgModule</code></a> or has the <a href="/api/core/Service"><code>@Service</code></a> decorator at top.</p>
+<p>The most common solution is to add a provider in <a href="/api/core/Service"><code>@Service</code></a></p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span></code></pre>
+  </div>

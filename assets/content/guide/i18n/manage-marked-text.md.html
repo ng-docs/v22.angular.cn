@@ -1,0 +1,95 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">使用自定义 ID 管理标记文本</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/i18n/manage-marked-text.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    以下每种情况，Angular 提取器都会生成一个包含翻译单元条目的文件。</p>
+
+  <ul class="docs-list">
+    <li>组件模板中的每个 <code>i18n</code> 属性</li>
+<li>组件代码中每个带有 <a href="api/localize/init/$localize" title="$localize | init - localize - API | Angular"></a><a href="/api/localize/init/$localize"><code>$localize</code></a> 标记的消息字符串</li>
+
+  </ul>
+  <p>如 <a href="guide/i18n/prepare#h1-example" title="How meanings control text extraction and merges - Prepare components for translations | Angular">含义如何控制文本提取和合并</a> 中所述，Angular 会为每个翻译单元分配一个唯一的 ID。</p>
+<p>以下范例展示了带有唯一 ID 的翻译单元。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="messages.fr.xlf">
+    <div class="docs-code-header"><h3>messages.fr.xlf</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ba0cc104d3d69bf669f97b8d96a4c5d8d9559aa3"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div><p>当你更改可翻译文本时，提取器会为该翻译单元生成一个新的 ID。
+在大多数情况下，源文本的更改也需要更改翻译。
+因此，使用新的 ID 可以使文本更改与翻译保持同步。</p>
+<p>但是，某些翻译系统对 ID 的格式或语法有特定要求。
+为了满足此要求，可以使用自定义 ID 来标记文本。
+大多数开发人员不需要使用自定义 ID。
+如果你想使用独特的语法来传达额外的元数据，请使用自定义 ID。
+额外的元数据可能包括文本出现位置的应用的库、组件或区域。</p>
+<p>要在 <code>i18n</code> 属性或带有 <a href="api/localize/init/$localize" title="$localize | init - localize - API | Angular"></a><a href="/api/localize/init/$localize"><code>$localize</code></a> 标记的消息字符串中指定自定义 ID，请使用 <code>@@</code> 前缀。
+以下示例在标题元素中定义了 <code>introductionHeader</code> 自定义 ID。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/app.component.html" header="app.component.html">
+    <div class="docs-code-header"><h3>Angular 创建 <code>HighlightDirective</code> 类的实例，并将对 <code>&lt;p&gt;</code> 元素的引用注入到该指令的构造函数中，构造函数会将 <code>&lt;p&gt;</code> 元素的背景样式设置为黄色。</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> i18n</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@@introductionHeader"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello i18n!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>以下范例为一个变量定义了 <code>introductionHeader</code> 自定义 ID。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">variableText1 </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/localize/init/$localize">$localize</a><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`:@@introductionHeader:Hello i18n!`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>当你指定自定义 ID 时，提取器会生成一个带有该自定义 ID 的翻译单元。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="messages.fr.xlf">
+    <div class="docs-code-header"><h3>messages.fr.xlf</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"introductionHeader"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div><p>如果更改文本，提取器不会更改 ID。
+因此，你不必采取额外的步骤来更新翻译。
+使用自定义 ID 的缺点是，如果更改文本，你的翻译可能与新更改的源文本不同步。</p>
+
+  <h2 id="use-a-custom-id-with-a-description">
+    <a href="#use-a-custom-id-with-a-description" class="docs-anchor" tabindex="-1" aria-label="Link to Use a custom ID with a description">将自定义 ID 与描述一起使用</a>
+  </h2>
+  <p>将自定义 ID 与描述和含义结合使用，以进一步帮助翻译人员。</p>
+<p>以下范例包含描述，后跟自定义 ID。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/app.component.html" header="app.component.html">
+    <div class="docs-code-header"><h3>Angular 创建 <code>HighlightDirective</code> 类的实例，并将对 <code>&lt;p&gt;</code> 元素的引用注入到该指令的构造函数中，构造函数会将 <code>&lt;p&gt;</code> 元素的背景样式设置为黄色。</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> i18n</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"An introduction header for this sample@@introductionHeader"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello i18n!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>以下范例为一个变量定义了 <code>introductionHeader</code> 自定义 ID 和描述。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">variableText2 </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/localize/init/$localize">$localize</a><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`:An introduction header for this sample@@introductionHeader:Hello i18n!`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>以下范例添加了一个含义。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/app.component.html" header="app.component.html">
+    <div class="docs-code-header"><h3>Angular 创建 <code>HighlightDirective</code> 类的实例，并将对 <code>&lt;p&gt;</code> 元素的引用注入到该指令的构造函数中，构造函数会将 <code>&lt;p&gt;</code> 元素的背景样式设置为黄色。</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> i18n</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"site header|An introduction header for this sample@@introductionHeader"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello i18n!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>以下范例为一个变量定义了 <code>introductionHeader</code> 自定义 ID。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">variableText3 </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/localize/init/$localize">$localize</a><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`:site header|An introduction header for this sample@@introductionHeader:Hello i18n!`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+  <h3 id="define-unique-custom-ids">
+    <a href="#define-unique-custom-ids" class="docs-anchor" tabindex="-1" aria-label="Link to Define unique custom IDs">定义唯一的自定义 ID</a>
+  </h3>
+  <p>请务必定义唯一的自定义 ID。
+如果对两个不同的文本元素使用相同的 ID，则提取工具只会提取第一个，并且 Angular 会使用该翻译来代替这两个原始文本元素。</p>
+<p>例如，在以下代码片段中，为两个不同的文本元素定义了相同的 <code>myId</code> 自定义 ID。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/app.component.html" header="app.component.html">
+    <div class="docs-code-header"><h3>Angular 创建 <code>HighlightDirective</code> 类的实例，并将对 <code>&lt;p&gt;</code> 元素的引用注入到该指令的构造函数中，构造函数会将 <code>&lt;p&gt;</code> 元素的背景样式设置为黄色。</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> i18n</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@@myId"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- ... --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> i18n</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@@myId"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Good bye&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>以下内容显示了法语翻译。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"myId"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">target state</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"new"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Bonjour</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">target</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div><p>现在，两个元素都使用相同的翻译 (<code>Bonjour</code>)，因为它们都是用相同的自定义 ID 定义的。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/rendered-output.html">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Bonjour&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- ... --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Bonjour&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>

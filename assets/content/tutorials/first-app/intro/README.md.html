@@ -1,0 +1,143 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">构建您的第一个 Angular 应用</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tutorials/first-app/intro/README.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+        <p>本教程包含多个课程，它们将介绍开始使用 Angular 编码所需的 Angular 概念。</p>
+<p>你可以根据自己的意愿选择学习任意数量的课程，并且可以按任何顺序学习。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 喜欢视频？我们还为本教程准备了完整的 <a href="https://youtube.com/playlist?list=PL1w1q3fL4pmj9k1FrJ3Pe91EPub2_h4jF&amp;si=1q9889ulHp8VZ0e7" target="_blank">YouTube 课程</a>！</p>
+      </div>
+      
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=xAT0lHYhHMY&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="Play video"
+        data-video-src="https://www.youtube.com/embed/xAT0lHYhHMY?si=cKUW_MGn3MesFT7o"
+        
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/xAT0lHYhHMY/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    
+  <h2 id="before-you-start">
+    <a href="#before-you-start" class="docs-anchor" tabindex="-1" aria-label="Link to Before you start">开始之前</a>
+  </h2>
+  <p>为了获得最佳的教程体验，请查看以下要求，确保你已做好充分准备。</p>
+
+  <h3 id="your-experience">
+    <a href="#your-experience" class="docs-anchor" tabindex="-1" aria-label="Link to Your experience">你的经验</a>
+  </h3>
+  <p>本教程中的课程假定你具有以下经验：</p>
+
+    <ol class="docs-ordered-list">
+      <li>Creating HTML web pages by editing the HTML directly.</li>
+<li>Programming web site content in JavaScript.</li>
+<li>Reading Cascading Style Sheet (CSS) content and understanding how selectors are used.</li>
+<li>Using command-line instructions to perform tasks on your computer.</li>
+
+    </ol>
+    
+  <h3 id="your-equipment">
+    <a href="#your-equipment" class="docs-anchor" tabindex="-1" aria-label="Link to Your equipment">你的设备</a>
+  </h3>
+  <p>这些课程可以使用 Angular 工具的本地安装或在我们的嵌入式编辑器中完成。本地 Angular 开发可以在 Windows、MacOS 或基于 Linux 的系统上完成。</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 请留意像这样的警报，它们会指出可能仅适用于本地编辑器的步骤。</p>
+      </div>
+      
+  <h2 id="conceptual-preview-of-your-first-angular-app">
+    <a href="#conceptual-preview-of-your-first-angular-app" class="docs-anchor" tabindex="-1" aria-label="Link to Conceptual preview of your first Angular app">你的第一个 Angular 应用的概念预览</a>
+  </h2>
+  <p>本教程中的课程将创建一个 Angular 应用，用于列出租房并显示各个房屋的详细信息。
+此应用使用了许多 Angular 应用通用的特性。</p>
+<img alt="Output of homes landing page" src="assets/images/tutorials/first-app/homes-app-landing-page.png">
+  <h2 id="local-development-environment">
+    <a href="#local-development-environment" class="docs-anchor" tabindex="-1" aria-label="Link to Local development environment">本地开发环境</a>
+  </h2>
+  
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 此步骤仅适用于你的本地环境！</p>
+      </div>
+      <p>在你想要用于本教程的计算机上的命令行工具中执行这些步骤。</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="identify-the-version-of-nodejs-that-angular-requires">
+    <a href="#identify-the-version-of-nodejs-that-angular-requires" class="docs-anchor" tabindex="-1" aria-label="Link to Identify the version of node.js that Angular requires">Identify the version of <code>node.js</code> that Angular requires</a>
+  </h3>
+  
+      <p>Angular requires an active LTS or maintenance LTS version of Node. Let's confirm your version of <code>node.js</code>. For information about specific version requirements, see the engines property in the <a href="https://unpkg.com/browse/@angular/core@15.1.5/package.json" target="_blank">package.json file</a>.</p>
+<p>From a <strong>Terminal</strong> window:</p>
+
+    <ol class="docs-ordered-list">
+      <li>Run the following command: <code>node --version</code></li>
+<li>确认显示的版本号符合要求。</li>
+
+    </ol>
+    
+    r" aria-hidden="true"></span>
+      
+  <h3 id="install-the-latest-version-of-angular">
+    <a href="#install-the-latest-version-of-angular" class="docs-anchor" tabindex="-1" aria-label="Link to Install the latest version of Angular">安装最新版本的 Angular</a>
+  </h3>
+  
+      <p>With <code>node.js</code> and <code>npm</code> installed, the next step is to install the <a href="tools/cli">Angular CLI</a> which provides tooling for effective Angular development.</p>
+<p>From a <strong>Terminal</strong> window run the following command: <code>npm install -g @angular/cli</code>.</p>
+
+    ent-environment-ide">
+    <a href="#install-integrated-development-environment-ide" class="docs-anchor" tabindex="-1" aria-label="Link to Install integrated development environment (IDE)">安装集成开发环境 (IDE)</a>
+  </h3>
+  
+      <p>你可以自由使用任何你喜欢的工具来构建 Angular 应用。我们推荐以下工具：</p>
+
+    <ol class="docs-ordered-list">
+      <li><a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a>
+  <ul class="docs-list">
+    <li>As an optional but recommended step, you can further improve your developer experience by installing the <a href="https://marketplace.visualstudio.com/items?itemName=Angular.ng-template" target="_blank">Angular 语言服务</a></li>
+
+  </ul>
+  </li>
+<li><a href="https://www.jetbrains.com/webstorm/" target="_blank">WebStorm</a></li>
+
+    </ol>
+    
+    up-your-ai-powered-ide">
+    <a href="#optional-set-up-your-ai-powered-ide" class="docs-anchor" tabindex="-1" aria-label="Link to Optional: set-up your AI powered IDE">可选：设置您的人工智能驱动的 IDE</a>
+  </h3>
+  
+      <p>In case you're following this tutorial in your preferred AI powered IDE, <a href="/ai/develop-with-ai">check out Angular prompt rules and best practices</a>.</p>
+
+        <a class="docs-pill" href="/overview">什么是 Angular</a>
+    
+    <a class="docs-pill" href="/tools/cli/setup-local">建立本地环境和工作区</a>
+    
+    <a class="docs-pill" href="/cli">Angular CLI 参考</a>
+    
+
+    </nav>
+    

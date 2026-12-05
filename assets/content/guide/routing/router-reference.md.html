@@ -1,0 +1,228 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">路由器参考</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/routing/router-reference.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+       <p>以下各节重点介绍了一些核心路由器概念和术语。</p>
+
+  <h2 id="router-events">
+    <a href="#router-events" class="docs-anchor" tabindex="-1" aria-label="Link to Router events">路由器事件</a>
+  </h2>
+  <p>在每次导航期间，<a href="/api/router/Router"><code>Router</code></a> 会通过 <a href="/api/router/Router#events"><code>Router.events</code></a> 属性发出导航事件。
+这些事件显示在下表中。</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">路由器事件</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/router/NavigationStart"><code>NavigationStart</code></a></td>
+<td align="left">当导航开始时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouteConfigLoadStart"><code>RouteConfigLoadStart</code></a></td>
+<td align="left">在 <a href="/api/router/Router"><code>Router</code></a> 惰性加载路由配置之前触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouteConfigLoadEnd"><code>RouteConfigLoadEnd</code></a></td>
+<td align="left">在路由被惰性加载之后触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RoutesRecognized"><code>RoutesRecognized</code></a></td>
+<td align="left">当路由器解析 URL 并且路由被识别时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/GuardsCheckStart"><code>GuardsCheckStart</code></a></td>
+<td align="left">当路由器开始路由的守卫阶段时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ChildActivationStart"><code>ChildActivationStart</code></a></td>
+<td align="left">当路由器开始激活路由的子路由时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ActivationStart"><code>ActivationStart</code></a></td>
+<td align="left">当路由器开始激活路由时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/GuardsCheckEnd"><code>GuardsCheckEnd</code></a></td>
+<td align="left">当路由器成功完成路由的守卫阶段时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ResolveStart"><code>ResolveStart</code></a></td>
+<td align="left">当路由器开始路由的求解阶段时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ResolveEnd"><code>ResolveEnd</code></a></td>
+<td align="left">当路由器成功完成路由的求解阶段时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ActivationEnd"><code>ActivationEnd</code></a></td>
+<td align="left">当路由器完成激活路由时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ChildActivationEnd"><code>ChildActivationEnd</code></a></td>
+<td align="left">当路由器完成激活路由的子路由时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/NavigationEnd"><code>NavigationEnd</code></a></td>
+<td align="left">当导航成功结束时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/NavigationCancel"><code>NavigationCancel</code></a></td>
+<td align="left">导航被取消时触发。当路由守卫在导航期间返回 false，或者通过返回 <code>UrlTree</code> 或 <code>RedirectCommand</code> 进行重定向时，可能会发生这种情况。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/NavigationError"><code>NavigationError</code></a></td>
+<td align="left">当导航由于意外错误而失败时触发。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/Scroll"><code>Scroll</code></a></td>
+<td align="left">表示一个滚动事件。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>当你启用 <code>withDebugTracing</code> 特性时，Angular 会将这些事件记录到控制台。</p>
+
+  <h2 id="router-terminology">
+    <a href="#router-terminology" class="docs-anchor" tabindex="-1" aria-label="Link to Router terminology">路由器术语</a>
+  </h2>
+  <p>以下是关键的 <code>Router</code> 术语及其含义：</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">路由器部件</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="/api/router/Router"><code>Router</code></a></td>
+<td align="left">显示活动 URL 的应用组件。管理从一个组件到下一个组件的导航。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/provideRouter"><code>provideRouter</code></a></td>
+<td align="left">为浏览应用视图提供必要的提供者。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/RouterModule"><code>RouterModule</code></a></td>
+<td align="left">一个单独的 NgModule，它为浏览应用视图提供必要的提供者和指令。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/Routes"><code>Routes</code></a></td>
+<td align="left">定义一个 Routes 数组，每个条目都将 URL 路径映射到一个组件。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/Route"><code>Route</code></a></td>
+<td align="left">Defines how the router should navigate to a component based on a URL pattern. Routes can include paths, components, child routes, guards, resolvers, and resources.</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/RouterOutlet"><code>RouterOutlet</code></a></td>
+<td align="left">该指令 (<code>&lt;router-outlet&gt;</code>) 标记了路由器显示视图的位置。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/RouterLink"><code>RouterLink</code></a></td>
+<td align="left">用于将可点击的 HTML 元素绑定到路由的指令。单击带有 <code>routerLink</code> 指令的元素（该指令绑定到<em>字符串</em>或<em>链接参数数组</em>）会触发导航。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/RouterLinkActive"><code>RouterLinkActive</code></a></td>
+<td align="left">当元素上或内部包含的关联 <code>routerLink</code> 变为活动/非活动状态时，用于从 HTML 元素添加/删除类的指令。它还可以为活动链接设置 <code>aria-current</code> 以获得更好的无障碍功能。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a></td>
+<td align="left">提供给每个路由组件的服务，包含路由特定信息，例如路由参数、静态数据、解析数据、路由资源、全局查询参数和全局片段。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/router/RouterState"><code>RouterState</code></a></td>
+<td align="left">路由器的当前状态，包括当前激活路由的树，以及用于遍历路由树的便捷方法。</td>
+</tr>
+<tr>
+<td align="left">链接参数数组</td>
+<td align="left">路由解释为路由指令的数组。您可以将该数组绑定到 <code>RouterLink</code> 或将该数组作为参数传递给 <code>Router.navigate</code> 方法。</td>
+</tr>
+<tr>
+<td align="left">路由组件</td>
+<td align="left">一个带有 <code>RouterOutlet</code> 的 Angular 组件，它根据路由导航显示视图。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="base-href">&lt;base href&gt;</h2>
+  <p>路由使用浏览器的 <code>history.pushState</code> 进行导航。
+<code>pushState</code> 允许你自定义应用内 URL 路径；例如，<code>localhost:4200/crisis-center</code>。
+应用内 URL 可能与服务器 URL 无法区分。</p>
+<p>现代 HTML5 浏览器率先支持 <code>pushState</code>，这就是为什么许多人将这些 URL 称为“HTML5 风格”URL 的原因。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong> HTML5 风格导航是路由器的默认设置。
+在“位置策略和浏览器 URL 样式”部分，了解为什么 HTML5 风格是首选，如何调整其行为，以及如何在必要时切换到旧的哈希（<code>#</code>）风格。</p>
+      </div>
+      <p>必须将一个 <code>&lt;base href&gt;</code> 元素添加到应用程序的 <code>index.html</code> 中，<code>pushState</code> 路由才能正常工作。
+浏览器在引用 CSS 文件、脚本和图像时，使用 <code>&lt;base href&gt;</code> 值来为相对 URL 添加前缀。</p>
+<p>在 <code>&lt;head&gt;</code> 标签之后立即添加 <code>&lt;base&gt;</code> 元素。
+如果 <code>app</code> 文件夹是应用程序的根目录（如本应用程序所示），请在 <code>index.html</code> 中设置 <code>href</code> 值，如下所示。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">base</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h3 id="html5-urls-and-the-base-href">HTML5 URL 和 <code>&lt;base href&gt;</code></h3>
+  <p>接下来的指南将引用 URL 的不同部分。
+此图概述了这些部分指的是什么：</p>
+<div class="docs-code" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>foo://example.com:8042/over/there?name=ferret#nose</span></span>
+<span class="line"><span>\_/   \______________/\_________/ \_________/ \__/</span></span>
+<span class="line"><span> |           |            |            |        |</span></span>
+<span class="line"><span>scheme    authority      path        query   fragment</span></span></code></pre>
+  </div><p>虽然路由器默认使用 HTML5 pushState 风格，但你必须使用 <code>&lt;base href&gt;</code> 来配置该策略。</p>
+<p>配置该策略的首选方法是在 <code>index.html</code> 的 <code>&lt;head&gt;</code> 中添加一个 <code>&lt;base href&gt;</code> 元素标签。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">base</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>没有该标记，浏览器在“深度链接”到应用时可能无法加载资源（图片、CSS、脚本）。</p>
+<p>有些开发者可能无法添加 <code>&lt;base&gt;</code> 元素，可能是因为他们无法访问 <code>&lt;head&gt;</code> 或 <code>index.html</code>。</p>
+<p>这些开发者仍然可以通过执行以下两个步骤来使用 HTML5 URL：</p>
+
+    <ol class="docs-ordered-list">
+      <li>为路由器提供一个合适的 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a> 值。</li>
+<li>Use root URLs (URLs with an <code>authority</code>) for all web resources: CSS, images, scripts, and template HTML files.
+  <ul class="docs-list">
+    <li>对所有 Web 资源：CSS、图片、脚本和模板 HTML 文件使用根 URL（带有 <code>authority</code> 的 URL）。的字符。f&gt;</code> 中的 <a href="/api/animations/query"><code>query</code></a> 仅在使用 <a href="/api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a> 时包含在内。s/query"><code>query</code></a> 仅在使用 <a href="/api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a> 时包含在内。</p>
+</li>
+<li>如果页面中的链接是根 URL（具有 <code>authority</code>），则不使用 <code>&lt;base href&gt;</code>。
+这样，具有 authority 的 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a> 会导致 Angular 创建的所有链接忽略 <code>&lt;base href&gt;</code> 值。，具有 authority 的 <a href="/api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a> 会导致 Angular 创建的所有链接忽略 <code>&lt;base href&gt;</code> 值。</p>
+</li>
+
+  </ul>
+  </li>
+
+    </ol>
+    <p><code>&lt;base href&gt;</code> 中的片段<em>永远</em>不会被持久化</p>
+
+  <h3 id="hashlocationstrategy">
+    <a href="#hashlocationstrategy" class="docs-anchor" tabindex="-1" aria-label="Link to HashLocationStrategy"><code>HashLocationStrategy</code></a>
+  </h3>
+  <p>HashLocationStrategy</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(appRoutes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/withHashLocation">withHashLocation</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())];</span></span></code></pre>
+  </div><p>通过在 <code>AppModule</code> 的 <a href="/api/router/RouterModule#forRoot"><code>RouterModule.forRoot()</code></a> 的第二个参数中提供一个对象，其中包含 <code>useHash: true</code> 来使用 <a href="/api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a>。</p>

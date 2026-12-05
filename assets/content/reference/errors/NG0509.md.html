@@ -1,0 +1,32 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Hydration Missing Node on Path</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0509.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>Production builds show this error when Angular can't find a node during hydration. Angular follows a path that it saved during server-side rendering, but a node on this path is missing. This means that the DOM in the browser is different from the HTML from the server.</p>
+<p>Production builds don't include error messages, so you see only the code <code>NG0509</code>. Development builds show the same problem as <a href="errors/NG0502">error NG0502</a>, and the message tells you the host node and the path.</p>
+
+  <h2 id="common-causes">
+    <a href="#common-causes" class="docs-anchor" tabindex="-1" aria-label="Link to Common causes">Common causes</a>
+  </h2>
+  <p>The causes are the same as for <a href="errors/NG0500">error NG0500</a>. Also check for changes from outside your application, for example from a CDN feature or a browser extension. Read <a href="guide/hydration#cdns-and-browser-extensions">CDNs and browser extensions</a> in the hydration guide.</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
+  </h2>
+  
+  <ul class="docs-list">
+    <li>If you can see the problem in a development build, use that build. The <code>NG0502</code> message tells you the host node and the path.</li>
+<li>Compare the HTML from production with the HTML from your local server. If you see <code>__cf_email__</code> elements, or if comment nodes are missing, a CDN feature is probably the cause.</li>
+<li>Open the page in a browser profile with no extensions. If the error goes away, an extension is changing the page.</li>
+
+  </ul>
+  

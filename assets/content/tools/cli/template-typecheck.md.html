@@ -1,0 +1,345 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">模板类型检查</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tools/cli/template-typecheck.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+     <h2 id="overview-of-template-type-checking">
+    <a href="#overview-of-template-type-checking" class="docs-anchor" tabindex="-1" aria-label="Link to Overview of template type checking">模板类型检查概览</a>
+  </h2>
+  <p>Just as TypeScript catches type errors in your code, Angular checks the expressions and bindings within the templates of your application and can report any type errors it finds.
+By default, Angular checks templates in strict mode.
+If needed, you can temporarily opt out by setting the <code>strictTemplates</code> flag in <a href="reference/configs/angular-compiler-options">Angular's compiler options</a> to <code>false</code>, which falls back to a less thorough basic mode.</p>
+
+  <h3 id="basic-mode">
+    <a href="#basic-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Basic mode">基本模式</a>
+  </h3>
+  <p>In the basic type-checking mode, with the <code>strictTemplates</code> flag set to <code>false</code>, Angular validates only top-level expressions in a template.</p>
+<p>如果你编写了 <code>&lt;map [city]="user.address.city"&gt;</code>，编译器会验证以下内容：</p>
+
+  <ul class="docs-list">
+    <li><code>user</code> 是组件类上的一个属性（Property）</li>
+<li><code>user</code> 是一个具有 address 属性（property）的对象</li>
+<li><code>user.address</code> 是一个具有 city 属性（property）的对象</li>
+
+  </ul>
+  <p>编译器不验证 <code>user.address.city</code> 的值是否可赋值给 <code>&lt;map&gt;</code> 组件的 city 输入。</p>
+<p>在这种模式下，编译器还有一些主要的局限性：</p>
+
+  <ul class="docs-list">
+    <li>Importantly, it doesn't check embedded views, such as <code>@if</code>, <code>@for</code>, <code>*ngIf</code>, <code>*ngFor</code>, or other <code>&lt;ng-template&gt;</code> embedded views.</li>
+<li>它无法确定 <code>#refs</code> 的类型、管道的结果或事件绑定中 <code>$event</code> 的类型。</li>
+
+  </ul>
+  <p>在许多情况下，这些东西最终都变成 <code>any</code> 类型，这可能会导致表达式的后续部分未经检查。</p>
+
+  <h3 id="strict-mode">
+    <a href="#strict-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Strict mode">严格模式</a>
+  </h3>
+  <p>Strict mode is the default, and is enabled when the <code>strictTemplates</code> flag is <code>true</code> or not set.</p>
+<p>In strict mode, Angular does the following:</p>
+
+  <ul class="docs-list">
+    <li>Checks embedded views (such as those within <code>@if</code>, <code>@for</code>, <code>*ngIf</code>, or <code>*ngFor</code>)</li>
+<li>Infers the correct return type of pipes</li>
+<li>Infers the correct type of local references to directives and pipes</li>
+<li>验证组件/指令绑定是否可赋值给它们的 <a href="/api/core/input"><code>input()</code></a></li>
+<li>Obeys TypeScript's <code>strictNullChecks</code> flag when validating input bindings</li>
+<li>推断组件/指令的正确类型，包括泛型</li>
+<li>在配置的位置推断模板上下文类型（例如，允许对 <a href="/api/common/NgFor"><code>NgFor</code></a> 进行正确的类型检查）</li>
+<li>推断组件/指令、DOM 和动画事件绑定中 <code>$event</code> 的正确类型</li>
+<li>根据标签名称推断对 DOM 元素的局部引用的正确类型（例如，<code>document.createElement</code> 将为该标签返回的类型）</li>
+
+  </ul>
+  
+  <h2 id="checking-of-ngfor">检查 <code>*ngFor</code></h2>
+  <p>The two modes of type-checking treat embedded views differently.
+Consider the following example.</p>
+<div class="docs-code" header="User interface">
+    <div class="docs-code-header"><h3>用户界面</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  address</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">    city</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">    state</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> *</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgFor">ngFor</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"let user of users"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{config.title}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;City: {{user.address.city}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>The <code>&lt;h2&gt;</code> and the <code>&lt;span&gt;</code> are in the <code>*ngFor</code> embedded view.
+In basic mode, Angular doesn't check either of them.
+In strict mode, Angular knows that the <code>user</code> in the <code>&lt;span&gt;</code> has a type of <code>来自拦截机制或后端的自定义事件。</code>, and that <code>address</code> is an object with a <code>city</code> property of type <code>string</code>.</p>
+
+  <h2 id="troubleshooting-template-errors">
+    <a href="#troubleshooting-template-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Troubleshooting template errors">排查模板错误</a>
+  </h2>
+  <p>With strict mode, you might encounter template errors that didn't arise in basic mode.
+These errors often represent genuine type mismatches in the templates that were not caught by the previous tooling.
+If this is the case, the error message should make it clear where in the template the problem occurs.</p>
+<p>当 Angular 库的类型定义不完整或不正确，或者当类型定义与预期不完全一致时，也可能出现误报，如下例所示。</p>
+
+  <ul class="docs-list">
+    <li>当库的类型定义错误或不完整时（例如，如果库的编写没有考虑到 <code>strictNullChecks</code>，则会缺少 <code>null | undefined</code>）Boolean 输入上，例如 <code>&lt;input disabled&gt;</code>。型转换函数来选择不对表达式的某一部分进行类型检查</li>
+<li>通过在应用的 TypeScript 配置文件 <code>tsconfig.json</code> 中设置 <code>strictTemplates: false</code>，完全禁用严格检查</li>
+<li>通过将<em>严格性标志</em>设置为 <code>false</code>，可以单独禁用某些类型检查操作，同时保持其他方面的严格性</li>
+<li>如果想同时使用 <code>strictTemplates</code> 和 <code>strictNullChecks</code>，请使用 <code>strictNullInputTypes</code> 专门为输入绑定选择退出严格的 null 类型检查</li>
+
+  </ul>
+  <p>Each following option is set to the value for <code>strictTemplates</code> (<code>true</code> when <code>strictTemplates</code> is <code>true</code> and conversely, the other way around):</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">严格性标志</th>
+<th align="left">效果</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>strictInputTypes</code></td>
+<td align="left">是否检查绑定表达式对 <a href="/api/core/Input"><code>@Input()</code></a> 字段的可赋值性。还会影响指令泛型类型的推断。</td>
+</tr>
+<tr>
+<td align="left"><code>strictNullInputTypes</code></td>
+<td align="left">在检查 <a href="/api/core/Input"><code>@Input()</code></a> 绑定时（根据 <code>strictInputTypes</code>），是否考虑 <code>strictNullChecks</code>。禁用此选项在使用未考虑 <code>strictNullChecks</code> 构建的库时可能很有用。</td>
+</tr>
+<tr>
+<td align="left"><code>strictAttributeTypes</code></td>
+<td align="left">是否检查使用文本属性进行的 <a href="/api/core/Input"><code>@Input()</code></a> 绑定。例如，<code>&lt;input matInput disabled="true"&gt;</code>（将 <code>disabled</code> 属性设置为字符串 <code>'true'</code>）与 <code>&lt;input matInput [disabled]="true"&gt;</code>（将 <code>disabled</code> 属性设置为布尔值 <code>true</code>）的比较。</td>
+</tr>
+<tr>
+<td align="left"><code>strictSafeNavigationTypes</code></td>
+<td align="left">是否正确推断安全导航操作的返回类型（例如，<code>user?.name</code> 将根据 <code>user</code> 的类型正确推断）。如果禁用，<code>user?.name</code> 的类型将为 <code>any</code>。</td>
+</tr>
+<tr>
+<td align="left"><code>strictDomLocalRefTypes</code></td>
+<td align="left">DOM 元素的本地引用是否具有正确的类型。如果禁用，对于 <code>&lt;input #ref&gt;</code>，<code>ref</code> 的类型将为 <code>any</code>。</td>
+</tr>
+<tr>
+<td align="left"><code>strictOutputEventTypes</code></td>
+<td align="left">对于组件/指令 <a href="/api/core/Output"><code>@Output()</code></a> 的事件绑定或动画事件的绑定，<code>$event</code> 是否具有正确的类型。如果禁用，它将为 <code>any</code>。</td>
+</tr>
+<tr>
+<td align="left"><code>strictDomEventTypes</code></td>
+<td align="left">对于 DOM 事件的事件绑定，<code>$event</code> 是否具有正确的类型。如果禁用，它将是 <code>any</code>。</td>
+</tr>
+<tr>
+<td align="left"><code>strictContextGenerics</code></td>
+<td align="left">是否正确推断泛型组件的类型参数（包括任何泛型边界）。如果禁用，任何类型参数都将是 <code>any</code>。</td>
+</tr>
+<tr>
+<td align="left"><code>strictLiteralTypes</code></td>
+<td align="left">Whether object and array literals declared in the template will have their type inferred. If disabled, the type of such literals will be <code>any</code>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>Other options (independent of <code>strictTemplates</code>):</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">严格性标志</th>
+<th align="left">效果</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>strictInputAccessModifiers</code></td>
+<td align="left">Whether access modifiers such as <code>private</code>/<code>protected</code>/<code>readonly</code> are honored when assigning a binding expression to an <a href="/api/core/Input"><code>@Input()</code></a> or <a href="/api/core/input"><code>input()</code></a>. If disabled, the access modifiers of the input are ignored; only the type is checked. Note: This checking only applies to inputs, not outputs.</td>
+</tr>
+<tr>
+<td align="left"><code>strictUnclaimedEventNames</code></td>
+<td align="left">Whether to report event bindings whose name matches neither an output of a directive applied to the element nor a known native DOM event — the ones described by TypeScript's <code>GlobalEventHandlersEventMap</code>, compared ignoring case — which usually indicates a misspelled output name. Only single-identifier camelCase names are checked; dash-separated names (for example, <code>my-event</code>), which custom events dispatched by descendants conventionally use, are exempt, as are elements without a matched component when <a href="/api/core/CUSTOM_ELEMENTS_SCHEMA"><code>CUSTOM_ELEMENTS_SCHEMA</code></a> is in use. This option is <code>false</code> by default, even with <code>strictTemplates</code> set to <code>true</code>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>If you still have issues after troubleshooting with these flags, an option of last resort is to fall back to basic mode by disabling <code>strictTemplates</code>.</p>
+<p>你无法使用任何推荐方法求解的类型检查错误可能是模板类型检查器本身的错误造成的。
+如果你遇到的错误需要回退到基本模式，则很可能是这种错误。
+如果发生这种情况，请<a href="https://github.com/angular/angular/issues" target="_blank">提交 issue</a>，以便团队可以解决它。</p>
+
+  <h2 id="inputs-and-type-checking">
+    <a href="#inputs-and-type-checking" class="docs-anchor" tabindex="-1" aria-label="Link to Inputs and type-checking">输入和类型检查</a>
+  </h2>
+  <p>模板类型检查器会检查绑定表达式的类型是否与相应指令输入的类型兼容。
+例如，考虑以下组件：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'user-detail'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">user</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().name }}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserDetailComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  user</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><code>AppComponent</code> 模板按如下方式使用此组件：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [user]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"selectedUser"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  selectedUser</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> User</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>在这里，在对 <code>AppComponent</code> 的模板进行类型检查期间，<code>[user]="selectedUser"</code> 绑定对应于 <code>UserDetailComponent.user</code> 输入。
+因此，Angular 将 <code>selectedUser</code> 属性（Property）赋值给 <code>UserDetailComponent.user</code>，如果它们的类型不兼容，这将导致错误。
+TypeScript 根据其类型体系检查赋值，并遵循诸如 <code>strictNullChecks</code> 之类的标志，因为它们是在应用中配置的。</p>
+<p>Avoid run-time type errors by providing more specific in-template type requirements to the template type checker.
+Make the input type requirements for your own directives as specific as possible by providing template-guard functions in the directive definition.
+See <a href="/guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">改进自定义指令的模板类型检查</a> in this guide.</p>
+
+  <h3 id="strict-null-checks">
+    <a href="#strict-null-checks" class="docs-anchor" tabindex="-1" aria-label="Link to Strict null checks">严格的 Null 检查</a>
+  </h3>
+  <p>当你启用 <code>strictTemplates</code> 和 TypeScript 标志 <code>strictNullChecks</code> 时，在某些情况下可能会发生类型检查错误，而这些情况可能不容易避免。
+例如：</p>
+
+  <ul class="docs-list">
+    <li><p>从一个未启用 <code>strictNullChecks</code> 的库绑定到指令的可空值。</p>
+<p>对于在没有 <code>strictNullChecks</code> 的情况下编译的库，其对象声明文件不会指示字段是否可以为 <code>null</code>。
+  对于库正确处理 <code>null</code> 的情况，这是有问题的，因为编译器将根据省略 <code>null</code> 类型的对象声明文件检查可空值。
+  因此，编译器会生成类型检查错误，因为它遵循 <code>strictNullChecks</code>。</p>
+</li>
+<li><p>将 <code>async</code> 管道与你已知将同步发出的可观察者一起使用。</p>
+<p><code>async</code> 管道当前假定它订阅的可观察者可以是异步的，这意味着可能还没有可用的值。
+  在这种情况下，它仍然必须返回一些东西——即 <code>null</code>。
+  换句话说，<code>async</code> 管道的返回类型包括 <code>null</code>，这可能会在已知可观察者同步发出非空值的情况下导致错误。</p>
+</li>
+
+  </ul>
+  <p>对于上述问题，有两种可能的解决方法：</p>
+
+  <ul class="docs-list">
+    <li>在模板中，在可空表达式的末尾包含非空断言操作符 <code>!</code>，例如</li>
+
+  </ul>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [user]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"user!"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>在此示例中，编译器忽略了 nullability 中的类型不兼容性，就像在 TypeScript 代码中一样。
+  在 <code>async</code> 管道的情况下，请注意表达式需要用括号括起来，如</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [user]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"(user$ | async)!"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <ul class="docs-list">
+    <li><p>完全禁用 Angular 模板中的严格 Null 检查。</p>
+<p>When <code>strictTemplates</code> is enabled, it is still possible to disable certain aspects of type checking.
+Setting the option <code>strictNullInputTypes</code> to <code>false</code> disables strict null checks within Angular templates.
+This flag applies for all components that are part of the application.</p>
+s">给库作者的建议</a>
+  </h3>
+  <p>As a library author, you can take several measures to provide an optimal experience for your users.
+First, enabling <code>strictNullChecks</code> and including <code>null</code> in an input's type, as appropriate, communicates to your consumers whether they can provide a nullable value or not.
+Additionally, it is possible to provide type hints that are specific to the template type checker.
+See <a href="/guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">改进自定义指令的模板类型检查</a>, and <a href="#input-setter-coercion">输入 setter 强制转换</a>.</p>
+
+  <h2 id="input-setter-coercion">
+    <a href="#input-setter-coercion" class="docs-anchor" tabindex="-1" aria-label="Link to Input setter coercion">输入 setter 强制转换</a>
+  </h2>
+  <p>Occasionally it is desirable for an input of a directive or component to alter the value bound to it, typically in the input's setter.
+As an example, consider this custom button component:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'<a href="/api/forms/signals/submit">submit</a>-button'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"wrapper"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"disabled"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Submit&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SubmitButton</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> _disabled</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Input">Input</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  get</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._disabled;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  set</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._disabled </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> value;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>在这里，组件的 <code>disabled</code> 输入正在传递到模板中的 <code>&lt;button&gt;</code>。
+只要将 <code>boolean</code> 值绑定到输入，所有这些都按预期工作。
+但是，假设使用者在模板中将此输入用作 Attribute：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#22863A;--shiki-dark:#85E89D" href="/api/forms/signals/submit">submit</a><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">-button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><a style="--shiki-light:#22863A;--shiki-dark:#85E89D" href="/api/forms/signals/submit">submit</a><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">-button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>这与以下绑定具有相同的效果：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#22863A;--shiki-dark:#85E89D" href="/api/forms/signals/submit">submit</a><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">-button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"''"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><a style="--shiki-light:#22863A;--shiki-dark:#85E89D" href="/api/forms/signals/submit">submit</a><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">-button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>在运行时，输入将设置为空字符串，这不是 <code>boolean</code> 值。
+处理此问题的 Angular 组件库通常会在 setter 中将值“强制转换”为正确的类型：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">set </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(value: boolean) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._disabled </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> value;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>理想的情况是将此处的 <code>value</code> 类型从 <code>boolean</code> 更改为 <code>boolean|''</code>，以匹配 setter 实际接受的值集。
+TypeScript 4.3 之前的版本要求 getter 和 setter 具有相同的类型，因此如果 getter 应该返回 <code>boolean</code>，则 setter 会停留在较窄的类型上。</p>
+<p>如果使用者为模板启用了 Angular 最严格的类型检查，则会产生一个问题：空字符串 (<code>''</code>) 实际上不可赋值给 <code>disabled</code> 字段，这在使用 Attribute 形式时会产生类型错误。</p>
+<p>作为此问题的解决方法，Angular 支持为 <a href="/api/core/Input"><code>@Input()</code></a> 检查比输入字段本身声明的更宽泛、更宽松的类型。
+通过向组件类添加带有 <code>ngAcceptInputType_</code> 前缀的静态属性来启用此功能：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SubmitButton</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> _disabled</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Input">Input</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  get</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._disabled;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  set</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._disabled </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> value;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  static</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> ngAcceptInputType_disabled</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>自从 TypeScript 4.3 以来，setter 可以声明为接受 <code>boolean|''</code> 作为类型，这使得输入 setter 强制转换字段变得过时。
+因此，输入 setter 强制转换字段已被弃用。</p>
+<p>此字段不需要有值。
+它的存在会告知 Angular 类型检查器，<code>disabled</code> 输入应被视为接受与 <code>boolean|''</code> 类型匹配的绑定。
+后缀应该是 <a href="/api/core/Input"><code>@Input</code></a> <em>字段</em>名称。</p>
+<p>应注意，如果给定的输入存在 <code>ngAcceptInputType_</code> 重写，则 setter 应该能够处理任何重写类型的值。</p>
+
+  <h2 id="disabling-type-checking-using-any">使用 <code>$any()</code> 禁用类型检查</h2>
+  <p>通过将绑定表达式包围在对 <code>$any()</code> 强制转换伪函数的调用中，禁用对绑定表达式的检查。
+编译器将其视为强制转换为 <code>any</code> 类型，就像在 TypeScript 中使用 <code>&lt;any&gt;</code> 或 <code>as any</code> 强制转换一样。</p>
+<p>在以下示例中，将 <code>person</code> 强制转换为 <code>any</code> 类型会阻止错误 <code>Property address does not exist</code>。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'my-component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">$any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(person).address.street}}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  person</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Person</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>

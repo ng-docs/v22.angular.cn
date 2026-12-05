@@ -1,0 +1,43 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Orphan field in signal forms</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG01902.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>This error indicates that a <a href="/api/forms/signals/Field"><code>字段</code></a> instance is no longer connected to the current model structure.
+Angular signal forms throw <code>NG01902</code> when a field path that previously existed can no longer be resolved as the same property in the parent object.</p>
+<p>A common trigger is unintentionally setting a field's value to <code>undefined</code>.
+In signal forms, <code>undefined</code> means "field does not exist", so an existing field can become orphaned.</p>
+
+  <h2 id="why-this-happens">
+    <a href="#why-this-happens" class="docs-anchor" tabindex="-1" aria-label="Link to Why this happens">Why this happens</a>
+  </h2>
+  <p>Signal forms keep field instances in sync with your model shape.
+If code still references an older field instance after the model shape changed, Angular detects the mismatch and throws this error.</p>
+<p>This can happen when:</p>
+
+  <ul class="docs-list">
+    <li>a property is removed from the model object</li>
+<li>a property becomes <code>undefined</code> instead of remaining present</li>
+<li>code holds a stale field reference across structural updates</li>
+
+  </ul>
+  
+  <h2 id="how-to-fix-it">
+    <a href="#how-to-fix-it" class="docs-anchor" tabindex="-1" aria-label="Link to How to fix it">How to fix it</a>
+  </h2>
+  
+  <ul class="docs-list">
+    <li>Avoid writing <code>undefined</code> to model fields. Use <code>null</code> or another explicit value when the field should still exist.</li>
+<li>Keep the model shape stable while a field is in use.</li>
+<li>Re-read fields from the current form tree after structural updates instead of reusing stale references.</li>
+
+  </ul>
+  <p>For model design guidance, see <a href="/guide/forms/signals/model-design#avoid-undefined">Avoid <code>undefined</code></a>.</p>

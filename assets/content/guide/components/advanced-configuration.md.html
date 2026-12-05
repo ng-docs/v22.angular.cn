@@ -1,0 +1,58 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">高级组件配置</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/components/advanced-configuration.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    class="docs-alert docs-alert-tip">
+        <p><strong>提示：</strong> 本指南假设你已经阅读过<a href="essentials">《要点指南》</a>。如果你是 Angular 新手，请先阅读它。</p>
+      </div>
+      
+  <h2 id="changedetectionstrategy">
+    <a href="#changedetectionstrategy" class="docs-anchor" tabindex="-1" aria-label="Link to ChangeDetectionStrategy">ChangeDetectionStrategy</a>
+  </h2>
+  <p><code>@Component</code> 装饰器接受一个 <code>changeDetection</code> 选项，该选项控制组件的<strong>变更检测模式</strong>。有两种变更检测模式选项。</p>
+<p><strong><a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a></strong> is an optional mode. In this mode,
+Angular checks whether the component's DOM needs an update whenever any activity may have occurred
+application-wide. Activities that trigger this checking include user interaction, network response,
+timers, and more.</p>
+<p><strong><a href="/api/core/ChangeDetectionStrategy#OnPush"><code>ChangeDetectionStrategy.OnPush</code></a></strong> is the default strategy (since v22). This mode reduces the amount of checking Angular
+needs to perform. In this mode, the framework only checks if a component's DOM needs an update when:</p>
+
+  <ul class="docs-list">
+    <li>组件输入由于模板中的绑定而发生更改，或者</li>
+<li>此组件中的事件监听器运行</li>
+<li>组件被显式标记为待检查，通过 <code>ChangeDetectorRef.markForCheck</code> 或包装它的东西，例如 <code>AsyncPipe</code>。</li>
+<li>组件模板中读取的信号发生变化。</li>
+
+  </ul>
+  <p>In the first three cases, Angular <em>also</em> checks all of the component's ancestor
+components, traversing upwards through the application tree. When a signal changes, Angular only
+refreshes the components whose templates read it.</p>
+
+  <h2 id="preservewhitespaces">
+    <a href="#preservewhitespaces" class="docs-anchor" tabindex="-1" aria-label="Link to PreserveWhitespaces">PreserveWhitespaces</a>
+  </h2>
+  <p>默认情况下，Angular 会删除和折叠模板中多余的空格，最常见的是来自换行符和缩进的空格。你可以通过在组件的元数据中显式地将 <code>preserveWhitespaces</code> 设置为 <code>true</code> 来更改此设置。</p>
+
+  <h2 id="custom-element-schemas">
+    <a href="#custom-element-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Custom element schemas">自定义元素 schema</a>
+  </h2>
+  <p>默认情况下，Angular 在遇到未知 HTML 元素时会抛出错误。您可以通过在组件元数据中的 <code>schemas</code> 属性中包含 <code>CUSTOM_ELEMENTS_SCHEMA</code> 来为组件禁用此行为。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/CUSTOM_ELEMENTS_SCHEMA">CUSTOM_ELEMENTS_SCHEMA</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  ...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  schemas: [</span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/core/CUSTOM_ELEMENTS_SCHEMA">CUSTOM_ELEMENTS_SCHEMA</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">some-unknown-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ComponentWithCustomElements</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { }</span></span></code></pre>
+  </div><p>Angular also provides <a href="/api/core/NO_ERRORS_SCHEMA"><code>NO_ERRORS_SCHEMA</code></a>, which allows any element and any property.</p>

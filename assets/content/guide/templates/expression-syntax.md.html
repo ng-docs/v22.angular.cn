@@ -1,0 +1,423 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">表达式语法</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/templates/expression-syntax.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+      <p>Angular 表达式基于 JavaScript，但在一些关键方面有所不同。本指南将介绍 Angular 表达式和标准 JavaScript 之间的异同。</p>
+
+  <h2 id="value-literals">
+    <a href="#value-literals" class="docs-anchor" tabindex="-1" aria-label="Link to Value literals">字面量值</a>
+  </h2>
+  <p>Angular 支持 JavaScript 的 <a href="https://developer.mozilla.org/en-US/docs/Glossary/Literal" target="_blank">字面量值</a> 的子集。</p>
+
+  <h3 id="supported-value-literals">
+    <a href="#supported-value-literals" class="docs-anchor" tabindex="-1" aria-label="Link to Supported value literals">支持的字面量值</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>字面量类型</th>
+<th>范例值</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>字符串</td>
+<td><code>'Hello'</code>, <code>"World"</code></td>
+</tr>
+<tr>
+<td>布尔值</td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td>数字</td>
+<td><code>123</code>, <code>3.14</code></td>
+</tr>
+<tr>
+<td>对象</td>
+<td><code>{name: &#39;Alice&#39;}</code></td>
+</tr>
+<tr>
+<td>数组</td>
+<td><code>[&#39;Onion&#39;, &#39;Cheese&#39;, &#39;Garlic&#39;]</code></td>
+</tr>
+<tr>
+<td>null</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>RegExp</td>
+<td><code>/\d+/</code></td>
+</tr>
+<tr>
+<td>模板字符串</td>
+<td><code>`Hello ${name}`</code></td>
+</tr>
+<tr>
+<td>Tagged template string</td>
+<td><code>tag`Hello ${name}`</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="unsupported-value-literals">
+    <a href="#unsupported-value-literals" class="docs-anchor" tabindex="-1" aria-label="Link to Unsupported value literals">全局变量</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>字面量类型</th>
+<th>范例值</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>BigInt</td>
+<td><code>1n</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="globals">
+    <a href="#globals" class="docs-anchor" tabindex="-1" aria-label="Link to Globals">局部变量</a>
+  </h2>
+  <p>在特定上下文中，Angular 会自动提供特殊的局部变量以在表达式中使用。这些特殊变量始终以美元符号 (<code>$</code>) 开头。</p>
+
+  <ul class="docs-list">
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined" target="_blank">undefined</a></li>
+<li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#any" target="_blank">支持哪些操作符？</a></li>
+
+  </ul>
+  <p>支持的操作符</p>
+
+  <h2 id="local-variables">
+    <a href="#local-variables" class="docs-anchor" tabindex="-1" aria-label="Link to Local variables">局部变量</a>
+  </h2>
+  <p>操作符</p>
+<p>范例</p>
+
+  <h2 id="what-operators-are-supported">
+    <a href="#what-operators-are-supported" class="docs-anchor" tabindex="-1" aria-label="Link to What operators are supported?">加法 / 连接</a>
+  </h2>
+  
+  <h3 id="supported-operators">
+    <a href="#supported-operators" class="docs-anchor" tabindex="-1" aria-label="Link to Supported operators">1 + 2</a>
+  </h3>
+  <p>减法</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>52 - 3</th>
+<th>乘法</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>41 * 6</td>
+<td><code>1 + 2</code></td>
+</tr>
+<tr>
+<td>20 / 4</td>
+<td><code>52 - 3</code></td>
+</tr>
+<tr>
+<td>17 % 5</td>
+<td><code>41 * 6</code></td>
+</tr>
+<tr>
+<td>10 ** 3</td>
+<td><code>20 / 4</code></td>
+</tr>
+<tr>
+<td>9 * (8 + 4)</td>
+<td><code>17 % 5</code></td>
+</tr>
+<tr>
+<td>a &gt; b ? true : false</td>
+<td><code>10 ** 3</code></td>
+</tr>
+<tr>
+<td>&amp;&amp;</td>
+<td><code>9 * (8 + 4)</code></td>
+</tr>
+<tr>
+<td>||</td>
+<td><code>a &gt; b ? true : false</code></td>
+</tr>
+<tr>
+<td>!</td>
+<td><code>&amp;&amp;</code></td>
+</tr>
+<tr>
+<td>possiblyNullValue ?? 'default'</td>
+<td><code>||</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>===</code>, <code>!==</code>, <code>!=</code></td>
+<td><code>!</code></td>
+</tr>
+<tr>
+<td>-x</td>
+<td><code>possiblyNullValue ?? &#39;default&#39;</code></td>
+</tr>
+<tr>
+<td>+y</td>
+<td>属性访问器</td>
+</tr>
+<tr>
+<td>person['name']</td>
+<td><code>-x</code></td>
+</tr>
+<tr>
+<td>a = b</td>
+<td><code>+y</code></td>
+</tr>
+<tr>
+<td>a += b</td>
+<td><code>person[&#39;name&#39;]</code></td>
+</tr>
+<tr>
+<td>typeof</td>
+<td><code>typeof 42</code></td>
+</tr>
+<tr>
+<td>void</td>
+<td><code>void 1</code></td>
+</tr>
+<tr>
+<td>in</td>
+<td><code>&#39;model&#39; in car</code></td>
+</tr>
+<tr>
+<td>instanceof</td>
+<td><code>car instanceof Automobile</code></td>
+</tr>
+<tr>
+<td>a -= b</td>
+<td><code>a = b</code></td>
+</tr>
+<tr>
+<td>Increment</td>
+<td><code>a++</code>, <code>++a</code></td>
+</tr>
+<tr>
+<td>Decrement</td>
+<td><code>a--</code>, <code>--a</code></td>
+</tr>
+<tr>
+<td>a *= b</td>
+<td><code>a += b</code></td>
+</tr>
+<tr>
+<td>a /= b</td>
+<td><code>a -= b</code></td>
+</tr>
+<tr>
+<td>a %= b</td>
+<td><code>a *= b</code></td>
+</tr>
+<tr>
+<td>a **= b</td>
+<td><code>a /= b</code></td>
+</tr>
+<tr>
+<td>a &amp;&amp;= b</td>
+<td><code>a %= b</code></td>
+</tr>
+<tr>
+<td>a ||= b</td>
+<td><code>a **= b</code></td>
+</tr>
+<tr>
+<td>a ??= b</td>
+<td><code>a &amp;&amp;= b</code></td>
+</tr>
+<tr>
+<td>操作符</td>
+<td><code>a ||= b</code></td>
+</tr>
+<tr>
+<td>管道</td>
+<td><code>a ??= b</code></td>
+</tr>
+<tr>
+<td>Spread in object literals</td>
+<td><code>{...obj, foo: &#39;bar&#39;}</code></td>
+</tr>
+<tr>
+<td>Spread in array literals</td>
+<td><code>[...arr, 1, 2, 3]</code></td>
+</tr>
+<tr>
+<td>Rest in function calls</td>
+<td><code>fn(...args)</code></td>
+</tr>
+<tr>
+<td>箭头函数</td>
+<td><code>items.filter((i) =&gt; i.active)</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> Assignment and increment/decrement operators are only valid in <a href="#event-listener-statements">event listener statements</a>. Using them in a binding or interpolation is a compile error, unless they are inside an arrow function.</p>
+      </div>
+      <p>箭头函数必须具有表达式体。管道不能在箭头函数内使用，但可以将箭头函数作为参数传递给管道。</p>
+<p>可选链式调用*</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>52 - 3</th>
+<th>乘法</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><a href="/guide/templates/pipes">管道</a></td>
+<td><code>{{ total | currency }}</code></td>
+</tr>
+<tr>
+<td>不支持的操作符</td>
+<td><code>someObj.someProp?.nestedProp</code></td>
+</tr>
+<tr>
+<td>范例</td>
+<td><code>someObj!.someProp</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="safe-navigation-migration">
+    <a href="#safe-navigation-migration" class="docs-anchor" tabindex="-1" aria-label="Link to Safe navigation migration">Safe navigation migration</a>
+  </h3>
+  <p>Prior to Angular 22, the optional chaining operator (<code>?.</code>) returned <code>null</code> when the left-hand side is <code>null</code> or <code>undefined</code>, whereas standard JavaScript's <code>?.</code> returns <code>undefined</code>.
+Since Angular 22, the optional chaining operator behavior in Angular expressions is aligned with the standard JavaScript behavior.</p>
+<p>During the migration to v22, the <code>ng update</code> schematics adds a <code>$safeNavigationMigration</code> function to existing expressions to preserve the previous behavior.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ $safeNavigationMigration(foo?.bar) }}</span></span></code></pre>
+  </div><p><code>$safeNavigationMigration</code> is a <strong>temporary migration aid only</strong>. It instructs the compiler to compile the wrapped safe-navigation expression using the legacy null-returning semantics rather than the standard JavaScript <code>?.</code> semantics. It is not a real function and cannot be called from TypeScript.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> Prefer migrating expressions to no longer rely on <code>null</code> vs <code>undefined</code> distinctions so that <code>$safeNavigationMigration</code> can be removed. This function may be removed in a future version of Angular.</p>
+      </div>
+      
+  <h3 id="unsupported-operators">
+    <a href="#unsupported-operators" class="docs-anchor" tabindex="-1" aria-label="Link to Unsupported operators">对象解构</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>52 - 3</th>
+<th>乘法</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>const [firstItem] = items</td>
+<td>逗号运算符</td>
+</tr>
+<tr>
+<td>x = (x++, x)</td>
+<td><code>const { name } = person</code></td>
+</tr>
+<tr>
+<td>car instanceof Automobile</td>
+<td><code>const [firstItem] = items</code></td>
+</tr>
+<tr>
+<td>new Car()</td>
+<td><code>x = (x++, x)</code></td>
+</tr>
+<tr>
+<td>new</td>
+<td><code>new Car()</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="lexical-context-for-expressions">
+    <a href="#lexical-context-for-expressions" class="docs-anchor" tabindex="-1" aria-label="Link to Lexical context for expressions">对象声明</a>
+  </h2>
+  <p>范例</p>
+<p>变量</p>
+
+  <h2 id="declarations">
+    <a href="#declarations" class="docs-anchor" tabindex="-1" aria-label="Link to Declarations">声明</a>
+  </h2>
+  <p>函数</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>声明</th>
+<th>乘法</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>() =&gt; { }</td>
+<td>类</td>
+</tr>
+<tr>
+<td>函数</td>
+<td><code>function myCustomFunction() { }</code></td>
+</tr>
+<tr>
+<td>带块体的箭头函数</td>
+<td><code>() =&gt; { }</code></td>
+</tr>
+<tr>
+<td>语句<strong>不支持</strong>管道</td>
+<td><code>class Rectangle { }</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="event-listener-statements">
+    <a href="#event-listener-statements" class="docs-anchor" tabindex="-1" aria-label="Link to Event listener statements">Event listener statements</a>
+  </h2>
+  <p>Event handlers are <strong>statements</strong> rather than expressions. While they support all of the same syntax as Angular expressions, there are two key differences:</p>
+
+    <ol class="docs-ordered-list">
+      <li>Statements <strong>do support</strong> assignment operators (but not destructuring assignments)</li>
+<li>Statements <strong>do not support</strong> pipes</li>
+
+    </ol>
+    

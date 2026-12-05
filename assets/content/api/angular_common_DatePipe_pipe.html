@@ -1,0 +1,523 @@
+<div class="docs-api"><header class="docs-reference-header"><span class="docs-reference-category">@angular/common</span><div class="docs-reference-title"><div><h1>DatePipe</h1><div class="docs-api-item-label type-pipe full">pipe</div><div class="docs-api-item-label type-stable full">stable</div></div><a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/blob/main/packages/common/src/pipes/date_pipe.ts#L221-L280" title="View source" aria-label="View source"><i role="presentation" aria-hidden="true" class="material-symbols-outlined">code</i></a></div><section class="docs-reference-description"><p>根据语言环境规则格式化日期值。</p></section><nav class="docs-pill-row"><a class="docs-pill" href="/api/common/formatDate">formatDate</a><a class="docs-pill" href="guide/templates/pipes#built-in-pipes">管道用法</a></nav>2 id="pipe-usage" class="docs-reference-section-heading"><a class="docs-anchor" href="#pipe-usage" aria-label="Link to Pipe usage section" tabindex="-1">API</a></h2><div><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ value_expression </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">|</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:format:timezone:locale }}</span></span></code></pre></div></div><div class="docs-reference-section docs-reference-api-section"><h2 id="api" class="docs-reference-section-heading"><a class="docs-anchor" href="#api" aria-label="Link to API section" tabindex="-1">API</a></h2><div class=" docs-code"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0">
+    <code>
+      <span class="line "><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/DatePipe">DatePipe</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/PipeTransform">PipeTransform</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span><button aria-describedby="jump-msg" type="button" class="line " member-id="constructor"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">locale</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">defaultTimezone</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">defaultOptions</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/DatePipeConfig">DatePipeConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></button><div class="shiki-ln-group"><button aria-describedby="jump-msg" type="button" class="line " member-id="transform"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transform</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">format</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">timezone</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">locale</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></button><button aria-describedby="jump-msg" type="button" class="line " member-id="transform"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transform</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">format</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">timezone</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">locale</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></button><button aria-describedby="jump-msg" type="button" class="line " member-id="transform"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transform</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">format</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">timezone</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">locale</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></button></div><span class="line "><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+    </code>
+    </pre></div></div><div class="docs-reference-members"><div class="docs-reference-members"><div id="constructor" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3><a class="docs-anchor" href="#constructor">constructor</a></h3><code><a href="/api/common/DatePipe">DatePipe</a></code></header><div class="docs-reference-card-body"><div class="docs-reference-card-item "><div class="docs-function-definition"></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">locale</span><span class="docs-param-type"><code>string</code></span><div class="docs-parameter-description"></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">defaultTimezone</span><span class="docs-param-type"><code>string | null | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">defaultOptions</span><span class="docs-param-type"><code><a href="/api/common/DatePipeConfig">DatePipeConfig</a> | null | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-return-type"><span class="docs-param-keyword">@returns</span><code><a href="/api/common/DatePipe">DatePipe</a></code></div></div></div></div><div id="transform" class="docs-reference-member-card"><header class="docs-reference-card-header"><h3><a class="docs-anchor" href="#transform">transform</a></h3><span>3 overloads</span></header><div class="docs-reference-card-body"><div class="docs-reference-card-item "><div class="docs-function-definition"></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">value</span><span class="docs-param-type"><code>string | number | Date</code></span><div class="docs-parameter-description"><p>要包含的日期/时间组件，使用预定义选项或自定义格式字符串。如果未提供，<a href="/api/common/DatePipe"><code>DatePipe</code></a> 会使用 <a href="/api/common/DATE_PIPE_DEFAULT_OPTIONS"><code>DATE_PIPE_DEFAULT_OPTIONS</code></a> 令牌查找值（并读取 <code>dateFormat</code> 属性）。如果未配置令牌，则使用 <code>mediumDate</code> 作为值。</p></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">format</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"><p>时区偏移量（例如 <code>'+0430'</code>）。如果未提供，<a href="/api/common/DatePipe"><code>DatePipe</code></a> 会使用 <a href="/api/common/DATE_PIPE_DEFAULT_OPTIONS"><code>DATE_PIPE_DEFAULT_OPTIONS</code></a> 令牌查找值（并读取 <code>timezone</code> 属性）。如果未配置令牌，则使用最终用户的本地系统时区作为值。</p></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">timezone</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"><p>用于区域设置格式规则的区域设置代码。
+如果未提供，则使用 <a href="/api/core/LOCALE_ID"><code>LOCALE_ID</code></a> 的值，默认值为 <code>en-US</code>。
+请参阅 <a href="guide/i18n/locale-id">设置应用区域设置</a>。</p></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">locale</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"><p>描述</p></div></div><div class="docs-return-type"><span class="docs-param-keyword">@returns</span><code>string | null</code><div class="docs-parameter-description"><p>所需格式的日期字符串。</p>
+</div></div></div><div class="docs-reference-card-item "><div class="docs-function-definition"></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">value</span><span class="docs-param-type"><code>null | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">format</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">timezone</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">locale</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-return-type"><span class="docs-param-keyword">@returns</span><code>null</code></div></div><div class="docs-reference-card-item "><div class="docs-function-definition"></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">value</span><span class="docs-param-type"><code>string | number | Date | null | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">format</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">timezone</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-param-group"><span class="docs-param-keyword">@param</span><span class="docs-param-name">locale</span><span class="docs-param-type"><code>string | undefined</code></span><div class="docs-parameter-description"></div></div><div class="docs-return-type"><span class="docs-param-keyword">@returns</span><code>string | null</code></div></div></div></div></div></div><div class="docs-reference-section"><h2 id="description" class="docs-reference-section-heading"><a class="docs-anchor" href="#description" aria-label="Link to Description section" tabindex="-1">描述</a></h2><div><p>根据语言环境规则格式化日期值。</p>
+<p>请注意，修改 <code>Date</code> 对象不会导致管道再次渲染。
+要确保管道被执行，你必须创建一个新的 <code>Date</code> 对象。</p>
+<p>只有 <code>en-US</code> 语言环境数据随 Angular 一起提供。要在另一种语言中本地化日期，你必须导入相应的语言环境数据。
+有关更多信息，请参阅 <a href="guide/i18n/format-data-locale">I18n 指南</a>。</p>
+<p>格式化值的时区可以通过将其作为管道的第二个参数传入，或通过设置 <a href="/api/common/DATE_PIPE_DEFAULT_OPTIONS"><code>DATE_PIPE_DEFAULT_OPTIONS</code></a> 令牌来指定默认值。
+作为第二个参数传入的值优先于通过令牌定义的值。</p>
+<p>导出自</p></div><h2 id="exported-by" class="docs-reference-section-heading"><a class="docs-anchor" href="#exported-by" aria-label="Link to Exported by section" tabindex="-1">CommonModule</a></h2><ul><li><code><a href="/api/common/CommonModule">CommonModule</a></code></li></ul></div><div class="docs-reference-section"><h2 id="usage-notes" class="docs-reference-section-heading"><a class="docs-anchor" href="#usage-notes" aria-label="Link to Usage Notes section" tabindex="-1">用法说明</a></h2><div><p>预定义的格式选项</p>
+
+  <h3 id="pre-defined-format-options">
+    <a href="#pre-defined-format-options" class="docs-anchor" tabindex="-1" aria-label="Link to Pre-defined format options">选项</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>类型</th>
+<th>范例（以 <code>en-US</code> 语言环境为例）</th>
+<th>'short'</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><code>&#39;short&#39;</code></td>
+<td><code>&#39;M/d/yy, h:mm a&#39;</code></td>
+<td><code>6/15/15, 9:03 AM</code></td>
+</tr>
+<tr>
+<td><code>&#39;medium&#39;</code></td>
+<td><code>&#39;MMM d, y, h:mm:ss a&#39;</code></td>
+<td><code>Jun 15, 2015, 9:03:01 AM</code></td>
+</tr>
+<tr>
+<td><code>&#39;long&#39;</code></td>
+<td><code>&#39;MMMM d, y, h:mm:ss a z&#39;</code></td>
+<td><code>June 15, 2015 at 9:03:01 AM GMT+1</code></td>
+</tr>
+<tr>
+<td><code>&#39;full&#39;</code></td>
+<td><code>&#39;EEEE, MMMM d, y, h:mm:ss a zzzz&#39;</code></td>
+<td><code>Monday, June 15, 2015 at 9:03:01 AM GMT+01:00</code></td>
+</tr>
+<tr>
+<td><code>&#39;shortDate&#39;</code></td>
+<td><code>&#39;M/d/yy&#39;</code></td>
+<td><code>6/15/15</code></td>
+</tr>
+<tr>
+<td><code>&#39;mediumDate&#39;</code></td>
+<td><code>&#39;MMM d, y&#39;</code></td>
+<td><code>Jun 15, 2015</code></td>
+</tr>
+<tr>
+<td><code>&#39;longDate&#39;</code></td>
+<td><code>&#39;MMMM d, y&#39;</code></td>
+<td><code>June 15, 2015</code></td>
+</tr>
+<tr>
+<td><code>&#39;fullDate&#39;</code></td>
+<td><code>&#39;EEEE, MMMM d, y&#39;</code></td>
+<td><code>Monday, June 15, 2015</code></td>
+</tr>
+<tr>
+<td><code>&#39;shortTime&#39;</code></td>
+<td><code>&#39;h:mm a&#39;</code></td>
+<td><code>9:03 AM</code></td>
+</tr>
+<tr>
+<td><code>&#39;mediumTime&#39;</code></td>
+<td><code>&#39;h:mm:ss a&#39;</code></td>
+<td><code>9:03:01 AM</code></td>
+</tr>
+<tr>
+<td><code>&#39;longTime&#39;</code></td>
+<td><code>&#39;h:mm:ss a z&#39;</code></td>
+<td><code>9:03:01 AM GMT+1</code></td>
+</tr>
+<tr>
+<td><code>&#39;fullTime&#39;</code></td>
+<td><code>&#39;h:mm:ss a zzzz&#39;</code></td>
+<td><code>9:03:01 AM GMT+01:00</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="custom-format-options">
+    <a href="#custom-format-options" class="docs-anchor" tabindex="-1" aria-label="Link to Custom format options">你可以使用符号构造格式字符串，以指定日期时间值的组成部分，如下表所述。
+格式详细信息取决于语言环境。
+标有 (*) 的字段仅在给定语言环境的额外数据集中可用。</a>
+  </h3>
+  <p>字段类型</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>格式</th>
+<th>说明</th>
+<th>描述</th>
+<th>纪元</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td>G、GG 和 GGG</td>
+<td>缩写</td>
+<td>AD</td>
+<td>AD</td>
+</tr>
+<tr>
+<td></td>
+<td>GGGG</td>
+<td>公元</td>
+<td>公元</td>
+</tr>
+<tr>
+<td></td>
+<td>GGGGG</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>y</td>
+<td>y</td>
+<td>2、20、201、2017、20173</td>
+<td>2, 20, 201, 2017, 20173</td>
+</tr>
+<tr>
+<td></td>
+<td>yy</td>
+<td>02、20、01、17、73</td>
+<td>02, 20, 01, 17, 73</td>
+</tr>
+<tr>
+<td></td>
+<td>yyy</td>
+<td>002、020、201、2017、20173</td>
+<td>002, 020, 201, 2017, 20173</td>
+</tr>
+<tr>
+<td></td>
+<td>yyyy</td>
+<td>0002、0020、0201、2017、20173</td>
+<td>0002, 0020, 0201, 2017, 20173</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Y</td>
+<td>2、20、201、2017、20173</td>
+<td>2, 20, 201, 2017, 20173</td>
+</tr>
+<tr>
+<td></td>
+<td>YY</td>
+<td>02、20、01、17、73</td>
+<td>02, 20, 01, 17, 73</td>
+</tr>
+<tr>
+<td></td>
+<td>YYY</td>
+<td>002、020、201、2017、20173</td>
+<td>002, 020, 201, 2017, 20173</td>
+</tr>
+<tr>
+<td></td>
+<td>YYYY</td>
+<td>0002、0020、0201、2017、20173</td>
+<td>0002, 0020, 0201, 2017, 20173</td>
+</tr>
+<tr>
+<td>M</td>
+<td>M</td>
+<td>9、12</td>
+<td>9, 12</td>
+</tr>
+<tr>
+<td></td>
+<td>MM</td>
+<td>02、20、01、17、73</td>
+<td>09, 12</td>
+</tr>
+<tr>
+<td></td>
+<td>MMM</td>
+<td>AD</td>
+<td>Sep</td>
+</tr>
+<tr>
+<td></td>
+<td>MMMM</td>
+<td>公元</td>
+<td>September</td>
+</tr>
+<tr>
+<td></td>
+<td>MMMMM</td>
+<td>A</td>
+<td>S</td>
+</tr>
+<tr>
+<td>L</td>
+<td>L</td>
+<td>9、12</td>
+<td>9, 12</td>
+</tr>
+<tr>
+<td></td>
+<td>LL</td>
+<td>02、20、01、17、73</td>
+<td>09, 12</td>
+</tr>
+<tr>
+<td></td>
+<td>LLL</td>
+<td>AD</td>
+<td>Sep</td>
+</tr>
+<tr>
+<td></td>
+<td>LLLL</td>
+<td>公元</td>
+<td>September</td>
+</tr>
+<tr>
+<td></td>
+<td>LLLLL</td>
+<td>A</td>
+<td>S</td>
+</tr>
+<tr>
+<td>w</td>
+<td>w</td>
+<td>2、20、201、2017、20173</td>
+<td>1... 53</td>
+</tr>
+<tr>
+<td></td>
+<td>ww</td>
+<td>02、20、01、17、73</td>
+<td>01... 53</td>
+</tr>
+<tr>
+<td>W</td>
+<td>W</td>
+<td>9、12</td>
+<td>1... 5</td>
+</tr>
+<tr>
+<td>d</td>
+<td>d</td>
+<td>2、20、201、2017、20173</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td>dd</td>
+<td>02、20、01、17、73</td>
+<td>01</td>
+</tr>
+<tr>
+<td>E、EE 和 EEE</td>
+<td>缩写</td>
+<td>AD</td>
+<td>Tue</td>
+</tr>
+<tr>
+<td></td>
+<td>EEEE</td>
+<td>公元</td>
+<td>星期二</td>
+</tr>
+<tr>
+<td></td>
+<td>EEEEE</td>
+<td>A</td>
+<td>T</td>
+</tr>
+<tr>
+<td></td>
+<td>EEEEEE</td>
+<td>周二</td>
+<td>独立显示的星期几</td>
+</tr>
+<tr>
+<td>c、cc</td>
+<td>数值型：1 位数字</td>
+<td>9、12</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>ccc</td>
+<td>AD</td>
+<td>Tue</td>
+</tr>
+<tr>
+<td></td>
+<td>cccc</td>
+<td>公元</td>
+<td>星期二</td>
+</tr>
+<tr>
+<td></td>
+<td>ccccc</td>
+<td>A</td>
+<td>T</td>
+</tr>
+<tr>
+<td></td>
+<td>cccccc</td>
+<td>周二</td>
+<td>独立显示的星期几</td>
+</tr>
+<tr>
+<td>a、aa 和 aaa</td>
+<td>缩写</td>
+<td>AD</td>
+<td>am/pm or AM/PM</td>
+</tr>
+<tr>
+<td></td>
+<td>aaaa</td>
+<td>上午/下午</td>
+<td>ante meridiem/post meridiem</td>
+</tr>
+<tr>
+<td></td>
+<td>aaaaa</td>
+<td>A</td>
+<td>时段*</td>
+</tr>
+<tr>
+<td>B、BB 和 BBB</td>
+<td>缩写</td>
+<td>AD</td>
+<td>mid.</td>
+</tr>
+<tr>
+<td></td>
+<td>BBBB</td>
+<td>公元</td>
+<td>am、pm、午夜、中午、早晨、下午、傍晚、夜晚</td>
+</tr>
+<tr>
+<td></td>
+<td>BBBBB</td>
+<td>A</td>
+<td>md</td>
+</tr>
+<tr>
+<td>b、bb 和 bbb</td>
+<td>缩写</td>
+<td>AD</td>
+<td>mid.</td>
+</tr>
+<tr>
+<td></td>
+<td>bbbb</td>
+<td>公元</td>
+<td>am、pm、午夜、中午、早晨、下午、傍晚、夜晚</td>
+</tr>
+<tr>
+<td></td>
+<td>bbbbb</td>
+<td>A</td>
+<td>md</td>
+</tr>
+<tr>
+<td>h</td>
+<td>h</td>
+<td>2、20、201、2017、20173</td>
+<td>1, 12</td>
+</tr>
+<tr>
+<td></td>
+<td>hh</td>
+<td>02、20、01、17、73</td>
+<td>01, 12</td>
+</tr>
+<tr>
+<td>H</td>
+<td>H</td>
+<td>2、20、201、2017、20173</td>
+<td>0, 23</td>
+</tr>
+<tr>
+<td></td>
+<td>HH</td>
+<td>02、20、01、17、73</td>
+<td>00, 23</td>
+</tr>
+<tr>
+<td>m</td>
+<td>m</td>
+<td>2、20、201、2017、20173</td>
+<td>8, 59</td>
+</tr>
+<tr>
+<td></td>
+<td>mm</td>
+<td>02、20、01、17、73</td>
+<td>08, 59</td>
+</tr>
+<tr>
+<td>s</td>
+<td>s</td>
+<td>2、20、201、2017、20173</td>
+<td>0... 59</td>
+</tr>
+<tr>
+<td></td>
+<td>ss</td>
+<td>02、20、01、17、73</td>
+<td>00... 59</td>
+</tr>
+<tr>
+<td>S</td>
+<td>S</td>
+<td>9、12</td>
+<td>0... 9</td>
+</tr>
+<tr>
+<td></td>
+<td>SS</td>
+<td>02、20、01、17、73</td>
+<td>00... 99</td>
+</tr>
+<tr>
+<td></td>
+<td>SSS</td>
+<td>000... 999</td>
+<td>000... 999</td>
+</tr>
+<tr>
+<td>z、zz 和 zzz</td>
+<td>简短的特定非位置格式（回退到 O）</td>
+<td>GMT-8</td>
+<td>GMT-8</td>
+</tr>
+<tr>
+<td></td>
+<td>zzzz</td>
+<td>GMT-08:00</td>
+<td>格式范例</td>
+</tr>
+<tr>
+<td></td>
+<td>ISO8601 基本格式</td>
+<td>-0800</td>
+<td>-0800</td>
+</tr>
+<tr>
+<td></td>
+<td>ZZZZ</td>
+<td>GMT-8:00</td>
+<td>GMT-8:00</td>
+</tr>
+<tr>
+<td></td>
+<td>ZZZZZ</td>
+<td>-08:00</td>
+<td>-08:00</td>
+</tr>
+<tr>
+<td></td>
+<td>简短的本地化 GMT 格式</td>
+<td>GMT-8</td>
+<td>GMT-8</td>
+</tr>
+<tr>
+<td></td>
+<td>OOOO</td>
+<td>GMT-8:00</td>
+<td>格式范例</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="format-examples">
+    <a href="#format-examples" class="docs-anchor" tabindex="-1" aria-label="Link to Format examples">这些范例将日期转换为各种格式，假设 <code>dateObj</code> 是一个 JavaScript <code>Date</code> 对象，其值为：年份：2015，月份：6，日期：15，小时：21，分钟：43，秒：11，并且给定的时间为 <code>en-US</code> 语言环境的本地时间。</a>
+  </h3>
+  <p>用法范例</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>{{ dateObj | date }}               // output is 'Jun 15, 2015'</span></span>
+<span class="line"><span>{{ dateObj | date:'medium' }}      // output is 'Jun 15, 2015, 9:43:11 PM'</span></span>
+<span class="line"><span>{{ dateObj | date:'shortTime' }}   // output is '9:43 PM'</span></span>
+<span class="line"><span>{{ dateObj | date:'mm:ss' }}       // output is '43:11'</span></span>
+<span class="line"><span>{{ dateObj | date:"MMM dd, yyyy 'at' hh:mm a" }}  // output is 'Jun 15, 2015 at 09:43 PM'</span></span></code></pre>
+  </div>
+  <h3 id="usage-example">
+    <a href="#usage-example" class="docs-anchor" tabindex="-1" aria-label="Link to Usage example">以下组件使用日期管道以不同的格式显示当前日期。</a>
+  </h3>
+  <p>The following component uses a date pipe to display the current date in different formats.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'date-pipe'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">   &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Today is {{today </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">|</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">   &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Or if you prefer, {{today </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">|</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'fullDate'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">   &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The time is {{today </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">|</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'h:mm a z'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Get the current date and time as a date-time value.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DatePipeComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  today</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Date.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">now</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div></div></div></div>

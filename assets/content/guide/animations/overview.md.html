@@ -1,0 +1,499 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Angular 动画简介</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/animations/overview.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> The <code>@angular/animations</code> package is now deprecated. The Angular team recommends using native CSS with <code>animate.enter</code> and <code>animate.leave</code> for animations for all new code. Learn more at the new enter and leave <a href="guide/animations">animation guide</a>. Also see <a href="guide/animations/migration">从 Angular 的 Animations 包迁移</a> to learn how you can start migrating to pure CSS animations in your apps.</p>
+      </div>
+      <p>Animation provides the illusion of motion: HTML elements change styles over time.
+Well-designed animations can make your application more intuitive and engaging, but they aren't just cosmetic.
+Animations can improve your application and the user experience in a number of ways:</p>
+
+  <ul class="docs-list">
+    <li>没有动画，网页过渡会显得生硬和突兀</li>
+<li>动态效果极大地增强了用户体验，因此动画让用户有机会感知应用对其操作的响应</li>
+<li>好的动画可以直观地将用户的注意力吸引到需要的地方</li>
+
+  </ul>
+  <p>通常，动画涉及随时间推移的多种样式<em>变换</em>。
+HTML 元素可以移动、改变颜色、放大或缩小、淡入淡出或滑出页面。
+这些变化可以同时或按顺序发生。你可以控制每次变换的时序。</p>
+<p>Angular 的动画体系构建于 CSS 功能之上，这意味着你可以为浏览器认为可动画化的任何 Property 制作动画。
+这包括位置、尺寸、变换、颜色、边框等等。
+W3C 在其 <a href="https://www.w3.org/TR/css-transitions-1" target="_blank">CSS Transitions</a> 页面上维护着一个可动画化的 Property 列表。</p>
+
+  <h2 id="about-this-guide">
+    <a href="#about-this-guide" class="docs-anchor" tabindex="-1" aria-label="Link to About this guide">关于本指南</a>
+  </h2>
+  <p>本指南介绍了基本的 Angular 动画特性，帮助你开始向你的项目添加 Angular 动画。</p>
+
+  <h2 id="getting-started">
+    <a href="#getting-started" class="docs-anchor" tabindex="-1" aria-label="Link to Getting started">开始使用</a>
+  </h2>
+  <p>用于动画的主要 Angular 模块是 <code>@angular/animations</code> 和 <code>@angular/platform-browser</code>。</p>
+<p>要开始向你的项目添加 Angular 动画，请导入特定于动画的模块以及标准的 Angular 功能。</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="enabling-the-animations-module">
+    <a href="#enabling-the-animations-module" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling the animations module">启用动画模块</a>
+  </h3>
+  
+      <p>Import <a href="/api/platform-browser/animations/async/provideAnimationsAsync"><code>provideAnimationsAsync</code></a> from <code>@angular/platform-browser/animations/async</code> and add it to the providers list in the <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> function call.</p>
+<div class="docs-code" header="Enabling Animations">
+    <div class="docs-code-header"><h3>启用动画</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span role="presentation" class="shiki-ln-number">1</span><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AppComponent, {</span></span>
+<span role="presentation" class="shiki-ln-number">2</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/animations/async/provideAnimationsAsync">provideAnimationsAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span role="presentation" class="shiki-ln-number">3</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+    <div class="docs-callout docs-callout-important">
+      <h3>如果你需要在你的应用中立即执行动画</h3>
+      <p>If you need to have an animation happen immediately when your application is loaded,
+  you will want to switch to the eagerly loaded animations module. Import <a href="/api/platform-browser/animations/provideAnimations"><code>provideAnimations</code></a>
+  from <code>@angular/platform-browser/animations</code> instead, and use <a href="/api/platform-browser/animations/provideAnimations"><code>provideAnimations</code></a> <strong>in place of</strong>
+  <a href="/api/platform-browser/animations/async/provideAnimationsAsync"><code>provideAnimationsAsync</code></a> in the <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> function call.</p>
+
+    </div>
+    <p>For <a href="/api/core/NgModule"><code>NgModule</code></a> based applications import <a href="/api/platform-browser/animations/BrowserAnimationsModule"><code>BrowserAnimationsModule</code></a>, which introduces the animation capabilities into your Angular root application module.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/app.module.1.ts" header="app.module.ts">
+    <div class="docs-code-header"><h3>src/app/app.module.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/BrowserModule">BrowserModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/animations/BrowserAnimationsModule">BrowserAnimationsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser/animations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/BrowserModule">BrowserModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/animations/BrowserAnimationsModule">BrowserAnimationsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  bootstrap: [],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+    件文件中</a>
+  </h3>
+  
+      <p>If you plan to use specific animation functions in component files, import those functions from <code>@angular/animations</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/app.ts" header="app.ts">
+    <div class="docs-code-header"><h3>app.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/HostBinding">HostBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  trigger,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  state,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  style,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animate,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  transition,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/animations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>See all <a href="guide/legacy-animations#animations-api-summary">available animation functions</a> at the end of this guide.</p>
+
+    <a href="#adding-the-animation-metadata-property" class="docs-anchor" tabindex="-1" aria-label="Link to Adding the animation metadata property">添加动画元数据 Property</a>
+  </h3>
+  
+      <p>In the component file, add a metadata property called <code>animations:</code> within the <a href="/api/core/Component"><code>@Component()</code></a> decorator.
+You put the trigger that defines an animation within the <code>animations</code> metadata property.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/app.ts" header="app.ts">
+    <div class="docs-code-header"><h3>app.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">组件</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/RouterLink">RouterLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/RouterOutlet">RouterOutlet</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animations: [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // animation triggers go here</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+  </div>
+    ex="-1" aria-label="Link to Animating a transition">为过渡添加动画</a>
+  </h2>
+  <p>Let's animate a transition that changes a single HTML element from one state to another.
+For example, you can specify that a button displays either <strong>Open</strong> or <strong>Closed</strong> based on the user's last action.
+When the button is in the <code>open</code> state, it's visible and yellow.
+When it's in the <code>closed</code> state, it's translucent and blue.</p>
+<p>在 HTML 中，这些属性使用普通的 CSS 样式（如颜色和不透明度）来设置。
+在 Angular 中，使用 <a href="/api/animations/style"><code>style()</code></a> 函数指定一组用于动画的 CSS 样式。
+将一组样式收集到动画状态中，并为该状态命名，例如 <code>open</code> 或 <code>closed</code>。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 让我们创建一个新的 <code>open-close</code> 组件，用简单的过渡来制作动画。</p>
+      </div>
+      <p>在终端中运行以下命令以生成组件：</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> g</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> component</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> open-close</span></span></code></pre>
+  </div><p>This will create the component at <code>src/app/open-close.ts</code>.</p>
+
+  <h3 id="animation-state-and-styles">
+    <a href="#animation-state-and-styles" class="docs-anchor" tabindex="-1" aria-label="Link to Animation state and styles">动画状态和样式</a>
+  </h3>
+  <p>Use Angular's <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> function to define different states to call at the end of each transition.
+This function takes two arguments:
+A unique name like <code>open</code> or <code>closed</code> and a <a href="/api/animations/style"><code>style()</code></a> function.</p>
+<p>使用 <a href="/api/animations/style"><code>style()</code></a> 函数定义一组要与给定状态名称关联的样式。
+对于包含连字符的样式属性，您必须使用<em>驼峰式命名</em>，例如 <code>backgroundColor</code>，或者将它们括在引号中，例如 <code>'background-color'</code>。</p>
+<p>Let's see how Angular's <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> function works with the <code>style⁣­(⁠)</code> function to set CSS style attributes.
+In this code snippet, multiple style attributes are set at the same time for the state.
+In the <code>open</code> state, the button has a height of 200 pixels, an opacity of 1, and a yellow background color.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ...</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  'open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'200px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'yellow'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span></code></pre>
+  </div><p>在下面的 <code>closed</code> 状态中，按钮的高度为 100 像素，不透明度为 0.8，背景颜色为蓝色。</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  'closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span></code></pre>
+  </div>
+  <h3 id="transitions-and-timing">
+    <a href="#transitions-and-timing" class="docs-anchor" tabindex="-1" aria-label="Link to Transitions and timing">过渡和时序</a>
+  </h3>
+  <p>在 Angular 中，你可以设置多种样式而无需任何动画。
+但是，如果没有进一步的细化，按钮会立即转换，没有淡入淡出、没有收缩或其他可见的指示器表明正在发生更改。</p>
+<p>为了使变化不那么突兀，您需要定义一个动画<em>过渡</em>来指定在一段时间内在一个状态和另一个状态之间发生的更改。
+<a href="/api/animations/transition"><code>transition()</code></a> 函数接受两个参数：
+第一个参数接受一个定义两个过渡状态之间方向的表达式，第二个参数接受一个或一系列 <a href="/api/animations/animate"><code>animate()</code></a> 步骤。</p>
+<p>使用 <a href="/api/animations/animate"><code>animate()</code></a> 函数来定义过渡的长度、延迟和缓动，并指定在过渡进行时定义样式的样式函数。
+使用 <a href="/api/animations/animate"><code>animate()</code></a> 函数来定义 <a href="/api/animations/keyframes"><code>keyframes()</code></a> 函数以实现多步动画。
+这些定义放置在 <a href="/api/animations/animate"><code>animate()</code></a> 函数的第二个参数中。</p>
+
+  <h4 id="animation-metadata-duration-delay-and-easing">
+    <a href="#animation-metadata-duration-delay-and-easing" class="docs-anchor" tabindex="-1" aria-label="Link to Animation metadata: duration, delay, and easing">动画元数据：duration、delay 和 easing</a>
+  </h4>
+  <p><a href="/api/animations/animate"><code>animate()</code></a> 函数（transition 函数的第二个参数）接受 <code>timings</code> 和 <code>styles</code> 输入参数。</p>
+<p><code>timings</code> 参数接受数字或由三部分定义的字符串。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(duration);</span></span></code></pre>
+  </div><p>or</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'duration delay easing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+  </div><p>第一部分 <code>duration</code> 是必要的。
+duration 可以用毫秒表示为一个不带引号的数字，或者用秒表示为带引号和时间说明符的字符串。
+例如，十分之一秒的 duration 可以表示为如下形式：</p>
+
+  <ul class="docs-list">
+    <li>以纯数字形式表示，单位为毫秒：
+  <code>100</code>，单位为毫秒：
+  <code>'100ms'</code>位为秒：
+  <code>'0.1s'</code> <p>第二个参数 <code>delay</code> 具有与 <code>duration</code> 相同的语法。
+例如：</p>
+
+  <ul class="docs-list">
+    <li>等待 100 毫秒，然后运行 200 毫秒：<code>'0.2s 100ms'</code></li>
+
+  </ul>
+  <p>第三个参数 <code>easing</code> 控制动画在其运行时如何<a href="https://easings.net" target="_blank">加速和减速</a>。
+例如，<code>ease-in</code> 使动画开始时缓慢，并随着进程的进行而加速。</p>
+
+  <ul class="docs-list">
+    <li>等待 100 毫秒，运行 200 毫秒。
+  使用减速曲线快速启动，然后缓慢减速至静止点：
+  <code>'0.2s 100ms ease-out'</code>-in-out'</code><p><strong>提示：</strong> 有关缓动曲线的常规信息，请参阅 Material Design 网站上关于<a href="https://material.io/design/motion/speed.html#easing" target="_blank">自然缓动曲线</a>的主题。</p>
+      </div>
+      <p>本范例提供了一个从 <code>open</code> 到 <code>closed</code> 的状态过渡，状态之间的过渡时间为 1 秒。</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open =&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span></code></pre>
+  </div><p>在前面的代码片段中，<code>=&gt;</code> 操作符表示单向过渡，而 <code>&lt;=&gt;</code> 表示双向过渡。
+在过渡中，<a href="/api/animations/animate"><code>animate()</code></a> 指定过渡所需的时间。
+在这种情况下，从 <code>open</code> 到 <code>closed</code> 的状态更改需要 1 秒，此处表示为 <code>1s</code>。</p>
+<p>本范例添加了一个从 <code>closed</code> 状态到 <code>open</code> 状态的状态过渡，过渡动画弧线为 0.5 秒。</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'closed =&gt; open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0.5s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>关于在 <a href="api/animations/state"></a><a href="/api/animations/state"><code>state</code></a> 和 <a href="/api/animations/transition"><code>transition</code></a> 函数中使用样式的其他说明。</p>
+      </div>
+      
+  <ul class="docs-list">
+    <li>Use <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> to define styles that are applied at the end of each transition, they persist after the animation completes</li>
+<li>使用 <a href="/api/animations/transition"><code>transition()</code></a> 定义中间样式，这些样式在动画期间产生运动的错觉</li>
+<li>When animations are disabled, <a href="/api/animations/transition"><code>transition()</code></a> styles can be skipped, but <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> styles can't</li>
+<li>Include multiple state pairs within the same <a href="/api/animations/transition"><code>transition()</code></a> argument:<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'on =&gt; off, off =&gt; void'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+  </div></li>
+
+  </ul>
+  
+  <h3 id="triggering-the-animation">
+    <a href="#triggering-the-animation" class="docs-anchor" tabindex="-1" aria-label="Link to Triggering the animation">触发动画</a>
+  </h3>
+  <p>动画需要一个<em>触发器</em>，以便知道何时开始。
+<a href="/api/animations/trigger"><code>trigger()</code></a> 函数收集状态和过渡，并为动画命名，以便您可以将其附加到 HTML 模板中的触发元素上。</p>
+<p><a href="/api/animations/trigger"><code>trigger()</code></a> 函数描述了要监视更改的属性名称。
+当发生更改时，触发器会启动其定义中包含的操作。
+这些操作可以是过渡或其他函数，我们稍后会看到。</p>
+<p>在本范例中，我们将触发器命名为 <code>openClose</code>，并将其附着到 <code>button</code> 元素。
+该触发器描述了 open 和 closed 状态，以及两个过渡的时序。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>在每次 <a href="/api/animations/trigger"><code>trigger()</code></a> 函数调用中，一个元素在任何给定时间只能处于一种状态。
+但是，可以同时激活多个触发器。</p>
+      </div>
+      
+  <h3 id="defining-animations-and-attaching-them-to-the-html-template">
+    <a href="#defining-animations-and-attaching-them-to-the-html-template" class="docs-anchor" tabindex="-1" aria-label="Link to Defining animations and attaching them to the HTML template">定义动画并将它们附着到 HTML 模板</a>
+  </h3>
+  <p>动画在控制要设置动画的 HTML 元素所在的组件的元数据中定义。
+将定义动画的代码放在 <a href="/api/core/Component"><code>@Component()</code></a> 装饰器内的 <code>animations:</code> 属性下。</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-open-close'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animations: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        'open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'200px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'yellow'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        'closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open =&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'closed =&gt; open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0.5s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open-close.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open-close.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> OpenClose</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  isOpen</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  toggle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.isOpen </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.isOpen;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>为组件定义动画触发器后，通过将触发器名称括在方括号中并在其前面加上 <code>@</code> 符号，将其附着到该组件模板中的元素。
+然后，您可以使用标准的 Angular 属性（Property）绑定语法将触发器绑定到模板表达式，如下所示，其中 <code>triggerName</code> 是触发器的名称，<code>expression</code> 求值结果为已定义的动画状态。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [@triggerName]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"expression"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;…&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>当表达式值更改为新状态时，动画将被执行或触发。</p>
+<p>以下代码片段将触发器绑定到 <code>isOpen</code> 属性（Property）的值。</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.1.html" header="open-close.html">
+    <div class="docs-code-header"><h3>open-close.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">nav</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"toggle()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Toggle Open/Close&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">nav</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [@openClose]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"isOpen ? 'open' : 'closed'"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"open-close-container"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The box is now {{ isOpen </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Open'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>在本范例中，当 <code>isOpen</code> 表达式求值结果为 <code>open</code> 或 <code>closed</code> 的已定义状态时，它会通知触发器 <code>openClose</code> 状态已更改。
+然后，由 <code>openClose</code> 代码来处理状态更改并启动状态更改动画。</p>
+<p>对于进入或离开页面的元素（从 DOM 插入或删除），您可以使动画有条件地执行。
+例如，将 <code>*ngIf</code> 与 HTML 模板中的动画触发器一起使用。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>在组件文件中，将定义动画的触发器设置为 <a href="/api/core/Component"><code>@Component()</code></a> 装饰器中 <code>animations:</code> 属性的值。</p>
+      </div>
+      <p>在 HTML 模板文件中，使用触发器名称将定义的动画附着到要动画化的 HTML 元素。</p>
+
+  <h3 id="code-review">
+    <a href="#code-review" class="docs-anchor" tabindex="-1" aria-label="Link to Code review">代码复查</a>
+  </h3>
+  <p>以下是过渡范例中讨论的代码文件。</p>
+<div class="docs-code-multifile" style="display: none">
+    <div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-open-close'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animations: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        'open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'200px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'yellow'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        'closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open =&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'closed =&gt; open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0.5s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open-close.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open-close.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> OpenClose</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  isOpen</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  toggle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.isOpen </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.isOpen;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.1.html" header="open-close.html">
+    <div class="docs-code-header"><h3>open-close.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">nav</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"toggle()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Toggle Open/Close&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">nav</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [@openClose]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"isOpen ? 'open' : 'closed'"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"open-close-container"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The box is now {{ isOpen </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Open'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.css" header="open-close.css">
+    <div class="docs-code-header"><h3>open-close.css</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">:host</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  display</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">block</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  margin-top</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.open-close-container</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  border</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> solid</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> #dddddd</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  margin-top</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">em</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  padding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">20</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 20</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 20</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">#000000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  font-weight</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">bold</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  font-size</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">20</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+    </div>
+  <h3 id="summary">
+    <a href="#summary" class="docs-anchor" tabindex="-1" aria-label="Link to Summary">总结</a>
+  </h3>
+  <p>You learned to add animation to a transition between two states, using <a href="/api/animations/style"><code>style()</code></a> and <a href="api/animations/state"><code><a href="api/animations/state"></a><a href="/api/animations/state"><code>state()</code></a></code></a> along with <a href="/api/animations/animate"><code>animate()</code></a> for the timing.</p>
+<p>在动画部分了解 Angular 动画的更多高级功能，从 <a href="guide/legacy-animations/transition-and-triggers">过渡和触发器</a> 中的高级技术开始。</p>
+
+  <h2 id="animations-api-summary">
+    <a href="#animations-api-summary" class="docs-anchor" tabindex="-1" aria-label="Link to Animations API summary">动画 API 概览</a>
+  </h2>
+  <p><code>@angular/animations</code> 模块提供的函数式 API 提供了一种特定于领域的语言 (DSL)，用于在 Angular 应用中创建和控制动画。
+有关核心函数和相关数据结构的完整列表和语法详细信息，请参阅 <a href="api#animations">API 参考</a>。</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">函数名称</th>
+<th align="left">功能</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="/api/animations/trigger"><code>trigger()</code></a></td>
+<td align="left">启动动画并充当所有其他动画函数调用的容器。HTML 模板绑定到 <code>triggerName</code>。使用第一个参数声明唯一的触发器名称。使用数组语法。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/style"><code>style()</code></a></td>
+<td align="left">定义一个或多个要在动画中使用的 CSS 样式。控制动画期间 HTML 元素的视觉外观。使用对象语法。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/animations/state"><code>state()</code></a></td>
+<td align="left">创建一组命名的 CSS 样式，这些样式应在成功过渡到给定状态时应用。然后可以在其他动画函数中按名称引用该状态。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/animate"><code>animate()</code></a></td>
+<td align="left">指定过渡的时序信息。<code>delay</code> 和 <code>easing</code> 的可选值。可以包含 <a href="/api/animations/style"><code>style()</code></a> 调用。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/transition"><code>transition()</code></a></td>
+<td align="left">定义两个命名状态之间的动画序列。使用数组语法。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/keyframes"><code>keyframes()</code></a></td>
+<td align="left">允许在指定的时间间隔内按顺序在样式之间进行更改。在 <a href="/api/animations/animate"><code>animate()</code></a> 中使用。可以在每个 <code>keyframe()</code> 中包含多个 <a href="/api/animations/style"><code>style()</code></a> 调用。使用数组语法。</td>
+</tr>
+<tr>
+<td align="left"><a href="api/animations/group"><code>group()</code></a></td>
+<td align="left">指定一组动画步骤（<em>内部动画</em>）以并行运行。仅当所有内部动画步骤完成后，动画才会继续。在 <a href="/api/animations/sequence"><code>sequence()</code></a> 或 <a href="/api/animations/transition"><code>transition()</code></a> 中使用。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/query"><code>query()</code></a></td>
+<td align="left">在当前元素中查找一个或多个内部 HTML 元素。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/sequence"><code>sequence()</code></a></td>
+<td align="left">指定按顺序逐个运行的动画步骤列表。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/stagger"><code>stagger()</code></a></td>
+<td align="left">错开多个元素的动画开始时间。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/animation"><code>animation()</code></a></td>
+<td align="left">生成一个可重用的动画，可以从其他地方调用。与 <a href="/api/animations/useAnimation"><code>useAnimation()</code></a> 一起使用。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/useAnimation"><code>useAnimation()</code></a></td>
+<td align="left">激活一个可重用的动画。与 <a href="/api/animations/animation"><code>animation()</code></a> 一起使用。</td>
+</tr>
+<tr>
+<td align="left"><a href="/api/animations/animateChild"><code>animateChild()</code></a></td>
+<td align="left">允许子组件上的动画与父组件在同一时间范围内运行。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  </table>
+  <h2 id="more-on-angular-animations">
+    <a href="#more-on-angular-animations" class="docs-anchor" tabindex="-1" aria-label="Link to More on Angular animations">有关 Angular 动画的更多信息</a>
+  </h2>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 查看 2017 年 11 月在 AngularConnect 会议上展示的<a href="https://www.youtube.com/watch?v=rnTK9meY5us" target="_blank">演示文稿</a>，以及随附的<a href="https://github.com/matsko/animationsftw.in" target="_blank">源码</a>。</p>
+      </div>
+      <p>你可能也对以下内容感兴趣：</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/legacy-animations/transition-and-triggers">过渡和触发器</a>
+    
+    <a class="docs-pill" href="guide/legacy-animations/complex-sequences">复杂动画序列</a>
+    
+    <a class="docs-pill" href="guide/legacy-animations/reusable-animations">可复用动画</a>
+    
+    <a class="docs-pill" href="guide/routing/route-transition-animations">API</a>
+    
+    <a class="docs-pill" href="guide/animations/migration">迁移到原生 CSS 动画</a>
+    
+
+    </nav>
+    

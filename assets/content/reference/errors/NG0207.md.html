@@ -1,0 +1,88 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">EnvironmentProviders 用在错误的上下文中</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0207.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    r>
+    <p>This error occurs when <a href="/api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a> are used in a context that only accepts regular providers, such as a component's <code>providers</code> array. Environment providers are designed for application-wide configuration and can only be used in environment injectors (like the root injector configured in <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> or route configurations).</p>
+
+  <h2 id="common-scenarios">
+    <a href="#common-scenarios" class="docs-anchor" tabindex="-1" aria-label="Link to Common scenarios">Common scenarios</a>
+  </h2>
+  
+  <h3 id="using-providehttpclient-in-component-providers">
+    <a href="#using-providehttpclient-in-component-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Using provideHttpClient() in component providers">Using <code>provideHttpClient()</code> in component providers</a>
+  </h3>
+  <p>Functions like <a href="/api/common/http/provideHttpClient"><code>provideHttpClient()</code></a> return <a href="/api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a>, which cannot be used at the component level:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ERROR: EnvironmentProviders can't be used here</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h3 id="using-importprovidersfrom-in-component-providers">
+    <a href="#using-importprovidersfrom-in-component-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Using importProvidersFrom() in component providers">Using <code>importProvidersFrom()</code> in component providers</a>
+  </h3>
+  <p>The <a href="/api/core/importProvidersFrom"><code>importProvidersFrom()</code></a> function also returns <a href="/api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/importProvidersFrom">importProvidersFrom</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(SomeModule), </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ERROR: can't be used for component providers</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DataView</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
+  </h2>
+  <p>Move the environment providers to an appropriate location:</p>
+
+  <h3 id="for-application-wide-providers">
+    <a href="#for-application-wide-providers" class="docs-anchor" tabindex="-1" aria-label="Link to For application-wide providers">For application-wide providers</a>
+  </h3>
+  <p>Configure environment providers in <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/importProvidersFrom">importProvidersFrom</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(SomeModule)],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="for-route-specific-providers">
+    <a href="#for-route-specific-providers" class="docs-anchor" tabindex="-1" aria-label="Link to For route-specific providers">For route-specific providers</a>
+  </h3>
+  <p>Use the <code>providers</code> array in route configurations:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: AdminView,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/withInterceptors">withInterceptors</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([authInterceptor]))],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div>
+  <h3 id="for-component-level-services">
+    <a href="#for-component-level-services" class="docs-anchor" tabindex="-1" aria-label="Link to For component-level services">For component-level services</a>
+  </h3>
+  <p>如果需要组件级服务，请使用常规提供者而非环境提供者：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    UserClient, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Regular provider - this works</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {provide: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">API_URL</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useValue: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Value provider - this works</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>

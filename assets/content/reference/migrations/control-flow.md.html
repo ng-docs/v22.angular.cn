@@ -1,0 +1,41 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">迁移到控制流语法</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/migrations/control-flow.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    ="guide/templates/control-flow">控制流语法</a> 从 Angular v17 开始可用。新语法已内置于模板中，因此您不再需要导入 <a href="/api/common/CommonModule"><code>CommonModule</code></a>。</p>
+<p>这个原理图会迁移你的应用中的所有现有代码，以使用新的控制流语法。</p>
+<p>使用以下命令运行原理图：</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:control-flow</span></span></code></pre>
+  </div>
+  <h2 id="configuration-options">
+    <a href="#configuration-options" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration options">配置选项</a>
+  </h2>
+  <p>此迁移支持一些选项，用于根据你的特定需求微调迁移。</p>
+
+  <h3 id="--path">--path</h3>
+  <p>默认情况下，迁移将更新你的整个 Angular CLI 工作区。
+你可以使用此选项将迁移限制为特定的子目录。</p>
+
+  <h3 id="--format">--format</h3>
+  <p>By default, the migration reformats the templates it touches.
+Disable this option to keep your existing template formatting.</p>
+
+  <h2 id="breaking-changes">
+    <a href="#breaking-changes" class="docs-anchor" tabindex="-1" aria-label="Link to Breaking changes">Breaking changes</a>
+  </h2>
+  
+  <h3 id="for-view-reuse">
+    <a href="#for-view-reuse" class="docs-anchor" tabindex="-1" aria-label="Link to @for view reuse"><code>@for</code> view reuse</a>
+  </h3>
+  <p>If a property used in the <code>track</code> expression of a <code>@for</code> block changes but the object reference remains the same (in-place modification), Angular updates the view's bindings (including component inputs) instead of destroying and recreating the element.</p>
+<p>This differs from <code>*ngFor</code>, which would execute a remount (destroy and recreate) of the element in a similar scenario if the <code>trackBy</code> function returned a different value.</p>

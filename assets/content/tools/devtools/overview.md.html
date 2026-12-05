@@ -1,0 +1,102 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">DevTools 概览</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tools/devtools/overview.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    er>
+    <p>Angular DevTools 是一个浏览器扩展程序，可为 Angular 应用提供调试和分析功能。</p>
+
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=bavWOHZM6zE&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="Play video"
+        data-video-src="https://www.youtube.com/embed/bavWOHZM6zE"
+        
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/bavWOHZM6zE/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <p>从 <a href="https://chrome.google.com/webstore/detail/angular-developer-tools/ienfalfjdbdpebioblfackkekamfmbnh" target="_blank">Chrome Web Store</a> 或 <a href="https://addons.mozilla.org/firefox/addon/angular-devtools/" target="_blank">Firefox Addons</a> 安装 Angular DevTools。</p>
+<p>你可以通过按 <kbd>F12</kbd> 或 <kbd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></kbd> (Windows 或 Linux) 和 <kbd><kbd>Fn</kbd>+<kbd>F12</kbd></kbd> 或 <kbd><kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd></kbd> (Mac) 在任何网页上打开 Chrome 或 Firefox DevTools。
+打开浏览器 DevTools 并安装 Angular DevTools 后，你可以在“Angular”选项卡下找到它。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong> Chrome 的新标签页不运行已安装的扩展程序，因此 Angular 选项卡不会出现在 DevTools 中。请访问任何其他页面来查看它。</p>
+      </div>
+      <img src="assets/images/guide/devtools/devtools.png" alt="An overview of Angular DevTools showing a tree of components for an application.">
+  <h2 id="open-your-application">
+    <a href="#open-your-application" class="docs-anchor" tabindex="-1" aria-label="Link to Open your application">打开你的应用</a>
+  </h2>
+  <p>When you open the extension, you'll see four additional tabs:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">选项卡</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="tools/devtools/component">组件</a></td>
+<td align="left">允许你探索应用中的组件和指令，并预览或编辑它们的状态。</td>
+</tr>
+<tr>
+<td align="left"><a href="tools/devtools/profiler">分析器</a></td>
+<td align="left">允许你分析应用性能，并了解变更检测执行期间的性能瓶颈。</td>
+</tr>
+<tr>
+<td align="left"><a href="tools/devtools/injectors">Injector Tree</a></td>
+<td align="left">Lets you visualize the Environment and Element Injector hierarchy</td>
+</tr>
+<tr>
+<td align="left"><a href="tools/devtools/router">Router Tree</a></td>
+<td align="left">Lets you visualize the routing tree of your application.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>A <code>Transfer State</code> tab also appears when the application uses hydration.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>HELPFUL:</strong> For users of Chromium based browsers, you might be interested in the <a href="/best-practices/profiling-with-chrome-devtools">Performance panel integration</a>.</p>
+      </div>
+      <img src="assets/images/guide/devtools/devtools-tabs.png" alt="A screenshot of the top of Angular DevTools illustrating two tabs in the upper-left corner, one labeled 'Components' and another labeled 'Profiler'."><p>In the top-right corner of Angular DevTools you'll find the information button which open a popover.
+The information popover contains among others what version of Angular is running on the page as well as the devtools version.</p>
+
+  <h3 id="angular-application-not-detected">
+    <a href="#angular-application-not-detected" class="docs-anchor" tabindex="-1" aria-label="Link to Angular application not detected">未检测到 Angular 应用</a>
+  </h3>
+  <p>如果在打开 Angular DevTools 时看到错误消息“未检测到 Angular 应用”，则表示它无法与页面上的 Angular 应用进行通信。
+最常见的原因是你正在检查的网页不包含 Angular 应用。
+请仔细检查你是否正在检查正确的网页以及 Angular 应用是否正在运行。</p>
+
+  <h3 id="we-detected-an-application-built-with-production-configuration">
+    <a href="#we-detected-an-application-built-with-production-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to We detected an application built with production configuration">我们检测到一个使用生产配置构建的应用</a>
+  </h3>
+  <p>如果你看到错误消息“我们检测到一个使用生产配置构建的应用。Angular DevTools 仅支持开发构建。”，则表示在页面上找到了一个 Angular 应用，但它是使用生产优化编译的。
+在为生产编译时，Angular CLI 会移除各种调试功能，以最大限度地减少页面上的 JavaScript 量以提高性能。这包括与 DevTools 通信所需的功能。</p>
+<p>要运行 DevTools，你需要禁用优化来编译你的应用。<code>ng serve</code> 默认会这样做。
+如果你需要调试已部署的应用，请使用 <a href="reference/configs/workspace-config#optimization-configuration"><code>optimization</code> 配置选项</a> (<code>{"optimization": false}</code>) 在你的构建中禁用优化。</p>

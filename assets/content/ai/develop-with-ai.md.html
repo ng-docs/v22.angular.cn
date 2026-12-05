@@ -1,0 +1,152 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">LLM 提示和 AI IDE 设置</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/ai/develop-with-ai.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+       <p>使用大型语言模型 (LLM) 生成代码是开发者日益关注的领域。虽然 LLM 通常能够生成可用的代码，但为像 Angular 这样不断发展的框架生成代码可能是一个挑战。</p>
+<p>高级指令和提示是支持具有领域特定细节的现代代码生成的新兴标准。本节包含精选内容和资源，以支持更准确的 Angular 和 LLM 代码生成。</p>
+
+  <h2 id="custom-prompts-and-system-instructions">
+    <a href="#custom-prompts-and-system-instructions" class="docs-anchor" tabindex="-1" aria-label="Link to Custom Prompts and System Instructions">自定义提示和系统指令</a>
+  </h2>
+  <p>通过使用以下自定义的、特定领域的其中一个文件，来改善您使用 LLM 生成代码的体验。</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 这些文件将定期更新，以保持与 Angular 的约定同步。</p>
+      </div>
+      <p>这是一组帮助 LLM 生成遵循 Angular 最佳实践的正确代码的说明。此文件可以作为系统指令包含在您的 AI 工具中，或作为上下文包含在您的提示中。</p>
+<div class="docs-code compact" path="packages/core/resources/best-practices.md">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## TypeScript Best Practices</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use strict type checking</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Prefer type inference when the type is obvious</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Avoid the </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`any`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> type; use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`unknown`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> when type is uncertain</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Angular Best Practices</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Always use standalone components over NgModules</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Must NOT set </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`standalone: true`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> inside Angular decorators. It's the default in Angular v20+.</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Do NOT set </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`changeDetection: ChangeDetectionStrategy.OnPush`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> explicitly. </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`OnPush`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> is the default in Angular v22+.</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use signals for state management</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Implement lazy loading for feature routes</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Do NOT use the </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@<a href="/api/core/HostBinding">HostBinding</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> and </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@<a href="/api/core/HostListener">HostListener</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> decorators. Put host bindings inside the </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`host`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> object of the </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@<a href="/api/core/Component">Component</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> or </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@<a href="/api/core/Directive">Directive</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> decorator instead</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/common/NgOptimizedImage">NgOptimizedImage</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> for all static images.</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  -</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> `<a href="/api/common/NgOptimizedImage">NgOptimizedImage</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> does not work for inline base64 images.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Accessibility Requirements</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> It MUST pass all AXE checks.</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Components</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Keep components small and focused on a single responsibility</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`input()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> and </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/core/output">output</a>()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> functions instead of decorators</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/core/model">model</a>()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> for two-way bound properties with </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`[(prop)]`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> syntax instead of pairing </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`input()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> with </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/core/output">output</a>()`</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/core/computed">computed</a>()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> for derived state</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/core/linkedSignal">linkedSignal</a>()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> for state derived from multiple reactive sources that must stay synchronized</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Prefer inline templates for small components</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Prefer </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Forms (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@angular/forms/signals`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) for new forms. They are stable in Angular v22+ and provide </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">-based state, type-safe field access, and </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/schema">schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">-based validation</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> When not using </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Forms, prefer Reactive forms instead of Template-driven ones</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Do NOT use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/common/NgClass">ngClass</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`class`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> bindings instead</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Do NOT use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/common/NgStyle">ngStyle</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`style`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> bindings instead</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Do NOT import </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/common/CommonModule">CommonModule</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, import only the directives and pipes the template uses, such as </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/common/AsyncPipe">AsyncPipe</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> or </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/common/DatePipe">DatePipe</a>`</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> When using external templates/styles, use paths relative to the component TS file.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## State Management</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use signals for local component state</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`<a href="/api/core/computed">computed</a>()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> for derived state</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Keep state transformations pure and predictable</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Do NOT use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`mutate`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> on signals, use </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`update`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> or </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`set`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> instead</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Templates</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Keep templates simple and avoid complex logic</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use native control flow (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@if`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@for`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@switch`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) instead of </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`*<a href="/api/common/NgIf">ngIf</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`*<a href="/api/common/NgFor">ngFor</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`*<a href="/api/common/NgSwitch">ngSwitch</a>`</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use the async pipe to handle observables</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Do not assume globals like (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`new Date()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) are available.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Services</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Design services around a single responsibility</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Prefer the </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@<a href="/api/core/Service">Service</a>`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> decorator over </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`@<a href="/api/core/Injectable">Injectable</a>({providedIn: 'root'})`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> for new singleton services (Angular v22+)</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Use the </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`inject()`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> function instead of constructor injection</span></span></code></pre>
+  </div><p><a download href="/assets/context/best-practices.md" target="_blank">单击此处下载 best-practices.md 文件。</a></p>
+
+  <h2 id="rules-files">
+    <a href="#rules-files" class="docs-anchor" tabindex="-1" aria-label="Link to Rules Files">规则文件</a>
+  </h2>
+  <p>Several tools, such as <a href="https://antigravity.google?utm_source=adev&utm_medium=website&utm_campaign=BUILD_WITH_AI_ANGULAR&utm_term=angular_devrel&utm_content=build_with_ai_angular_antigravity" target="_blank">Antigravity</a> have rules files useful for providing critical context to LLMs.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">Environment/IDE</th>
+<th align="left">规则文件</th>
+<th align="left">安装说明</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">Antigravity</td>
+<td align="left"><a download href="/assets/context/GEMINI.md" target="_blank">GEMINI.md</a></td>
+<td align="left"><a href="https://antigravity.google/docs/rules-workflows" target="_blank">Configure <code>GEMINI.md</code></a></td>
+</tr>
+<tr>
+<td align="left">Copilot 驱动的 IDE</td>
+<td align="left">copilot-instructions.md</td>
+<td align="left">配置 <code>.github/copilot-instructions.md</code></td>
+</tr>
+<tr>
+<td align="left">Cursor</td>
+<td align="left">cursor.md</td>
+<td align="left">配置 <code>cursorrules.md</code></td>
+</tr>
+<tr>
+<td align="left">JetBrains IDE</td>
+<td align="left"><a download href="/assets/context/AGENTS.md" target="_blank">AGENTS.md</a></td>
+<td align="left"><a href="https://junie.jetbrains.com/docs/guidelines-and-memory.html#how-junie-cli-discovers-guidelines" target="_blank">Configure <code>AGENTS.md</code></a></td>
+</tr>
+<tr>
+<td align="left">VS Code</td>
+<td align="left">.instructions.md</td>
+<td align="left">配置 <code>.instructions.md</code></td>
+</tr>
+<tr>
+<td align="left">Windsurf</td>
+<td align="left">guidelines.md</td>
+<td align="left">配置 <code>guidelines.md</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="angular-cli-mcp-server-setup">
+    <a href="#angular-cli-mcp-server-setup" class="docs-anchor" tabindex="-1" aria-label="Link to Angular CLI MCP Server setup">Angular CLI MCP 服务器设置</a>
+  </h2>
+  <p>Angular CLI 包含一个实验性的 <a href="https://modelcontextprotocol.io/" target="_blank">模型上下文协议 (MCP) 服务器</a>，它允许您开发环境中的 AI 助手与 Angular CLI 进行交互。</p>
+<p><a href="/ai/mcp"><strong>了解如何设置 Angular CLI MCP 服务器</strong></a></p>
+
+  <h2 id="providing-context-with-llmstxt">使用 <code>llms.txt</code> 提供上下文</h2>
+  <p><code>llms.txt</code> 是一个为网站设计的建议标准，旨在帮助 LLM 更好地理解和处理其内容。Angular 团队已开发了此文件的两个版本，以帮助 LLM 和使用 LLM 进行代码生成的工具创建更好的现代 Angular 代码。</p>
+
+  <ul class="docs-list">
+    <li><a href="/llms.txt" target="_blank">llms.txt</a> - 一个提供关键文件和资源链接的索引文件。</li>
+<li><a href="/context/llm-files/llms-full.txt" target="_blank">llms-full.txt</a> - 一个更强大的编译资源集，描述了 Angular 的工作原理以及如何构建 Angular 应用程序。</li>
+
+  </ul>
+  <p>请务必<a href="/ai">查看概览页面</a>，了解有关如何将 AI 集成到您的 Angular 应用程序中的更多信息。</p>

@@ -1,0 +1,537 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">NgOptimizedImage 入门</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/image-optimization.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    code>NgOptimizedImage</code> 指令可以轻松采用加载图片的性能最佳实践。</p>
+<p>该指令通过以下方式确保 <a href="http://web.dev/lcp" target="_blank">最大内容绘制 (LCP)</a> 图片的加载优先级：</p>
+
+  <ul class="docs-list">
+    <li>默认情况下惰性加载非优先图片</li>
+<li>默认情况下惰性加载其他图片</li>
+<li>此外，该指令还具有以下功能：</li>
+<li>自动生成 <code>srcset</code> 属性</li>
+<li>如果应用正在使用 SSR，则生成 <a href="https://developer.mozilla.org/docs/Web/HTML/Link_types/preload" target="_blank">preload hint</a></li>
+
+  </ul>
+  <p>除了优化 LCP 图片的加载之外，<code>NgOptimizedImage</code> 还强制执行了多项图片最佳实践，例如：</p>
+
+  <ul class="docs-list">
+    <li>使用 <a href="https://web.dev/image-cdns/#how-image-cdns-use-urls-to-indicate-optimization-options" target="_blank">图片 CDN URL 来应用图片优化</a></li>
+<li>通过要求 <code>width</code> 和 <code>height</code> 来防止布局偏移</li>
+<li>在 <code>width</code> 或 <code>height</code> 设置不正确时发出警告</li>
+<li>在渲染时图片会发生视觉扭曲时发出警告</li>
+
+  </ul>
+  <p>如果你在 CSS 中使用背景图片，请<a href="#how-to-migrate-your-background-image">从这里开始</a>。</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p>注意：尽管 <code>NgOptimizedImage</code> 指令在 Angular 15 版本中已成为稳定功能，但它已被反向移植，并且在 13.4.0 和 14.3.0 版本中也可用作稳定功能。</p>
+      </div>
+      
+  <h2 id="getting-started">
+    <a href="#getting-started" class="docs-anchor" tabindex="-1" aria-label="Link to Getting Started">入门</a>
+  </h2>
+  
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-ngoptimizedimage-directive">导入 <code>NgOptimizedImage</code> 指令</h3>
+  
+      <p>从 <code>@angular/common</code> 导入 <code>NgOptimizedImage</code> 指令：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/NgOptimizedImage">NgOptimizedImage</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>并将其包含到独立组件或 NgModule 的 <code>imports</code> 数组中：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">imports</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/NgOptimizedImage">NgOptimizedImage</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="optional-set-up-a-loader">
+    <a href="#optional-set-up-a-loader" class="docs-anchor" tabindex="-1" aria-label="Link to (Optional) Set up a Loader">（可选）建立加载器</a>
+  </h3>
+  
+      <p>An image loader is not <strong>required</strong> in order to use NgOptimizedImage, but using one with an image CDN enables powerful performance features, including automatic <code>srcset</code>s for your images.</p>
+<p>A brief guide for setting up a loader can be found in the <a href="#configuring-an-image-loader-for-ngoptimizedimage">Configuring an Image Loader</a> section at the end of this page.</p>
+
+    ="Link to Enable the directive">启用该指令</a>
+  </h3>
+  
+      <p>To activate the <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> directive, replace your image's <code>src</code> attribute with <a href="/api/common/NgOptimizedImage"><code>ngSrc</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>If you're using a <a href="#built-in-loaders">built-in third-party loader</a>, make sure to omit the base URL path from <code>src</code>, as that will be prepended automatically by the loader.</p>
+
+    " target="_blank">LCP 图片</a>标记为 <code>priority</code>，以优先加载它。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> priority</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>将图片标记为 <code>priority</code> 会应用以下优化：</p>
+
+  <ul class="docs-list">
+    <li>设置 <code>fetchpriority=high</code>（在此处阅读有关优先级提示的更多信息：<a href="https://web.dev/priority-hints" target="_blank">here</a>）</li>
+<li>设置 <code>loading=eager</code>（在此处阅读有关原生惰性加载的更多信息：<a href="https://web.dev/browser-level-image-lazy-loading" target="_blank">here</a>）</li>
+<li>如果<a href="guide/ssr">在服务器上渲染</a>，则自动生成 <a href="https://developer.mozilla.org/docs/Web/HTML/Link_types/preload" target="_blank">preload link 元素</a>。</li>
+
+  </ul>
+  <p>如果 LCP 元素是不具有 <code>priority</code> 属性的图片，Angular 会在开发期间显示警告。页面的 LCP 元素可能会因多种因素而异（例如用户屏幕的尺寸），因此一个页面可能有多张图片应标记为 <code>priority</code>。 有关更多详细信息，请参见 <a href="https://web.dev/css-web-vitals/#images-and-largest-contentful-paint-lcp" target="_blank">CSS for Web Vitals</a>。</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="include-width-and-height">
+    <a href="#include-width-and-height" class="docs-anchor" tabindex="-1" aria-label="Link to Include Width and Height">包含宽度和高度</a>
+  </h3>
+  
+      <p>In order to prevent <a href="https://web.dev/css-web-vitals/#images-and-layout-shifts" target="_blank">image-related layout shifts</a>, NgOptimizedImage requires that you specify a height and width for your image, as follows:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>For <strong>responsive images</strong> (images which you've styled to grow and shrink relative to the viewport), the <code>width</code> and <code>height</code> attributes should be the intrinsic size of the image file. For responsive images it's also important to <a href="#responsive-images">set a value for <code>sizes</code>.</a></p>
+<p>For <strong>fixed size images</strong>, the <code>width</code> and <code>height</code> attributes should reflect the desired rendered size of the image. The aspect ratio of these attributes should always match the intrinsic aspect ratio of the image.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> If you don't know the size of your images, consider using "fill mode" to inherit the size of the parent container, as described below.</p>
+      </div>
+      
+    0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fill</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>你可以使用 <a href="https://developer.mozilla.org/docs/Web/CSS/object-fit" target="_blank">object-fit</a> CSS 属性来更改图片填充其容器的方式。 如果你使用 <code>object-fit: "contain"</code> 设置图片的样式，则图片将保持其纵横比并被“letterboxed”以适合元素。 如果你设置 <code>object-fit: "cover"</code>，则元素将保持其纵横比，完全填充元素，并且某些内容可能会被“裁剪”掉。</p>
+<p>有关上述内容的视觉范例，请参见 <a href="https://developer.mozilla.org/docs/Web/CSS/object-fit" target="_blank">MDN object-fit 文档。</a></p>
+<p>你还可以使用 <a href="https://developer.mozilla.org/docs/Web/CSS/object-position" target="_blank">object-position 属性</a>来设置图片的样式，以调整其在包含元素中的位置。</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 为了使“填充”图片正确渲染，其父元素<strong>必须</strong>使用 <code>position: "relative"</code>、<code>position: "fixed"</code> 或 <code>position: "absolute"</code> 设置样式。</p>
+      </div>
+      
+  <h2 id="how-to-migrate-your-background-image">
+    <a href="#how-to-migrate-your-background-image" class="docs-anchor" tabindex="-1" aria-label="Link to How to migrate your background image">如何迁移你的背景图片</a>
+  </h2>
+  <p>以下是从 <code>background-image</code> 迁移到 <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 的简单分步过程。在这些步骤中，我们将具有图像背景的元素称为“容器元素”：</p>
+
+    <ol class="docs-ordered-list">
+      <li>从包含元素中删除 <code>background-image</code> 样式。</li>
+<li>确保包含元素具有 <code>position: "relative"</code>、<code>position: "fixed"</code> 或 <code>position: "absolute"</code>。</li>
+<li>创建一个新的图像元素作为容器元素的子元素，使用 <code>ngSrc</code> 来启用 <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 指令。</li>
+<li>为该元素赋予 <code>fill</code> 属性。 不要包含 <code>height</code> 和 <code>width</code>。</li>
+<li>如果您认为此图片可能是您的 <a href="https://web.dev/lcp/" target="_blank">LCP 元素</a>，请将 <code>priority</code> 属性添加到图像元素。</li>
+
+    </ol>
+    <p>您可以按照<a href="#using-fill-mode">使用填充模式</a>部分中的描述，调整背景图像填充容器的方式。</p>
+
+  <h2 id="using-placeholders">
+    <a href="#using-placeholders" class="docs-anchor" tabindex="-1" aria-label="Link to Using placeholders">使用占位符</a>
+  </h2>
+  
+  <h3 id="automatic-placeholders">
+    <a href="#automatic-placeholders" class="docs-anchor" tabindex="-1" aria-label="Link to Automatic placeholders">自动占位符</a>
+  </h3>
+  <p>如果您使用的 CDN 或图像托管服务提供自动调整图像大小的功能，则 NgOptimizedImage 可以为您的图像显示自动低分辨率占位符。通过将 <code>placeholder</code> 属性添加到您的图像中来利用此特性：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>添加此属性会自动使用您指定的图像加载器请求第二个较小版本的图像。此小图像将在您的图像加载时应用为带有 CSS 模糊的 <code>background-image</code> 样式。如果未提供图像加载器，则无法生成占位符图像，并且会抛出错误。</p>
+<p>生成的占位符的默认宽度为 30px。您可以通过在 <a href="/api/common/IMAGE_CONFIG"><code>IMAGE_CONFIG</code></a> 提供者中指定像素值来更改此大小，如下所示：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/common/IMAGE_CONFIG">IMAGE_CONFIG</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    useValue: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      placeholderResolution: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">40</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div><p>如果您希望模糊占位符周围有锐利边缘，可以将图像包裹在带有 <code>overflow: hidden</code> 样式的包含 <code>&lt;div&gt;</code> 中。只要 <code>&lt;div&gt;</code> 与图像大小相同（例如通过使用 <code>width: fit-content</code> 样式），占位符的“模糊边缘”就会被隐藏。</p>
+
+  <h3 id="data-url-placeholders">
+    <a href="#data-url-placeholders" class="docs-anchor" tabindex="-1" aria-label="Link to Data URL placeholders">Data URL 占位符</a>
+  </h3>
+  <p>您还可以使用 base64 <a href="https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs" target="_blank">data URL</a>（无需图像加载器）来指定占位符。data url 格式为 <code>data:image/[imagetype];[data]</code>，其中 <code>[imagetype]</code> 是图像格式（如 <code>png</code>），<code>[data]</code> 是图像的 base64 编码。可以使用命令行或 JavaScript 完成该编码。有关特定命令，请参阅 <a href="https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs#encoding_data_into_base64_format" target="_blank">MDN 文档</a>。下面显示了一个带有截断数据的 data URL 占位符的示例：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"data:image/png;base64,iVBORw0K..."</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>但是，大型 data URL 会增加 Angular 捆绑包的大小并减慢页面加载速度。如果您无法使用图像加载器，Angular 团队建议将 base64 占位符图像保持在 4KB 以下，并仅在关键图像上使用它们。除了减小占位符尺寸外，还可以考虑更改保存图像时使用的图像格式或参数。在非常低的分辨率下，这些参数会对文件大小产生很大影响。</p>
+
+  <h3 id="non-blurred-placeholders">
+    <a href="#non-blurred-placeholders" class="docs-anchor" tabindex="-1" aria-label="Link to Non-blurred placeholders">非模糊占位符</a>
+  </h3>
+  <p>默认情况下，NgOptimizedImage 会对图像占位符应用 CSS 模糊效果。要渲染没有模糊的占位符，请提供一个 <code>placeholderConfig</code> 参数，该参数带有一个包含 <code>blur</code> 属性的对象，并将其设置为 false。例如：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> placeholder</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [placeholderConfig]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{blur: false}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h2 id="adjusting-image-styling">
+    <a href="#adjusting-image-styling" class="docs-anchor" tabindex="-1" aria-label="Link to Adjusting image styling">调整图像样式</a>
+  </h2>
+  <p>根据图像的样式，添加 <code>width</code> 和 <code>height</code> 属性可能会导致图像以不同的方式渲染。如果您的图像样式导致图像以失真的纵横比渲染，<a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 会向您发出警告。</p>
+<p>您通常可以通过将 <code>height: auto</code> 或 <code>width: auto</code> 添加到图像样式中来解决此问题。有关更多信息，请参阅 <a href="https://web.dev/patterns/web-vitals-patterns/images/img-tag" target="_blank">web.dev 上关于 <code>&lt;img&gt;</code> 标签的文章</a>。</p>
+<p>如果图像上的 <code>width</code> 和 <code>height</code> 属性阻止您使用 CSS 以您想要的方式调整图像大小，请考虑改用 <code>fill</code> 模式，并设置图像父元素的样式。</p>
+
+  <h2 id="performance-features">
+    <a href="#performance-features" class="docs-anchor" tabindex="-1" aria-label="Link to Performance Features">性能特性</a>
+  </h2>
+  <p>NgOptimizedImage 包含许多旨在提高应用加载性能的特性。本节将介绍这些特性。</p>
+
+  <h3 id="add-resource-hints">
+    <a href="#add-resource-hints" class="docs-anchor" tabindex="-1" aria-label="Link to Add resource hints">添加资源提示</a>
+  </h3>
+  <p>用于图像来源的 <a href="https://web.dev/preconnect-and-dns-prefetch" target="_blank"><code>preconnect</code> 资源提示</a> 可确保 LCP 图像尽快加载。</p>
+<p>对于作为 <a href="#optional-set-up-a-loader">加载器</a>参数提供的域，会自动生成预连接链接。如果无法自动识别图像源，并且未检测到 LCP 图像的预连接链接，<a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 将在开发期间发出警告。在这种情况下，您应手动将资源提示添加到 <code>index.html</code>。在文档的 <code>&lt;head&gt;</code> 中，添加一个带有 <code>rel="preconnect"</code> 的 <code>link</code> 标签，如下所示：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">link</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> rel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"preconnect"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"https://my.cdn.origin"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>要禁用预连接警告，请注入 <a href="/api/common/PRECONNECT_CHECK_BLOCKLIST"><code>PRECONNECT_CHECK_BLOCKLIST</code></a> 令牌：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/common/PRECONNECT_CHECK_BLOCKLIST">PRECONNECT_CHECK_BLOCKLIST</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useValue: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'https://your-domain.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div><p>有关自动预连接生成的更多信息，请参阅<a href="#why-is-a-preconnect-element-not-being-generated-for-my-image-domain">此处</a>。</p>
+
+  <h3 id="request-images-at-the-correct-size-with-automatic-srcset">使用自动 <code>srcset</code> 请求正确尺寸的图片</h3>
+  <p>定义 <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/srcset" target="_blank"><code>srcset</code> 属性</a>可确保浏览器以适合用户视口的正确大小请求图像，从而避免浪费时间下载过大的图像。<code>NgOptimizedImage</code> 会根据图像标签上 <code>sizes</code> 属性的存在和值，为图像生成合适的 <code>srcset</code>。</p>
+
+  <h4 id="fixed-size-images">
+    <a href="#fixed-size-images" class="docs-anchor" tabindex="-1" aria-label="Link to Fixed-size images">固定大小图像</a>
+  </h4>
+  <p>如果您的图像应该是“固定”大小的（即在各种设备上大小相同，除了 <a href="https://web.dev/codelab-density-descriptors/" target="_blank">像素密度</a>），则无需设置 <code>sizes</code> 属性。可以从图像的 width 和 height 属性自动生成 <code>srcset</code>，而无需进一步输入。</p>
+<p>生成的 srcset 示例：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ...</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> srcset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"image-400w.jpg 1x, image-800w.jpg 2x"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h4 id="responsive-images">
+    <a href="#responsive-images" class="docs-anchor" tabindex="-1" aria-label="Link to Responsive images">响应式图像</a>
+  </h4>
+  <p>如果您的图像应该是响应式的（即根据视口大小增长和缩小），那么您将需要定义一个 <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes" target="_blank"><code>sizes</code> 属性</a> 以生成 <code>srcset</code>。</p>
+<p>如果您以前没有使用过 <code>sizes</code>，一个好的开始是根据视口宽度进行设置。例如，如果您的 CSS 导致图像填充 100% 的视口宽度，请将 <code>sizes</code> 设置为 <code>100vw</code>，浏览器将选择 <code>srcset</code> 中最接近视口宽度的图像（在考虑像素密度之后）。如果您的图像仅可能占据屏幕的一半（例如：在侧边栏中），请将 <code>sizes</code> 设置为 <code>50vw</code>，以确保浏览器选择较小的图像。等等。</p>
+<p>如果您发现以上内容未涵盖您期望的图像行为，请参阅有关<a href="#advanced-sizes-values">高级 sizes 值</a>的文档。</p>
+<p>Note that for lazy-loaded images, <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> automatically prepends <code>&quot;auto&quot;</code> to the provided <code>sizes</code> value. This is an optimization that increases the accuracy of srcset selection on browsers which support <code>sizes=&quot;auto&quot;</code>, and is ignored by browsers which do not. Images that are not lazy-loaded, such as <code>priority</code> images, keep the <code>sizes</code> value as provided.</p>
+<p>默认情况下，响应式断点为：</p>
+<p><code>[16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840]</code></p>
+<p>如果您想自定义这些断点，可以使用 <a href="/api/common/IMAGE_CONFIG"><code>IMAGE_CONFIG</code></a> 提供者来实现：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/common/IMAGE_CONFIG">IMAGE_CONFIG</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    useValue: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      breakpoints: [</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">16</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">48</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">96</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">128</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">384</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">640</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">750</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">828</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1080</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1200</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1920</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div><p>如果您想手动定义 <code>srcset</code> 属性，可以使用 <code>ngSrcset</code> 属性提供您自己的属性：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"hero.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ngSrcset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"100w, 200w, 300w"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>如果存在 <code>ngSrcset</code> 属性，<a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 会根据包含的尺寸生成并设置 <code>srcset</code>。请勿在 <code>ngSrcset</code> 中包含图片文件名 - 该指令会从 <code>ngSrc</code> 推断此信息。该指令同时支持宽度描述符（例如 <code>100w</code>）和密度描述符（例如 <code>1x</code>）。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"hero.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ngSrcset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"100w, 200w, 300w"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> sizes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"50vw"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h3 id="disabling-automatic-srcset-generation">
+    <a href="#disabling-automatic-srcset-generation" class="docs-anchor" tabindex="-1" aria-label="Link to Disabling automatic srcset generation">禁用自动 srcset 生成</a>
+  </h3>
+  <p>要为单个图像禁用 srcset 生成，您可以在图像上添加 <code>disableOptimizedSrcset</code> 属性：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"about.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> disableOptimizedSrcset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h3 id="disabling-image-lazy-loading">
+    <a href="#disabling-image-lazy-loading" class="docs-anchor" tabindex="-1" aria-label="Link to Disabling image lazy loading">禁用图像惰性加载</a>
+  </h3>
+  <p>默认情况下，<a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 会为所有未标记为 <code>priority</code> 的图片设置 <code>loading=lazy</code>。您可以通过设置 <code>loading</code> 属性来禁用非 priority 图片的此行为。此属性接受值：<code>eager</code>、<code>auto</code> 和 <code>lazy</code>。有关详细信息，请参阅标准图片 <code>loading</code> 属性的文档。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> loading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"eager"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h3 id="controlling-image-decoding">
+    <a href="#controlling-image-decoding" class="docs-anchor" tabindex="-1" aria-label="Link to Controlling image decoding">高级 'sizes' 值</a>
+  </h3>
+  <p>您可能希望在不同尺寸的屏幕上以不同的宽度显示图像。此模式的一个常见示例是基于网格或列的布局，该布局在移动设备上渲染单列，在较大设备上渲染两列。您可以使用 <code>sizes</code> 属性以“媒体查询”语法捕获此行为，如下所示：</p>
+<p>You can override the default <code>auto</code> for non-priority images by explicitly setting the <code>decoding</code> attribute. Priority images always use <code>decoding=&quot;sync&quot;</code>.<br><a href="https://developer.mozilla.org/docs/Web/HTML/Element/img#decoding" target="_blank">See the documentation for the standard image <code>decoding</code> attribute for details</a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Default: decoding is 'auto' --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"gallery/landscape.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"1200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"800"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Decode the image asynchronously to avoid blocking the main thread.--&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"gallery/preview.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"600"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> decoding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"async"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Priority images automatically use decoding="sync" --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"awesome.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"500"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"625"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> priority</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Decode immediately (can block) when you need the pixels right away --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"hero.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"1600"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"900"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> decoding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"sync"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p><strong>有关 <code>sizes</code> 属性的其他信息，请参阅 <a href="https://web.dev/learn/design/responsive-images/#sizes" target="_blank">web.dev</a> 或 <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes" target="_blank">mdn</a>。</strong></p>
+
+  <ul class="docs-list">
+    <li>为 <code>NgOptimizedImage</code> 配置图片加载器</li>
+<li>“加载器”是一个为给定图片文件生成<a href="https://web.dev/image-cdns/#how-image-cdns-use-urls-to-indicate-optimization-options" target="_blank">图片转换 URL</a>的函数。在适当的时候，<a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 会为图片设置尺寸、格式和图片质量转换。</li>
+<li><a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 同时提供了一个不进行任何转换的通用加载器，以及用于各种第三方图片服务的加载器。它还支持编写自己的自定义加载器。</li>
+
+  </ul>
+  
+  <h3 id="advanced-sizes-values">
+    <a href="#advanced-sizes-values" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced 'sizes' values">加载器类型</a>
+  </h3>
+  <p>行为</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> sizes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"(max-width: 768px) 100vw, 50vw"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>通用加载器</p>
+<p>通用加载器返回的 URL 将始终与 <code>src</code> 的值匹配。换句话说，此加载器不应用任何转换。使用 Angular 为图片提供服务的站点是此加载器的主要预期用例。</p>
+
+  <h2 id="configuring-an-image-loader-for-ngoptimizedimage">第三方图片服务的加载器</h2>
+  <p>第三方图片服务的加载器返回的 URL 将遵循该特定图片服务使用的 API 约定。</p>
+<p>自定义加载器</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">自定义加载器的行为由其开发者定义。如果您的图片服务不受 <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 预配置的加载器支持，则应使用自定义加载器。</th>
+<th align="left">基于 Angular 应用常用的图片服务，<a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 提供了预配置的加载器，可与以下图片服务配合使用：</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">图片服务</td>
+<td align="left">Angular API</td>
+</tr>
+<tr>
+<td align="left">文档</td>
+<td align="left">Cloudflare 图片大小调整</td>
+</tr>
+<tr>
+<td align="left">provideCloudflareLoader</td>
+<td align="left">文档</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>Cloudinary</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">provideCloudinaryLoader</th>
+<th align="left">文档</th>
+<th align="left">ImageKit</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">provideImageKitLoader</td>
+<td align="left"><a href="/api/common/provideCloudflareLoader"><code>provideCloudflareLoader</code></a></td>
+<td align="left"><a href="https://developers.cloudflare.com/images/image-resizing/" target="_blank">ImageKit</a></td>
+</tr>
+<tr>
+<td align="left">provideImgixLoader</td>
+<td align="left"><a href="/api/common/provideCloudinaryLoader"><code>provideCloudinaryLoader</code></a></td>
+<td align="left"><a href="https://cloudinary.com/documentation/resizing_and_cropping" target="_blank">ImageKit</a></td>
+</tr>
+<tr>
+<td align="left">ImageKit</td>
+<td align="left"><a href="/api/common/provideImageKitLoader"><code>provideImageKitLoader</code></a></td>
+<td align="left"><a href="https://docs.imagekit.io/" target="_blank">ImageKit</a></td>
+</tr>
+<tr>
+<td align="left">内置加载器</td>
+<td align="left"><a href="/api/common/provideImgixLoader"><code>provideImgixLoader</code></a></td>
+<td align="left"><a href="https://docs.imgix.com/" target="_blank">ImageKit</a></td>
+</tr>
+<tr>
+<td align="left">https://yoursite.yourcdn.com</td>
+<td align="left"><a href="/api/common/provideNetlifyLoader"><code>provideNetlifyLoader</code></a></td>
+<td align="left"><a href="https://docs.netlify.com/image-cdn/overview/" target="_blank">ImageKit</a></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>你可以在相应 CDN 提供商的文档中了解有关基本 URL 结构的更多信息。</p>
+
+  <h3 id="built-in-loaders">
+    <a href="#built-in-loaders" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in Loaders">自定义加载器</a>
+  </h3>
+  <p>要使用<strong>自定义加载器</strong>，请将您的加载器函数作为 <a href="/api/common/IMAGE_LOADER"><code>IMAGE_LOADER</code></a> DI 令牌的值提供。在下面的示例中，自定义加载器函数返回一个以 <code>https://example.com</code> 开头的 URL，其中包含 <code>src</code> 和 <code>width</code> 作为 URL 参数。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/provideImgixLoader">provideImgixLoader</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'https://my.base.url/'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div><p>用于 <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 指令的加载器函数，接收一个类型为 <a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a>（来自 <code>@angular/common</code>）的对象作为参数，并返回图片资源的绝对 URL。 <a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> 对象包含 <code>src</code> 属性，以及可选的 <code>width</code> 和 <code>loaderParams</code> 属性。</p>
+
+  <ul class="docs-list">
+    <li><a href="https://yoursite.yourcdn.com" target="_blank"><strong>注意：</strong> 即使 <code>width</code> 属性可能并非始终存在，自定义加载器也必须使用它来支持请求各种宽度的图像，以便 <code>ngSrcset</code> 正常工作。</a></li>
+<li><a href="https://subdomain.yoursite.com" target="_blank"><code>loaderParams</code> 属性</a></li>
+<li><a href="https://subdomain.yourcdn.com/yoursite" target="_blank"><code>NgOptimizedImage</code> 指令支持一个额外的属性，称为 <code>loaderParams</code>，它专门用于支持自定义加载器。<code>loaderParams</code> 属性接受一个包含任意属性的对象作为值，它本身不做任何事情。<code>loaderParams</code> 中的数据会被添加到传递给自定义加载器的 <a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> 对象中，并可用于控制加载器的行为。</a></li>
+
+  </ul>
+  <p><code>loaderParams</code> 的常见用途是控制高级图片 CDN 功能。</p>
+
+  <h3 id="custom-loaders">
+    <a href="#custom-loaders" class="docs-anchor" tabindex="-1" aria-label="Link to Custom Loaders">自定义加载器范例</a>
+  </h3>
+  <p>To use a <strong>custom loader</strong>, provide your loader function as a value for the <a href="/api/common/IMAGE_LOADER"><code>IMAGE_LOADER</code></a> DI token. In the example below, the custom loader function returns a URL starting with <code>https://example.com</code> that includes <code>src</code>, <code>width</code>, and <code>height</code> as URL parameters.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="/api/common/IMAGE_LOADER">IMAGE_LOADER</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    useValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/ImageLoaderConfig">ImageLoaderConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      return</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `https://example.com/images?src=${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">src</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}&amp;width=${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">width</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}&amp;height=${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">height</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div><p>A loader function for the <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> directive takes an object with the <a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> type (from <code>@angular/common</code>) as its argument and returns the absolute URL of the image asset. The <a href="/api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> object contains the <code>src</code> property, and optional <code>width</code>, <code>height</code>, and <code>loaderParams</code> properties.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p>常见问题解答</p>
+      </div>
+      
+  <h3 id="the-loaderparams-property">
+    <a href="#the-loaderparams-property" class="docs-anchor" tabindex="-1" aria-label="Link to The loaderParams Property">The <code>loaderParams</code> 属性</a>
+  </h3>
+  <p>NgOptimizedImage 不直接支持 <code>background-image</code> css 属性，但它旨在轻松适应将图片作为另一个元素的背景的用例。</p>
+<p>有关从 <code>background-image</code> 迁移到 <a href="/api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> 的分步过程，请参阅上面 <a href="#how-to-migrate-your-background-image">如何迁移你的背景图片</a> 部分。</p>
+
+  <h3 id="using-the-transform-property-with-built-in-loaders">
+    <a href="#using-the-transform-property-with-built-in-loaders" class="docs-anchor" tabindex="-1" aria-label="Link to Using the transform property with built-in loaders">Using the <code>transform</code> property with built-in loaders</a>
+  </h3>
+  <p>The built-in loaders for Cloudinary, Cloudflare, ImageKit, and Imgix support a special <code>transform</code> property within <code>loaderParams</code>. This property allows you to apply custom image transformations provided by your CDN.</p>
+<p>The <code>transform</code> property accepts two formats:</p>
+
+  <h4 id="string-format">
+    <a href="#string-format" class="docs-anchor" tabindex="-1" aria-label="Link to String format">String format</a>
+  </h4>
+  <p>Provide transformations as a comma-separated string using your CDN's transformation syntax:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"my-image.jpg"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"300"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  [loaderParams]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{transform: 'e_grayscale,r_10'}"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
+  </div>
+  <h4 id="object-format">
+    <a href="#object-format" class="docs-anchor" tabindex="-1" aria-label="Link to Object format">Object format</a>
+  </h4>
+  <p>Provide transformations as an object with key-value pairs.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"my-image.jpg"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"300"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  [loaderParams]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{transform: {e: 'grayscale', r: 10}}"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> The <code>transform</code> property is not supported by the Netlify loader, as Netlify's image CDN does not provide custom transformation parameters.</p>
+      </div>
+      
+  <h3 id="example-custom-loader">
+    <a href="#example-custom-loader" class="docs-anchor" tabindex="-1" aria-label="Link to Example custom loader">为什么我不能将 <code>src</code> 与 <code>NgOptimizedImage</code> 一起使用？</a>
+  </h3>
+  <p>The following shows an example of a custom loader function. This example function concatenates <code>src</code>, <code>width</code>, and <code>height</code>, and uses <code>loaderParams</code> to control a custom CDN feature for rounded corners:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> myCustomLoader</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/ImageLoaderConfig">ImageLoaderConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> url </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `https://example.com/images/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">src</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}?`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> queryParams </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [];</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (config.width) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    queryParams.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">push</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`w=${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">width</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (config.height) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    queryParams.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">push</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`h=${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">height</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (config.loaderParams?.roundedCorners) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    queryParams.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">push</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'mask=corners&amp;corner-radius=5'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> url </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> queryParams.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">join</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'&amp;'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>为什么没有为我的图片域生成预连接元素？</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"profile.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"300"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"300"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [loaderParams]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{roundedCorners: true}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h2 id="frequently-asked-questions">
+    <a href="#frequently-asked-questions" class="docs-anchor" tabindex="-1" aria-label="Link to Frequently Asked Questions">预连接生成是基于对你的应用的静态分析执行的。这意味着图片域必须直接包含在加载器参数中，如下例所示：</a>
+  </h2>
+  
+  <h3 id="does-ngoptimizedimage-support-the-background-image-css-property">如果你使用变量将域字符串传递给加载器，或者你没有使用加载器，则静态分析将无法识别该域，并且不会生成预连接 link。在这种情况下，你应该手动将预连接 link 添加到文档头部，如<a href="#add-resource-hints">上面所述</a>。</h3>
+  <p>我可以在同一页面中使用两个不同的图片域吗？</p>
+<p><a href="#configuring-an-image-loader-for-ngoptimizedimage">图片加载器</a>提供者模式旨在尽可能简单，以适应在组件中仅使用单个图片 CDN 的常见用例。但是，仍然可以使用单个提供者来管理多个图片 CDN。</p>
+
+  <h3 id="why-cant-i-use-src-with-ngoptimizedimage">为此，我们建议编写一个<a href="#custom-loaders">自定义图片加载器</a>，它使用<a href="#the-loaderparams-property"><code>loaderParams</code> 属性</a>来传递一个标志，该标志指定应使用哪个图片 CDN，然后根据该标志调用相应的加载器。</h3>
+  <p>你能为我首选的 CDN 添加一个新的内置加载器吗？</p>
+
+  <h3 id="why-is-a-preconnect-element-not-being-generated-for-my-image-domain">
+    <a href="#why-is-a-preconnect-element-not-being-generated-for-my-image-domain" class="docs-anchor" tabindex="-1" aria-label="Link to Why is a preconnect element not being generated for my image domain?">出于维护原因，我们目前不计划在 Angular 代码仓中支持额外的内置加载器。相反，我们鼓励开发者将任何额外的图片加载器作为第三方软件包发布。</a>
+  </h3>
+  <p>我可以将其与 <code>&lt;picture&gt;</code> 标签一起使用吗</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/provideImgixLoader">provideImgixLoader</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'https://my.base.url/'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div><p>不，但这已在我们的路线图上，敬请关注。</p>
+
+  <h3 id="can-i-use-two-different-image-domains-in-the-same-page">
+    <a href="#can-i-use-two-different-image-domains-in-the-same-page" class="docs-anchor" tabindex="-1" aria-label="Link to Can I use two different image domains in the same page?">如果您正在等待这个特性，请在 Github issue <a href="https://github.com/angular/angular/issues/56594" target="_blank">这里</a> 投赞成票。</a>
+  </h3>
+  <p>如何使用 Chrome DevTools 找到我的 LCP 图像？</p>
+<p>使用 Chrome DevTools 的性能标签页，点击左上角的“开始分析并重新加载页面”按钮。它看起来像一个页面刷新图标。</p>
+
+  <h3 id="can-you-add-a-new-built-in-loader-for-my-preferred-cdn">
+    <a href="#can-you-add-a-new-built-in-loader-for-my-preferred-cdn" class="docs-anchor" tabindex="-1" aria-label="Link to Can you add a new built-in loader for my preferred CDN?">这将触发你的 Angular 应用的性能分析快照。</a>
+  </h3>
+  <p>一旦性能分析结果可用，在时序部分选择 “LCP”。</p>
+
+  <h3 id="can-i-use-this-with-the-picture-tag">底部面板中应该会出现一个摘要条目。你可以在 “相关节点” 行中找到 LCP 元素。点击它将在“元素”面板中显示该元素。</h3>
+  <p><strong>注意：</strong> 这仅标识你正在测试的页面视口中的 LCP 元素。还建议使用移动设备模拟来识别较小屏幕的 LCP 元素。</p>
+<p>If you're waiting on this feature, please upvote the GitHub issue <a href="https://github.com/angular/angular/issues/56594" target="_blank">here</a>.</p>
+
+  <h3 id="how-do-i-find-my-lcp-image-with-chrome-devtools">
+    <a href="#how-do-i-find-my-lcp-image-with-chrome-devtools" class="docs-anchor" tabindex="-1" aria-label="Link to How do I find my LCP image with Chrome DevTools?">How do I find my LCP image with Chrome DevTools?</a>
+  </h3>
+  
+    <ol class="docs-ordered-list">
+      <li><p>Using the performance tab of the Chrome DevTools, click on the "start profiling and reload page" button on the top left. It looks like a page refresh icon.</p>
+</li>
+<li><p>This will trigger a profiling snapshot of your Angular application.</p>
+</li>
+<li><p>Once the profiling result is available, select "LCP" in the timings section.</p>
+</li>
+<li><p>摘要条目应显示在底部面板中。你可以在“相关节点”行中找到 LCP 元素。单击它将在“元素”面板中显示该元素。</p>
+   <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> This only identifies the LCP element within the viewport of the page you are testing. It is also recommended to use mobile emulation to identify the LCP element for smaller screens.</p>
+      </div>
+      

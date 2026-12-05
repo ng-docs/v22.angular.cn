@@ -1,0 +1,163 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">API</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/zoneless.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    se-zoneless">
+    <a href="#why-use-zoneless" class="docs-anchor" tabindex="-1" aria-label="Link to Why use Zoneless?">为什么要使用 Zoneless？</a>
+  </h2>
+  <p>移除 ZoneJS 依赖的主要优势有：</p>
+
+  <ul class="docs-list">
+    <li><strong>性能提升</strong>：ZoneJS 使用 DOM 事件和异步任务作为应用状态<em>可能</em>已更新的指示器，并随后触发应用同步，以便在应用的视图上运行变更检测。ZoneJS 无法洞察应用状态是否真的发生了变化，因此这种同步被触发的频率高于必要频率。</li>
+<li><strong>Improved Core Web Vitals</strong>: ZoneJS brings a fair amount of overhead, both in payload size and startup time.</li>
+<li><strong>改进的调试体验</strong>：ZoneJS 使代码调试更加困难。使用 ZoneJS 时，堆栈跟踪更难理解。当代码由于在 Angular Zone 之外而中断时，也很难理解。</li>
+<li><strong>Better ecosystem compatibility</strong>: ZoneJS works by patching browser APIs but does not automatically have patches for every new browser API. Some APIs, such as <code>async</code>/<code>await</code>, cannot be patched effectively and must be downleveled to work with ZoneJS. Sometimes libraries in the ecosystem are also incompatible with the way ZoneJS patches the native APIs. Removing ZoneJS as a dependency ensures better long-term compatibility by removing a source of complexity, monkey patching, and ongoing maintenance.</li>
+
+  </ul>
+  
+  <h2 id="enabling-zoneless-in-an-application">
+    <a href="#enabling-zoneless-in-an-application" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling Zoneless in an application">在应用中启用 Zoneless</a>
+  </h2>
+  <p>Zoneless is the default in Angular v21+ so you do not need to do anything to enable it. You should verify that <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection</code></a> is not used anywhere to override the default configuration.</p>
+<p>If you are using Angular v20, enable zoneless change detection by adding <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> at bootstrap:</p>
+<div class="docs-code" header="standalone bootstrap">
+    <div class="docs-code-header"><h3>独立引导</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyApp, {providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()]});</span></span></code></pre>
+  </div><div class="docs-code" header="NgModule bootstrap">
+    <div class="docs-code-header"><h3>NgModule 引导</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/platformBrowser">platformBrowser</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bootstrapModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AppModule);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h2 id="removing-zonejs">
+    <a href="#removing-zonejs" class="docs-anchor" tabindex="-1" aria-label="Link to Removing ZoneJS">移除 ZoneJS</a>
+  </h2>
+  <p>Zoneless 应用应从构建中完全移除 ZoneJS，以减小捆绑包大小。ZoneJS 通常通过 <code>angular.json</code> 中的 <code>polyfills</code> 选项加载，包括 <code>build</code> 和 <code>test</code> 目标。从两者中移除 <code>zone.js</code> 和 <code>zone.js/testing</code> 以便从构建中移除它。使用显式 <code>polyfills.ts</code> 文件的项目应从文件中移除 <code>import 'zone.js';</code> 和 <code>import 'zone.js/testing';</code>。</p>
+<p>从构建中移除 ZoneJS 后，也不再需要 <code>zone.js</code> 依赖项，并且可以完全移除该包：</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> uninstall</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> zone.js</span></span></code></pre>
+  </div>
+  <h2 id="requirements-for-zoneless-compatibility">
+    <a href="#requirements-for-zoneless-compatibility" class="docs-anchor" tabindex="-1" aria-label="Link to Requirements for Zoneless compatibility">Zoneless 兼容性的要求</a>
+  </h2>
+  <p>Angular 依赖于来自核心 API 的通知，以确定何时运行变更检测以及在哪些视图上运行。
+这些通知包括：</p>
+
+  <ul class="docs-list">
+    <li><a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck</code></a>（由 <a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a> 自动调用）</li>
+<li><a href="/api/core/ComponentRef#setInput"><code>ComponentRef.setInput</code></a></li>
+<li>更新在模板中读取的信号</li>
+<li>绑定的宿主或模板侦听器回调</li>
+<li>附着一个被上述某项标记为脏的视图</li>
+
+  </ul>
+  
+  <h3 id="onpush-compatible-components">兼容 <code>OnPush</code> 的组件</h3>
+  <p>确保组件正在使用上述正确的通知机制的一种方法是使用 <a href="/best-practices/skipping-subtrees#using-onpush">ChangeDetectionStrategy.OnPush</a>。</p>
+<p>The <code>OnPush</code> change detection strategy is not required, but it is a recommended step towards zoneless compatibility for application components. It is not always possible for library components to use <a href="/api/core/ChangeDetectionStrategy#OnPush"><code>ChangeDetectionStrategy.OnPush</code></a>.
+When a library component is a host for user-components which might use <a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a>, it cannot use <code>OnPush</code> because that would prevent the child component from being refreshed if it is not <code>OnPush</code> compatible and relies on ZoneJS to trigger change detection. Components can use the <code>Eager</code> strategy as long as they notify Angular when change detection needs to run (calling <code>markForCheck</code>, using signals, <a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a>, etc.).
+Being a host for a user component means using an API such as <a href="/api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a> and not just hosting a portion of a template from a user component (i.e. content projection or using a template ref input).</p>
+
+  <h3 id="remove-ngzoneonmicrotaskempty-ngzoneonunstable-ngzoneisstable-or-ngzoneonstable">移除 <code>NgZone.onMicrotaskEmpty</code>、<code>NgZone.onUnstable</code>、<code>NgZone.isStable</code> 或 <code>NgZone.onStable</code></h3>
+  <p>Applications and libraries need to remove uses of <a href="/api/core/NgZone#onMicrotaskEmpty"><code>NgZone.onMicrotaskEmpty</code></a>, <a href="/api/core/NgZone#onUnstable"><code>NgZone.onUnstable</code></a>, and <a href="/api/core/NgZone#onStable"><code>NgZone.onStable</code></a>.
+These observables will never emit when an Application enables zoneless change detection.
+Similarly, <a href="/api/core/NgZone#isStable"><code>NgZone.isStable</code></a> will always be <code>true</code> and should not be used as a condition for code execution.</p>
+<p><a href="/api/core/NgZone#onMicrotaskEmpty"><code>NgZone.onMicrotaskEmpty</code></a> 和 <a href="/api/core/NgZone#onStable"><code>NgZone.onStable</code></a> 可观察者最常用于等待 Angular 完成变更检测后再执行任务。相反，如果需要等待一次变更检测，可以用 <a href="/api/core/afterNextRender"><code>afterNextRender</code></a> 替换它们；如果存在可能跨越多个变更检测周期的条件，则可以用 <a href="/api/core/afterEveryRender"><code>afterEveryRender</code></a> 替换。在其他情况下，使用这些可观察者是因为它们恰好很熟悉并且具有与所需内容相似的时序。可以使用更直接的 DOM API 来替代，例如当代码需要等待特定 DOM 状态时使用 <code>MutationObserver</code>（而不是通过 Angular 的渲染钩子间接等待）。</p>
+
+    <div class="docs-callout docs-callout-helpful">
+      <h3>NgZone.run 和 NgZone.runOutsideAngular 与 Zoneless 兼容</h3>
+      <p><code>NgZone.run</code> 和 <a href="/api/core/NgZone#runOutsideAngular"><code>NgZone.runOutsideAngular</code></a> 不需要被移除即可使代码与无 Zone 应用程序兼容。
+事实上，移除这些调用可能会导致仍依赖 ZoneJS 的应用程序所使用的库出现性能回归。</p>
+
+    </div>
+    
+  <h3 id="pendingtasks-for-server-side-rendering-ssr">API</h3>
+  <p>如果您正在 Angular 中使用 SSR，您可能知道它依赖 ZoneJS 来帮助确定应用何时“稳定”并且可以序列化。如果存在应阻止序列化的异步任务，则不使用 ZoneJS 的应用必须使用 <a href="/api/core/PendingTasks">PendingTasks</a> 服务让 Angular 知道这些任务。序列化将等待所有待处理任务都被移除的第一个时刻。</p>
+<p>待处理任务的两个最直接的用法是 <code>run</code> 方法：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/PendingTasks">PendingTasks</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">taskService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">run</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> someResult</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> doSomeWorkThatNeedsToBeRendered</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.someState.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(someResult);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>对于更复杂的用例，您可以手动添加和移除待处理任务：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/PendingTasks">PendingTasks</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskCleanup</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> taskService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">try</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> doSomeWorkThatNeedsToBeRendered</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">catch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // handle error</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">finally</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  taskCleanup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>此外，<code>rxjs-interop</code> 中的 <a href="/api/core/rxjs-interop/pendingUntilEvent#">pendingUntilEvent</a> 辅助函数可确保应用程序在可观察者发出、完成、出错或被取消订阅之前保持不稳定状态。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readonly myObservableState </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> someObservable.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/rxjs-interop/pendingUntilEvent">pendingUntilEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span></code></pre>
+  </div><p>框架也在内部使用此服务来防止在异步任务完成之前进行序列化。这些任务包括但不限于正在进行的 Router 导航和未完成的 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 请求。</p>
+
+  <h3 id="reactive-forms-in-zoneless-applications">
+    <a href="#reactive-forms-in-zoneless-applications" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive forms in zoneless applications">Reactive forms in zoneless applications</a>
+  </h3>
+  <p>Reactive forms model updates (<code>setValue</code>, <code>patchValue</code>, <a href="/api/forms/FormArray#push"><code>FormArray.push</code></a>, and similar APIs) update form state and emit form observables, but they do not automatically schedule component change detection.</p>
+<p>If a template depends on reactive forms state, connect forms observables to a change-detection notification (for example <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>), or reflect the data through signals consumed by the template.</p>
+
+  <h2 id="testing-and-debugging">
+    <a href="#testing-and-debugging" class="docs-anchor" tabindex="-1" aria-label="Link to Testing and Debugging">测试与排查</a>
+  </h2>
+  
+  <h3 id="using-zoneless-in-testbed">在 <code>TestBed</code> 中使用 Zoneless</h3>
+  <p><a href="/api/core/testing/TestBed"><code>TestBed</code></a> uses zoneless change detection by default, even when <code>zone.js</code> is loaded via the <code>polyfills</code>.</p>
+<p>To use Zone-based change detection in a test, add <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection()</code></a> to the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> providers. Adding <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> is optional:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // <a href="/api/core/Optional">Optional</a>: include the provider to force the testing environment</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // uses the same zoneless behavior as a zoneless application.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyComponent);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">whenStable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
+  </div><p>为了确保测试具有与生产代码最相似的行为，请尽可能避免使用 <code>fixture.detectChanges()</code>。当 Angular 可能原本没有计划变更检测时，这将强制运行变更检测。测试应确保这些通知正在发生，并允许 Angular 处理何时同步状态，而不是手动强制其在测试中发生。</p>
+<p>For existing test suites, using <code>fixture.detectChanges()</code> is a common pattern
+and it is likely not worth the effort of converting these to
+<code>await fixture.whenStable()</code>. <a href="/api/core/testing/TestBed"><code>TestBed</code></a> will still enforce that the
+fixture's component is <code>OnPush</code> compatible and throws <code>ExpressionChangedAfterItHasBeenCheckedError</code>
+if it finds that template values were updated without a
+change notification (i.e. <code>fixture.componentInstance.someValue = &#39;newValue&#39;;</code>).
+If the component is used in production, this issue should be addressed by updating
+the component to use signals for state or call <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>.
+If the component is only used as a test wrapper and never used in an application,
+it is acceptable to use <a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a> for it and call <code>fixture.changeDetectorRef.markForCheck()</code>.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> <code>fixture.changeDetectorRef</code> belongs to the fixture's host view, so its <code>markForCheck()</code>
+doesn't refresh the template of an <code>OnPush</code> component. Your application components shouldn't need it
+in tests. If a test needs it, the component usually isn't fully reactive or
+<a href="#requirements-for-zoneless-compatibility">zoneless compatible</a>.</p>
+      </div>
+      
+  <h3 id="debug-mode-check-to-ensure-updates-are-detected">
+    <a href="#debug-mode-check-to-ensure-updates-are-detected" class="docs-anchor" tabindex="-1" aria-label="Link to Debug-mode check to ensure updates are detected">调试模式检查以确保检测到更新</a>
+  </h3>
+  
+      <div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> <a href="/api/core/provideCheckNoChangesConfig"><code>provideCheckNoChangesConfig</code></a> is in <a href="reference/releases#developer-preview">developer preview</a>.</p>
+      </div>
+      <p>Angular 还提供了一个额外的工具来帮助验证应用程序是否以无 Zone 兼容的方式更新状态。<code>provideCheckNoChangesConfig({exhaustive: true, interval: &lt;milliseconds&gt;})</code> 可用于定期检查以确保没有绑定在没有通知的情况下被更新。如果存在一个更新的绑定，而该绑定不会被无 Zone 变更检测刷新，Angular 将抛出 <code>ExpressionChangedAfterItHasBeenCheckedError</code>。</p>

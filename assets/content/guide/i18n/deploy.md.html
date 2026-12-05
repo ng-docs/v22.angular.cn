@@ -1,0 +1,199 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">部署多个语言环境</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/i18n/deploy.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    p>如果 <code>myapp</code> 是包含项目可分发文件的目录，那么通常会在语言环境目录中为不同的语言环境提供不同的版本。
+例如，你的法语版本位于 <code>myapp/fr</code> 目录中，而西班牙语版本位于 <code>myapp/es</code> 目录中。</p>
+<p>The HTML <code>base</code> tag with the <code>href</code> attribute specifies the base URI, or URL, for relative links.
+If you set the <code>&quot;localize&quot;</code> option in <a href="reference/configs/workspace-config" title="Angular workspace configuration | Angular"><code>angular.json</code></a> workspace build configuration file to <code>true</code> or to an array of locale IDs, the CLI adjusts the base <code>href</code> for each version of the application.
+To adjust the base <code>href</code> for each version of the application, the CLI uses the configured <code>&quot;subPath&quot;</code> as the URL segment for the locale.
+If you don't set <code>&quot;subPath&quot;</code>, it defaults to the locale ID.
+Specify the <code>&quot;subPath&quot;</code> for each locale in your <a href="reference/configs/workspace-config" title="Angular workspace configuration | Angular"><code>angular.json</code></a> workspace build configuration file.
+The following example displays <code>&quot;subPath&quot;</code> set to an empty string.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/angular.json" header="angular.json">
+    <div class="docs-code-header"><h3>angular.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "angular.io-example"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "i18n"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "sourceLocale"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"en-US"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "locales"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "translation"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/locale/messages.fr.xlf"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "subPath"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">""</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="configure-a-server">
+    <a href="#configure-a-server" class="docs-anchor" tabindex="-1" aria-label="Link to Configure a server">配置服务器</a>
+  </h2>
+  <p>多语言的典型部署方式是从不同的子目录为每种语言提供服务。
+使用 <code>Accept-Language</code> HTTP 标头，用户将被重定向到浏览器中定义的首选语言。
+如果用户未定义首选语言，或者首选语言不可用，则服务器将回退到默认语言。
+要更改语言，请将当前位置更改为另一个子目录。
+子目录的更改通常使用应用中实现的菜单进行。</p>
+<p>有关如何将应用部署到远程服务器的更多信息，请参阅 <a href="tools/cli/deployment" title="Deployment | Angular">部署</a>。</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 如果您正在使用将 <code>outputMode</code> 设置为 <code>server</code> 的 <a href="guide/ssr">服务器渲染</a>，Angular 会根据 <code>Accept-Language</code> HTTP 标头自动动态处理重定向。这通过消除手动服务器或配置调整的需要来简化部署。</p>
+      </div>
+      
+  <h3 id="nginx-example">
+    <a href="#nginx-example" class="docs-anchor" tabindex="-1" aria-label="Link to Nginx example">Nginx 范例</a>
+  </h3>
+  <p>以下范例显示了一个 Nginx 配置。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/nginx.conf">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">http</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # Browser preferred language detection (does NOT require</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # AcceptLanguageModule)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    map</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> $</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">http_accept_language</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> $accept_language {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        ~*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">^de de;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        ~*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">^fr fr;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        ~*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">^en </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">""</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">server</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    listen </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">80</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    server_name </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">localhost;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    root </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/www/data;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # Fallback to default language if no preference defined by browser</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ($accept_language </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">~ </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"^$"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        set </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">$accept_language </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # Redirect "/" to Angular application in the preferred language of the browser</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    rewrite</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> ^/$</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /$accept_language </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">permanent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # Everything under the Angular application is always redirected to Angular in the</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # correct language</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    location</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ~</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> ^/(fr|de|$) </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ($accept_language </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">= </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">""</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            try_files </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">$uri /index.html?$args;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        try_files </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">$uri /$1/index.html?$args;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="apache-example">
+    <a href="#apache-example" class="docs-anchor" tabindex="-1" aria-label="Link to Apache example">Apache 范例</a>
+  </h3>
+  <p>以下范例显示了一个 Apache 配置。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/apache2.conf">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">VirtualHost</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> *:80</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    ServerName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> localhost</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    DocumentRoot</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /www/data</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Directory</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> "/www/data"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # Enable rewrite engine for URL manipulation</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteEngine</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> on</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteBase</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # Serve 'index.html' for root-level access</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteRule</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> ^../index\.html$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [L]</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # If the requested file or directory does not exist, redirect to 'index.html'</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteCond</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> %{REQUEST_FILENAME}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> !-f</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteCond</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> %{REQUEST_FILENAME}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> !-d</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteRule</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> (..)</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> $1/index.html</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [L]</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # Language-based redirection based on HTTP Accept-Language header</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # Redirect German users to the '/de/' directory</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteCond</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> %{HTTP:Accept-Language}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ^de</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [NC]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteRule</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> ^$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /de/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [R]</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # Redirect English-speaking users to the '/en/' directory</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteCond</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> %{HTTP:Accept-Language}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ^en</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [NC]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteRule</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> ^$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /en/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [R]</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # Redirect users with unsupported languages (not 'en' or 'de') to the '/fr/' directory</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteCond</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> %{HTTP:Accept-Language}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> !^en</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [NC]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteCond</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> %{HTTP:Accept-Language}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> !^de</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [NC]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        RewriteRule</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF"> ^$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /fr/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [R]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Directory</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">VirtualHost</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="prerendering">
+    <a href="#prerendering" class="docs-anchor" tabindex="-1" aria-label="Link to Prerendering">Prerendering</a>
+  </h2>
+  <p>If you set <code>outputMode</code> to <code>static</code>, the CLI prerenders the routes that your server routes configure with <a href="/api/ssr/RenderMode#Prerender"><code>RenderMode.Prerender</code></a> for each locale at build time, and it produces no server.
+For more information, see <a href="guide/ssr#generate-a-fully-static-application">默认情况下，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 会缓存所有不包含 <code>Authorization</code> 或 <code>Proxy-Authorization</code> 标头的 <code>HEAD</code> 和 <code>GET</code> 请求。您可以在提供水合作用时使用 <a href="api/platform-browser/withHttpTransferCacheOptions"></a><a href="/api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> 来重写这些设置。</a>.
+Because no server chooses a language, your hosting setup handles redirects and not-found pages.</p>
+
+  <h3 id="output-layout">
+    <a href="#output-layout" class="docs-anchor" tabindex="-1" aria-label="Link to Output layout">Output layout</a>
+  </h3>
+  <p>The CLI writes each locale to its own directory in <code>browser/</code>.
+Each directory contains the prerendered HTML, the bundles, and a copy of the <code>public/</code> files for that locale.
+The <code>lang</code> attribute and the <code>&lt;base href&gt;</code> of the prerendered pages match the locale.</p>
+<p>The following layout assumes the source locale is served from the root, as described in the next section.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>browser/</span></span>
+<span class="line"><span>├── index.html</span></span>
+<span class="line"><span>├── about/index.html</span></span>
+<span class="line"><span>├── tr/</span></span>
+<span class="line"><span>│   ├── index.html</span></span>
+<span class="line"><span>│   └── about/index.html</span></span>
+<span class="line"><span>└── es/</span></span>
+<span class="line"><span>    ├── index.html</span></span>
+<span class="line"><span>    └── about/index.html</span></span></code></pre>
+  </div><p>The root pages use <code>lang=&quot;en&quot;</code> and <code>&lt;base href=&quot;/&quot;&gt;</code>. The <code>tr/</code> pages use <code>lang=&quot;tr&quot;</code> and <code>&lt;base href=&quot;/tr/&quot;&gt;</code>, and the <code>es/</code> pages use <code>lang=&quot;es&quot;</code> and <code>&lt;base href=&quot;/es/&quot;&gt;</code>.</p>
+
+  <h3 id="serve-the-source-locale-from-the-root">
+    <a href="#serve-the-source-locale-from-the-root" class="docs-anchor" tabindex="-1" aria-label="Link to Serve the source locale from the root">Serve the source locale from the root</a>
+  </h3>
+  <p>To serve the source locale from <code>/</code> and nest the other locales under it, use the object form of <code>sourceLocale</code> and set <code>&quot;subPath&quot;</code> to an empty string.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "i18n"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "sourceLocale"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "code"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"en"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "subPath"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">""</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "locales"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "tr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/locale/messages.tr.xlf"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "es"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/locale/messages.es.xlf"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>Without the empty <code>&quot;subPath&quot;</code>, the CLI places the source locale in its own directory named after the locale code, such as <code>/en/</code>.</p>
+
+  <h3 id="redirect-users-to-their-language">
+    <a href="#redirect-users-to-their-language" class="docs-anchor" tabindex="-1" aria-label="Link to Redirect users to their language">Redirect users to their language</a>
+  </h3>
+  <p>Static output does not redirect based on the <code>Accept-Language</code> HTTP header.
+Configure your host to redirect based on that header.
+The <a href="#nginx-example">Nginx</a> and <a href="#apache-example">Apache</a> examples assume that every locale, including the default, lives in its own subdirectory.
+If you serve the source locale from the root, adapt them to redirect <code>/</code> only for the other locales.</p>
+
+  <h3 id="not-found-pages">
+    <a href="#not-found-pages" class="docs-anchor" tabindex="-1" aria-label="Link to Not-found pages">Not-found pages</a>
+  </h3>
+  <p>The CLI does not prerender a page for the <code>**</code> wildcard route.
+To get a not-found page, declare a concrete route such as <code>404</code> and make sure your server routes prerender it.
+Each locale then gets its own page, for example <code>/404/index.html</code> and <code>/tr/404/index.html</code>.
+Configure your host to serve the page that matches the locale path of the missing URL, for example with <code>error_page</code> in Nginx or <code>ErrorDocument</code> in Apache.</p>

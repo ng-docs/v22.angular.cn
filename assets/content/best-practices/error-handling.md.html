@@ -1,0 +1,85 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">API</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/best-practices/error-handling.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    ular 应用运行时，你的一些代码可能会抛出错误。如果这些错误未被处理，可能会导致意外行为和无响应的 UI。本指南涵盖了 Angular 如何处理那些未被你的应用代码显式捕获的错误。有关在你的应用中编写自己的错误处理逻辑的指导，请参考 JavaScript 和 Angular 中错误处理的最佳实践。</p>
+<p>Angular 的错误处理策略的一个基本原则是，错误应尽可能在调用点暴露给开发者。这种方法确保了发起操作的代码拥有理解错误、妥善处理错误以及决定应用状态所需的上下文。通过使错误在其源头可见，开发者可以实现针对失败操作的、具有相关信息以进行恢复或向最终用户提供信息反馈的错误处理。这也有助于避免“过于笼统的错误”的弊端，即错误被报告但缺乏足够的上下文来理解其原因。</p>
+<p>例如，考虑一个从 API 获取用户数据的组件。负责进行 API 调用的代码应包含错误处理（例如，使用 <code>try...catch</code> 块或 RxJS 中的 <code>catchError</code> 操作符）来管理潜在的网络问题或 API 返回的错误。这使得组件能够显示用户友好的错误消息或重试请求，而不是让错误未被处理地传播下去。</p>
+
+  <h2 id="unhandled-errors-are-reported-to-the-errorhandler">未处理的错误会被报告给 <code>ErrorHandler</code></h2>
+  <p>Angular 会将未处理的错误报告给应用的根 <a href="api/core/ErrorHandler">ErrorHandler</a>。当提供自定义 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 时，请在调用 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> 时将其作为 <code>ApplicationConfig</code> 的一部分提供。</p>
+<p>在构建 Angular 应用时，你经常会编写一些代码，这些代码会被框架自动调用。例如，当一个组件出现在模板中时，Angular 负责调用该组件的构造函数和生命周期方法。当框架运行你的代码时，你无法合理地添加一个 <code>try</code> 块来优雅地处理错误。在这种情况下，Angular 会捕获错误并将它们发送到 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>。</p>
+<p>Angular 不会捕获由你的代码直接调用的 API 中的错误。例如，如果你有一个服务，其中有一个方法会抛出错误，而你在组件中调用了该方法，Angular 不会自动捕获该错误。你需要使用 <code>try...catch</code> 等机制来处理它。</p>
+<p>Angular 仅在以下情况下捕获用户 Promise 或可观察者中的<em>异步</em>错误：</p>
+
+  <ul class="docs-list">
+    <li>存在一个明确的约定，要求 Angular 等待并使用异步操作的结果，并且</li>
+<li>当错误未在返回值或状态中呈现时。</li>
+
+  </ul>
+  <p>例如，<a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a> 和 <a href="/api/core/PendingTasks#run"><code>PendingTasks.run</code></a> 会将错误转发给 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>，而 <a href="/api/core/resource"><code>resource</code></a> 则在 <code>status</code> 和 <code>error</code> 属性中呈现错误。</p>
+<p>Angular 报告给 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 的错误是<em>意外</em>错误。这些错误可能是无法恢复的，或者表明应用程序状态已损坏。应用程序应尽可能在错误发生的地方使用 <code>try</code> 块或适当的错误处理操作符（如 RxJS 中的 <code>catchError</code>）来提供错误处理，而不是依赖 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>。<code>ErrorHandler</code> 最常且最恰当地仅用作将潜在的致命错误报告给错误跟踪和日志记录基础设施的机制。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> GlobalErrorHandler</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ErrorHandler">ErrorHandler</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> analyticsService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnalyticsService);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> router</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/router/Router">Router</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  handleError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">error</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> url</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.router.url;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> errorMessage</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> error?.message </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'unknown'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.analyticsService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">trackEvent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      eventName: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'exception'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      description: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Screen: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">url</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">} | ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">errorMessage</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(GlobalErrorHandler.name, {error});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="testbed-rethrows-errors-by-default"><code>TestBed</code> 默认会重新抛出错误</h3>
+  <p>在许多情况下，<a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 可能只记录错误，并允许应用程序继续运行。然而，在测试中，你几乎总是希望暴露这些错误。Angular 的 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 会重新抛出意外错误，以确保框架捕获的错误不会被无意中遗漏或忽略。在极少数情况下，测试可能专门旨在确保错误不会导致应用程序无响应或崩溃。在这些情况下，你可以通过 <a href="/api/core/testing/TestBed#configureTestingModule({rethrowApplicationErrors: false})"><code>TestBed.configureTestingModule({rethrowApplicationErrors: false})</code></a> 来配置 <a href="/api/core/testing/TestBed"><code>TestBed</code></a>，使其<em>不</em>重新抛出应用错误。</p>
+
+  <h3 id="errors-thrown-while-your-app-is-still-starting-up">
+    <a href="#errors-thrown-while-your-app-is-still-starting-up" class="docs-anchor" tabindex="-1" aria-label="Link to Errors thrown while your app is still starting up">Errors thrown while your app is still starting up</a>
+  </h3>
+  <p>There's a brief moment when Angular can't send errors to your <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> yet: while it is still creating your app's root module or root component. Angular needs that root instance to exist before it can look up the <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> you provided, so an error thrown before then has nowhere to go. It behaves like a normal uncaught error instead of being reported through <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>.</p>
+<p>You're most likely to run into this with <a href="guide/elements">Angular elements</a>. If you define a custom element while its tag is already present on the page, the browser upgrades it right away, running the component's constructor and <code>ngOnInit</code> as part of that early startup work. Any error thrown there can get lost.</p>
+<p>If this happens to you, move the code that throws so it runs after your app has finished starting up, for example:</p>
+
+  <ul class="docs-list">
+    <li>Wrap it in <code>setTimeout(() =&gt; /* your code */)</code> so it runs on its own turn instead of during startup.</li>
+<li>Provide it as an <a href="/api/core/APP_BOOTSTRAP_LISTENER"><code>APP_BOOTSTRAP_LISTENER</code></a> instead of running it from a constructor.</li>
+<li>Define your custom elements in <code>ngDoBootstrap</code> instead of your root module's constructor.</li>
+
+  </ul>
+  <p>Turning on <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners()</code></a> (see below) can also help catch these errors, since they still reach the browser as uncaught errors.</p>
+
+  <h2 id="global-error-listeners">
+    <a href="#global-error-listeners" class="docs-anchor" tabindex="-1" aria-label="Link to Global error listeners">API</a>
+  </h2>
+  <p>既未被应用代码也未被框架的应用实例捕获的错误可能会到达全局范围。如果未加以考虑，到达全局范围的错误可能会产生意外后果。在非浏览器环境中，它们可能导致进程崩溃。在浏览器中，这些错误可能未被报告，并且网站访问者可能会在浏览器控制台中看到这些错误。Angular 为这两种环境提供了全局监听器来处理这些问题。</p>
+
+  <h3 id="client-side-rendering">
+    <a href="#client-side-rendering" class="docs-anchor" tabindex="-1" aria-label="Link to Client-side rendering">客户端渲染</a>
+  </h3>
+  <p>Adding <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners()</code></a> to the <a href="guide/di/defining-dependency-providers#application-bootstrap">ApplicationConfig</a> adds the <code>'error'</code> and <code>&#39;unhandledrejection&#39;</code> listeners to the browser window and forwards those errors to <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>. The Angular CLI generates new applications with this provider by default. The Angular team recommends handling these global errors for most applications, either with the framework's built-in listeners or with your own custom listeners. If you provide custom listeners, you can remove <a href="/api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners</code></a>.</p>
+
+  <h3 id="server-side-and-hybrid-rendering">
+    <a href="#server-side-and-hybrid-rendering" class="docs-anchor" tabindex="-1" aria-label="Link to Server-side and hybrid rendering">服务器端渲染和混合渲染</a>
+  </h3>
+  <p>在使用 <a href="guide/ssr">Angular with SSR</a> 时，Angular 会自动将 <code>'unhandledRejection'</code> 和 <code>'uncaughtException'</code> 监听器添加到服务器进程。这些处理器可以防止服务器崩溃，而是将捕获的错误记录到控制台。</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong>如果应用正在使用 Zone.js，则只添加 <code>'unhandledRejection'</code> 处理器。当存在 Zone.js 时，应用 Zone 内的错误已转发到应用的 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>，并且不会到达服务器进程。</p>
+      </div>
+      

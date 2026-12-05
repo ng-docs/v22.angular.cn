@@ -1,0 +1,393 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Angular 包格式</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tools/libraries/angular-package-format.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+       <p>本文档介绍了 Angular 包格式 (APF)。
+APF 是 Angular 专用规范，用于 npm 包的结构和格式，所有第一方 Angular 包（<code>@angular/core</code>、<code>@angular/material</code> 等）和大多数第三方 Angular 库都使用它。</p>
+<p>APF 使程序包能够在大多数使用 Angular 的常见场景下无缝工作。
+使用 APF 的程序包与 Angular 团队以及更广泛的 JavaScript 生态系统提供的工具兼容。
+建议第三方库开发人员遵循相同的 npm 包格式。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> APF 与 Angular 的其余部分一起进行版本控制，并且每个主要版本都会改进包格式。
+你可以在此<a href="https://docs.google.com/document/d/1CZC2rcpxffTDfRDs6p1cfbmKNLA6x5O-NtkJglDaBVs/preview" target="_blank">google 文档</a>中找到 v13 之前的规范版本。</p>
+      </div>
+      
+  <h2 id="why-specify-a-package-format">
+    <a href="#why-specify-a-package-format" class="docs-anchor" tabindex="-1" aria-label="Link to Why specify a package format?">为什么要指定包格式？</a>
+  </h2>
+  <p>In today's JavaScript landscape, developers consume packages in many different ways, using many different toolchains (webpack, Rollup, Rolldown, esbuild, etc.).
+These tools may understand and require different inputs - some tools may be able to process the latest ES language version, while others may benefit from directly consuming an older ES version.</p>
+<p>Angular 发布格式支持所有常用的开发工具和工作流程，并强调优化，从而减小应用负载大小或加快开发迭代周期（构建时间）。</p>
+<p>Developers can rely on the Angular CLI to produce packages in the Angular Package Format.
+See the <a href="tools/libraries/creating-libraries">Creating Libraries</a> guide for more details.</p>
+
+  <h2 id="file-layout">
+    <a href="#file-layout" class="docs-anchor" tabindex="-1" aria-label="Link to File layout">文件布局</a>
+  </h2>
+  <p>以下范例显示了 <code>@angular/core</code> 包文件布局的简化版本，并解释了包中每个文件的用途。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">node_modules/@angular/core</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">├── README.md</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">├── package.json</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">├── fesm2022</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">│ ├── core.mjs</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">│ ├── core.mjs.map</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">│ ├── testing.mjs</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">│ └── testing.mjs.map</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">└── types</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">│ ├── core.d.ts</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">│ ├── testing.d.ts</span></span></code></pre>
+  </div><p>下表描述了 <code>node_modules/@angular/core</code> 下的文件布局，并带有注解以描述文件和目录的用途：</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">文件</th>
+<th align="left">用途</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>README.md</code></td>
+<td align="left">程序包 README，由 npmjs Web UI 使用。</td>
+</tr>
+<tr>
+<td align="left"><code>package.json</code></td>
+<td align="left">主要的 <code>package.json</code>，描述了程序包本身以及所有可用的入口点和代码格式。此文件包含运行时和工具用于执行模块解析的 "exports" 映射表。</td>
+</tr>
+<tr>
+<td align="left"><code>fesm2022/</code> <br> &nbsp;&nbsp;─ <code>core.mjs</code> <br> &nbsp;&nbsp;─ <code>core.mjs.map</code> <br> &nbsp;&nbsp;─ <code>testing.mjs</code> <br> &nbsp;&nbsp;─ <code>testing.mjs.map</code></td>
+<td align="left">所有入口点的代码，采用扁平化 (FESM) ES2022 格式，以及源码映射。</td>
+</tr>
+<tr>
+<td align="left"><code>types/</code> <br /> &nbsp;&nbsp;─ <code>core.d.ts</code> <br /> &nbsp;&nbsp;─ <code>testing.d.ts</code></td>
+<td align="left">为所有公共入口点捆绑的 TypeScript 类型定义。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="packagejson">package.json</h3>
+  <p>主要的 <code>package.json</code> 包含重要的程序包元数据，包括以下内容：</p>
+
+  <ul class="docs-list">
+    <li>它<a href="#esm-declaration">声明</a>该程序包采用 EcmaScript 模块 (ESM) 格式de>"exports"</code> field which defines the available source code formats of all entrypoints</p>
+<p>It contains <a href="#legacy-resolution-keys">keys</a> which define the available source code formats of the primary <code>@angular/core</code> entrypoint, for tools which do not understand <code>"exports"</code>.
+These keys are considered deprecated, and could be removed as the support for <code>"exports"</code> rolls out across the ecosystem.</p>
+
+  <p>顶层 <code>package.json</code> 包含以下键：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "type"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"module"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>这会通知解析器，程序包中的代码正在使用 EcmaScript 模块，而不是 CommonJS 模块。</p>
+
+  <h3 id="exports">
+    <a href="#exports" class="docs-anchor" tabindex="-1" aria-label="Link to &quot;exports&quot;"><code>"exports"</code></a>
+  </h3>
+  <p><code>"exports"</code> 字段具有以下结构：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"exports"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "./schematics/*"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    "default"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./schematics/*.js"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "./package.json"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    "default"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./package.json"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "."</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    "types"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./types/core.d.ts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    "default"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./fesm2022/core.mjs"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "./testing"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    "types"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./types/testing.d.ts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    "default"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./fesm2022/testing.mjs"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>主要关注的是 <code>"."</code> 和 <code>"./testing"</code> 键，它们分别定义了 <code>@angular/core</code> 主入口点和 <code>@angular/core/testing</code> 辅助入口点的可用代码格式。
+对于每个入口点，可用的格式为：</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">格式</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">类型定义 (<code>.d.ts</code> 文件)</td>
+<td align="left">当依赖于给定的软件包时，TypeScript 会使用 <code>.d.ts</code> 文件。</td>
+</tr>
+<tr>
+<td align="left"><code>default</code></td>
+<td align="left">扁平化为单个源码的 ES2022 代码。</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>知道这些键的工具可能会优先从 <code>"exports"</code> 中选择所需的代码格式。</p>
+<p>You might also want to expose additional static files, such as Sass mixins or pre-compiled CSS, that are not part of the JavaScript-based entry points.</p>
+<p>有关更多信息，请参阅<a href="tools/libraries/creating-libraries#managing-assets-in-a-library">在库中管理资产</a>。</p>
+
+  <h3 id="legacy-resolution-keys">
+    <a href="#legacy-resolution-keys" class="docs-anchor" tabindex="-1" aria-label="Link to Legacy resolution keys">旧版解析键</a>
+  </h3>
+  <p>除了 <code>"exports"</code> 之外，顶层 <code>package.json</code> 还为不支持 <code>"exports"</code> 的解析器定义了旧版模块解析键。
+对于 <code>@angular/core</code>，这些是：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "module"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./fesm2022/core.mjs"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "typings"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./types/core.d.ts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>如前面的代码片段所示，模块解析器可以使用这些键来加载特定的代码格式。</p>
+
+  <h3 id="side-effects">
+    <a href="#side-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Side effects">副作用</a>
+  </h3>
+  <p><code>package.json</code> 的最后一个功能是声明该软件包是否具有<a href="#sideeffects-flag">副作用</a>。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "sideEffects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>大多数 Angular 软件包不应依赖于顶层副作用，因此应包含此声明。</p>
+
+  <h3 id="entrypoints-and-code-splitting">
+    <a href="#entrypoints-and-code-splitting" class="docs-anchor" tabindex="-1" aria-label="Link to Entrypoints and code splitting">入口点和代码拆分</a>
+  </h3>
+  <p>Angular 软件包格式中的软件包包含一个主入口点和零个或多个辅助入口点（例如，<code>@angular/common/http</code>）。
+入口点有多种功能。</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>They define the module specifiers from which users import code (for example, <code>@angular/core</code> and <code>@angular/core/testing</code>).</p>
+<p>用户通常将这些入口点视为不同的符号组，它们具有不同的用途或功能。</p>
+<p>特定的入口点可能仅用于特殊目的，例如测试。
+ 可以将此类 API 从主入口点中分离出来，以减少意外或错误使用它们的可能性。</p>
+y-points" class="docs-anchor" tabindex="-1" aria-label="Link to Resolution of secondary entry points">辅助入口点的求解</a>
+  </h4>
+  <p>Module resolvers resolve secondary entry points using the <code>"exports"</code> field in the package's <code>package.json</code> file.</p>
+<p>To learn how to configure secondary entry points in a library, see <a href="tools/libraries/creating-libraries#entry-points">Entry points</a>.</p>
+
+  <h3 id="readmemd">README.md</h3>
+  <p>Markdown 格式的 README 文件，用于在 npm 和 GitHub 上显示软件包的描述。</p>
+<p>@angular/core 软件包的 README 内容范例：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Angular </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&amp;equals;&amp;equals;&amp;equals;&amp;equals;&amp;equals;&amp;equals;&amp;equals;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> The sources for this package are in</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">the main [Angular](https://github.com/angular/angular) repo.Please file issues and pull requests</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">against that repo. License: MIT</span></span></code></pre>
+  </div>
+  <h2 id="library-compilation-and-package-optimizations">
+    <a href="#library-compilation-and-package-optimizations" class="docs-anchor" tabindex="-1" aria-label="Link to Library Compilation and Package Optimizations">Library Compilation and Package Optimizations</a>
+  </h2>
+  <p>This section describes the compilation process for libraries and optimizations that apply to the npm package before publishing the artifact to a registry.</p>
+
+  <h3 id="partial-compilation">
+    <a href="#partial-compilation" class="docs-anchor" tabindex="-1" aria-label="Link to Partial compilation">部分编译</a>
+  </h3>
+  <p>Angular 软件包格式的库必须以“部分编译”模式发布。
+这是 <code>ngc</code> 的一种编译模式，它生成的已编译 Angular 代码不依赖于特定的 Angular 运行时版本，这与用于应用的完全编译形成对比，在完全编译中，Angular 编译器和运行时版本必须完全匹配。</p>
+<p>要部分编译 Angular 代码，请在 <code>tsconfig.json</code> 文件的 <code>angularCompilerOptions</code> 属性中使用 <code>compilationMode</code> 标志：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  …</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "angularCompilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    "compilationMode"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"partial"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>部分编译的库代码随后在应用构建过程中由 Angular CLI 转换为完全编译的代码。</p>
+<p>如果你的构建管道不使用 Angular CLI，请参阅<a href="tools/libraries/creating-libraries#consuming-partial-ivy-code-outside-the-angular-cli">在 Angular CLI 之外使用部分 ivy 代码</a>指南。</p>
+
+  <h3 id="flattening-of-es-modules">
+    <a href="#flattening-of-es-modules" class="docs-anchor" tabindex="-1" aria-label="Link to Flattening of ES modules">ES 模块的扁平化</a>
+  </h3>
+  <p>Angular 软件包格式指定代码以“扁平化” ES 模块格式发布。
+这大大减少了 Angular 应用的构建时间以及最终应用捆绑包的下载和解析时间。
+请查看 Nolan Lawson 的优秀文章 <a href="https://nolanlawson.com/2016/08/15/the-cost-of-small-modules" target="_blank">“小型模块的成本”</a>。</p>
+<p>FESM is a file format created by flattening all ES Modules accessible from an entrypoint into a single ES Module.
+It's formed by following all imports from a package and copying that code into a single file while preserving all public ES exports and removing all private imports.
+However, in some cases, the FESM may depend on shared chunks that are shared between multiple entry points.</p>
+<p>The abbreviated name, FESM, pronounced <em>phe-som</em>, can be followed by a number such as FESM2022.
+The number refers to the language level of the JavaScript inside the module.
+Accordingly a FESM2022 file is ESM+ES2022 and includes import/export statements and ES2022 source code.</p>
+<p>When building with the Angular CLI (<code>@angular/build:library</code>), the builder compiles your library with <code>ngc</code> and uses Rolldown to bundle each entry point directly into flattened ES2022 modules in the <code>fesm2022/</code> directory.</p>
+
+  <h3 id="sideeffects-flag">
+    <a href="#sideeffects-flag" class="docs-anchor" tabindex="-1" aria-label="Link to &quot;sideEffects&quot; flag">“sideEffects”标记</a>
+  </h3>
+  <p>默认情况下，EcmaScript 模块是具有副作用的：从模块导入可确保应运行该模块顶层的任何代码。
+这通常是不希望的，因为典型模块中的大多数副作用代码并非真正具有副作用，而只是影响特定符号。
+如果未导入和使用这些符号，则通常希望在称为摇树优化的优化过程中删除它们，而副作用代码可能会阻止这种情况。</p>
+<p>诸如 webpack 之类的构建工具支持一个标志，该标志允许软件包声明它们不依赖于模块顶层的副作用代码，从而使工具有更大的自由度来摇树优化软件包中的代码。
+这些优化的最终结果应该是更小的捆绑包大小以及代码拆分后捆绑包块中更好的代码分布。
+如果你的代码包含非本地副作用，则此优化可能会破坏你的代码 - 但这在 Angular 应用中并不常见，并且通常是不良设计的迹象。
+建议所有软件包通过将 <code>sideEffects</code> 属性设置为 <code>false</code> 来声明无副作用状态，并且开发人员遵循 <a href="/style-guide">Angular 风格指南</a>，这自然会导致代码不包含非本地副作用。</p>
+<p>更多信息：<a href="https://github.com/webpack/webpack/tree/master/examples/side-effects" target="_blank">关于副作用的 webpack 文档</a></p>
+
+  <h3 id="es2022-language-level">
+    <a href="#es2022-language-level" class="docs-anchor" tabindex="-1" aria-label="Link to ES2022 language level">ES2022 语言级别</a>
+  </h3>
+  <p>ES2022 语言级别现在是 Angular CLI 和其他工具使用的默认语言级别。
+Angular CLI 在应用构建时将捆绑包降级到所有目标浏览器都支持的语言级别。</p>
+
+  <h3 id="flattening-of-type-definitions-dts-bundling">
+    <a href="#flattening-of-type-definitions-dts-bundling" class="docs-anchor" tabindex="-1" aria-label="Link to Flattening of Type Definitions (.d.ts bundling)">Flattening of Type Definitions (<code>.d.ts</code> bundling)</a>
+  </h3>
+  <p>从 APF v8 开始，建议捆绑 TypeScript 定义。
+类型定义的捆绑可以显着加快用户的编译速度，尤其是在你的库中有很多单独的 <code>.ts</code> 源文件的情况下。</p>
+<p>Angular uses <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a> to flatten <code>.d.ts</code> files (using <code>rolldown</code>, similar to how FESM files are created).</p>
+<p>Using rolldown for <code>.d.ts</code> bundling is beneficial as it supports code splitting between entry-points.
+For example, consider you have multiple entrypoints relying on the same shared type, a shared <code>.d.ts</code> file would be created along with the larger flattened <code>.d.ts</code> files.
+This is desirable and avoids duplication of types.</p>
+
+  <h3 id="tslib">Tslib</h3>
+  <p>As of APF v10, it is recommended to list <code>tslib</code> as a direct dependency of your library whenever its compiled output imports runtime helpers from <code>tslib</code>.
+This is because the <code>tslib</code> version is tied to the TypeScript version used to compile your library.
+When building with <code>@angular/build:library</code>, the builder automatically adds <code>tslib</code> to <code>dependencies</code> in the generated <code>package.json</code> if the compiled code imports <code>tslib</code>.</p>
+
+  <h2 id="examples">
+    <a href="#examples" class="docs-anchor" tabindex="-1" aria-label="Link to Examples">此范例将 <code>Promise</code> 绑定到视图。单击“<code>Resolve</code>”按钮会求解 Promise。</a>
+  </h2>
+  <p>The npm packages of the Angular framework are a good reference point for APF-compliant library packages.
+Browse the file layout and npm package on UNPKG:</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="https://app.unpkg.com/@angular/core@latest" target="_blank">@angular/core 包</a>
+    
+    <a class="docs-pill" href="https://app.unpkg.com/@angular/material@latest" target="_blank">@angular/material 包</a>
+    
+
+    </nav>
+    
+  <h2 id="definition-of-terms">
+    <a href="#definition-of-terms" class="docs-anchor" tabindex="-1" aria-label="Link to Definition of terms">术语定义</a>
+  </h2>
+  <p>以下术语在本文档中均有意使用。
+本节提供了所有这些术语的定义，以提供额外的清晰度。</p>
+
+  <h3 id="package">
+    <a href="#package" class="docs-anchor" tabindex="-1" aria-label="Link to Package">软件包</a>
+  </h3>
+  <p>发布到 NPM 并一起安装的最小文件集，例如 <code>@angular/core</code>。
+此软件包包括一个名为 package.json 的清单、已编译的源代码、typescript 定义文件、源码映射、元数据等。
+该软件包使用 <code>npm install @angular/core</code> 安装。</p>
+
+  <h3 id="symbol">
+    <a href="#symbol" class="docs-anchor" tabindex="-1" aria-label="Link to Symbol">符号</a>
+  </h3>
+  <p>模块中包含的类、函数、常量或变量，可以选择通过模块导出使其对外部世界可见。</p>
+
+  <h3 id="module">
+    <a href="#module" class="docs-anchor" tabindex="-1" aria-label="Link to Module">模块</a>
+  </h3>
+  <p>ECMAScript 模块的缩写。
+一个包含导入和导出符号语句的文件。
+这与 ECMAScript 规范中模块的定义相同。</p>
+
+  <h3 id="esm">
+    <a href="#esm" class="docs-anchor" tabindex="-1" aria-label="Link to ESM">ESM</a>
+  </h3>
+  <p>ECMAScript 模块的缩写（见上文）。</p>
+
+  <h3 id="fesm">
+    <a href="#fesm" class="docs-anchor" tabindex="-1" aria-label="Link to FESM">FESM</a>
+  </h3>
+  <p>Short for Flattened ES Modules and consists of a file format created by flattening all ES Modules accessible from an entry point into a single ES Module.
+Note that FESM is typically a single file, but it can depend on a shared chunk that is shared with other FESMs.</p>
+
+  <h3 id="module-id">
+    <a href="#module-id" class="docs-anchor" tabindex="-1" aria-label="Link to Module ID">模块 ID</a>
+  </h3>
+  <p>模块的标识符，用于导入语句中（例如，<code>@angular/core</code>）。
+ID 通常直接映射到文件系统上的路径，但这并非总是如此，因为存在各种模块解析策略。</p>
+
+  <h3 id="module-specifier">
+    <a href="#module-specifier" class="docs-anchor" tabindex="-1" aria-label="Link to Module specifier">模块标识符</a>
+  </h3>
+  <p>模块标识符（见上文）。</p>
+
+  <h3 id="module-resolution-strategy">
+    <a href="#module-resolution-strategy" class="docs-anchor" tabindex="-1" aria-label="Link to Module resolution strategy">模块解析策略</a>
+  </h3>
+  <p>用于将模块 ID 转换为文件系统路径的算法。
+Node.js 有一个明确指定且广泛使用的算法，TypeScript 支持多种模块解析策略，<a href="https://developers.google.com/closure/compiler" target="_blank">Closure Compiler</a> 还有另一种策略。</p>
+
+  <h3 id="module-format">
+    <a href="#module-format" class="docs-anchor" tabindex="-1" aria-label="Link to Module format">模块格式</a>
+  </h3>
+  <p>模块语法的规范，至少涵盖从文件中导入和导出的语法。
+常见的模块格式有 CommonJS（CJS，通常用于 Node.js 应用）或 ECMAScript 模块（ESM）。
+模块格式仅指示各个模块的打包方式，但不指示用于构成模块内容的 JavaScript 语言特性。
+因此，Angular 团队经常使用语言级别标识符作为模块格式的后缀（例如，ESM+ES2022 指定模块为 ESM 格式并包含 ES2022 代码）。</p>
+
+  <h3 id="bundle">
+    <a href="#bundle" class="docs-anchor" tabindex="-1" aria-label="Link to Bundle">捆绑包</a>
+  </h3>
+  <p>一种以单个 JS 文件形式存在的产物，由构建工具（例如，<a href="https://webpack.js.org" target="_blank">webpack</a> 或 <a href="https://rollupjs.org" target="_blank">Rollup</a>）生成，其中包含源自一个或多个模块的符号。
+捆绑包是一种特定于浏览器的变通方法，旨在减少网络压力，否则，如果浏览器开始下载成百上千甚至数万个文件，就会造成网络压力。
+Node.js 通常不使用捆绑包。
+常见的捆绑包格式是 UMD 和 System.register。</p>
+
+  <h3 id="language-level">
+    <a href="#language-level" class="docs-anchor" tabindex="-1" aria-label="Link to Language level">语言级别</a>
+  </h3>
+  <p>代码的语言 (ES2022)。
+独立于模块格式。</p>
+
+  <h3 id="entry-point">
+    <a href="#entry-point" class="docs-anchor" tabindex="-1" aria-label="Link to Entry point">入口点</a>
+  </h3>
+  <p>旨在由用户导入的模块。
+它由唯一的模块 ID 引用，并导出由该模块 ID 引用的公共 API。
+例如 <code>@angular/core</code> 或 <code>@angular/core/testing</code>。
+这两个入口点都存在于 <code>@angular/core</code> 包中，但它们导出不同的符号。
+一个包可以有多个入口点。</p>
+
+  <h3 id="deep-import">
+    <a href="#deep-import" class="docs-anchor" tabindex="-1" aria-label="Link to Deep import">深度导入</a>
+  </h3>
+  <p>从非入口点的模块中检索符号的过程。
+这些模块 ID 通常被认为是私有 API，它们可能会在项目的生命周期内或在创建给定包的捆绑包时发生更改。</p>
+
+  <h3 id="top-level-import">
+    <a href="#top-level-import" class="docs-anchor" tabindex="-1" aria-label="Link to Top-Level import">顶层导入</a>
+  </h3>
+  <p>来自入口点的导入。
+可用的顶层导入定义了公共 API，并在 “@angular/name” 模块中公开，例如 <code>@angular/core</code> 或 <code>@angular/common</code>。</p>
+
+  <h3 id="tree-shaking">
+    <a href="#tree-shaking" class="docs-anchor" tabindex="-1" aria-label="Link to Tree-shaking">默认值</a>
+  </h3>
+  <p>The process of identifying and removing code not used by an application - also known as dead code elimination.
+This is a global optimization performed at the application level using tools like <a href="https://rollupjs.org" target="_blank">Rollup</a>, <a href="https://rolldown.rs/" target="_blank">Rolldown</a>, <a href="https://developers.google.com/closure/compiler" target="_blank">Closure Compiler</a>, or <a href="https://github.com/terser/terser" target="_blank">Terser</a>.</p>
+
+  <h3 id="aot-compiler">
+    <a href="#aot-compiler" class="docs-anchor" tabindex="-1" aria-label="Link to AOT compiler">预先编译器</a>
+  </h3>
+  <p>Angular 的预先编译器。</p>
+
+  <h3 id="flattened-type-definitions">
+    <a href="#flattened-type-definitions" class="docs-anchor" tabindex="-1" aria-label="Link to Flattened type definitions">扁平化类型定义</a>
+  </h3>
+  <p>The bundled TypeScript definitions generated using tools like <a href="https://api-extractor.com" target="_blank">API Extractor</a> or <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a>.</p>

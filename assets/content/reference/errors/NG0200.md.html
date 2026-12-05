@@ -1,0 +1,43 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">依赖注入（DI）中的循环依赖</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/reference/errors/NG0200.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+       
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=CpLOm4o_FzM&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="Play video"
+        data-video-src="https://www.youtube.com/embed/CpLOm4o_FzM"
+        
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/CpLOm4o_FzM/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <p>当一个<a href="guide/di/hierarchical-dependency-injection">服务的依赖</a>直接或间接地依赖于服务自身时，就会存在循环依赖。例如，如果 <code>UserService</code> 依赖于 <code>EmployeeService</code>，而 <code>EmployeeService</code> 也依赖于 <code>UserService</code>。Angular 将不得不实例化 <code>EmployeeService</code> 以创建 <code>UserService</code>，而 <code>UserService</code> 本身又依赖于 <code>UserService</code>。</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
+  </h2>
+  <p>使用调用堆栈来确定循环依赖存在的位置。
+通过<a href="guide/di/di-in-action">映射出</a>组件、模块或服务的依赖关系，并找出导致问题的循环，你将能够看到是否有任何子依赖项依赖于原始文件。</p>
+<p>打破这个依赖循环（或环）以求解此错误。这通常意味着移除或重构这些依赖项，使它们不再相互依赖。</p>

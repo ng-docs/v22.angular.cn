@@ -1,0 +1,272 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">水合</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/hydration.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    r>
+    
+  <h2 id="what-is-hydration">
+    <a href="#what-is-hydration" class="docs-anchor" tabindex="-1" aria-label="Link to What is hydration">什么是水合？</a>
+  </h2>
+  <p>水合是指在客户端恢复服务器端渲染的应用的过程。 这包括重用服务器渲染的 DOM 结构、持久化应用状态、传输服务器已检索的应用数据以及其他过程。</p>
+
+  <h2 id="why-is-hydration-important">
+    <a href="#why-is-hydration-important" class="docs-anchor" tabindex="-1" aria-label="Link to Why is hydration important?">为什么水合很重要？</a>
+  </h2>
+  <p>Hydration improves application performance by avoiding extra work to re-create DOM nodes. Instead, Angular tries to match existing DOM elements to the application's structure at runtime and reuses DOM nodes when possible. This results in a performance improvement that can be measured using <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals (CWV)</a> statistics, such as reducing the First Input Delay (<a href="https://web.dev/fid/" target="_blank">FID</a>) and Largest Contentful Paint (<a href="https://web.dev/lcp/" target="_blank">LCP</a>), as well as Cumulative Layout Shift (<a href="https://web.dev/cls/" target="_blank">CLS</a>). Improving these numbers also affects things like SEO performance.</p>
+<p>如果未启用水合，服务器端渲染的 Angular 应用将销毁并重新渲染应用的 DOM，这可能会导致可见的 UI 闪烁。 这种重新渲染可能会对 <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals</a>（如 <a href="https://web.dev/lcp/" target="_blank">LCP</a>）产生负面影响，并导致布局偏移。 启用水合功能可以复用现有 DOM 并防止闪烁。</p>
+
+  <h2 id="how-do-you-enable-hydration-in-angular">
+    <a href="#how-do-you-enable-hydration-in-angular" class="docs-anchor" tabindex="-1" aria-label="Link to How do you enable hydration in Angular">如何在 Angular 中启用水合</a>
+  </h2>
+  <p>水合只能为服务器端渲染 (SSR) 应用启用。 请首先遵循 <a href="guide/ssr">Angular SSR 指南</a> 以启用服务器端渲染。</p>
+
+  <h3 id="using-angular-cli">
+    <a href="#using-angular-cli" class="docs-anchor" tabindex="-1" aria-label="Link to Using Angular CLI">使用 Angular CLI</a>
+  </h3>
+  <p>如果你已使用 Angular CLI 启用 SSR（通过在应用创建期间启用或稍后通过 <code>ng add @angular/ssr</code> 启用），则启用水合的代码应已包含在你的应用中。</p>
+
+  <h3 id="manual-setup">
+    <a href="#manual-setup" class="docs-anchor" tabindex="-1" aria-label="Link to Manual setup">手动建立</a>
+  </h3>
+  <p>如果您有自定义设置并且没有使用 Angular CLI 来启用 SSR，您可以手动启用水合，方法是访问您的主应用程序组件或模块，并从 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> 导入 <code>@angular/platform-browser</code>。然后，您将把该提供者添加到应用程序的引导提供者列表中。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>或者，如果您正在使用 NgModules，您可以将 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> 添加到您的根应用程序模块的提供者列表中。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [App],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exports: [App],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  bootstrap: [App],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong>请确保 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a> 调用也包含在用于在<strong>服务器</strong>上引导应用程序的提供者集中。在具有默认项目结构（由 <code>ng new</code> 命令生成）的应用程序中，调用根 <code>AppModule</code> 应足以满足此要求，因为该模块由服务器模块导入。如果您使用自定义设置，请将 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a> 调用添加到服务器引导配置的提供者列表中。</p>
+      </div>
+      
+  <h3 id="verify-that-hydration-is-enabled">
+    <a href="#verify-that-hydration-is-enabled" class="docs-anchor" tabindex="-1" aria-label="Link to Verify that hydration is enabled">验证是否已启用水合</a>
+  </h3>
+  <p>配置水合并启动服务器后，在浏览器中加载你的应用。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 在水合完全工作之前，你可能需要修复直接 DOM 操纵的实例，方法是切换到 Angular 构造或使用 <code>ngSkipHydration</code>。 有关更多详细信息，请参阅 <a href="#constraints">约束</a>、<a href="#direct-dom-manipulation">直接 DOM 操纵</a> 和 <a href="#how-to-skip-hydration-for-particular-components">如何跳过特定组件的水合</a>。</p>
+      </div>
+      <p>在开发模式下运行应用时，你可以通过在浏览器中打开开发者工具并查看控制台来确认是否启用水合。 你应该会看到一条消息，其中包含与水合相关的统计信息，例如已水合的组件和节点数。 Angular 根据页面上渲染的所有组件（包括来自第三方库的组件）计算统计信息。</p>
+<p>你还可以使用 <a href="tools/devtools">Angular DevTools 浏览器扩展程序</a> 来查看页面上组件的水合状态。 Angular DevTools 还允许启用一个叠加层，以指示页面的哪些部分已水合。 如果存在水合不匹配错误，DevTools 还会突出显示导致错误的组件。</p>
+
+  <h2 id="capturing-and-replaying-events">
+    <a href="#capturing-and-replaying-events" class="docs-anchor" tabindex="-1" aria-label="Link to Capturing and replaying events">捕获和重放事件</a>
+  </h2>
+  <p>When an application is rendered on the server, it is visible in a browser as soon as produced HTML loads. Users may assume that they can interact with the page, but event listeners are not attached until hydration completes. The Event Replay feature captures all events that happen before hydration and replays those events once hydration has completed.</p>
+<p>Event replay is enabled alongside <a href="guide/incremental-hydration">incremental hydration</a>. If you opt out of incremental hydration with <a href="/api/platform-browser/withNoIncrementalHydration"><code>withNoIncrementalHydration()</code></a>, you can still enable event replay using the <a href="/api/platform-browser/withEventReplay"><code>withEventReplay()</code></a> function:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/withEventReplay">withEventReplay</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/withNoIncrementalHydration">withNoIncrementalHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/withNoIncrementalHydration">withNoIncrementalHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/withEventReplay">withEventReplay</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="how-event-replay-works">
+    <a href="#how-event-replay-works" class="docs-anchor" tabindex="-1" aria-label="Link to How event replay works">事件重放的工作原理</a>
+  </h3>
+  <p>事件重放是一项特性，它通过捕获在水合过程完成之前触发的用户事件来改善用户体验。 然后，将重放这些事件，确保不会丢失任何交互。</p>
+<p>事件重放分为三个主要阶段：</p>
+
+  <ul class="docs-list">
+    <li><p><strong>Capturing user interactions</strong><br>
+Prior to <strong>水合</strong>, Event Replay captures and stores all interactions that the user may perform, such as clicks and other browser native events.</p>
+>
+e>click</code>、<code>mouseover</code> 和 <code>focusin</code>。 如果你想了解更多关于 JSAction（为事件重放提供支持的库）的信息，你可以<a href="https://github.com/angular/angular/tree/main/packages/core/primitives/event-dispatch#readme" target="_blank">在 readme 上</a>阅读更多内容。</p>
+<p>This feature ensures a consistent user experience, preventing user actions performed before hydration from being ignored.</p>
+
+  <h2 id="constraints">
+    <a href="#constraints" class="docs-anchor" tabindex="-1" aria-label="Link to Constraints">约束</a>
+  </h2>
+  <p>水合对你的应用施加了一些在未启用水合时不存在的约束。 你的应用在服务器和客户端上都必须具有相同的生成 DOM 结构。 水合过程希望 DOM 树在两个位置都具有相同的结构。 这还包括 Angular 在服务器上渲染期间生成的空格和注释节点。 这些空格和节点必须存在于服务器端渲染过程生成的 HTML 中。</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 服务器端渲染操作生成的 HTML <strong>绝不能</strong> 在服务器和客户端之间更改。</p>
+      </div>
+      <p>如果服务器和客户端 DOM 树结构之间存在不匹配，则水合过程在尝试匹配预期内容与 DOM 中实际存在的内容时会遇到问题。 使用原生 DOM API 执行直接 DOM 操纵的组件是最常见的罪魁祸首。</p>
+
+  <h3 id="direct-dom-manipulation">
+    <a href="#direct-dom-manipulation" class="docs-anchor" tabindex="-1" aria-label="Link to Direct DOM Manipulation">直接 DOM 操纵</a>
+  </h3>
+  <p>如果你有使用原生 DOM API 或使用 <code>innerHTML</code> 或 <code>outerHTML</code> 操纵 DOM 的组件，则水合过程将遇到错误。 DOM 操纵成为问题的特定情况包括访问 <code>document</code>、查询特定元素以及使用 <code>appendChild</code> 注入其他节点等情况。 分离 DOM 节点并将它们移动到其他位置也会导致错误。</p>
+<p>这是因为 Angular 不知道这些 DOM 更改，并且无法在水合过程中求解它们。 Angular 将期望某种结构，但在尝试水合时会遇到不同的结构。 这种不匹配将导致水合失败并抛出 DOM 不匹配错误（<a href="#errors">请参见下文</a>）。</p>
+<p>最好重构你的组件以避免此类 DOM 操纵。 如果可以，请尝试使用 Angular API 来完成这项工作。 如果你无法重构此行为，请使用 <code>ngSkipHydration</code> 属性（<a href="#how-to-skip-hydration-for-particular-components">如下所述</a>），直到你可以重构为水合友好的解决方案。</p>
+
+  <h3 id="valid-html-structure">
+    <a href="#valid-html-structure" class="docs-anchor" tabindex="-1" aria-label="Link to Valid HTML structure">有效的 HTML 结构</a>
+  </h3>
+  <p>在某些情况下，如果你的组件模板没有有效的 HTML 结构，则可能会在水合期间导致 DOM 不匹配错误。</p>
+<p>例如，以下是此问题的一些最常见情况。</p>
+
+  <ul class="docs-list">
+    <li>没有 <code>&lt;tbody&gt;</code> 的 <code>&lt;table&gt;</code></li>
+<li><code>&lt;p&gt;</code> 里面的 <code>&lt;div&gt;</code></li>
+<li>另一个 <code>&lt;a&gt;</code> 里面的 <code>&lt;a&gt;</code></li>
+
+  </ul>
+  <p>如果你不确定你的 HTML 是否有效，你可以使用 <a href="https://validator.w3.org/" target="_blank">语法验证器</a> 来检查它。</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 虽然 HTML 标准不要求表格内必须有 <code>&lt;tbody&gt;</code> 元素，但现代浏览器会自动在未声明 <code>&lt;tbody&gt;</code> 元素的表格中创建一个。由于这种不一致性，请始终在表格中显式声明 <code>&lt;tbody&gt;</code> 元素，以避免水合错误。</p>
+      </div>
+      
+  <h3 id="preserve-whitespaces-configuration">
+    <a href="#preserve-whitespaces-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Preserve Whitespaces Configuration">保留空格配置</a>
+  </h3>
+  <p>使用水合特性时，我们建议对 <code>preserveWhitespaces</code> 使用默认设置 <code>false</code>。 如果你的 tsconfig 中没有此设置，则该值将为 <code>false</code>，并且无需进行任何更改。 如果你选择通过将 <code>preserveWhitespaces: true</code> 添加到 tsconfig 来启用保留空格，则可能会遇到水合问题。 这还不是完全支持的配置。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 确保在服务器的 <code>tsconfig.server.json</code> 和浏览器构建的 <code>tsconfig.app.json</code> 中<strong>一致地</strong>设置此设置。 不匹配的值将导致水合中断。</p>
+      </div>
+      <p>如果你选择在 tsconfig 中设置此设置，我们建议仅在 <code>tsconfig.app.json</code> 中设置它，默认情况下 <code>tsconfig.server.json</code> 将从中继承它。</p>
+
+  <h3 id="custom-or-noop-zonejs-are-not-yet-supported">
+    <a href="#custom-or-noop-zonejs-are-not-yet-supported" class="docs-anchor" tabindex="-1" aria-label="Link to Custom or Noop Zone.js are not yet supported">尚不支持自定义或 Noop Zone.js</a>
+  </h3>
+  <p>水合依赖于来自 Zone.js 的信号，当 Zone.js 在应用内部变得稳定时，Angular 就可以在服务器端启动序列化过程，或在客户端启动水合后清理，以移除那些仍然无人认领的 DOM 节点。</p>
+<p>提供自定义的或“noop” Zone.js 实现可能会导致“stable”事件的时序不同，从而过早或过晚地触发序列化或清理。这还不是完全受支持的配置，你可能需要在自定义 Zone.js 实现中调整 <code>onStable</code> 事件的时序。</p>
+
+  <h2 id="errors">
+    <a href="#errors" class="docs-anchor" tabindex="-1" aria-label="Link to Errors">错误</a>
+  </h2>
+  <p>There are several hydration related errors you may encounter ranging from node mismatches to cases when the <code>ngSkipHydration</code> was used on an invalid host node. The most common error case that may occur is due to direct DOM manipulation using native APIs that results in hydration being unable to find or match the expected DOM tree structure on the client that was rendered by the server. The other case where you may encounter this type of error was mentioned in the <a href="#valid-html-structure">有效的 HTML 结构</a> section earlier. So, make sure the HTML in your templates is using valid structure, and you'll avoid that error case.</p>
+<p>有关水合相关错误的完整参考，请访问<a href="/errors">错误参考指南</a>。</p>
+
+  <h2 id="how-to-skip-hydration-for-particular-components">
+    <a href="#how-to-skip-hydration-for-particular-components" class="docs-anchor" tabindex="-1" aria-label="Link to How to skip hydration for particular components">如何跳过特定组件的水合</a>
+  </h2>
+  <p>由于上述某些问题（如<a href="#direct-dom-manipulation">直接 DOM 操纵</a>），某些组件在启用水合后可能无法正常工作。作为一种变通方法，你可以将 <code>ngSkipHydration</code> 属性添加到组件的标签中，以跳过整个组件的水合。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-example</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ngSkipHydration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>或者，你可以将 <code>ngSkipHydration</code> 设置为宿主绑定。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  host: {ngSkipHydration: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'true'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ExampleComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p><code>ngSkipHydration</code> 属性将强制 Angular 跳过整个组件及其子组件的水合。使用此属性意味着该组件的行为将如同未启用水合一样，这意味着它将销毁并重新渲染自身。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 这将修复渲染问题，但也意味着对于此组件（及其子组件），你将无法获得水合的好处。你需要调整组件的实现以避免破坏水合的模式（即直接 DOM 操纵），以便能够移除跳过水合的注解。</p>
+      </div>
+      <p><code>ngSkipHydration</code> 属性只能在组件宿主节点上使用。如果将此属性添加到其他节点，Angular 将抛出错误。</p>
+<p>请记住，将 <code>ngSkipHydration</code> 属性添加到你的根应用组件将有效地禁用整个应用的水合。请谨慎并认真考虑使用此属性。它旨在作为最后的变通方法。破坏水合的组件应被视为需要修复的错误。</p>
+
+  <h2 id="hydration-timing-and-application-stability">
+    <a href="#hydration-timing-and-application-stability" class="docs-anchor" tabindex="-1" aria-label="Link to Hydration Timing and Application Stability">水合时序和应用稳定性</a>
+  </h2>
+  <p>应用稳定性是水合过程的重要组成部分。水合和任何水合后处理仅在应用报告稳定性后才会发生。有许多方法可以延迟稳定性。示例包括设置超时和间隔、未求解的 Promise 和待处理的微任务。在这些情况下，你可能会遇到<a href="errors/NG0506">应用保持不稳定</a>错误，这表明你的应用在 10 秒后仍未达到稳定状态。如果你发现你的应用没有立即水合，请查看是什么影响了应用稳定性，并进行重构以避免造成这些延迟。</p>
+
+  <h3 id="debugging-application-stability">
+    <a href="#debugging-application-stability" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging Application Stability">Debugging Application Stability</a>
+  </h3>
+  <p>The <a href="/api/core/provideStabilityDebugging"><code>provideStabilityDebugging</code></a> utility helps identify why your application fails to stabilize. This utility is provided by default in dev mode when using <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a>. You can also add it manually to the application providers for use in production bundles or when using SSR without hydration, for example. The feature logs information to the console if the application takes longer than expected to stabilize.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/provideStabilityDebugging">provideStabilityDebugging</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'zone.js/plugins/task-tracking'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Use if you have Zone.js with `provideZoneChangeDetection`</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideStabilityDebugging">provideStabilityDebugging</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>When enabled, the utility logs pending tasks (<a href="/api/core/PendingTasks"><code>PendingTasks</code></a>) to the console. If your application uses Zone.js, you can also import <code>zone.js/plugins/task-tracking</code> to see which macrotasks are keeping the Angular Zone from stabilizing. This plugin provides the stack trace of the macrotask creation, effectively helping you identify the source of the delay.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> Angular does not remove the zone.js task tracking plugin or this utility from production bundles. Use them only for temporary debugging of stability issues during development, including for optimized production builds.</p>
+      </div>
+      
+  <h2 id="i18n">
+    <a href="#i18n" class="docs-anchor" tabindex="-1" aria-label="Link to I18N">I18N</a>
+  </h2>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>默认情况下，Angular 会跳过使用 i18n 块的组件的水合，有效地从头开始重新渲染这些组件。</p>
+      </div>
+      <p>要为 i18n 块启用水合，您可以将 <a href="/api/platform-browser/withI18nSupport"><code>withI18nSupport</code></a> 添加到您的 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> 调用中。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/withI18nSupport">withI18nSupport</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/withI18nSupport">withI18nSupport</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h2 id="consistent-rendering-across-server-side-and-client-side">
+    <a href="#consistent-rendering-across-server-side-and-client-side" class="docs-anchor" tabindex="-1" aria-label="Link to Consistent rendering across server-side and client-side">服务器端和客户端之间一致的渲染</a>
+  </h2>
+  <p>避免引入 <code>@if</code> 块和其他条件语句，这些语句在服务器端渲染时与客户端渲染时显示不同的内容，例如将 Angular 的 <a href="/api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> 函数与 <code>@if</code> 块结合使用。这些渲染差异会导致布局偏移，对最终用户体验和核心 Web 指标产生负面影响。</p>
+
+  <h2 id="third-party-libraries-with-dom-manipulation">
+    <a href="#third-party-libraries-with-dom-manipulation" class="docs-anchor" tabindex="-1" aria-label="Link to Third Party Libraries with DOM Manipulation">使用 DOM 操纵的第三方库</a>
+  </h2>
+  <p>有许多第三方库依赖 DOM 操纵才能渲染。D3 图表就是一个典型的例子。这些库在没有水合的情况下可以工作，但当启用水合时，它们可能会导致 DOM 不匹配错误。目前，如果你在使用这些库之一时遇到 DOM 不匹配错误，你可以将 <code>ngSkipHydration</code> 属性添加到使用该库进行渲染的组件。</p>
+
+  <h2 id="third-party-scripts-with-dom-manipulation">
+    <a href="#third-party-scripts-with-dom-manipulation" class="docs-anchor" tabindex="-1" aria-label="Link to Third Party Scripts with DOM Manipulation">使用 DOM 操纵的第三方脚本</a>
+  </h2>
+  <p>许多第三方脚本，例如广告跟踪器和分析工具，会在水合发生之前修改 DOM。这些脚本可能会导致水合错误，因为页面不再匹配 Angular 预期的结构。尽可能将此类脚本推迟到水合之后。可以考虑使用 <a href="api/core/afterNextRender"><code>AfterNextRender</code></a> 将脚本推迟到水合后处理完成。</p>
+
+  <h3 id="cdns-and-browser-extensions">
+    <a href="#cdns-and-browser-extensions" class="docs-anchor" tabindex="-1" aria-label="Link to CDNs and browser extensions">CDNs and browser extensions</a>
+  </h3>
+  <p>Code outside your application can change the HTML from the server before hydration starts. You often can't see these errors on your computer, because they don't happen on your local server.</p>
+<p><strong>CDNs that change HTML.</strong> Some CDN features change HTML on its way to the browser. For example, some features remove comment nodes and whitespace, but hydration needs them. Another example is Email Address Obfuscation from Cloudflare, which is on by default. This feature changes email addresses to elements like <code>&lt;span class=&quot;__cf_email__&quot; data-cfemail=&quot;...&quot;&gt;</code>. It also changes <code>mailto:</code> links and adds a script that changes the content back. If this script doesn't run before hydration starts, Angular finds an element where it expects text. Your local server doesn't use the CDN, so your application works on your computer and fails only in production.</p>
+<p><strong>Browser extensions.</strong> Some browser extensions change the page before hydration starts. Examples are click-to-call tools, translators, and password managers. You can't control these extensions. Only users who install them have the problem, so you may see errors from only some users.</p>
+<p>To fix these errors:</p>
+
+  <ul class="docs-list">
+    <li>Add <code>ngSkipHydration</code> to the component host around the changed content. Add it in the template where you write that content, like this: <code>&lt;app-contact ngSkipHydration&gt;&lt;a href=&quot;tel:...&quot;&gt;...&lt;/a&gt;&lt;/app-contact&gt;</code>. Angular then renders this content again in the browser, and this removes the changes. You can use this attribute only on component host elements, so you can't add it to the <code>&lt;a&gt;</code> element. Read more in <a href="#how-to-skip-hydration-for-particular-components">how to skip hydration</a>.</li>
+<li>Turn off the CDN feature for your application. In Cloudflare, turn off <a href="https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/" target="_blank">Email Address Obfuscation</a> in the security settings, or use a <a href="https://developers.cloudflare.com/rules/configuration-rules/settings/" target="_blank">Configuration Rule</a> to turn it off for the hostnames of your application.</li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> The <code>&lt;!--email_off--&gt;</code> comments from Cloudflare don't help in Angular templates, because the compiler removes comments from templates.</p>
+      </div>
+      
+  <h2 id="incremental-hydration">
+    <a href="#incremental-hydration" class="docs-anchor" tabindex="-1" aria-label="Link to Incremental Hydration">增量式水合</a>
+  </h2>
+  <p>增量式水合是一种高级水合形式，可以更精细地控制水合发生的时间。有关更多信息，请参阅<a href="guide/incremental-hydration">增量式水合指南</a>。</p>

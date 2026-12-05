@@ -1,0 +1,44 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">检查路由树</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tools/devtools/router.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    he <strong>Router Tree</strong> tab lets you visualize the routing tree of your application. You can explore how routes are nested and view details about specific routes.</p>
+<img src="assets/images/guide/devtools/router-tree.png" alt="A screenshot of the 'Router Tree' tab in Angular DevTools showing a tree of configured routes. The active routes are highlighted in green, while inactive ones are white.">
+  <h3 id="view-route-details">
+    <a href="#view-route-details" class="docs-anchor" tabindex="-1" aria-label="Link to View route details">View route details</a>
+  </h3>
+  <p>When you select a specific route in the tree, Angular DevTools displays its properties in the sidebar on the right. This information includes:</p>
+
+  <ul class="docs-list">
+    <li><strong>Path</strong>: The URL path for the route. If the route uses a custom URL matcher, DevTools displays the <strong>Matcher</strong> instead.</li>
+<li><strong>组件</strong>: The component rendered for this route. If the route is a redirect, DevTools displays the <strong>Redirect to</strong> target instead.</li>
+<li><strong>Path Match</strong>: The path matching strategy (<code>prefix</code> or <code>full</code>), if configured.</li>
+<li><strong>数据</strong>: Static data associated with the route, displayed as a JSON tree.</li>
+<li><strong>Resolvers</strong>: Route resolvers, displayed as key-value pairs.</li>
+<li><strong>Guards</strong>: Any guards configured on the route, grouped by type — <code>canActivate</code>, <code>canActivateChild</code>, <code>canDeactivate</code>, and <code>canMatch</code>.</li>
+<li><strong>详情</strong>: Route-level providers, if configured.</li>
+<li><strong>标题</strong>: The route title, if configured.</li>
+<li><strong>RunGuardsAndResolvers</strong>: The re-run strategy for guards and resolvers, if configured.</li>
+<li><strong>积极支持</strong>: Whether this route is currently active.</li>
+<li><strong>Auxiliary</strong>: Indicates if the route is an auxiliary route (e.g., in a named outlet).</li>
+<li><strong>Lazy</strong>: Indicates if the route is lazily loaded.</li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> Properties like Path Match, Data, Resolvers, Guards, Providers, Title, and RunGuardsAndResolvers only appear in the sidebar when they are configured on the selected route.</p>
+      </div>
+      
+  <h3 id="navigate-to-a-specific-route">
+    <a href="#navigate-to-a-specific-route" class="docs-anchor" tabindex="-1" aria-label="Link to Navigate to a specific route">Navigate to a specific route</a>
+  </h3>
+  <p>You can easily trigger navigation directly from the DevTools. While inspecting a route's details in the right sidebar, click on the <strong>Navigate</strong> icon next to the path string. This triggers the Angular router to navigate to that URL in your application.</p>
+<img src="assets/images/guide/devtools/router-tree-navigate.png" alt="A screenshot showing the 'Navigate to' tooltip on the route path in the 'Routes Details' sidebar.">

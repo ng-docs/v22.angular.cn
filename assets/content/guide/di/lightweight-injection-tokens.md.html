@@ -1,0 +1,191 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">使用轻量级注入令牌优化客户端应用的大小</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/di/lightweight-injection-tokens.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    量级注入令牌</em>设计库，有助于优化使用你的库的客户端应用的捆绑包大小。</p>
+<p>你可以管理组件和可注入服务之间的依赖结构，以通过使用可摇树优化的提供者来优化捆绑包大小。
+这通常确保了如果应用从未使用过所提供的组件或服务，编译器可以从捆绑包中删除其代码。</p>
+<p>由于 Angular 存储注入令牌的方式，未使用的组件或服务仍有可能最终出现在捆绑包中。
+本页介绍了一种依赖注入设计模式，该模式通过使用轻量级注入令牌来支持正确的摇树优化。</p>
+<p>轻量级注入令牌设计模式对于库开发人员尤其重要。
+它可以确保当应用仅使用库的某些功能时，可以从客户端应用的捆绑包中删除未使用的代码。</p>
+<p>当应用使用你的库时，你的库可能提供了一些客户端应用未使用的服务。
+在这种情况下，应用开发人员应该期望该服务被摇树优化，并且不增加已编译应用的大小。
+由于应用开发人员无法了解或补救库中的摇树优化问题，因此库开发人员有责任这样做。
+为了防止保留未使用的组件，你的库应使用轻量级注入令牌设计模式。</p>
+
+  <h2 id="when-tokens-are-retained">
+    <a href="#when-tokens-are-retained" class="docs-anchor" tabindex="-1" aria-label="Link to When tokens are retained">何时保留令牌</a>
+  </h2>
+  <p>为了更好地解释发生令牌保留的条件，请考虑一个提供库卡片组件的库。
+此组件包含一个主体，并且可以包含一个可选的标头：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">lib-card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">lib-header</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;…&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">lib-header</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">lib-card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>In a likely implementation, the <code>&lt;lib-card&gt;</code> component uses <a href="/api/core/contentChild"><code>contentChild</code></a> or <a href="/api/core/contentChildren"><code>contentChildren</code></a> to get <code>&lt;lib-header&gt;</code> and <code>&lt;lib-body&gt;</code>, as in the following:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'lib-header'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  …,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeader</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'lib-card'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  …,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibCard</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LibHeader);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>Because <code>&lt;lib-header&gt;</code> is optional, the element can appear in the template in its minimal form, <code>&lt;lib-card /&gt;</code>.
+In this case, <code>&lt;lib-header&gt;</code> is not used and you would expect it to be tree-shaken, but that is not what happens.
+This is because <code>LibCard</code> actually contains two references to the <code>LibHeader</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readonly header </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LibHeader);</span></span></code></pre>
+  </div>
+  <ul class="docs-list">
+    <li>One of these references is in the <em>type position</em>-- that is, it specifies <code>LibHeader</code> as a type: <code>readonly header: Signal&lt;LibHeader|undefined&gt;</code>.</li>
+<li>The other reference is in the <em>value position</em>-- that is, <code>LibHeader</code> is the value passed into the <a href="/api/core/contentChild"><code>contentChild</code></a> function: <code>contentChild(LibHeader)</code>.</li>
+
+  </ul>
+  <p>编译器以不同的方式处理这些位置的令牌引用：</p>
+
+  <ul class="docs-list">
+    <li>编译器在从 TypeScript 转换后会擦除<em>类型位置</em>引用，因此它们对摇树优化没有影响。</li>
+<li>编译器必须在运行时保留<em>值位置</em>引用，这<strong>阻止</strong>组件被摇树优化。</li>
+
+  </ul>
+  <p>In the example, the compiler retains the <code>LibHeader</code> token that occurs in the value position.
+This prevents the referenced component from being tree-shaken, even if the application does not actually use <code>&lt;lib-header&gt;</code> anywhere.
+If <code>LibHeader</code> 's code, template, and styles combine to become too large, including it unnecessarily can significantly increase the size of the client application.</p>
+
+  <h2 id="when-to-use-the-lightweight-injection-token-pattern">
+    <a href="#when-to-use-the-lightweight-injection-token-pattern" class="docs-anchor" tabindex="-1" aria-label="Link to When to use the lightweight injection token pattern">何时使用轻量级注入令牌模式</a>
+  </h2>
+  <p>当组件用作注入令牌时，会出现摇树优化问题。
+在以下两种情况下可能会发生这种情况：</p>
+
+  <ul class="docs-list">
+    <li>该令牌在<a href="guide/components/queries#content-queries">内容查询</a>的值位置中使用。</li>
+<li>The token is used with the <code>inject</code> function.</li>
+
+  </ul>
+  <p>In the following example, both uses of the <code>CustomOther</code> token cause retention of <code>CustomOther</code>, preventing it from being tree-shaken when it is not used:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> other</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CustomOther, {optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CustomOther);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>Although tokens used only as type specifiers are removed when converted to JavaScript, all tokens used for dependency injection are needed at runtime.
+When using <code>inject(CustomOther)</code>, <code>CustomOther</code> is passed as a value argument.
+The token is now in a value position, which causes the tree-shaker to keep the reference.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 库应为所有服务使用<a href="guide/di/dependency-injection#providing-dependency">可摇树优化的提供者</a>，在根级别而不是在组件或模块中提供依赖项。</p>
+      </div>
+      
+  <h2 id="using-lightweight-injection-tokens">
+    <a href="#using-lightweight-injection-tokens" class="docs-anchor" tabindex="-1" aria-label="Link to Using lightweight injection tokens">使用轻量级注入令牌</a>
+  </h2>
+  <p>轻量级注入令牌设计模式包括使用小型抽象类作为注入令牌，并在稍后阶段提供实际的实现。
+抽象类被保留，不进行摇树优化，但是它很小，并且对应用大小没有实质性影响。</p>
+<p>The following example shows how this works for the <code>LibHeader</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">abstract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeaderToken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'lib-header'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: LibHeaderToken, useExisting: LibHeader}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  …,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeader</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> extends</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeaderToken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'lib-card'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  …,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibCard</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LibHeaderToken);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>In this example, the <code>LibCard</code> implementation no longer refers to <code>LibHeader</code> in either the type position or the value position.
+This lets full tree-shaking of <code>LibHeader</code> take place.
+The <code>LibHeaderToken</code> is retained, but it is only a class declaration, with no concrete implementation.
+It is small and does not materially impact the application size when retained after compilation.</p>
+<p>Instead, <code>LibHeader</code> itself implements the abstract <code>LibHeaderToken</code> class.
+You can safely use that token as the provider in the component definition, allowing Angular to correctly inject the concrete type.</p>
+<p>总而言之，轻量级注入令牌模式包括以下内容：</p>
+
+    <ol class="docs-ordered-list">
+      <li>一个轻量级注入令牌，它表示为一个抽象类。</li>
+<li>一个实现抽象类的组件定义。</li>
+<li>Injection of the lightweight pattern, using <a href="/api/core/contentChild"><code>contentChild</code></a> or <a href="/api/core/contentChildren"><code>contentChildren</code></a>.</li>
+<li>轻量级注入令牌实现中的提供者，它将轻量级注入令牌与实现相关联。</li>
+
+    </ol>
+    
+  <h3 id="use-the-lightweight-injection-token-for-api-definition">
+    <a href="#use-the-lightweight-injection-token-for-api-definition" class="docs-anchor" tabindex="-1" aria-label="Link to Use the lightweight injection token for API definition">使用轻量级注入令牌进行 API 定义</a>
+  </h3>
+  <p>注入轻量级注入令牌的组件可能需要在注入的类中调用方法。
+该令牌现在是一个抽象类。由于可注入组件实现了该类，因此你还必须在抽象轻量级注入令牌类中声明一个抽象方法。
+该方法的实现及其所有代码开销都位于可以进行摇树优化的可注入组件中。
+如果子组件存在，这使父组件可以以类型安全的方式与子组件通信。</p>
+<p>For example, the <code>LibCard</code> now queries <code>LibHeaderToken</code> rather than <code>LibHeader</code>.
+The following example shows how the pattern lets <code>LibCard</code> communicate with the <code>LibHeader</code> without actually referring to <code>LibHeader</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">abstract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeaderToken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  abstract</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> doSomething</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'lib-header'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: LibHeaderToken, useExisting: LibHeader}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeader</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> extends</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibHeaderToken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  doSomething</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Concrete implementation of `doSomething`</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'lib-card'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LibCard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/AfterContentInit">AfterContentInit</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LibHeaderToken);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  ngAfterContentInit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">header</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">header</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">doSomething</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>在此范例中，父组件查询令牌以获取子组件，并在子组件存在时存储生成的组件引用。
+在调用子组件中的方法之前，父组件会检查子组件是否存在。
+如果子组件已被摇树优化，则没有对其的运行时引用，也不会调用其方法。</p>
+
+  <h3 id="naming-your-lightweight-injection-token">
+    <a href="#naming-your-lightweight-injection-token" class="docs-anchor" tabindex="-1" aria-label="Link to Naming your lightweight injection token">命名你的轻量级注入令牌</a>
+  </h3>
+  <p>Lightweight injection tokens are only useful with components.
+The <a href="style-guide">Angular Style Guide</a> suggests that you name components without the suffix <a href="/api/core/Component"><code>组件</code></a>.
+The example <code>LibHeader</code> follows this convention.</p>
+<p>You should maintain the relationship between the component and its token while still distinguishing between them.
+The recommended style is to use the component base name with the suffix <code>Token</code> to name your lightweight injection tokens: <code>LibHeaderToken</code>.</p>

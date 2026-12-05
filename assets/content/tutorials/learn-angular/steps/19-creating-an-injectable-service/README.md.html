@@ -1,0 +1,52 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">创建可注入的服务</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tutorials/learn-angular/steps/19-creating-an-injectable-service/README.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    ar 中的依赖注入 (DI) 是该框架最强大的特性之一。可以将依赖注入视为 Angular 在运行时<em>提供</em>你的应用所需的资源的能力。依赖项可以是服务或其他一些资源。</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p>注意：在核心指南中了解更多关于<a href="/essentials/dependency-injection">依赖注入</a>的信息。</p>
+      </div>
+      <p>在此活动中，您将学习如何创建<code>可注入</code>服务。</p>
+<hr><p>使用服务的一种方式是充当与数据和 API 交互的方式。为了使服务可复用，你应该将逻辑保留在服务中，并在需要时在整个应用中共享它。</p>
+<p>To make a class eligible to be injected by the DI system, use the <a href="/api/core/Service"><code>@Service</code></a> decorator. For example:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // methods to retrieve and return data</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>The <a href="/api/core/Service"><code>@Service</code></a> decorator marks the class as a service and notifies the DI system that <code>UserService</code> can be accessed anywhere in your application. By default, Angular provides the service across your entire application, so you don't need to write any extra configuration.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>NOTE:</strong> By default, <a href="/api/core/Service"><code>@Service</code></a> provides the class at the root injector. If you want to provide it manually, for example, to scope it to a specific route or component, set <code>autoProvided: false</code>. Learn more in the <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator">guide on creating and using services</a>.</p>
+      </div>
+      <p>好的，你来试试：</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-the-service-decorator">
+    <a href="#add-the-service-decorator" class="docs-anchor" tabindex="-1" aria-label="Link to Add the @Service decorator">Add the <code>@Service</code> decorator</a>
+  </h3>
+  
+      <p>Update the code in <code>car.service.ts</code> by adding the <a href="/api/core/Service"><code>@Service()</code></a> decorator to the <code>CarService</code> class.</p>
+
+      <div class="docs-alert docs-alert-tip">
+        <p>提示：使用上面的范例来查找正确的语法。</p>
+      </div>
+      
+    </li>
+    
+    </ol>
+    <p><span class="docs-emoji">做得好 👍 现在这个服务是 </span><code>injectable</code> 的，可以参与其中了。既然这个服务是 <code>injectable</code> 的了<span class="docs-emoji">，让我们尝试将其注入到一个组件中 👉</span></p>

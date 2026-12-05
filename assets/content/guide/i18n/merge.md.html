@@ -1,0 +1,298 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">将翻译合并到应用中</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/i18n/merge.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    目中，请完成以下操作</p>
+
+    <ol class="docs-ordered-list">
+      <li>使用 <a href="cli" title="CLI 概览和命令参考 | Angular">Angular CLI</a> 来构建项目的可分发文件副本</li>
+<li>使用 <code>"localize"</code> 选项将所有 i18n 消息替换为有效的翻译，并构建一个本地化变体应用。
+变体应用是为单个语言环境翻译的应用的可分发文件副本。</li>
+
+    </ol>
+    <p>合并翻译后，使用服务端语言检测或不同的子目录为应用的每个可分发副本启动服务器。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 有关如何为应用的每个可分发副本启动服务器的更多信息，请参阅 <a href="guide/i18n/deploy">部署多种语言环境</a>。</p>
+      </div>
+      <p>对于应用的编译时翻译，构建过程使用预先编译 (AoT) 来生成一个小的、快速的、可立即运行的应用。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>有关构建过程的详细说明，请参阅<a href="tools/cli/build" title="构建和提供 Angular 应用 | Angular">构建和提供 Angular 应用</a>。
+构建过程适用于 <code>.xlf</code> 格式的翻译文件，或其他 Angular 可识别的格式，例如 <code>.xtb</code>。
+有关 Angular 使用的翻译文件格式的更多信息，请参阅<a href="guide/i18n/translation-files#change-the-source-language-file-format" title="更改源语言文件格式 - 处理翻译文件 | Angular">更改源语言文件格式</a></p>
+      </div>
+      <p>要为每个语言环境构建应用的可分发文件副本，请在项目的 <a href="reference/configs/workspace-config" title="Angular 工作区配置 | Angular"><code>angular.json</code></a> 工作区构建配置文件中<a href="guide/i18n/merge#define-locales-in-the-build-configuration" title="在构建配置中定义语言环境 - 将翻译合并到应用中 | Angular">定义语言环境</a>。</p>
+<p>此方法通过消除为每个语言环境执行完整应用构建的需求来缩短构建过程。</p>
+<p>要<a href="guide/i18n/merge#generate-application-variants-for-each-locale" title="为每个语言环境生成应用变体 - 将翻译合并到应用中 | Angular">为每个语言环境生成应用变体</a>，请在 <a href="reference/configs/workspace-config" title="Angular 工作区配置 | Angular"><code>angular.json</code></a> 工作区构建配置文件中使用 <code>"localize"</code> 选项。
+此外，要<a href="guide/i18n/merge#build-from-the-command-line" title="从命令行构建 - 将翻译合并到应用中 | Angular">从命令行构建</a>，请使用带有 <code>--localize</code> 选项的 <a href="cli/build" title="ng build | CLI | Angular"><code>build</code></a> <a href="cli" title="CLI 概览和命令参考 | Angular">Angular CLI</a> 命令。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>可选地，为自定义语言环境配置<a href="guide/i18n/merge#apply-specific-build-options-for-just-one-locale" title="仅为一种语言环境应用特定的构建选项 - 将翻译合并到应用中 | Angular">仅为一种语言环境应用特定的构建选项</a>。</p>
+      </div>
+      
+  <h2 id="define-locales-in-the-build-configuration">
+    <a href="#define-locales-in-the-build-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Define locales in the build configuration">在构建配置中定义语言环境</a>
+  </h2>
+  <p>在项目的 <a href="reference/configs/workspace-config" title="Angular 工作区配置 | Angular"><code>angular.json</code></a> 工作区构建配置文件中使用 <code>i18n</code> 项目选项来为项目定义语言环境。</p>
+<p>以下子选项标识源语言，并告知编译器在哪里可以找到项目的受支持翻译。</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">子选项</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>sourceLocale</code></td>
+<td align="left">The locale you use within the application source code (<code>en-US</code> by default). Can also be an object with <code>code</code>, <code>baseHref</code>, and <code>subPath</code> properties.</td>
+</tr>
+<tr>
+<td align="left"><code>locales</code></td>
+<td align="left">A map of locale identifiers to translation files. Each entry can also be an object with <code>translation</code>, <code>baseHref</code>, and <code>subPath</code> properties.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>For the full list of <code>i18n</code> properties and their types, see <a href="reference/configs/workspace-config#i18n-options" title="i18n options - Angular workspace configuration | Angular">i18n options</a>.</p>
+
+  <h3 id="angularjson-for-en-us-and-fr-example"><code>angular.json</code> 中 <code>en-US</code> 和 <code>fr</code> 的范例</h3>
+  <p>例如，以下 <a href="reference/configs/workspace-config" title="Angular 工作区配置 | Angular"><code>angular.json</code></a> 工作区构建配置文件的摘录将源语言环境设置为 <code>en-US</code>，并提供了法语 (<code>fr</code>) 语言环境翻译文件的路径。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/angular.json" header="angular.json">
+    <div class="docs-code-header"><h3>angular.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "angular.io-example"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "i18n"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "sourceLocale"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"en-US"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "locales"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "translation"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/locale/messages.fr.xlf"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">            // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="generate-application-variants-for-each-locale">
+    <a href="#generate-application-variants-for-each-locale" class="docs-anchor" tabindex="-1" aria-label="Link to Generate application variants for each locale">为每个语言环境生成应用变体</a>
+  </h2>
+  <p>要在构建配置中使用您的语言环境定义，请在 <a href="reference/configs/workspace-config" title="Angular 工作区配置 | Angular"><code>angular.json</code></a> 工作区构建配置文件中使用 <code>"localize"</code> 选项，告知 CLI 为构建配置生成哪些语言环境。</p>
+
+  <ul class="docs-list">
+    <li>对于构建配置中先前定义的所有语言环境，将 <code>"localize"</code> 设置为 <code>true</code>。</li>
+<li>将 <code>"localize"</code> 设置为先前定义的语言环境标识符子集的数组，以仅构建这些语言环境版本。</li>
+<li>将 <code>"localize"</code> 设置为 <code>false</code> 以禁用本地化，并且不生成任何特定于语言环境的版本。</li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 本地化组件模板需要预先编译 (AoT)。</p>
+      </div>
+      <p>如果你更改了此设置，请将 <code>"aot"</code> 设置为 <code>true</code> 以使用 AoT。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>HELPFUL:</strong> Due to the deployment complexities of i18n and the need to minimize rebuild time, the development server only supports localizing a single locale at a time.
+If you set the <code>&quot;localize&quot;</code> option to <code>true</code> or to an array of more than one locale, and use <code>ng serve</code>, the development server logs a warning and disables localization.
+If you want to develop against a specific locale, set the <code>&quot;localize&quot;</code> option to a specific locale.
+For example, for French (<code>fr</code>), specify <code>&quot;localize&quot;: [&quot;fr&quot;]</code>.</p>
+      </div>
+      <p>CLI 加载并注册语言环境数据，将每个生成的版本放在特定于语言环境的目录中，以使其与其他语言环境版本分开，并将这些目录放在项目中配置的 <code>outputPath</code> 中。
+对于每个应用变体，<code>html</code> 元素的 <code>lang</code> 属性都设置为语言环境。
+CLI 还会通过将语言环境添加到配置的 <code>baseHref</code> 中来调整每个应用版本的 HTML base HREF。</p>
+<p>将 <code>"localize"</code> 属性设置为共享配置，以便有效地为所有配置继承。
+此外，设置该属性以覆盖其他配置。</p>
+
+  <h3 id="angularjson-include-all-locales-from-build-example"><code>angular.json</code> 从构建范例中包含所有语言环境</h3>
+  <p>以下示例显示了在 <a href="reference/configs/workspace-config" title="Angular 工作区配置 | Angular"><code>angular.json</code></a> 工作区构建配置文件中将 <code>"localize"</code> 选项设置为 <code>true</code>，以便构建构建配置中定义的所有语言环境。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/angular.json" header="angular.json">
+    <div class="docs-code-header"><h3>angular.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular-devkit/build-angular:browser"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "localize"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span></code></pre>
+  </div>
+  <h2 id="build-from-the-command-line">
+    <a href="#build-from-the-command-line" class="docs-anchor" tabindex="-1" aria-label="Link to Build from the command line">从命令行构建</a>
+  </h2>
+  <p>此外，在 <code>production</code> 配置和 <a href="cli/build" title="ng build | CLI | Angular"><code>ng build</code></a> 命令一起使用 <code>--localize</code> 选项。
+CLI 会构建构建配置中定义的所有语言环境。
+如果在构建配置中设置了语言环境，这与将 <code>"localize"</code> 选项设置为 <code>true</code> 时类似。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>有关如何设置语言环境的更多信息，请参阅<a href="guide/i18n/merge#generate-application-variants-for-each-locale" title="为每个语言环境生成应用变体 - 将翻译合并到应用中 | Angular">为每个语言环境生成应用变体</a>。</p>
+      </div>
+      <div class="docs-code" path="adev/src/content/examples/i18n/doc-files/commands.sh">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng build </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">localize</span></span></code></pre>
+  </div>
+  <h2 id="apply-specific-build-options-for-just-one-locale">
+    <a href="#apply-specific-build-options-for-just-one-locale" class="docs-anchor" tabindex="-1" aria-label="Link to Apply specific build options for just one locale">仅为一个语言环境应用特定的构建选项</a>
+  </h2>
+  <p>要仅为一个语言环境应用特定的构建选项，请指定单个语言环境以创建自定义的特定于语言环境的配置。</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要：</strong>请仅使用单个语言环境的 <a href="cli" title="CLI 概览和命令参考 | Angular">Angular CLI</a> 开发服务器（<code>ng serve</code>）。</p>
+      </div>
+      
+  <h3 id="build-for-french-example">
+    <a href="#build-for-french-example" class="docs-anchor" tabindex="-1" aria-label="Link to build for French example">为法语构建范例</a>
+  </h3>
+  <p>以下范例显示了使用单个语言环境的自定义的特定于语言环境的配置。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/angular.json" header="angular.json">
+    <div class="docs-code-header"><h3>angular.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "configurations"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "localize"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "serve"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular-devkit/build-angular:dev-server"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "configurations"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "buildTarget"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"angular.io-example:build:development,fr"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>将此配置传递给 <code>ng serve</code> 或 <code>ng build</code> 命令。
+以下代码范例显示了如何为法语语言文件启动服务器。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/commands.sh">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng serve </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">configuration</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">fr</span></span></code></pre>
+  </div><p>对于生产版本构建，请使用配置组合来运行这两种配置。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/commands.sh">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng build </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">configuration</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">production,fr</span></span></code></pre>
+  </div><div class="docs-code" path="adev/src/content/examples/i18n/angular.json" header="angular.json">
+    <div class="docs-code-header"><h3>angular.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular-devkit/build-angular:browser"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "configurations"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "localize"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "serve"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular-devkit/build-angular:dev-server"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "configurations"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "production"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "buildTarget"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"angular.io-example:build:production"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "fr"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "buildTarget"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"angular.io-example:build:development,fr"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="report-missing-translations">
+    <a href="#report-missing-translations" class="docs-anchor" tabindex="-1" aria-label="Link to Report missing translations">报告缺失的翻译</a>
+  </h2>
+  <p>当翻译缺失时，构建会成功，但会生成警告，例如 <code>Missing translation for message "{translation_text}"</code>。
+要配置 Angular 编译器生成的警告级别，请指定以下级别之一。</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">警告级别</th>
+<th align="left">详情</th>
+<th align="left">输出</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>error</code></td>
+<td align="left">抛出错误并且构建失败</td>
+<td align="left">不适用</td>
+</tr>
+<tr>
+<td align="left"><code>ignore</code></td>
+<td align="left">不执行任何操作</td>
+<td align="left">不适用</td>
+</tr>
+<tr>
+<td align="left"><code>warning</code></td>
+<td align="left">在控制台或 Shell 中显示默认警告</td>
+<td align="left"><code>Missing translation for message &quot;{translation_text}&quot;</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>在你的 <a href="reference/configs/workspace-config" title="Angular 工作区配置 | Angular"><code>angular.json</code></a> 工作区构建配置文件中，为 <code>build</code> 目标指定 <code>options</code> 部分的警告级别。</p>
+
+  <h3 id="angularjson-error-warning-example"><code>angular.json</code> <code>error</code> 警告范例</h3>
+  <p>以下范例展示了如何将警告级别设置为 <code>error</code>。</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/angular.json" header="angular.json">
+    <div class="docs-code-header"><h3>angular.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular-devkit/build-angular:browser"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "i18nMissingTranslation"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"error"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>当你将 Angular 项目编译成 Angular 应用时，<code>i18n</code> 属性的实例会被 <a href="api/localize/init/$localize" title="$localize | init - localize - API | Angular"></a><a href="/api/localize/init/$localize"><code>$localize</code></a> 标记的消息字符串实例替换。
+这意味着你的 Angular 应用是在编译后进行翻译的。
+这也意味着你可以创建你 Angular 应用的本地化版本，而无需为每个语言环境重新编译整个 Angular 项目。</p>
+      </div>
+      <p>当你翻译你的 Angular 应用时，<em>翻译转换</em>会用来自翻译集合的字符串替换和重新排序模板字面量字符串的（静态字符串和表达式）部分。
+有关更多信息，请参阅 <a href="api/localize/init/$localize" title="$localize | init - localize - API | Angular"></a><a href="/api/localize/init/$localize"><code>$localize</code></a>。</p>
+
+      <div class="docs-alert docs-alert-tldr">
+        <p><strong>概括地说：</strong> 编译一次，然后为每种语言环境进行翻译。</p>
+      </div>
+      
+  <h2 id="whats-next">
+    <a href="#whats-next" class="docs-anchor" tabindex="-1" aria-label="Link to What's next">接下来</a>
+  </h2>
+  
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/i18n/deploy">部署多个语言环境</a>
+    
+
+    </nav>
+    

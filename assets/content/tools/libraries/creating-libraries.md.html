@@ -1,0 +1,477 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">创建库</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/tools/libraries/creating-libraries.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    p>本页概述了如何创建和发布新的库，以扩展 Angular 的功能。</p>
+<p>如果你发现需要在多个应用中解决相同的问题（或者想与其他开发者分享你的解决方案），那么就可以考虑创建一个库。
+一个简单的范例可能是一个将用户发送到你公司网站的按钮，它可以包含在你公司构建的所有应用中。</p>
+
+  <h2 id="getting-started">
+    <a href="#getting-started" class="docs-anchor" tabindex="-1" aria-label="Link to Getting started">开始使用</a>
+  </h2>
+  <p>使用 Angular CLI 在新的工作区中使用以下命令生成新的库骨架。</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-workspace</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --no-create-application</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-workspace</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> library</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span></code></pre>
+  </div>
+    <div class="docs-callout docs-callout-helpful">
+      <h3>命名你的库</h3>
+      <p>如果要稍后在 npm 等公共包注册表中发布库，则应在选择库的名称时格外小心。
+请参阅<a href="tools/libraries/creating-libraries#publishing-your-library">发布你的库</a>。</p>
+<p>Avoid using a name that is prefixed with <code>ng-</code>, such as <code>ng-library</code>.
+The <code>ng-</code> prefix is a reserved keyword used by the Angular framework and its libraries.
+The <code>ngx-</code> prefix is preferred as a convention used to denote that the library is suitable for use with Angular.
+It is also an excellent indication to consumers of the registry to differentiate between libraries of different JavaScript frameworks.</p>
+
+    </div>
+    <p><code>ng generate</code> 命令会在你的工作区中创建 <code>projects/my-lib</code> 文件夹，其中包含一个组件。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 有关库项目结构方式的更多详细信息，请参阅<a href="reference/configs/file-structure">项目文件结构指南</a>的<a href="reference/configs/file-structure#library-project-files">库项目文件</a>部分。</p>
+      </div>
+      <p>使用单一代码仓模型，以便为多个项目使用同一个工作区。
+请参阅<a href="reference/configs/file-structure#multiple-projects">建立多项目工作区</a>。</p>
+<p>当你生成新的库时，工作区配置文件 <code>angular.json</code> 会使用 <code>library</code> 类型的项目进行更新。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  …</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "root"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"projects/my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "sourceRoot"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"projects/my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "projectType"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"library"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "prefix"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:library"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">        …</span></span></code></pre>
+  </div><p>使用 CLI 命令构建、测试和检查项目：</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --configuration</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> development</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> lint</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span></code></pre>
+  </div><p>请注意，为项目配置的构建器与应用项目的默认构建器不同。
+除了其他事项外，此构建器还确保始终使用<a href="tools/cli/aot-compiler">预先编译器</a>构建库。</p>
+<p>为了使库代码可复用，你必须为其定义一个公共 API。
+这个“用户层”定义了你的库的消费者可以访问的内容。
+你的库的用户应该能够通过单一导入路径访问公共功能（例如服务提供者和通用实用函数）。</p>
+<p>你的库的公共 API 保存在你库文件夹中的 <code>public-api.ts</code> 文件中。
+从该文件中导出的任何内容在你的库被导入到应用程序时都会公开。</p>
+<p>你的库应提供用于安装和维护的文档（通常是 README 文件）。</p>
+
+  <h2 id="entry-points">
+    <a href="#entry-points" class="docs-anchor" tabindex="-1" aria-label="Link to Entry points">Entry points</a>
+  </h2>
+  <p>An <em>entry point</em> is a module specifier that consumers import from, together with the public API that specifier exposes.
+Every library has one <em>primary entry point</em>, and you can add any number of <em>secondary entry points</em>.</p>
+<p>You configure entry points in the library's <code>package.json</code> file using the <code>"exports"</code> field.
+The <code>&quot;.&quot;</code> key defines the primary entry point and points to the TypeScript file that exports its public API:</p>
+<div class="docs-code" header="projects/my-lib/package.json">
+    <div class="docs-code-header"><h3>projects/my-lib/package.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "version"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"0.0.1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "exports"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "."</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./src/public-api.ts"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  …</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>Consumers import the primary entry point by the package name:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {ThemeService} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'my-lib'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>A secondary entry point is an additional subpath key in <code>"exports"</code> that points to its own public API file.
+For example, a <code>&quot;./button&quot;</code> export makes <code>my-lib/button</code> available to consumers:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {ButtonComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'my-lib/button'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>Angular packages use this same structure.
+For example, <code>@angular/core</code> is the primary entry point and <code>@angular/core/testing</code> is a secondary entry point of the same package.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>HELPFUL:</strong> For an architectural overview of how entry points enable code splitting and define chunk boundaries in the Angular Package Format, see <a href="tools/libraries/angular-package-format#entrypoints-and-code-splitting">入口点和代码拆分</a>.</p>
+      </div>
+      
+  <h3 id="adding-a-secondary-entry-point">
+    <a href="#adding-a-secondary-entry-point" class="docs-anchor" tabindex="-1" aria-label="Link to Adding a secondary entry point">Adding a secondary entry point</a>
+  </h3>
+  <p>Use the <a href="cli/generate/entry-point"><code>entry-point</code> schematic</a> to generate a new secondary entry point in your library:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> entry-point</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> button</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --project</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span></code></pre>
+  </div><p>You can also generate nested subpaths, such as <code>testing/harness</code>:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> entry-point</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> testing/harness</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --project</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span></code></pre>
+  </div><p>Running <code>ng generate entry-point button --project my-lib</code> performs the following steps:</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>Creates a <code>button/src/</code> directory inside the library with its own <code>public-api.ts</code> file and initial component files:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>projects/my-lib/</span></span>
+<span class="line"><span>├── package.json</span></span>
+<span class="line"><span>├── src/</span></span>
+<span class="line"><span>│   ├── public-api.ts         (primary entry point: my-lib)</span></span>
+<span class="line"><span>│   └── lib/</span></span>
+<span class="line"><span>│       ├── my-lib.spec.ts</span></span>
+<span class="line"><span>│       └── my-lib.ts</span></span>
+<span class="line"><span>└── button/</span></span>
+<span class="line"><span>    └── src/</span></span>
+<span class="line"><span>        ├── button.spec.ts</span></span>
+<span class="line"><span>        ├── button.ts</span></span>
+<span class="line"><span>        └── public-api.ts     (secondary entry point: my-lib/button)</span></span></code></pre>
+  </div></li>
+<li><p>Registers the <code>&quot;./button&quot;</code> subpath in the library's <code>package.json</code>:</p>
+<div class="docs-code" header="projects/my-lib/package.json">
+    <div class="docs-code-header"><h3>projects/my-lib/package.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "version"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"0.0.1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "exports"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "."</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./src/public-api.ts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "./button"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./button/src/public-api.ts"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  …</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div></li>
+<li><p>Adds a <code>&quot;my-lib/*&quot;</code> wildcard path mapping in the workspace <code>tsconfig.json</code> (if not already present) so applications in the same workspace can resolve secondary entry points from the built library output:</p>
+<div class="docs-code" header="tsconfig.json">
+    <div class="docs-code-header"><h3>tsconfig.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "compilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "paths"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./dist/my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "my-lib/*"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./dist/my-lib/*"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>Because <code>&quot;my-lib/*&quot;</code> is a wildcard pattern, it is added the first time you generate a secondary entry point and automatically covers all current and future secondary entry points without further updates to <code>tsconfig.json</code>.</p>
+</li>
+
+    </ol>
+    <p>During the build, <code>@angular/build:library</code> discovers all entry points from the <code>"exports"</code> field in <code>projects/my-lib/package.json</code>, compiles and bundles each entry point, and writes the corresponding <code>types</code> and <code>default</code> export conditions into <code>dist/my-lib/package.json</code>.</p>
+
+  <h2 id="refactoring-parts-of-an-application-into-a-library">
+    <a href="#refactoring-parts-of-an-application-into-a-library" class="docs-anchor" tabindex="-1" aria-label="Link to Refactoring parts of an application into a library">将应用的某些部分重构为库</a>
+  </h2>
+  <p>为了使你的解决方案可复用，你需要对其进行调整，使其不依赖于特定于应用的代码。
+以下是将应用功能迁移到库中时需要考虑的一些事项。</p>
+
+  <ul class="docs-list">
+    <li><p>诸如组件和管道之类的对象声明应设计为无状态的，这意味着它们不依赖或更改外部变量。
+  如果你确实依赖于状态，则需要评估每种情况，并确定它是应用状态还是库将管理的状态。</p>
+ library.
+For more about this, see <a href="guide/di/lightweight-injection-tokens">Tree-shakable providers</a>.</p>
+</li>
+<li><p>If you register global service providers expose a <code>provideXYZ()</code> provider function.</p>
+</li>
+<li><p>If your library provides optional services that might not be used by all client applications, support proper tree-shaking for that case by using the <a href="guide/di/lightweight-injection-tokens">lightweight token design pattern</a></p>
+</li>
+
+  </ul>
+  v/components/sidenav/overview" target="_blank">MatSideNav</a> 和 <a href="https://material.angular.dev/components/toolbar/overview" target="_blank">MatToolbar</a> 组件一起使用。</p>
+<p>创建并包含以下类型的原理图：</p>
+
+  <ul class="docs-list">
+    <li>包含安装原理图，以便 <code>ng add</code> 可以将你的库添加到项目中</li>
+<li>在你的库中包含生成原理图，以便 <code>ng generate</code> 可以在项目中搭建你定义工件（组件、服务、测试）的脚手架</li>
+<li>包含更新原理图，以便 <code>ng update</code> 可以更新库的依赖项，并为新版本中的重大更改提供迁移</li>
+
+  </ul>
+  <p>库中包含的内容取决于你的任务。
+例如，你可以定义一个原理图来创建一个预先填充了罐头数据的下拉列表，以展示如何将其添加到应用中。
+如果你想要一个每次都包含不同传入值的下拉列表，你的库可以定义一个原理图来使用给定的配置创建它。
+然后，开发者可以使用 <code>ng generate</code> 为他们自己的应用配置一个实例。</p>
+<p>假设你想读取一个配置文件，然后根据该配置生成一个表单。
+如果该表单需要使用你的库的开发者进行额外的自定义，那么它最好作为原理图使用。
+但是，如果表单始终相同，并且不需要开发者进行太多自定义，那么你可以创建一个动态组件，该组件接受配置并生成表单。
+一般来说，自定义越复杂，原理图方法就越有用。</p>
+<p>有关更多信息，请参阅<a href="tools/cli/schematics">原理图概览</a>和<a href="tools/cli/schematics-for-libraries">库的原理图</a>。</p>
+
+  <h2 id="publishing-your-library">
+    <a href="#publishing-your-library" class="docs-anchor" tabindex="-1" aria-label="Link to Publishing your library">发布你的库</a>
+  </h2>
+  <p>使用 Angular CLI 和 npm 包管理器来构建和发布你的库作为 npm 包。</p>
+<p>The Angular CLI uses the <code>@angular/build:library</code> builder to compile your code into packages in the <a href="tools/libraries/angular-package-format">Angular Package Format</a> that you can publish to npm.
+See <a href="tools/libraries/creating-libraries#publishing-libraries">确保库版本兼容性</a> for information on the supported distribution formats and guidance on how to choose the right format for your library.</p>
+<p>You should always build libraries for distribution using the <code>production</code> configuration (the default configuration for <code>ng build</code>).
+This ensures that generated output uses the appropriate optimizations and the correct package format for npm.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> dist/my-lib</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> publish</span></span></code></pre>
+  </div>
+  <h2 id="managing-assets-in-a-library">
+    <a href="#managing-assets-in-a-library" class="docs-anchor" tabindex="-1" aria-label="Link to Managing assets in a library">管理库中的资产</a>
+  </h2>
+  <p>In your Angular library, the distributable can include additional assets like theming files, Sass mixins, or documentation (like a changelog).
+By default, the library builder copies <code>README.md</code> and <code>LICENSE*</code> files from the root of your library to the output directory, and inlines assets referenced via relative <code>url()</code> paths in component stylesheets as data URLs.
+To copy additional files as part of the build, configure the <a href="reference/configs/workspace-config#assets-configuration"><code>assets</code> option</a> on your library's <code>build</code> target in <code>angular.json</code>:</p>
+<div class="docs-code" header="angular.json">
+    <div class="docs-code-header"><h3>angular.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:library"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "tsConfig"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"projects/my-lib/tsconfig.lib.json"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "assets"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              "projects/my-lib/CHANGELOG.md"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              "projects/my-lib/_index.scss"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              "projects/my-lib/prebuilt-themes"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "glob"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"**/*.scss"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "input"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"projects/my-lib/src/theming"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "<a href="/api/core/output">output</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"theming"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            ]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> When including additional assets like Sass mixins or pre-compiled CSS, expose them in the <a href="tools/libraries/angular-package-format#exports"><code>"exports"</code></a> field of your library's <code>package.json</code>.</p>
+      </div>
+      <p>The library builder merges custom <code>"exports"</code> subpaths and conditions with the generated entry point exports, allowing you to expose stylesheets or custom conditions alongside TypeScript entry points:</p>
+<div class="docs-code" header="projects/my-lib/package.json">
+    <div class="docs-code-header"><h3>projects/my-lib/package.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "exports"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "."</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "sass"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./_index.scss"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "default"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./src/public-api.ts"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "./theming"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "sass"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./theming/_theming.scss"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "./prebuilt-themes/indigo-pink.css"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "style"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./prebuilt-themes/indigo-pink.css"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="peer-dependencies">
+    <a href="#peer-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Peer dependencies">对等依赖</a>
+  </h2>
+  <p>Angular 库应将该库依赖的任何 <code>@angular/*</code> 依赖项列为对等依赖。
+这确保了当模块请求 Angular 时，它们都获得完全相同的模块。
+如果库在 <code>dependencies</code> 而不是 <code>peerDependencies</code> 中列出 <code>@angular/core</code>，则它可能会获得不同的 Angular 模块，这将导致你的应用崩溃。</p>
+
+  <h2 id="using-your-own-library-in-applications">
+    <a href="#using-your-own-library-in-applications" class="docs-anchor" tabindex="-1" aria-label="Link to Using your own library in applications">在应用中使用你自己的库</a>
+  </h2>
+  <p>你不必将你的库发布到 npm 包管理器，就可以在同一个工作区中使用它，但是你必须首先构建它。</p>
+<p>要在应用中使用你自己的库，请执行以下操作：</p>
+
+  <ul class="docs-list">
+    <li>构建此库。
+  在构建库之前，你无法使用它。</li>
+
+  </ul>
+  <div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span></code></pre>
+  </div>
+  <ul class="docs-list">
+    <li>在你的应用中，通过名称从库中导入：</li>
+
+  </ul>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {myExport} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'my-lib'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+  <h3 id="building-and-rebuilding-your-library">
+    <a href="#building-and-rebuilding-your-library" class="docs-anchor" tabindex="-1" aria-label="Link to Building and rebuilding your library">构建和重新构建你的库</a>
+  </h3>
+  <p>如果你尚未将你的库作为 npm 包发布，然后又从 npm 将该包安装回你的应用中，那么构建步骤非常重要。
+例如，如果你克隆了你的 git 仓库并运行 <code>npm install</code>，那么如果尚未构建你的库，你的编辑器会将 <code>my-lib</code> 导入显示为丢失。</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 当你在 Angular 应用中从库导入某些内容时，Angular 会查找库名称和磁盘上位置之间的映射表。
+当你安装库包时，映射表位于 <code>node_modules</code> 文件夹中。
+当你构建自己的库时，它必须在你的 <code>tsconfig</code> 路径中找到映射表。</p>
+      </div>
+      <p>使用 Angular CLI 生成库会自动将其路径添加到 <code>tsconfig</code> 文件中。
+Angular CLI 使用 <code>tsconfig</code> 路径来告知构建体系在哪里可以找到该库。</p>
+<p>有关更多信息，请参阅 <a href="https://www.typescriptlang.org/docs/handbook/module-resolution.html#path-mapping" target="_blank">路径映射概览</a>。</p>
+<p>如果你发现对库的更改未反映在你的应用中，则你的应用可能正在使用该库的旧版本构建。</p>
+<p>你可以在每次更改库时都重新构建它，但是这个额外的步骤会花费时间。
+<em>增量构建</em> 功能改进了库开发体验。
+每次文件更改时，都会执行部分构建，从而发出已修改的文件。</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --watch</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>IMPORTANT:</strong> The CLI <code>build</code> command uses a different builder for libraries (<code>@angular/build:library</code>) than it does for applications (<code>@angular/build:application</code>).</p>
+      </div>
+      <p>Libraries are compiled and packaged according to the <a href="tools/libraries/angular-package-format">Angular Package Format</a>, which means that TypeScript source code produces different output in a built library than it does in a built application.</p>
+<p>这两个构建体系支持不同的东西，即使在它们支持相同的东西时，它们也会以不同的方式执行这些操作。
+这意味着 TypeScript 源码在构建的库中可能产生与构建的应用中不同的 JavaScript 代码。</p>
+
+  <h3 id="linking-libraries-for-local-development">
+    <a href="#linking-libraries-for-local-development" class="docs-anchor" tabindex="-1" aria-label="Link to Linking libraries for local development">因此，依赖于库的应用应仅使用指向<em>已构建库</em>的 TypeScript 路径映射。
+TypeScript 路径映射<em>不应</em>指向库源码 <code>.ts</code> 文件。</a>
+  </h3>
+  <p>发布库</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p>发布库时可以使用两种分发格式：</p>
+      </div>
+      
+  <ul class="docs-list">
+    <li>分发格式</li>
+<li>详情</li>
+
+  </ul>
+  
+  <h4 id="configuring-the-consuming-application">
+    <a href="#configuring-the-consuming-application" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring the consuming application">Partial-Ivy（推荐）</a>
+  </h4>
+  <p>包含可移植代码，这些代码可以被使用任何 Angular v12 及更高版本构建的 Ivy 应用使用。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "your-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "preserveSymlinks"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "configurations"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "development"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "sourceMap"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "scripts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "styles"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "vendor"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "serve"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:dev-server"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "prebundle"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "exclude"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"my-lib"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><strong>Full-Ivy</strong></p>
+
+  <ul class="docs-list">
+    <li><code>preserveSymlinks: true</code>: Instructs the build system to follow the symlinks created by your package manager's linking command instead of resolving to the symlink's original location. This is essential to avoid multiple copies of the dependent node packages.</li>
+<li>对于发布到 npm，请使用 partial-Ivy 格式，因为它在 Angular 的补丁版本之间是稳定的。</li>
+<li>如果要发布到 npm，请避免使用 full-Ivy 代码编译库，因为生成的 Ivy 指令不是 Angular 公共 API 的一部分，因此可能会在补丁版本之间发生更改。</li>
+
+  </ul>
+  
+  <h2 id="publishing-libraries">
+    <a href="#publishing-libraries" class="docs-anchor" tabindex="-1" aria-label="Link to Publishing libraries">确保库版本兼容性</a>
+  </h2>
+  <p>用于构建应用的 Angular 版本应始终与用于构建其任何依赖库的 Angular 版本相同或更高。
+例如，如果你的库使用 Angular 版本 13，则依赖于该库的应用应使用 Angular 版本 13 或更高版本。
+Angular 不支持为应用使用更早的版本。</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">如果你打算将你的库发布到 npm，请通过在 <code>tsconfig.prod.json</code> 中设置 <code>"compilationMode": "partial"</code> 来使用 partial-Ivy 代码进行编译。
+这种 partial 格式在不同版本的 Angular 之间是稳定的，因此可以安全地发布到 npm。
+具有此格式的代码在应用构建期间使用相同版本的 Angular 编译器进行处理，从而确保应用及其所有库都使用单个版本的 Angular。</th>
+<th align="left">详情</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">如果你以前从未在 npm 中发布过包，则必须创建一个用户帐户。
+阅读 <a href="https://docs.npmjs.com/getting-started/publishing-npm-packages" target="_blank">发布 npm 包</a> 了解更多信息。</td>
+<td align="left">在 Angular CLI 之外使用 partial-Ivy 代码</td>
+</tr>
+<tr>
+<td align="left">应用从 npm 将许多 Angular 库安装到其 <code>node_modules</code> 目录中。
+但是，这些库中的代码不能与构建的应用一起直接打捆，因为它尚未完全编译。
+要完成编译，请使用 Angular linker。</td>
+<td align="left">Contains private Angular Ivy instructions. The compiler ABI (the internal runtime APIs called by these instructions) is stable across patch versions but may change between minor versions. This format requires that the library and application are built with the same minor version of Angular. This format is useful for environments where all library and application code is built from source or shared in a microfrontend architecture.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>Angular linker Babel 插件支持构建缓存，这意味着库只需要由 linker 处理一次，而无需考虑其他 npm 操作。</p>
+<p>如果要发布到 npm，请避免用完整的 Ivy 代码编译库，因为生成的 Ivy 指令依赖于编译器 ABI，而 ABI 可能在次要版本之间发生变化。</p>
+
+  <h2 id="ensuring-library-version-compatibility">
+    <a href="#ensuring-library-version-compatibility" class="docs-anchor" tabindex="-1" aria-label="Link to Ensuring library version compatibility">webpack.config.mjs</a>
+  </h2>
+  <p><strong>提示：</strong> Angular CLI 会自动集成 linker 插件，因此，如果你的库的使用者正在使用 CLI，他们可以从 npm 安装 Ivy 原生库，而无需任何额外的配置。</p>
+<p>If you intend to publish your library to npm, build with the <code>production</code> configuration, which sets <code>&quot;compilationMode&quot;: &quot;partial&quot;</code> by default to emit partial-Ivy code.
+This partial format is stable between different versions of Angular, so is safe to publish to npm.
+Code with this format is processed during the application build using the same version of the Angular compiler, ensuring that the application and all of its libraries use a single version of Angular.</p>
+<p>如果要发布到 npm，请避免用完整的 Ivy 代码编译库，因为生成的 Ivy 指令依赖于编译器 ABI，而 ABI 可能在次要版本之间发生变化。</p>
+<p>If you've never published a package in npm before, you must create a user account.
+Read more in <a href="https://docs.npmjs.com/getting-started/publishing-npm-packages" target="_blank">Publishing npm Packages</a>.</p>
+
+  <h2 id="consuming-partial-ivy-code-outside-the-angular-cli">
+    <a href="#consuming-partial-ivy-code-outside-the-angular-cli" class="docs-anchor" tabindex="-1" aria-label="Link to Consuming partial-Ivy code outside the Angular CLI">Consuming partial-Ivy code outside the Angular CLI</a>
+  </h2>
+  <p>An application installs many Angular libraries from npm into its <code>node_modules</code> directory.
+However, the code in these libraries cannot be bundled directly along with the built application as it is not fully compiled.
+To finish compilation, use the Angular linker.</p>
+<p>For applications that don't use the Angular CLI, the linker is available as a <a href="https://babeljs.io" target="_blank">Babel</a> plugin.
+The plugin is to be imported from <code>@angular/compiler-cli/linker/babel</code>.</p>
+<p>The Angular linker Babel plugin supports build caching, meaning that libraries only need to be processed by the linker a single time, regardless of other npm operations.</p>
+<p>Example of integrating the plugin into a custom <a href="https://webpack.js.org" target="_blank">webpack</a> build by registering the linker as a <a href="https://babeljs.io" target="_blank">Babel</a> plugin using <a href="https://webpack.js.org/loaders/babel-loader/#options" target="_blank">babel-loader</a>.</p>
+<div class="docs-code" path="adev/src/content/examples/angular-linker-plugin/webpack.config.mjs" header="webpack.config.mjs">
+    <div class="docs-code-header"><h3>webpack.config.mjs</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> linkerPlugin </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/compiler-cli/linker/babel'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> default</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  module: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rules: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        test:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /</span><span style="--shiki-light:#22863A;--shiki-light-font-weight:bold;--shiki-dark:#85E89D;--shiki-dark-font-weight:bold">\.</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">m</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">js</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        use: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          loader: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'babel-loader'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          options: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            plugins: [linkerPlugin],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            compact: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            cacheDirectory: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>HELPFUL:</strong> The Angular CLI integrates the linker plugin automatically, so if consumers of your library are using the CLI, they can install Ivy-native libraries from npm without any additional configuration.</p>
+      </div>
+      
