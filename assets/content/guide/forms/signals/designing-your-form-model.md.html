@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>Signal Forms uses a model-driven approach, deriving the form's state and structure directly from the model you provide. Because it serves as the foundation of the entire form, it is important to start with a well-designed form model. This guide explores best practices for designing form models.</p>
+    <p>Signal 表单采用模型驱动的方法，直接从你提供的模型派生表单的状态和结构。由于它是整个表单的基础，从一开始就设计好表单模型非常重要。本指南探讨设计表单模型的最佳实践。</p>
 
   <h2 id="form-model-vs-domain-model">
     <a href="#form-model-vs-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Form model vs domain model">表单模型与领域模型</a>
@@ -242,7 +242,7 @@
 <li>They toggle back to credit card option, but they notice all the info they just entered is gone!</li>
 
     </ol>
-    <p>This illustrates another problem with form models that have a dynamic structure: they can cause data loss. A model like this assumes that once a field becomes hidden, the information in it will never be needed again. It replaces the credit card information with the bank information, and has no way to get the credit card information back.</p>
+    <p>这说明了具有动态结构的表单模型的另一个问题：它们可能导致数据丢失。这样的模型假设一旦字段被隐藏，其中的信息就永远不再需要。它用银行信息替换信用卡信息，却无法再将信用卡信息取回。</p>
 
   <h4 id="exceptions">
     <a href="#exceptions" class="docs-anchor" tabindex="-1" aria-label="Link to Exceptions">例外情况</a>
@@ -354,7 +354,7 @@
   <h3 id="form-model-to-domain-model">
     <a href="#form-model-to-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Form model to domain model">表单模型到领域模型</a>
   </h3>
-  <p>When we're ready to save the user's input back to the system, we need to convert it to the domain model representation. This would typically happen when the user submits the form, or continuously as the user edits for an auto-saving form.</p>
+  <p>当我们准备将用户的输入保存回系统时，需要将其转换为领域模型表示。这通常发生在用户提交表单时，或对于自动保存的表单在用户编辑时持续进行。</p>
 <p>To save on submit, we can handle the conversion in the <a href="/api/forms/signals/submit"><code>submit</code></a> function.</p>
 <div class="docs-code docs-code-prefer" header="Convert form model to domain model on submit">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>Convert form model to domain model on submit</h3></div>
@@ -390,7 +390,7 @@ form model to domain model on the server.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The examples above show a pure conversion from the form model to the domain model. However, it is perfectly acceptable to consider the full form state in addition to just the form model value. For example, to save bytes we might want to only send partial updates to the server based on what the user changed. In this case our conversion function could be designed to take the entire form state and return a sparse domain model based on the form's values and dirtiness.</p>
+  </div><p>上述示例展示了从表单模型到领域模型的纯转换。不过，除了表单模型值之外，考虑完整表单状态也是完全可以接受的。例如，为节省字节，我们可能希望仅根据用户更改的内容向服务器发送部分更新。在这种情况下，我们的转换函数可以设计为接收整个表单状态，并根据表单的值和脏状态返回稀疏的领域模型。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Sparse</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> T</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> extends</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> object</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>

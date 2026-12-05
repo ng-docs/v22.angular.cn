@@ -539,8 +539,8 @@
     <a href="#custom-route-matchers" class="docs-anchor" tabindex="-1" aria-label="Link to Custom route matchers">shouldAttach</a>
   </h2>
   <p>By default, Angular's router iterates through routes in the order they're defined, attempting to match the URL path against each route's path pattern. It supports static segments, parameterized segments (<code>:id</code>), and wildcards (<code>**</code>). The first route that matches wins, and the router stops searching.</p>
-<p>When applications require more sophisticated matching logic based on runtime conditions, complex URL patterns, or other custom rules, custom matchers provide this flexibility without compromising the simplicity of standard routes.</p>
-<p>The router evaluates custom matchers during the route matching phase, before path matching occurs. When a matcher returns a successful match, it can also extract parameters from the URL, making them available to the activated component just like standard route parameters.</p>
+<p>当应用需要基于运行时条件、复杂 URL 模式或其他自定义规则的更复杂匹配逻辑时，自定义匹配器提供了这种灵活性，同时不损害标准路由的简洁性。</p>
+<p>路由器在路由匹配阶段、路径匹配发生之前评估自定义匹配器。当匹配器返回成功匹配时，它还可以从 URL 中提取参数，使其像标准路由参数一样对激活的组件可用。</p>
 
   <h3 id="creating-a-custom-matcher">
     <a href="#creating-a-custom-matcher" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a custom matcher">Creating a custom matcher</a>
@@ -726,7 +726,7 @@
   <h3 id="performance-considerations-for-custom-matchers">
     <a href="#performance-considerations-for-custom-matchers" class="docs-anchor" tabindex="-1" aria-label="Link to Performance considerations for custom matchers">自定义匹配器的性能注意事项</a>
   </h3>
-  <p>Custom matchers run for every navigation attempt until a match is found. As a result, complex matching logic can impact navigation performance, especially in applications with many routes. Keep matchers focused and efficient:</p>
+  <p>自定义匹配器在每次导航尝试时运行，直到找到匹配。因此，复杂的匹配逻辑会影响导航性能，尤其是在路由众多的应用中。请保持匹配器聚焦且高效：</p>
 
   <ul class="docs-list">
     <li>不可能匹配时提前返回</li>
@@ -734,4 +734,4 @@
 <li>Consider caching results for repeated URL patterns</li>
 
   </ul>
-  <p>While custom matchers solve complex routing requirements elegantly, overuse can make route configuration harder to understand and maintain. Reserve custom matchers for scenarios where standard path matching genuinely falls short.</p>
+  <p>虽然自定义匹配器能优雅地解决复杂路由需求，但过度使用会使路由配置更难理解和维护。请将自定义匹配器保留给标准路径匹配确实不足的场景。</p>

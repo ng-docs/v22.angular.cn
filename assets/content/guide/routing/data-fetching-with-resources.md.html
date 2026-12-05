@@ -154,7 +154,7 @@
   <h2 id="parallel-execution">
     <a href="#parallel-execution" class="docs-anchor" tabindex="-1" aria-label="Link to Parallel execution">Parallel execution</a>
   </h2>
-  <p>Data resolvers execute sequentially from parent route to child route. If a parent route resolver takes 200ms, a child route resolver takes 300ms, and a grandchild route resolver takes 200ms, the navigation is blocked for 700ms.</p>
+  <p>数据解析器按从父路由到子路由的顺序依次执行。如果父路由解析器耗时 200ms、子路由解析器耗时 300ms、孙路由解析器耗时 200ms，则导航会被阻塞 700ms。</p>
 <p>Route resources across the matched route hierarchy run concurrently, so the same navigation completes in 300ms, the time of the slowest resource. Resources that depend on data from an ancestor route also set up immediately instead of waiting; see <a href="#chaining-a-resource-off-an-ancestor-resource">Chaining a resource off an ancestor resource</a>.</p>
 ---
 displayMode: compact
@@ -450,7 +450,7 @@ gantt
   <h3 id="rollback-recovery-on-cancellation">
     <a href="#rollback-recovery-on-cancellation" class="docs-anchor" tabindex="-1" aria-label="Link to Rollback recovery on cancellation">Rollback recovery on cancellation</a>
   </h3>
-  <p>If a navigation is cancelled (for example, by a guard), the router reverts the state tree to the previous state. This reversion can cause the resource's signal dependencies, such as route parameters, to revert to their previous values.</p>
+  <p>如果导航被取消（例如被守卫取消），路由器会将状态树恢复到之前的状态。这种恢复可能导致资源的信号依赖（如路由参数）回退到之前的值。</p>
 <p>由于参数变回原值，资源可能会自动触发新的加载以获取旧参数的数据。为防止已可见的数据闪现加载状态，路由器会在 UI 中保留先前的资源快照，直到资源在恢复的状态下稳定。</p>
 
       <div class="docs-alert docs-alert-tip">

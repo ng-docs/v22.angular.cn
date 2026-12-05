@@ -25,8 +25,7 @@ APF 是 Angular 专用规范，用于 npm 包的结构和格式，所有第一�
   <h2 id="why-specify-a-package-format">
     <a href="#why-specify-a-package-format" class="docs-anchor" tabindex="-1" aria-label="Link to Why specify a package format?">为什么要指定包格式？</a>
   </h2>
-  <p>In today's JavaScript landscape, developers consume packages in many different ways, using many different toolchains (webpack, Rollup, Rolldown, esbuild, etc.).
-These tools may understand and require different inputs - some tools may be able to process the latest ES language version, while others may benefit from directly consuming an older ES version.</p>
+  <p>在当今的 JavaScript 生态中，开发者以多种不同方式、使用多种不同工具链（webpack、Rollup、Rolldown、esbuild 等）来使用包。这些工具可能理解并需要不同的输入——有些工具可能能处理最新的 ES 语言版本，而其他工具可能受益于直接使用较旧的 ES 版本。</p>
 <p>Angular 发布格式支持所有常用的开发工具和工作流程，并强调优化，从而减小应用负载大小或加快开发迭代周期（构建时间）。</p>
 <p>Developers can rely on the Angular CLI to produce packages in the Angular Package Format.
 See the <a href="tools/libraries/creating-libraries">Creating Libraries</a> guide for more details.</p>
@@ -255,9 +254,7 @@ See the <a href="tools/libraries/creating-libraries">Creating Libraries</a> guid
   <p>Angular 软件包格式指定代码以“扁平化” ES 模块格式发布。
 这大大减少了 Angular 应用的构建时间以及最终应用捆绑包的下载和解析时间。
 请查看 Nolan Lawson 的优秀文章 <a href="https://nolanlawson.com/2016/08/15/the-cost-of-small-modules" target="_blank">“小型模块的成本”</a>。</p>
-<p>FESM is a file format created by flattening all ES Modules accessible from an entrypoint into a single ES Module.
-It's formed by following all imports from a package and copying that code into a single file while preserving all public ES exports and removing all private imports.
-However, in some cases, the FESM may depend on shared chunks that are shared between multiple entry points.</p>
+<p>FESM 是一种文件格式，通过将入口点可访问的所有 ES 模块展平为单个 ES 模块而创建。它通过跟踪包中的所有导入并将代码复制到单个文件中形成，同时保留所有公共 ES 导出并移除所有私有导入。不过，在某些情况下，FESM 可能依赖在多个入口点之间共享的公共块。</p>
 <p>The abbreviated name, FESM, pronounced <em>phe-som</em>, can be followed by a number such as FESM2022.
 The number refers to the language level of the JavaScript inside the module.
 Accordingly a FESM2022 file is ESM+ES2022 and includes import/export statements and ES2022 source code.</p>
@@ -346,8 +343,7 @@ Browse the file layout and npm package on UNPKG:</p>
   <h3 id="fesm">
     <a href="#fesm" class="docs-anchor" tabindex="-1" aria-label="Link to FESM">FESM</a>
   </h3>
-  <p>Short for Flattened ES Modules and consists of a file format created by flattening all ES Modules accessible from an entry point into a single ES Module.
-Note that FESM is typically a single file, but it can depend on a shared chunk that is shared with other FESMs.</p>
+  <p>Flattened ES Modules 的缩写，是一种通过将入口点可访问的所有 ES 模块展平为单个 ES 模块而创建的文件格式。注意 FESM 通常是单个文件，但它可能依赖于与其他 FESM 共享的公共块。</p>
 
   <h3 id="module-id">
     <a href="#module-id" class="docs-anchor" tabindex="-1" aria-label="Link to Module ID">模块 ID</a>

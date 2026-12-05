@@ -426,7 +426,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>With a 300 ms debounce, the model updates and validates only after the user pauses typing longer than the configured duration. For example, typing "signal forms" in a quick burst fires one validation request instead of twelve.</p>
+  </div><p>使用 300ms 防抖时，模型仅在用户停止输入超过配置时长后才更新和验证。例如，快速连续输入 "signal forms" 只会触发一次验证请求而非十二次。</p>
 
   <h3 id="touch-flushes-the-model">
     <a href="#touch-flushes-the-model" class="docs-anchor" tabindex="-1" aria-label="Link to Touch flushes the model">Touch flushes the model</a>
@@ -437,7 +437,7 @@
   <h3 id="commit-only-on-blur">
     <a href="#commit-only-on-blur" class="docs-anchor" tabindex="-1" aria-label="Link to Commit only on blur">仅在失焦时提交</a>
   </h3>
-  <p>Some fields shouldn't update mid-typing at all, and instead should only update after the user has finished entering a value. For example, if you have a search filter that reapplies on every change or a form that triggers expensive derived state, it is often better for the model to wait until the user finishes typing.</p>
+  <p>某些字段完全不应在输入过程中更新，而应仅在用户完成值输入后才更新。例如，如果你有一个在每次更改时重新应用的搜索筛选器，或一个触发昂贵派生状态的表单，那么模型最好等到用户完成输入后再更新。</p>
 <p>In these scenarios, pass <code>&#39;blur&#39;</code> instead of a duration to defer all updates until the field becomes touched:</p>
 <div class="docs-code">
     
@@ -499,7 +499,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The model still updates on every keystroke, and any other rules attached to the field still react immediately. Only the HTTP request is debounced: each change waits 300 ms of quiet before firing, so a request only goes out once the user has paused typing.</p>
+  </div><p>模型仍在每次按键时更新，附加到字段上的任何其他规则仍会立即响应。只有 HTTP 请求被防抖：每次更改等待 300ms 静默后才触发，因此只有当用户停止输入后才会发出请求。</p>
 <p>根据作用域在两层之间选择：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -565,7 +565,7 @@
   <h3 id="combining-debounce-with-additional-logic">
     <a href="#combining-debounce-with-additional-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Combining debounce with additional logic">将防抖与其他逻辑结合</a>
   </h3>
-  <p>When you need logic beyond a plain duration debounce, use a custom factory to combine debouncing with that logic. A common case is caching validated responses. For example, once the server has confirmed a username, you don't need to ask again on subsequent keystrokes that revisit the same value.</p>
+  <p>当你需要的逻辑超出单纯的时长防抖时，使用自定义工厂将防抖与该逻辑结合。一个常见用例是缓存已验证的响应。例如，一旦服务器确认了用户名，当后续击键再次回到相同值时你无需再次询问。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Registration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -683,7 +683,7 @@
   <h3 id="request-cancellation">
     <a href="#request-cancellation" class="docs-anchor" tabindex="-1" aria-label="Link to Request cancellation">请求取消</a>
   </h3>
-  <p>When a field value changes, Signal Forms automatically cancels any pending async validation request for that field. This prevents race conditions and ensures validation always reflects the current value. You don't need to implement cancellation logic yourself.</p>
+  <p>当字段值变化时，Signal 表单会自动取消该字段的任何待定异步验证请求。这防止竞态条件并确保验证始终反映当前值。你无需自行实现取消逻辑。</p>
 
   <h2 id="best-practices">
     <a href="#best-practices" class="docs-anchor" tabindex="-1" aria-label="Link to Best practices">最佳实践</a>

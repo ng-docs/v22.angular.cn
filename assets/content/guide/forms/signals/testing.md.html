@@ -11,13 +11,13 @@
     </a>
   </div>
     </header>
-    <p>Forms are often critical to applications, and testing gives you confidence they behave correctly as the codebase changes. Signal Forms keeps most of its logic in the schema rather than the template, which means you can test the majority of form behavior without rendering a component.</p>
+    <p>表单对应用往往至关重要，而测试让你确信它们在代码库变化时仍能正确运行。Signal 表单将大部分逻辑保留在模式中而非模板中，这意味着你无需渲染组件即可测试大部分表单行为。</p>
 <p>This guide walks through how to set up those tests, starting with isolated logic tests and then covering component-bound tests for cases where DOM interaction matters.</p>
 
   <h2 id="testing-form-logic-in-isolation">
     <a href="#testing-form-logic-in-isolation" class="docs-anchor" tabindex="-1" aria-label="Link to Testing form logic in isolation">Testing form logic in isolation</a>
   </h2>
-  <p>When you only need to verify validation, disabled state, required state, or error output, test the form directly instead of rendering a component. Isolated tests keep the setup small and let the test focus on the form's behavior.</p>
+  <p>当你只需验证验证状态、禁用状态、必填状态或错误输出时，直接测试表单而非渲染组件。隔离测试使设置保持小巧，并让测试专注于表单的行为。</p>
 <p>The key requirement is the injector. Signal Forms needs an injection context during form creation. If a test calls <a href="/api/forms/signals/form"><code>form()</code></a> without one, the call throws before the test can assert anything about the form.</p>
 <p>The most direct way to satisfy this requirement is to pass an injector explicitly. The following test creates a form with a <code>required</code> rule and verifies that the field becomes valid after receiving a value:</p>
 <div class="docs-code" header="profile-form.spec.ts">
@@ -120,7 +120,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">errors</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toEqual</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>This example shows an important testing pattern: update one field, then assert against the state of another field. Because Signal Forms rules are reactive, a field's validation can depend on sibling values, parent values, or other derived conditions. Tests should verify those relationships directly instead of only checking the field that changed.</p>
+  </div><p>此示例展示了一个重要的测试模式：更新一个字段，然后针对另一个字段的状态进行断言。由于 Signal 表单规则是响应式的，字段的验证可能依赖于同级值、父值或其他派生条件。测试应直接验证这些关系，而非仅检查发生变化的字段。</p>
 <p>For validation-focused tests, <code>errors()</code> is usually the most useful assertion. <code>valid()</code> and <code>invalid()</code> tell you whether the field currently passes validation, but <code>errors()</code> shows which rule produced the failure. That becomes especially useful once a field has multiple validators or conditional rules.</p>
 <p>The same structure works for most everyday form tests:</p>
 
@@ -132,7 +132,7 @@
 <li>Assert the updated state signals, usually <code>errors()</code>, <code>valid()</code>, or <code>invalid()</code>.</li>
 
     </ol>
-    <p>When a test is about schema behavior rather than rendering, default to this isolated style. It is faster than a component test and makes it easier to see which rule is responsible when the behavior changes.</p>
+    <p>当测试关注的是模式行为而非渲染时，默认采用这种隔离风格。它比组件测试更快，并且当行为变化时更容易看出是哪条规则负责。</p>
 
   <h2 id="testing-forms-bound-to-components">
     <a href="#testing-forms-bound-to-components" class="docs-anchor" tabindex="-1" aria-label="Link to Testing forms bound to components">Testing forms bound to components</a>
@@ -237,7 +237,7 @@
       </tbody>
     </table>
   </div>
-  <p>Most forms only need isolated tests. The form's logic (such as validation, disabled state, cross-field rules) lives in the schema, and schemas do not need a template to run. Component-bound tests add value when the behavior you care about crosses the boundary between the form and the DOM.</p>
+  <p>大多数表单只需要隔离测试。表单的逻辑（如验证、禁用状态、跨字段规则）位于模式中，而模式无需模板即可运行。当你关心的行为跨越表单与 DOM 之间的边界时，组件绑定测试才有价值。</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>
