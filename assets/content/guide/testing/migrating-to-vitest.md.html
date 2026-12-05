@@ -4,7 +4,7 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">Migrating from Karma to Vitest</h1>
+    <h1 tabindex="-1">从 Karma 迁移到 Vitest</h1>
     <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/testing/migrating-to-vitest.md" title="Edit this page" aria-label="Edit this page">
       <!-- Pencil -->
       <docs-icon role="presentation">edit</docs-icon>
@@ -18,12 +18,12 @@
       </div>
       
   <h2 id="manual-migration-steps">
-    <a href="#manual-migration-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Manual migration steps">Manual migration steps</a>
+    <a href="#manual-migration-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Manual migration steps">手动迁移步骤</a>
   </h2>
   <p>使用自动重构原理图之前，你必须手动更新项目以使用 Vitest 测试运行器。</p>
 
   <h3 id="1-install-dependencies">
-    <a href="#1-install-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to 1. Install dependencies">1. Install dependencies</a>
+    <a href="#1-install-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to 1. Install dependencies">1. 安装依赖</a>
   </h3>
   <p>Install <code>vitest</code> and a DOM emulation library. While browser testing is still possible (see <a href="#5-configure-browser-mode-optional">step 5</a>), Vitest uses a DOM emulation library by default to simulate a browser environment within Node.js for faster test execution. The CLI automatically detects and uses <code>happy-dom</code> if it's installed; otherwise, it falls back to <code>jsdom</code>. You must have one of these packages installed.</p>
 <div class="docs-code-multifile" style="display: none">
@@ -96,10 +96,10 @@
   </div>
     </div>
   <h3 id="5-configure-browser-mode-optional">
-    <a href="#5-configure-browser-mode-optional" class="docs-anchor" tabindex="-1" aria-label="Link to 5. Configure browser mode (optional)">5. Configure browser mode (optional)</a>
+    <a href="#5-configure-browser-mode-optional" class="docs-anchor" tabindex="-1" aria-label="Link to 5. Configure browser mode (optional)">5. 配置浏览器模式（可选）</a>
   </h3>
   <p>If you need to run tests in a real browser, you must install a browser provider and configure your <code>angular.json</code>.</p>
-<p><strong>Install a browser provider:</strong></p>
+<p><strong>安装浏览器提供者：</strong></p>
 <p>根据你的需求选择以下浏览器提供者之一：</p>
 
   <ul class="docs-list">
@@ -143,7 +143,7 @@
   </div><p>Headless mode is enabled automatically if the <code>CI</code> environment variable is set or if a browser name includes "Headless" (e.g., <code>ChromeHeadless</code>). Otherwise, tests will run in a headed browser.</p>
 
   <h2 id="automated-test-refactoring-with-schematics">
-    <a href="#automated-test-refactoring-with-schematics" class="docs-anchor" tabindex="-1" aria-label="Link to Automated test refactoring with schematics">Automated test refactoring with schematics</a>
+    <a href="#automated-test-refactoring-with-schematics" class="docs-anchor" tabindex="-1" aria-label="Link to Automated test refactoring with schematics">使用原理图自动重构测试</a>
   </h2>
   
       <div class="docs-alert docs-alert-important">
@@ -175,14 +175,14 @@
     <li>It does not install <code>vitest</code> or other related dependencies.</li>
 <li>It does not change your <code>angular.json</code> to use the Vitest builder or migrate any build options (like <code>polyfills</code> or <code>styles</code>) from the <code>test</code> target.</li>
 <li>It does not remove <code>karma.conf.js</code> or <code>test.ts</code> files.</li>
-<li>It does not handle complex or nested spy scenarios, which may require manual refactoring.</li>
+<li>它不处理复杂或嵌套的 spy 场景，这些可能需要手动重构。</li>
 
   </ul>
   
   <h3 id="running-the-schematic">
-    <a href="#running-the-schematic" class="docs-anchor" tabindex="-1" aria-label="Link to Running the schematic">Running the schematic</a>
+    <a href="#running-the-schematic" class="docs-anchor" tabindex="-1" aria-label="Link to Running the schematic">运行原理图</a>
   </h3>
-  <p>Once your project is configured for Vitest, you can run the schematic to refactor your test files.</p>
+  <p>项目配置为 Vitest 后，你可以运行原理图来重构测试文件。</p>
 <p>To refactor <strong>all</strong> test files in your default project, run:</p>
 <div class="docs-code shell">
     
@@ -221,7 +221,7 @@
 </tr>
 <tr>
 <td align="left"><code>--verbose</code></td>
-<td align="left">See detailed logging of all transformations applied.</td>
+<td align="left">查看所有已应用转换的详细日志。</td>
 </tr>
 <tr>
 <td align="left"><code>--browser-mode</code></td>
@@ -233,7 +233,7 @@
   </div>
   
   <h3 id="after-migrating">
-    <a href="#after-migrating" class="docs-anchor" tabindex="-1" aria-label="Link to After migrating">After migrating</a>
+    <a href="#after-migrating" class="docs-anchor" tabindex="-1" aria-label="Link to After migrating">迁移后</a>
   </h3>
   <p>原理图完成后，良好的做法是：</p>
 

@@ -27,7 +27,7 @@
   </ul>
   
   <h2 id="how-rules-work">
-    <a href="#how-rules-work" class="docs-anchor" tabindex="-1" aria-label="Link to How rules work">How rules work</a>
+    <a href="#how-rules-work" class="docs-anchor" tabindex="-1" aria-label="Link to How rules work">规则如何工作</a>
   </h2>
   <p>Rules bind reactive logic to specific fields in your form. Most conditional rules accept an options object with a <code>when</code> function. The <code>when</code> function automatically recomputes whenever the signals it references change, just like a <a href="/api/core/computed"><code>computed</code></a>.</p>
 <div class="docs-code">
@@ -55,7 +55,7 @@
       </div>
       
   <h3 id="always-disabled">
-    <a href="#always-disabled" class="docs-anchor" tabindex="-1" aria-label="Link to Always disabled">Always disabled</a>
+    <a href="#always-disabled" class="docs-anchor" tabindex="-1" aria-label="Link to Always disabled">始终禁用</a>
   </h3>
   <p>To disable a field permanently, call <a href="/api/forms/signals/disabled"><code>disabled()</code></a> with just the field path:</p>
 <div class="docs-code">
@@ -85,7 +85,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="conditional-disabling">
-    <a href="#conditional-disabling" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional disabling">Conditional disabling</a>
+    <a href="#conditional-disabling" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional disabling">条件禁用</a>
   </h3>
   <p>To disable a field based on conditions, provide a <code>when</code> function that returns <code>true</code> (disabled) or <code>false</code> (enabled):</p>
 <div class="docs-code">
@@ -121,7 +121,7 @@
   </div><p>在此示例中，当订单总额低于 50 美元时，优惠码字段被禁用。</p>
 
   <h3 id="disabled-reasons">
-    <a href="#disabled-reasons" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled reasons">Disabled reasons</a>
+    <a href="#disabled-reasons" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled reasons">禁用原因</a>
   </h3>
   <p>When you disable a field, provide user-facing explanations by returning a string instead of <code>true</code>:</p>
 <div class="docs-code">
@@ -175,7 +175,7 @@
   <p>Access the reasons through the <code>disabledReasons()</code> signal on the field state. Each reason has a <code>message</code> property containing the string you returned.</p>
 
   <h4 id="multiple-disabled-reasons">
-    <a href="#multiple-disabled-reasons" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple disabled reasons">Multiple disabled reasons</a>
+    <a href="#multiple-disabled-reasons" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple disabled reasons">多个禁用原因</a>
   </h4>
   <p>You can also call <a href="/api/forms/signals/disabled"><code>disabled()</code></a> multiple times on the same field, and all of the returned reasons accumulate:</p>
 <div class="docs-code">
@@ -205,7 +205,7 @@
       </div>
       
   <h3 id="basic-field-hiding">
-    <a href="#basic-field-hiding" class="docs-anchor" tabindex="-1" aria-label="Link to Basic field hiding">Basic field hiding</a>
+    <a href="#basic-field-hiding" class="docs-anchor" tabindex="-1" aria-label="Link to Basic field hiding">基本字段隐藏</a>
   </h3>
   <p>Use <a href="/api/forms/signals/hidden"><code>hidden()</code></a> with a <code>when</code> function that returns <code>true</code> (hidden) or <code>false</code> (visible):</p>
 <div class="docs-code">
@@ -290,7 +290,7 @@
       </div>
       
   <h3 id="always-readonly">
-    <a href="#always-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Always readonly">Always readonly</a>
+    <a href="#always-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Always readonly">始终只读</a>
   </h3>
   <p>To make a field permanently readonly, call <a href="/api/forms/signals/readonly"><code>readonly()</code></a> with just the field path:</p>
 <div class="docs-code">
@@ -326,7 +326,7 @@
   </div><p>The <a href="/api/forms/signals/FormField"><code>FormField</code></a> directive automatically binds the <code>readonly</code> attribute based on the field's state.</p>
 
   <h3 id="conditional-readonly">
-    <a href="#conditional-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional readonly">Conditional readonly</a>
+    <a href="#conditional-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional readonly">条件只读</a>
   </h3>
   <p>To make a field readonly based on conditions, provide a <code>when</code> function:</p>
 <div class="docs-code">
@@ -362,14 +362,14 @@
   </div><p>When <code>isLocked</code> is true, the title field becomes readonly.</p>
 
   <h2 id="choose-between-hidden-disabled-and-readonly">
-    <a href="#choose-between-hidden-disabled-and-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Choose between hidden, disabled, and readonly">Choose between hidden, disabled, and readonly</a>
+    <a href="#choose-between-hidden-disabled-and-readonly" class="docs-anchor" tabindex="-1" aria-label="Link to Choose between hidden, disabled, and readonly">在隐藏、禁用和只读之间选择</a>
   </h2>
   <p>These three configuration functions control field availability in different ways:</p>
 <p>Choose <a href="/api/forms/signals/hidden"><code>hidden()</code></a> when the field:</p>
 
   <ul class="docs-list">
-    <li>Should not appear in the UI at all</li>
-<li>Is irrelevant to the current form state</li>
+    <li>根本不应出现在 UI 中</li>
+<li>与当前表单状态无关</li>
 <li>示例：勾选"与账单地址相同"时的配送地址字段</li>
 
   </ul>
@@ -377,8 +377,8 @@
 
   <ul class="docs-list">
     <li>应可见但不可编辑</li>
-<li>Needs to show why it's unavailable (using disabled reasons)</li>
-<li>Should be excluded from HTML form submission</li>
+<li>需要显示为何不可用（使用禁用原因）</li>
+<li>应从 HTML 表单提交中排除</li>
 <li>示例：表单有效前禁用提交按钮，非管理员用户禁用审批字段</li>
 
   </ul>
@@ -387,7 +387,7 @@
   <ul class="docs-list">
     <li>应可见但不可编辑</li>
 <li>包含用户需要查看、选择或复制的数据</li>
-<li>Should be included in HTML form submission</li>
+<li>应包含在 HTML 表单提交中</li>
 <li>示例：订单确认号、系统生成的参考代码</li>
 
   </ul>
@@ -447,7 +447,7 @@
   <p>防抖会延迟这些更新并减少不必要的工作。</p>
 
   <h3 id="basic-debouncing">
-    <a href="#basic-debouncing" class="docs-anchor" tabindex="-1" aria-label="Link to Basic debouncing">Basic debouncing</a>
+    <a href="#basic-debouncing" class="docs-anchor" tabindex="-1" aria-label="Link to Basic debouncing">基本防抖</a>
   </h3>
   <p>You can debounce a field by specifying a delay in milliseconds:</p>
 <div class="docs-code">
@@ -482,7 +482,7 @@
     <li>User types in the input field</li>
 <li>表单模型仅在停止输入 300ms 后更新</li>
 <li>如果用户持续输入，计时器会在每次按键时重置</li>
-<li>Once user pauses for 300ms, the model updates with the final value</li>
+<li>用户暂停 300ms 后，模型以最终值更新</li>
 
   </ul>
   
@@ -539,7 +539,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The debouncer function can return:</p>
+  </div><p>防抖函数可以返回：</p>
 
   <ul class="docs-list">
     <li><code>undefined</code> to synchronize the value immediately</li>
@@ -562,16 +562,16 @@
 
   <ul class="docs-list">
     <li>You have expensive computed signals that depend on the field value</li>
-<li>The field triggers API calls or other side effects</li>
+<li>字段触发 API 调用或其他副作用</li>
 <li>You want to reduce validation overhead during rapid typing</li>
-<li>Performance profiling shows model updates are causing slowdowns</li>
+<li>性能分析显示模型更新正在导致变慢</li>
 
   </ul>
   <p>在以下情况下不要使用防抖：</p>
 
   <ul class="docs-list">
-    <li>The field needs immediate updates for good UX (such as calculator inputs)</li>
-<li>The performance benefit is negligible</li>
+    <li>字段需要立即更新以获得良好的用户体验（例如计算器输入）</li>
+<li>性能提升可忽略不计</li>
 <li>Users expect real-time feedback</li>
 
   </ul>
@@ -579,7 +579,7 @@
   <h2 id="associate-data-with-a-field-using-metadata">
     <a href="#associate-data-with-a-field-using-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to Associate data with a field using metadata()">Associate data with a field using <code>metadata()</code></a>
   </h2>
-  <p>Metadata attaches reactive data to a field. Validation rules use this system internally, and you can publish your own keys for application-specific information like help text, configuration, or computed display values.</p>
+  <p>元数据将响应式数据附加到字段。验证规则在内部使用该系统，你可以发布自己的键，用于存储帮助文本、配置或计算显示值等应用特定信息。</p>
 <p>Signal Forms provides pre-defined metadata keys that built-in validators populate automatically:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -587,8 +587,8 @@
       <thead>
         <tr>
 <th>Key</th>
-<th>Populated by</th>
-<th>Read via</th>
+<th>由…填充</th>
+<th>通过…读取</th>
 </tr>
 
       </thead>
@@ -658,7 +658,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="reactive-metadata">
-    <a href="#reactive-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive metadata">Reactive metadata</a>
+    <a href="#reactive-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive metadata">响应式元数据</a>
   </h3>
   <p>Validation rules can derive their constraints from other fields, making the published metadata reactive:</p>
 <div class="docs-code">
@@ -701,12 +701,12 @@
 <p>For deeper coverage, including how to define custom keys, combine contributions with reducers, and use managed metadata for lifecycle-aware objects, see the <a href="guide/forms/signals/field-metadata">Field metadata guide</a>.</p>
 
   <h2 id="combining-rules">
-    <a href="#combining-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Combining rules">Combining rules</a>
+    <a href="#combining-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Combining rules">组合规则</a>
   </h2>
   <p>You can apply multiple rules to the same field, and you can use conditional logic to apply entire groups of rules based on form state.</p>
 
   <h3 id="multiple-rules-on-one-field">
-    <a href="#multiple-rules-on-one-field" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple rules on one field">Multiple rules on one field</a>
+    <a href="#multiple-rules-on-one-field" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple rules on one field">一个字段上的多个规则</a>
   </h3>
   <p>应用多个规则来配置字段行为的各个方面：</p>
 <div class="docs-code">
@@ -751,12 +751,12 @@
     <li>隐藏优先——如果字段被隐藏，则禁用状态无关紧要</li>
 <li>无论只读状态如何，禁用都会阻止编辑</li>
 <li>防抖会影响模型更新，与其他状态无关</li>
-<li>Metadata is independent and always available</li>
+<li>元数据是独立的且始终可用</li>
 
   </ul>
   
   <h3 id="conditional-logic-with-applywhen">
-    <a href="#conditional-logic-with-applywhen" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional logic with applyWhen">Conditional logic with applyWhen</a>
+    <a href="#conditional-logic-with-applywhen" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional logic with applyWhen">使用 applyWhen 的条件逻辑</a>
   </h3>
   <p>Use <a href="/api/forms/signals/applyWhen"><code>applyWhen()</code></a> to conditionally apply entire groups of rules:</p>
 <div class="docs-code">
@@ -811,7 +811,7 @@
     <p>The conditional rules only run when the condition is true. This is useful for complex forms where validation rules or behavior changes based on user choices.</p>
 
   <h3 id="reusable-schema-functions">
-    <a href="#reusable-schema-functions" class="docs-anchor" tabindex="-1" aria-label="Link to Reusable schema functions">Reusable schema functions</a>
+    <a href="#reusable-schema-functions" class="docs-anchor" tabindex="-1" aria-label="Link to Reusable schema functions">可复用模式函数</a>
   </h3>
   <p>将通用规则配置提取为可复用的函数：</p>
 <div class="docs-code">

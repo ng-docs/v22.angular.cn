@@ -400,7 +400,7 @@
 <p>避免使用嵌套的 <code>@defer</code> 块进行级联加载</p>
 
   <h2 id="barrel-files-and-lazy-chunks">
-    <a href="#barrel-files-and-lazy-chunks" class="docs-anchor" tabindex="-1" aria-label="Link to Barrel files and lazy chunks">Barrel files and lazy chunks</a>
+    <a href="#barrel-files-and-lazy-chunks" class="docs-anchor" tabindex="-1" aria-label="Link to Barrel files and lazy chunks">桶文件与惰性块</a>
   </h2>
   <p>If you're using <code>@defer</code> but not seeing a separate lazy chunk in your build output, check how you're importing the deferred component. Importing through a barrel file (<code>index.ts</code>) is a common culprit — bundlers see the barrel as a single module and keep all its exports together, so your component ends up in the main bundle regardless of <code>@defer</code>.</p>
 <div class="docs-code" header="index.ts">
@@ -419,11 +419,11 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  }`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ParentComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>The fix is straightforward — import directly from the component's own file:</p>
+  </div><p>修复很简单——直接从组件自身的文件导入：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeavyComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './heavy.component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>That's enough for the bundler to split it into its own chunk and load it lazily when the trigger fires.</p>
+  </div><p>这足以让打包器将其拆分为独立的块，并在触发器触发时惰性加载它。</p>
 
   <h2 id="best-practices-for-deferring-views">
     <a href="#best-practices-for-deferring-views" class="docs-anchor" tabindex="-1" aria-label="Link to Best practices for deferring views">当你有嵌套的 <code>@defer</code> 块时，它们应该具有不同的触发器，以避免同时加载，这会导致级联请求并可能对页面加载性能产生负面影响。</a>
@@ -441,7 +441,7 @@
 <p>In the event this is necessary, avoid <code>immediate</code>, <code>timer</code>, <code>viewport</code>, and custom <code>when</code> triggers that cause the content to load during the initial page render.</p>
 
   <h3 id="keep-accessibility-in-mind">
-    <a href="#keep-accessibility-in-mind" class="docs-anchor" tabindex="-1" aria-label="Link to Keep accessibility in mind">Keep accessibility in mind</a>
+    <a href="#keep-accessibility-in-mind" class="docs-anchor" tabindex="-1" aria-label="Link to Keep accessibility in mind">注意无障碍性</a>
   </h3>
   <p>When using <code>@defer</code> blocks, consider the impact on users with assistive technologies like screen readers.
 Screen readers that focus on a deferred section will initially read the placeholder or loading content, but may not announce changes when the deferred content loads.</p>

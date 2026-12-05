@@ -302,7 +302,7 @@
 <p><strong><a href="api/core/REQUEST" title="API reference"></a><a href="/api/core/REQUEST"><code>REQUEST</code></a>：</strong>提供对当前请求对象的访问，该对象是 Web API 的 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> 类型。这使您可以访问标头、cookie 和其他请求信息。</p>
 
   <h2 id="providing-platform-specific-implementations">
-    <a href="#providing-platform-specific-implementations" class="docs-anchor" tabindex="-1" aria-label="Link to Providing platform-specific implementations">Providing platform-specific implementations</a>
+    <a href="#providing-platform-specific-implementations" class="docs-anchor" tabindex="-1" aria-label="Link to Providing platform-specific implementations">提供平台特定实现</a>
   </h2>
   <p>When your application needs different behavior on the browser and server, provide separate service implementations for each platform. This approach centralizes platform logic in dedicated services.</p>
 <div class="docs-code">
@@ -328,13 +328,13 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Records the event on the server</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Register the browser implementation in your main application configuration:</p>
+  </div><p>在主应用配置中注册浏览器实现：</p>
 <div class="docs-code" header="app.config.ts">
     <div class="docs-code-header"><h3>app.config.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: AnalyticsService, useClass: BrowserAnalyticsService}],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>Override with the server implementation in your server configuration:</p>
+  </div><p>在服务器配置中用服务器实现覆盖：</p>
 <div class="docs-code" header="app.config.server.ts">
     <div class="docs-code-header"><h3>app.config.server.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> serverConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -674,13 +674,13 @@
       </div>
       
   <h2 id="configuring-a-server">
-    <a href="#configuring-a-server" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring a server">Configuring a server</a>
+    <a href="#configuring-a-server" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring a server">配置服务器</a>
   </h2>
   
   <h3 id="nodejs">
     <a href="#nodejs" class="docs-anchor" tabindex="-1" aria-label="Link to Node.js">Node.js</a>
   </h3>
-  <p>The <code>@angular/ssr/node</code> extends <code>@angular/ssr</code> specifically for Node.js environments. It provides APIs that make it easier to implement server-side rendering within your Node.js application. For a complete list of functions and usage examples, refer to the <a href="api/ssr/node/AngularNodeAppEngine"><code>@angular/ssr/node</code> API reference</a> API reference.</p>
+  <p>The <code>@angular/ssr/node</code> extends <code>@angular/ssr</code> specifically for Node.js environments. It provides APIs that make it easier to implement server-side rendering within your Node.js application. For a complete list of functions and usage examples, refer to the <a href="api/ssr/node/AngularNodeAppEngine"><code>@angular/ssr/node</code> API 参考</a> API reference.</p>
 <div class="docs-code" header="server.ts">
     <div class="docs-code-header"><h3>server.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -714,7 +714,7 @@
   <h3 id="non-nodejs">
     <a href="#non-nodejs" class="docs-anchor" tabindex="-1" aria-label="Link to Non-Node.js">Non-Node.js</a>
   </h3>
-  <p>The <code>@angular/ssr</code> provides essential APIs for server-side rendering your Angular application on platforms other than Node.js. It leverages the standard <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank"><code>已收到包含主体的完整响应。</code></a> objects from the Web API, enabling you to integrate Angular SSR into various server environments. For detailed information and examples, refer to the <a href="api/ssr/AngularAppEngine"><code>@angular/ssr</code> API reference</a>.</p>
+  <p>The <code>@angular/ssr</code> provides essential APIs for server-side rendering your Angular application on platforms other than Node.js. It leverages the standard <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank"><code>已收到包含主体的完整响应。</code></a> objects from the Web API, enabling you to integrate Angular SSR into various server environments. For detailed information and examples, refer to the <a href="api/ssr/AngularAppEngine"><code>@angular/ssr</code> API 参考</a>.</p>
 <div class="docs-code" header="server.ts">
     <div class="docs-code-header"><h3>server.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/ssr/AngularAppEngine">AngularAppEngine</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/ssr/createRequestHandler">createRequestHandler</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

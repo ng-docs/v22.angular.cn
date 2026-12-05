@@ -22,8 +22,8 @@ controls that involve:</p>
 
   <ul class="docs-list">
     <li>复杂的异步逻辑。</li>
-<li>Intricate RxJS operators that are not yet ported.</li>
-<li>Integration with existing third-party libraries.</li>
+<li>尚未移植的复杂 RxJS 操作符。</li>
+<li>与现有第三方库集成。</li>
 
   </ul>
   
@@ -390,7 +390,7 @@ template by accessing the underlying existing controls via <code>.control()</cod
   </div>
     </div>
   <h3 id="accessing-values">
-    <a href="#accessing-values" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing values">Accessing values</a>
+    <a href="#accessing-values" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing values">访问值</a>
   </h3>
   <p>While <a href="/api/forms/signals/compat/compatForm"><code>compatForm</code></a> proxies value access on the <a href="/api/forms/FormControl"><code>FormControl</code></a> level, the full form value preserves the control:</p>
 <div class="docs-code">
@@ -413,7 +413,7 @@ template by accessing the underlying existing controls via <code>.control()</cod
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> formValue</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/compat/extractValue">extractValue</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(form)); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// {email: '', password: 'password'}</span></span></code></pre>
   </div>
   <h2 id="bottom-up-migration">
-    <a href="#bottom-up-migration" class="docs-anchor" tabindex="-1" aria-label="Link to Bottom-up migration">Bottom-up migration</a>
+    <a href="#bottom-up-migration" class="docs-anchor" tabindex="-1" aria-label="Link to Bottom-up migration">自下而上的迁移</a>
   </h2>
   
   <h3 id="integrating-a-signal-form-into-a-formgroup">
@@ -540,7 +540,7 @@ in <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Instead, use disabled rule:</p>
+  </div><p>改用 disabled 规则：</p>
 <div class="docs-code docs-code-prefer">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -607,7 +607,7 @@ intentionally not supported in <a href="/api/forms/signals/compat/SignalFormCont
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="manual-error-selection">
-    <a href="#manual-error-selection" class="docs-anchor" tabindex="-1" aria-label="Link to Manual Error Selection">Manual Error Selection</a>
+    <a href="#manual-error-selection" class="docs-anchor" tabindex="-1" aria-label="Link to Manual Error Selection">手动错误选择</a>
   </h3>
   <p>The <code>setErrors()</code> and <code>markAsPending()</code> methods are not supported. In Signal Forms, errors are derived from validation
 rules and async validation status. If you need to report an error, it should be done declaratively via a validation rule

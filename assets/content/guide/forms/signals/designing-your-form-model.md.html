@@ -14,7 +14,7 @@
     <p>Signal Forms uses a model-driven approach, deriving the form's state and structure directly from the model you provide. Because it serves as the foundation of the entire form, it is important to start with a well-designed form model. This guide explores best practices for designing form models.</p>
 
   <h2 id="form-model-vs-domain-model">
-    <a href="#form-model-vs-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Form model vs domain model">Form model vs domain model</a>
+    <a href="#form-model-vs-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Form model vs domain model">表单模型与领域模型</a>
   </h2>
   <p>Forms are used to collect user input. Your application likely has a domain model used to represent this input in a way that's optimized for business logic or storage. However, this is often <em>different</em> than how we want to model the data in our form.</p>
 <p>The form model represents the raw user input as it appears in the UI. For instance, in a form you might ask a user to pick a date and a time slot for an appointment as separate input fields, even if your domain model represents it as a single JavaScript <code>日期</code> object.</p>
@@ -33,7 +33,7 @@
   </div><p>表单应使用为输入体验量身定制的表单模型，而不是简单地复用领域模型。</p>
 
   <h2 id="form-model-best-practices">
-    <a href="#form-model-best-practices" class="docs-anchor" tabindex="-1" aria-label="Link to Form model best practices">Form model best practices</a>
+    <a href="#form-model-best-practices" class="docs-anchor" tabindex="-1" aria-label="Link to Form model best practices">表单模型最佳实践</a>
   </h2>
   
   <h3 id="use-specific-types">
@@ -42,9 +42,9 @@
   <p>Always define interfaces or types for your models as shown in <a href="/guide/forms/signals/models#using-typescript-types">Using TypeScript types</a>. Explicit types provide better IntelliSense, catch errors at compile time, and serve as documentation for what data the form contains.</p>
 
   <h3 id="initialize-all-fields">
-    <a href="#initialize-all-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Initialize all fields">Initialize all fields</a>
+    <a href="#initialize-all-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Initialize all fields">初始化所有字段</a>
   </h3>
-  <p>Provide initial values for every field in your model:</p>
+  <p>为模型中的每个字段提供初始值：</p>
 <div class="docs-code docs-code-prefer" header="All fields initialized">
     <div class="docs-code-header"><span class="docs-code-header-style ">Prefer</span><h3>All fields initialized</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -59,10 +59,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  title: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Missing description, priority, completed</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Missing initial values mean those fields won't exist in the field tree, making them inaccessible for form interactions.</p>
+  </div><p>缺少初始值意味着这些字段不会存在于字段树中，从而使它们无法进行表单交互。</p>
 
   <h3 id="keep-models-focused">
-    <a href="#keep-models-focused" class="docs-anchor" tabindex="-1" aria-label="Link to Keep models focused">Keep models focused</a>
+    <a href="#keep-models-focused" class="docs-anchor" tabindex="-1" aria-label="Link to Keep models focused">保持模型专注</a>
   </h3>
   <p>每个模型应表示单个表单或一组内聚的相关数据：</p>
 <div class="docs-code docs-code-prefer" header="Focused on a single purpose">
@@ -100,9 +100,9 @@
   </div><p>This structure makes cross-field validation (like checking if <code>newPassword</code> matches <code>confirmPassword</code>) more natural.</p>
 
   <h3 id="match-data-types-to-ui-controls">
-    <a href="#match-data-types-to-ui-controls" class="docs-anchor" tabindex="-1" aria-label="Link to Match data types to UI controls">Match data types to UI controls</a>
+    <a href="#match-data-types-to-ui-controls" class="docs-anchor" tabindex="-1" aria-label="Link to Match data types to UI controls">将数据类型与 UI 控件匹配</a>
   </h3>
-  <p>Properties on your form model should match the data types expected by your UI controls.</p>
+  <p>表单模型上的属性应与 UI 控件期望的数据类型匹配。</p>
 <p>For example, consider a beverage order form with a <code>size</code> field (6, 12, or 24 pack) and a <code>quantity</code> field. The UI uses a dropdown (<code>&lt;select&gt;</code>) for size and a number input (<code>&lt;input type=&quot;number&quot;&gt;</code>) for quantity.</p>
 <p>Although the size options look numeric, <code>&lt;select&gt;</code> elements work with string values, so <code>size</code> should be modeled as a string. An <code>&lt;input type=&quot;number&quot;&gt;</code> on the other hand, does work with numbers, so <code>quantity</code> can be modeled as a number.</p>
 <div class="docs-code docs-code-prefer" header="Appropriate data types for the bound UI controls">
@@ -128,12 +128,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, birthday: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
   </div>
   <h3 id="avoid-models-with-dynamic-structure">
-    <a href="#avoid-models-with-dynamic-structure" class="docs-anchor" tabindex="-1" aria-label="Link to Avoid models with dynamic structure">Avoid models with dynamic structure</a>
+    <a href="#avoid-models-with-dynamic-structure" class="docs-anchor" tabindex="-1" aria-label="Link to Avoid models with dynamic structure">避免使用动态结构的模型</a>
   </h3>
   <p>如果表单模型会根据其值改变形状（对象属性发生变化），则该模型具有动态结构。当模型类型允许具有不同形状的值时会发生这种情况，例如具有不同属性的对象类型的联合，或对象与基本类型的联合。以下部分考察了一些常见场景，在这些场景中动态结构的模型看似诱人，但最终会产生问题。</p>
 
   <h4 id="empty-value-for-a-complex-object">
-    <a href="#empty-value-for-a-complex-object" class="docs-anchor" tabindex="-1" aria-label="Link to Empty value for a complex object">Empty value for a complex object</a>
+    <a href="#empty-value-for-a-complex-object" class="docs-anchor" tabindex="-1" aria-label="Link to Empty value for a complex object">复杂对象的空值</a>
   </h4>
   <p>We often use forms to ask users to enter brand new data, rather than edit existing data in a system. A good example of this is an account creation form. We might model that using the following form model.</p>
 <div class="docs-code">
@@ -169,7 +169,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"createAccountForm.username"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
   </div>
   <h4 id="fields-that-are-conditionally-hidden-or-unavailable">
-    <a href="#fields-that-are-conditionally-hidden-or-unavailable" class="docs-anchor" tabindex="-1" aria-label="Link to Fields that are conditionally hidden or unavailable">Fields that are conditionally hidden or unavailable</a>
+    <a href="#fields-that-are-conditionally-hidden-or-unavailable" class="docs-anchor" tabindex="-1" aria-label="Link to Fields that are conditionally hidden or unavailable">按条件隐藏或不可用的字段</a>
   </h4>
   <p>表单并不总是线性的。你经常需要根据用户先前的输入创建条件路径。一个例子是为用户提供不同付款选项的表单。让我们先想象一下这种表单的 UI 可能是什么样子。</p>
 <div class="docs-code">
@@ -262,7 +262,7 @@
   </div><p>In this case, the <code>recipientEmails</code> array grows and shrinks as the user interacts with the form. While the length of the array is dynamic, the structure of the individual items should be consistent (each item should have the same shape).</p>
 
   <h5 id="fields-that-are-treated-atomically-by-the-ui-control">
-    <a href="#fields-that-are-treated-atomically-by-the-ui-control" class="docs-anchor" tabindex="-1" aria-label="Link to Fields that are treated atomically by the UI control">Fields that are treated atomically by the UI control</a>
+    <a href="#fields-that-are-treated-atomically-by-the-ui-control" class="docs-anchor" tabindex="-1" aria-label="Link to Fields that are treated atomically by the UI control">被 UI 控件视为原子值的字段</a>
   </h5>
   <p>另一种可以接受动态结构的情况是，复杂对象被 UI 控件视为单个原子值。也就是说，控件不会尝试单独绑定或访问它的任何子字段。在这种情况下，控件通过一次性替换整个对象来更新值，而不是修改其内部属性。由于表单结构在这种情况下无关紧要，因此该结构是动态的也是可以接受的。</p>
 <p>For example, consider a user profile form that includes a <code>location</code> field. The location is selected using a complex "location picker" widget (perhaps a map or a search-ahead dropdown) that returns a coordinate object. In the case where the location is not yet selected, or the user chooses not to share their location, the picker indicates the location as <code>null</code>.</p>
@@ -290,7 +290,7 @@
     <a href="#translating-between-form-model-and-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Translating between form model and domain model">Translating between form model and domain model</a>
   </h2>
   <p>鉴于表单模型和领域模型以不同方式表示同一概念，我们需要一种在这些不同表示之间进行转换的方法。当我们想在表单中向用户展示系统中的现有数据时，需要将其从领域模型表示转换为表单模型表示。相反，当我们想保存用户的更改时，需要将数据从表单模型表示转换为领域模型表示。</p>
-<p>Let's imagine that we have a domain model and a form model and we've written some functions to convert between them.</p>
+<p>假设我们有一个领域模型和一个表单模型，并编写了一些函数在它们之间转换。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyDomainModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
@@ -352,7 +352,7 @@
   </div><p>The examples above show a pure derivation of the form model, directly from the domain model. However, in some cases you may wish to do a more advanced diff operation between the new domain model value and the previous domain model and form model values. This can be implemented based on the <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> <a href="/guide/signals/linked-signal#accounting-for-previous-state">previous state</a>.</p>
 
   <h3 id="form-model-to-domain-model">
-    <a href="#form-model-to-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Form model to domain model">Form model to domain model</a>
+    <a href="#form-model-to-domain-model" class="docs-anchor" tabindex="-1" aria-label="Link to Form model to domain model">表单模型到领域模型</a>
   </h3>
   <p>When we're ready to save the user's input back to the system, we need to convert it to the domain model representation. This would typically happen when the user submits the form, or continuously as the user edits for an auto-saving form.</p>
 <p>To save on submit, we can handle the conversion in the <a href="/api/forms/signals/submit"><code>submit</code></a> function.</p>

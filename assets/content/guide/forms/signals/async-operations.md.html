@@ -28,7 +28,7 @@
   <p>Don't use async validation for checks you can perform synchronously on the client. Use synchronous validation rules like <a href="/api/forms/signals/pattern"><code>pattern()</code></a>, <a href="/api/forms/signals/email"><code>email()</code></a>, or <a href="/api/forms/signals/validate"><code>validate()</code></a> for format validation and static rules.</p>
 
   <h2 id="how-async-validation-works">
-    <a href="#how-async-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How async validation works">How async validation works</a>
+    <a href="#how-async-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How async validation works">异步验证如何工作</a>
   </h2>
   <p>Async validation runs only after all synchronous validation passes. While the validation executes, the field's <code>pending()</code> signal returns <code>true</code>. The validation can target errors to specific fields, and pending requests cancel automatically when field values change.</p>
 <p>以下是检查用户名可用性的示例：</p>
@@ -85,11 +85,11 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The validation flow works like this:</p>
+  </div><p>验证流程如下工作：</p>
 
     <ol class="docs-ordered-list">
       <li>User types a value</li>
-<li>Synchronous validation rules run first</li>
+<li>同步验证规则先运行</li>
 <li>如果同步验证失败，则不运行异步验证</li>
 <li>If synchronous validation passes, async validation starts and <code>pending()</code> becomes <code>true</code></li>
 <li>The request completes and <code>pending()</code> becomes <code>false</code></li>
@@ -98,12 +98,12 @@
     </ol>
     
   <h2 id="http-validation-with-validatehttp">
-    <a href="#http-validation-with-validatehttp" class="docs-anchor" tabindex="-1" aria-label="Link to HTTP validation with validateHttp()">HTTP validation with validateHttp()</a>
+    <a href="#http-validation-with-validatehttp" class="docs-anchor" tabindex="-1" aria-label="Link to HTTP validation with validateHttp()">使用 validateHttp() 进行 HTTP 验证</a>
   </h2>
   <p>The <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> function provides the most common form of async validation. Use it when you need to validate against a REST API or any HTTP endpoint.</p>
 
   <h3 id="request-function">
-    <a href="#request-function" class="docs-anchor" tabindex="-1" aria-label="Link to Request function">Request function</a>
+    <a href="#request-function" class="docs-anchor" tabindex="-1" aria-label="Link to Request function">请求函数</a>
   </h3>
   <p>The <code>request</code> function returns either a URL string or an <a href="/api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> object. Return <code>undefined</code> to skip the validation:</p>
 <div class="docs-code">
@@ -159,7 +159,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// prettier-ignore</span></span></code></pre>
   </div>
   <h3 id="success-and-error-handlers">
-    <a href="#success-and-error-handlers" class="docs-anchor" tabindex="-1" aria-label="Link to Success and error handlers">Success and error handlers</a>
+    <a href="#success-and-error-handlers" class="docs-anchor" tabindex="-1" aria-label="Link to Success and error handlers">成功和错误处理程序</a>
   </h3>
   <p>The <code>onSuccess</code> function receives the HTTP response and returns validation errors or <code>undefined</code> for valid values:</p>
 <div class="docs-code">
@@ -172,7 +172,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    message: response.message </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Validation failed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// prettier-ignore</span></span></code></pre>
-  </div><p>Return multiple errors when needed:</p>
+  </div><p>需要时返回多个错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSuccess</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">response</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">usernameTaken</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">profanity</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -435,7 +435,7 @@
 <p>在典型情况下，这对表单提交很重要。当用户单击提交按钮时，聚焦的输入框会失焦，这会在提交处理程序运行之前触碰该字段并刷新其待定的防抖。</p>
 
   <h3 id="commit-only-on-blur">
-    <a href="#commit-only-on-blur" class="docs-anchor" tabindex="-1" aria-label="Link to Commit only on blur">Commit only on blur</a>
+    <a href="#commit-only-on-blur" class="docs-anchor" tabindex="-1" aria-label="Link to Commit only on blur">仅在失焦时提交</a>
   </h3>
   <p>Some fields shouldn't update mid-typing at all, and instead should only update after the user has finished entering a value. For example, if you have a search filter that reapplies on every change or a form that triggers expensive derived state, it is often better for the model to wait until the user finishes typing.</p>
 <p>In these scenarios, pass <code>&#39;blur&#39;</code> instead of a duration to defer all updates until the field becomes touched:</p>
@@ -474,7 +474,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> registrationForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/debounce">debounce</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.username, shorterWhenLonger);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>The <code>abortSignal</code> fires when the field is touched, or when its value changes before the debounce resolves. Resolve the promise on abort so your debouncer releases any pending timers. The framework writes the pending value to the model on touch, and discards it when a newer value arrives. See the <a href="api/forms/signals/debounce"><code>debounce</code> API reference</a> for the full <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a> signature.</p>
+  </div><p>The <code>abortSignal</code> fires when the field is touched, or when its value changes before the debounce resolves. Resolve the promise on abort so your debouncer releases any pending timers. The framework writes the pending value to the model on touch, and discards it when a newer value arrives. See the <a href="api/forms/signals/debounce"><code>debounce</code> API 参考</a> for the full <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a> signature.</p>
 
   <h3 id="debouncing-a-single-async-validator">
     <a href="#debouncing-a-single-async-validator" class="docs-anchor" tabindex="-1" aria-label="Link to Debouncing a single async validator">Debouncing a single async validator</a>
@@ -514,7 +514,7 @@
       <tbody>
         <tr>
 <td><a href="/api/forms/signals/debounce"><code>debounce()</code></a> rule</td>
-<td>Sync validation, derived state, and submission should all wait until the field commits. The whole field shouldn't react mid-typing.</td>
+<td>同步验证、派生状态和提交都应等到字段提交后再进行。整个字段不应在输入过程中响应。</td>
 </tr>
 <tr>
 <td><code>validateHttp({ debounce })</code> or <code>validateAsync({ debounce })</code></td>
@@ -527,7 +527,7 @@
   <p>Both options accept a duration in milliseconds. Their custom-timing callbacks differ: the form-level rule takes a <a href="/api/forms/signals/Debouncer"><code>Debouncer</code></a>, and the validator-level option takes a <a href="/api/core/DebounceTimer"><code>DebounceTimer</code></a> from <code>@angular/core</code>. The two signatures are not interchangeable.</p>
 
   <h2 id="composing-resources-in-async-validation-with-a-factory">
-    <a href="#composing-resources-in-async-validation-with-a-factory" class="docs-anchor" tabindex="-1" aria-label="Link to Composing resources in async validation with a factory">Composing resources in async validation with a factory</a>
+    <a href="#composing-resources-in-async-validation-with-a-factory" class="docs-anchor" tabindex="-1" aria-label="Link to Composing resources in async validation with a factory">使用工厂在异步验证中组合资源</a>
   </h2>
   <p>The built-in <a href="api/forms/signals/validateAsync"><code>debounce</code> option</a> covers throttling, but <a href="/api/forms/signals/validateAsync"><code>validateAsync()</code></a> exposes a deeper composition point: the <code>factory</code> function. The factory receives the params as a signal and returns a resource. Between those two points, you're free to compose whatever you need.</p>
 <p>In its simplest form, a factory wraps a single resource. A username-availability check can live as a method on the component class, and then be wired into <a href="/api/forms/signals/validateAsync"><code>validateAsync</code></a> by reference:</p>
@@ -563,7 +563,7 @@
   </div><p>The <code>params</code> callback returns <code>undefined</code> for short usernames, signaling that validation should skip. With <code>debounce: 300</code> applied, the resource waits until the user pauses typing for 300 ms before acting on each change. It then runs the loader for valid usernames and stays idle once the debounced value settles to <code>undefined</code>.</p>
 
   <h3 id="combining-debounce-with-additional-logic">
-    <a href="#combining-debounce-with-additional-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Combining debounce with additional logic">Combining debounce with additional logic</a>
+    <a href="#combining-debounce-with-additional-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Combining debounce with additional logic">将防抖与其他逻辑结合</a>
   </h3>
   <p>When you need logic beyond a plain duration debounce, use a custom factory to combine debouncing with that logic. A common case is caching validated responses. For example, once the server has confirmed a username, you don't need to ask again on subsequent keystrokes that revisit the same value.</p>
 <div class="docs-code">
@@ -619,7 +619,7 @@
 <li><a href="/api/forms/signals/submit"><code>submit()</code></a> does not wait for it; by default the <code>action</code> runs anyway (see <a href="guide/forms/signals/form-submission#controlling-validation-gating-with-ignorevalidators"><code>ignoreValidators</code></a>)</li>
 
   </ul>
-  <p>Show the pending state in your template to provide feedback:</p>
+  <p>在模板中显示 pending 状态以提供反馈：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loginForm.username"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -681,7 +681,7 @@
   </div><p>This execution order improves performance by reducing server load and catching format errors instantly.</p>
 
   <h3 id="request-cancellation">
-    <a href="#request-cancellation" class="docs-anchor" tabindex="-1" aria-label="Link to Request cancellation">Request cancellation</a>
+    <a href="#request-cancellation" class="docs-anchor" tabindex="-1" aria-label="Link to Request cancellation">请求取消</a>
   </h3>
   <p>When a field value changes, Signal Forms automatically cancels any pending async validation request for that field. This prevents race conditions and ensures validation always reflects the current value. You don't need to implement cancellation logic yourself.</p>
 
@@ -690,7 +690,7 @@
   </h2>
   
   <h3 id="combine-with-synchronous-validation">
-    <a href="#combine-with-synchronous-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Combine with synchronous validation">Combine with synchronous validation</a>
+    <a href="#combine-with-synchronous-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Combine with synchronous validation">与同步验证结合</a>
   </h3>
   <p>在发起异步请求前始终先验证格式。这能立即捕获错误并避免不必要的服务器请求：</p>
 <div class="docs-code">
@@ -721,7 +721,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="skip-validation-when-appropriate">
-    <a href="#skip-validation-when-appropriate" class="docs-anchor" tabindex="-1" aria-label="Link to Skip validation when appropriate">Skip validation when appropriate</a>
+    <a href="#skip-validation-when-appropriate" class="docs-anchor" tabindex="-1" aria-label="Link to Skip validation when appropriate">适当时跳过验证</a>
   </h3>
   <p>Return <code>undefined</code> from the <code>request</code> function to skip validation. Use this to avoid validating empty fields or values that don't meet minimum requirements:</p>
 <div class="docs-code">
@@ -750,9 +750,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="handle-errors-gracefully">
-    <a href="#handle-errors-gracefully" class="docs-anchor" tabindex="-1" aria-label="Link to Handle errors gracefully">Handle errors gracefully</a>
+    <a href="#handle-errors-gracefully" class="docs-anchor" tabindex="-1" aria-label="Link to Handle errors gracefully">优雅地处理错误</a>
   </h3>
-  <p>Provide clear, user-friendly error messages. Log technical details for debugging but show simple messages to users:</p>
+  <p>提供清晰、用户友好的错误消息。为调试记录技术细节，但向用户显示简单的消息：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/signals/validateHttp">validateHttp</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -780,7 +780,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="show-clear-feedback">
-    <a href="#show-clear-feedback" class="docs-anchor" tabindex="-1" aria-label="Link to Show clear feedback">Show clear feedback</a>
+    <a href="#show-clear-feedback" class="docs-anchor" tabindex="-1" aria-label="Link to Show clear feedback">显示清晰的反馈</a>
   </h3>
   <p>Use the <code>pending()</code> signal to show when validation is happening. This helps users understand delays and provides better perceived performance:</p>
 <div class="docs-code">

@@ -16,7 +16,7 @@
 <p>This guide covers the field context API in depth and shows common cross-field patterns. For single-field validation, see the <a href="/guide/forms/signals/validation">Validation guide</a>.</p>
 
   <h2 id="understanding-the-field-context">
-    <a href="#understanding-the-field-context" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding the field context">Understanding the field context</a>
+    <a href="#understanding-the-field-context" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding the field context">理解字段上下文</a>
   </h2>
   <p>Every rule function in signal forms receives a <strong>field context</strong> parameter, which is an object that describes the current field and provides access to the rest of the form.</p>
 <p>There are three properties you can access for the current field:</p>
@@ -35,17 +35,17 @@
         <tr>
 <td><code>value</code></td>
 <td><code>Signal&lt;TValue&gt;</code></td>
-<td>The current field's value as a signal</td>
+<td>当前字段的值（作为信号）</td>
 </tr>
 <tr>
 <td><code>state</code></td>
 <td><code>FieldState&lt;TValue&gt;</code></td>
-<td>The current field's state (such as validity, errors, touched, dirty)</td>
+<td>当前字段的状态（如有效性、错误、touched、dirty）</td>
 </tr>
 <tr>
 <td><code>fieldTree</code></td>
 <td><code>FieldTree&lt;TValue&gt;</code></td>
-<td>The current field's tree, for programmatic access to child fields</td>
+<td>当前字段的树，用于以编程方式访问子字段</td>
 </tr>
 
       </tbody>
@@ -67,7 +67,7 @@
         <tr>
 <td><code>valueOf()</code></td>
 <td><code>(path) =&gt; PValue</code></td>
-<td>Most common. Use when you need another field's raw value for comparisons or calculations.</td>
+<td>最常见。当你需要另一个字段的原始值进行比较或计算时使用。</td>
 </tr>
 <tr>
 <td><code>stateOf()</code></td>
@@ -160,7 +160,7 @@
       </div>
       
   <h3 id="conditional-requirements">
-    <a href="#conditional-requirements" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional requirements">Conditional requirements</a>
+    <a href="#conditional-requirements" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional requirements">条件要求</a>
   </h3>
   <p>在某些表单中，某些字段仅在某些条件下必填。例如，注册表单可能仅在用户选择企业账户类型时才要求填写公司名称：</p>
 <div class="docs-code">
@@ -280,7 +280,7 @@
   <p>Prefer <a href="/api/forms/signals/validate"><code>validate()</code></a> with <code>valueOf()</code> when the error belongs on the field being validated — even if the rule reads from other fields. Reach for <a href="/api/forms/signals/validateTree"><code>validateTree</code></a> when:</p>
 
   <ul class="docs-list">
-    <li>The validation logic is inherently about a group of fields, not any single field</li>
+    <li>验证逻辑本质上是关于一组字段，而非任何单个字段</li>
 <li>The validator needs to return errors targeting different child fields</li>
 
   </ul>

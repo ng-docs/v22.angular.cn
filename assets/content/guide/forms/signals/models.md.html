@@ -24,7 +24,7 @@
 <p>表单模型通过将表单数据集中到单个可写信号中来解决此问题。模型更新时，表单会自动反映这些变化。用户与表单交互时，模型也会相应更新。</p>
 
   <h2 id="creating-models">
-    <a href="#creating-models" class="docs-anchor" tabindex="-1" aria-label="Link to Creating models">Creating models</a>
+    <a href="#creating-models" class="docs-anchor" tabindex="-1" aria-label="Link to Creating models">创建模型</a>
   </h2>
   <p>A form model is a writable signal created with Angular's <a href="/api/core/signal"><code>signal()</code></a> function. The signal holds an object that represents your form's data structure.</p>
 <div class="docs-code">
@@ -52,7 +52,7 @@
 <p>The <code>[formField]</code> directive binds each input element to its corresponding field in the field tree, enabling automatic two-way synchronization between the UI and model.</p>
 
   <h3 id="supported-model-structures">
-    <a href="#supported-model-structures" class="docs-anchor" tabindex="-1" aria-label="Link to Supported model structures">Supported model structures</a>
+    <a href="#supported-model-structures" class="docs-anchor" tabindex="-1" aria-label="Link to Supported model structures">支持的模型结构</a>
   </h3>
   <p>Signal Forms builds the field tree by walking your model. The objects and arrays it walks through (the <strong>structural layer</strong>) must be plain JavaScript objects and arrays. The values at the <strong>leaves</strong> (positions with no nested fields) are usually primitives (strings, numbers, booleans) or <code>null</code>. Native <code>date</code>, <code>month</code>, <code>time</code>, and <code>week</code> inputs also accept <code>日期</code>, and custom controls can accept any value type they understand.</p>
 <div class="docs-code docs-code-prefer" header="Plain structure">
@@ -118,7 +118,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> usernameField</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loginForm.username;</span></span></code></pre>
   </div>
   <h3 id="initializing-all-fields">
-    <a href="#initializing-all-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Initializing all fields">Initializing all fields</a>
+    <a href="#initializing-all-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Initializing all fields">初始化所有字段</a>
   </h3>
   <p>表单模型应为要包含在字段树中的所有字段提供初始值。</p>
 <div class="docs-code docs-code-prefer">
@@ -158,12 +158,12 @@
       <p>Fields set to <code>undefined</code> are excluded from the field tree. A model with <code>{value: undefined}</code> behaves identically to <code>{}</code> - accessing the field returns <code>undefined</code> rather than a <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a>.</p>
 
   <h2 id="reading-model-values">
-    <a href="#reading-model-values" class="docs-anchor" tabindex="-1" aria-label="Link to Reading model values">Reading model values</a>
+    <a href="#reading-model-values" class="docs-anchor" tabindex="-1" aria-label="Link to Reading model values">读取模型值</a>
   </h2>
   <p>You can access form values in two ways: directly from the model signal, or through individual fields. Each approach serves a different purpose.</p>
 
   <h3 id="reading-from-the-model">
-    <a href="#reading-from-the-model" class="docs-anchor" tabindex="-1" aria-label="Link to Reading from the model">Reading from the model</a>
+    <a href="#reading-from-the-model" class="docs-anchor" tabindex="-1" aria-label="Link to Reading from the model">从模型读取</a>
   </h3>
   <p>当你需要完整的表单数据时（例如在表单提交期间），访问模型信号：</p>
 <div class="docs-code">
@@ -175,10 +175,10 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Send to server</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.authService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">login</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(formData);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The model signal returns the entire data object, making it ideal for operations that work with the complete form state.</p>
+  </div><p>模型信号返回整个数据对象，非常适合处理完整表单状态的操作。</p>
 
   <h3 id="reading-from-field-state">
-    <a href="#reading-from-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Reading from field state">Reading from field state</a>
+    <a href="#reading-from-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Reading from field state">从字段状态读取</a>
   </h3>
   <p>Each field in the field tree is a function. Calling a field returns a <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> object containing reactive signals for the field's value, validation status, and interaction state.</p>
 <p>在模板或响应式计算中处理单个字段时访问字段状态：</p>
@@ -248,7 +248,7 @@
   </div><p>These are also known as "field-level updates." They automatically propagate to the model signal and keep both in sync.</p>
 
   <h3 id="example-loading-data-from-an-api">
-    <a href="#example-loading-data-from-an-api" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Loading data from an API">Example: Loading data from an API</a>
+    <a href="#example-loading-data-from-an-api" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Loading data from an API">示例：从 API 加载数据</a>
   </h3>
   <p>一种常见模式是获取数据并填充模型：</p>
 <div class="docs-code">
@@ -272,7 +272,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userModel.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(userData);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The form fields automatically update when the model changes, displaying the fetched data without additional code.</p>
+  </div><p>表单字段在模型变化时自动更新，无需额外代码即可显示获取的数据。</p>
 
   <h3 id="example-synchronizing-to-a-service">
     <a href="#example-synchronizing-to-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Synchronizing to a service">Example: Synchronizing to a service</a>
@@ -313,7 +313,7 @@ update the service's form model when the form fields update the component's form
   <p>The <code>[formField]</code> directive creates automatic two-way synchronization between the model, form state, and UI.</p>
 
   <h3 id="how-data-flows">
-    <a href="#how-data-flows" class="docs-anchor" tabindex="-1" aria-label="Link to How data flows">How data flows</a>
+    <a href="#how-data-flows" class="docs-anchor" tabindex="-1" aria-label="Link to How data flows">数据如何流动</a>
   </h3>
   <p>更改双向流动：</p>
 <p><strong>User input → Model:</strong></p>
@@ -322,14 +322,14 @@ update the service's form model when the form fields update the component's form
       <li>User types in an input element</li>
 <li>The <code>[formField]</code> directive detects the change</li>
 <li>字段状态更新</li>
-<li>Model signal updates</li>
+<li>模型信号更新</li>
 
     </ol>
     <p><strong>Programmatic update → UI:</strong></p>
 
     <ol class="docs-ordered-list">
       <li>Code updates the model with <code>set()</code> or <code>update()</code></li>
-<li>Model signal notifies subscribers</li>
+<li>模型信号通知订阅者</li>
 <li>字段状态更新</li>
 <li>The <code>[formField]</code> directive updates the input element</li>
 
@@ -337,7 +337,7 @@ update the service's form model when the form fields update the component's form
     <p>This synchronization happens automatically. You don't write subscriptions or event handlers to keep the model and UI in sync.</p>
 
   <h3 id="example-both-directions">
-    <a href="#example-both-directions" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Both directions">Example: Both directions</a>
+    <a href="#example-both-directions" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Both directions">示例：双向</a>
   </h3>
   <div class="docs-code">
     
@@ -360,12 +360,12 @@ update the service's form model when the form fields update the component's form
   </div><p>When the user types in the input, <code>userModel().name</code> updates. When the button is clicked, the input value changes to "Bob". No manual synchronization code is required.</p>
 
   <h2 id="model-structure-patterns">
-    <a href="#model-structure-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Model structure patterns">Model structure patterns</a>
+    <a href="#model-structure-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Model structure patterns">模型结构模式</a>
   </h2>
   <p>表单模型可以是扁平对象，也可以包含嵌套对象和数组。你选择的结构会影响访问字段和组织验证的方式。</p>
 
   <h3 id="flat-vs-nested-models">
-    <a href="#flat-vs-nested-models" class="docs-anchor" tabindex="-1" aria-label="Link to Flat vs nested models">Flat vs nested models</a>
+    <a href="#flat-vs-nested-models" class="docs-anchor" tabindex="-1" aria-label="Link to Flat vs nested models">扁平与嵌套模型</a>
   </h3>
   <p>扁平表单模型将所有字段保持在顶层：</p>
 <div class="docs-code">
@@ -379,7 +379,7 @@ update the service's form model when the form fields update the component's form
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  state: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  zip: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>Nested models group related fields:</p>
+  </div><p>嵌套模型对相关字段进行分组：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Nested structure</span></span>
@@ -405,7 +405,7 @@ update the service's form model when the form fields update the component's form
 
   <ul class="docs-list">
     <li>字段形成清晰的概念分组（如地址）</li>
-<li>The grouped data matches your API structure</li>
+<li>分组数据与你的 API 结构匹配</li>
 <li>You want to validate the group as a unit</li>
 
   </ul>
@@ -450,7 +450,7 @@ update the service's form model when the form fields update the component's form
   <h3 id="working-with-arrays">
     <a href="#working-with-arrays" class="docs-anchor" tabindex="-1" aria-label="Link to Working with arrays">Working with arrays</a>
   </h3>
-  <p>Models can include arrays for collections of items:</p>
+  <p>模型可以包含用于项集合的数组：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> orderModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

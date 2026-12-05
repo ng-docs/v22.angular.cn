@@ -57,7 +57,7 @@
   </div><p>In this example, the template checks <code>registrationForm.email().invalid()</code> to determine whether to display an error message.</p>
 
   <h3 id="field-state-signals">
-    <a href="#field-state-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Field state signals">Field state signals</a>
+    <a href="#field-state-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Field state signals">字段状态信号</a>
   </h3>
   <p>The most commonly used signal is <code>value()</code>, a <a href="/api/core/WritableSignal"><code>WritableSignal</code></a> that provides access to the field's current value:</p>
 <div class="docs-code">
@@ -129,7 +129,7 @@
   <p>These signals enable you to build responsive form user experiences that react to user behavior. The sections below explore each category in detail.</p>
 
   <h2 id="validation-state">
-    <a href="#validation-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validation state">Validation state</a>
+    <a href="#validation-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validation state">验证状态</a>
   </h2>
   <p>Validation state signals tell you whether a field is valid and what errors it contains.</p>
 
@@ -138,7 +138,7 @@
       </div>
       
   <h3 id="checking-validity">
-    <a href="#checking-validity" class="docs-anchor" tabindex="-1" aria-label="Link to Checking validity">Checking validity</a>
+    <a href="#checking-validity" class="docs-anchor" tabindex="-1" aria-label="Link to Checking validity">检查有效性</a>
   </h3>
   <p>Use <code>valid()</code> and <code>invalid()</code> to check validation status:</p>
 <div class="docs-code">
@@ -185,7 +185,7 @@
   <p>When checking validity in code, use <code>invalid()</code> instead of <code>!valid()</code> if you want to distinguish between "has errors" and "validation pending." The reason for this is that both <code>valid()</code> and <code>invalid()</code> can be <code>false</code> simultaneously when async validation is pending because the field isn't valid yet since validation not complete and is also isn't invalid since no errors have been found yet.</p>
 
   <h3 id="reading-validation-errors">
-    <a href="#reading-validation-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Reading validation errors">Reading validation errors</a>
+    <a href="#reading-validation-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Reading validation errors">读取验证错误</a>
   </h3>
   <p>Access the array of validation errors with <code>errors()</code>, or an individual error with <code>getError()</code>. Each error object contains:</p>
 
@@ -201,7 +201,7 @@
       <tbody>
         <tr>
 <td><code>kind</code></td>
-<td>The validation rule that failed (such as "required" or "email")</td>
+<td>失败的验证规则（例如 "required" 或 "email"）</td>
 </tr>
 <tr>
 <td><code>message</code></td>
@@ -253,7 +253,7 @@
   </div><p><code>getError()</code> accepts any string for an error's <code>kind</code>, and recognizes build-in validation error kinds (e.g., "required", "email", "minLength").</p>
 
   <h3 id="pending-validation">
-    <a href="#pending-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Pending validation">Pending validation</a>
+    <a href="#pending-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Pending validation">待定验证</a>
   </h3>
   <p>The <code>pending()</code> signal indicates async validation is in progress:</p>
 <div class="docs-code">
@@ -274,12 +274,12 @@
   </div><p>This signal enables you to show loading states while async validation executes.</p>
 
   <h2 id="interaction-state">
-    <a href="#interaction-state" class="docs-anchor" tabindex="-1" aria-label="Link to Interaction state">Interaction state</a>
+    <a href="#interaction-state" class="docs-anchor" tabindex="-1" aria-label="Link to Interaction state">交互状态</a>
   </h2>
-  <p>Interaction state tracks whether users have interacted with fields, enabling patterns like "show errors only after the user has touched a field."</p>
+  <p>交互状态跟踪用户是否与字段交互过，从而实现"仅在用户触碰字段后才显示错误"等模式。</p>
 
   <h3 id="touched-state">
-    <a href="#touched-state" class="docs-anchor" tabindex="-1" aria-label="Link to Touched state">Touched state</a>
+    <a href="#touched-state" class="docs-anchor" tabindex="-1" aria-label="Link to Touched state">touched 状态</a>
   </h3>
   <p>The <code>touched()</code> signal tracks whether a user has focused and then blurred a field, or whether the field has been marked as touched programmatically. Only interactive fields can become touched; hidden, disabled, and readonly fields don't become touched from user interactions or <code>markAsTouched()</code>.</p>
 <p>When you need a section-level action to reveal validation errors within that section, call <code>markAsTouched()</code> on the section field. The default value of <code>skipDescendants</code> is <code>false</code>, so the call marks the section field and each descendant field as touched.</p>
@@ -434,7 +434,7 @@
   <p>可用性状态信号控制字段是否可交互、可编辑或可见。禁用、隐藏和只读字段是非交互的，它们不会影响其父表单的有效性、touched 或 dirty 状态。</p>
 
   <h3 id="disabled-fields">
-    <a href="#disabled-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled fields">Disabled fields</a>
+    <a href="#disabled-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled fields">禁用字段</a>
   </h3>
   <p>The <a href="/api/forms/signals/disabled"><code>disabled()</code></a> signal indicates whether a field accepts user input. Disabled fields appear in the UI but users cannot interact with them.</p>
 <div class="docs-code">
@@ -480,7 +480,7 @@
   <p>Disabled fields don't contribute to the parent form's validation state. Even if a disabled field would be invalid, the parent form can still be valid. The <a href="/api/forms/signals/disabled"><code>disabled()</code></a> state affects interactivity and validation, but does not change the field's value.</p>
 
   <h3 id="hidden-fields">
-    <a href="#hidden-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Hidden fields">Hidden fields</a>
+    <a href="#hidden-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Hidden fields">隐藏字段</a>
   </h3>
   <p>The <a href="/api/forms/signals/hidden"><code>hidden()</code></a> signal indicates whether a field is conditionally hidden. Use <a href="/api/forms/signals/hidden"><code>hidden()</code></a> with <code>@if</code> to show or hide fields based on conditions:</p>
 <div class="docs-code">
@@ -518,7 +518,7 @@
   </div><p>Hidden fields don't participate in validation. If a required field is hidden, it won't prevent form submission. The <a href="/api/forms/signals/hidden"><code>hidden()</code></a> state affects availability and validation, but does not change the field's value.</p>
 
   <h3 id="readonly-fields">
-    <a href="#readonly-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Readonly fields">Readonly fields</a>
+    <a href="#readonly-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Readonly fields">只读字段</a>
   </h3>
   <p>The <a href="/api/forms/signals/readonly"><code>readonly()</code></a> signal indicates whether a field is readonly. Readonly fields display their value but users cannot edit them:</p>
 <div class="docs-code">
@@ -601,12 +601,12 @@
   </div>
   
   <h2 id="form-level-state">
-    <a href="#form-level-state" class="docs-anchor" tabindex="-1" aria-label="Link to Form-level state">Form-level state</a>
+    <a href="#form-level-state" class="docs-anchor" tabindex="-1" aria-label="Link to Form-level state">表单级状态</a>
   </h2>
   <p>The root form is also a field in the field tree. When you call it as a function, it also returns a <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> object that aggregates the state of all child fields.</p>
 
   <h3 id="accessing-form-state">
-    <a href="#accessing-form-state" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing form state">Accessing form state</a>
+    <a href="#accessing-form-state" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing form state">访问表单状态</a>
   </h3>
   <div class="docs-code">
     
@@ -634,7 +634,7 @@
   </div><p>在此示例中，仅当所有子字段均有效时表单才有效。这使你可以根据表单整体有效性启用/禁用提交按钮。</p>
 
   <h3 id="form-level-signals">
-    <a href="#form-level-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Form-level signals">Form-level signals</a>
+    <a href="#form-level-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Form-level signals">表单级信号</a>
   </h3>
   <p>Because the root form is a field, it has the same signals (such as <code>valid()</code>, <code>invalid()</code>, <code>touched()</code>, <code>dirty()</code>, etc.).</p>
 
@@ -679,9 +679,9 @@
   <p><strong>Use form-level state for:</strong></p>
 
   <ul class="docs-list">
-    <li>Submit button enabled/disabled state</li>
+    <li>提交按钮启用/禁用状态</li>
 <li>“保存”按钮状态</li>
-<li>Overall form validity checks</li>
+<li>整体表单有效性检查</li>
 <li>Unsaved changes warnings</li>
 
   </ul>
@@ -690,18 +690,18 @@
   <ul class="docs-list">
     <li>单个字段的错误消息</li>
 <li>字段专属样式</li>
-<li>Per-field validation feedback</li>
+<li>逐字段验证反馈</li>
 <li>条件字段可用性</li>
 
   </ul>
   
   <h2 id="state-propagation">
-    <a href="#state-propagation" class="docs-anchor" tabindex="-1" aria-label="Link to State propagation">State propagation</a>
+    <a href="#state-propagation" class="docs-anchor" tabindex="-1" aria-label="Link to State propagation">状态传播</a>
   </h2>
   <p>字段状态从子字段向上通过父字段组传播到根表单。</p>
 
   <h3 id="how-child-state-affects-parent-forms">
-    <a href="#how-child-state-affects-parent-forms" class="docs-anchor" tabindex="-1" aria-label="Link to How child state affects parent forms">How child state affects parent forms</a>
+    <a href="#how-child-state-affects-parent-forms" class="docs-anchor" tabindex="-1" aria-label="Link to How child state affects parent forms">子状态如何影响父表单</a>
   </h3>
   <p>When a child field becomes invalid, its parent field group becomes invalid, and so does the root form. When a child becomes touched or dirty, the parent field group and root form reflect that change. This aggregation allows you to check validity at any level - field or entire form.</p>
 <div class="docs-code">
@@ -725,7 +725,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// → userForm().invalid() === true</span></span></code></pre>
   </div>
   <h3 id="hidden-disabled-and-readonly-fields">
-    <a href="#hidden-disabled-and-readonly-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Hidden, disabled, and readonly fields">Hidden, disabled, and readonly fields</a>
+    <a href="#hidden-disabled-and-readonly-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Hidden, disabled, and readonly fields">隐藏、禁用和只读字段</a>
   </h3>
   <p>隐藏、禁用和只读字段是非交互的，不会影响父表单状态：</p>
 <div class="docs-code">
@@ -748,9 +748,9 @@
   <p>字段状态信号与 Angular 模板无缝集成，无需手动事件处理即可实现响应式表单用户体验。</p>
 
   <h3 id="conditional-error-display">
-    <a href="#conditional-error-display" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional error display">Conditional error display</a>
+    <a href="#conditional-error-display" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional error display">条件错误显示</a>
   </h3>
-  <p>Show errors only after a user has interacted with a field:</p>
+  <p>仅在用户与字段交互后才显示错误：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -907,7 +907,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="programmatic-state-changes">
-    <a href="#programmatic-state-changes" class="docs-anchor" tabindex="-1" aria-label="Link to Programmatic state changes">Programmatic state changes</a>
+    <a href="#programmatic-state-changes" class="docs-anchor" tabindex="-1" aria-label="Link to Programmatic state changes">程序化状态更改</a>
   </h3>
   <p>While field state typically updates through user interactions (typing, focusing, blurring), you sometimes need to control it programmatically. Common scenarios include form submission and resetting forms.</p>
 
@@ -957,7 +957,7 @@
 <p>You can also submit a form manually, without using the directive, by calling <code>submit(this.registrationForm)</code>. When explicitly calling the <a href="/api/forms/signals/submit"><code>submit</code></a> function like this, you can pass a <a href="/api/forms/signals/FormSubmitOptions"><code>FormSubmitOptions</code></a> to override the default <code>submission</code> logic for the form: <code>submit(this.registrationForm, {action: () =&gt; /* ... */ })</code>.</p>
 
   <h4 id="resetting-forms-after-submission">
-    <a href="#resetting-forms-after-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Resetting forms after submission">Resetting forms after submission</a>
+    <a href="#resetting-forms-after-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Resetting forms after submission">提交后重置表单</a>
   </h4>
   <p>After successfully submitting a form, you may want to return it to its initial state - clearing both user interaction history and field values. The <code>reset()</code> method clears the touched and dirty flags. You can also pass an optional value to <code>reset()</code> to update the model data:</p>
 <div class="docs-code">
@@ -978,7 +978,7 @@
   </div><p>This ensures the form is ready for new input without showing stale error messages or dirty state indicators.</p>
 
   <h2 id="styling-based-on-validation-state">
-    <a href="#styling-based-on-validation-state" class="docs-anchor" tabindex="-1" aria-label="Link to Styling based on validation state">Styling based on validation state</a>
+    <a href="#styling-based-on-validation-state" class="docs-anchor" tabindex="-1" aria-label="Link to Styling based on validation state">基于验证状态的样式</a>
   </h2>
   <p>You can apply custom styles to your form by binding CSS classes based on the validation state:</p>
 <div class="docs-code">
@@ -1023,7 +1023,7 @@
 <p>一个常见用例是改善表单提交的无障碍性：当表单无效时，显示错误消息并自动将焦点移到第一个无效字段，引导用户进行更正。</p>
 
   <h3 id="basic-usage">
-    <a href="#basic-usage" class="docs-anchor" tabindex="-1" aria-label="Link to Basic usage">Basic usage</a>
+    <a href="#basic-usage" class="docs-anchor" tabindex="-1" aria-label="Link to Basic usage">基本用法</a>
   </h3>
   <p>Given a registration form:</p>
 <div class="docs-code">

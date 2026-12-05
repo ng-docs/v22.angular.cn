@@ -21,7 +21,7 @@
     <p>In the <a href="/guide/di/creating-and-using-services">previous guide</a>, you learned how to create services using <code>providedIn: &#39;root&#39;</code>, which handles most common use cases. This guide explores additional patterns for both automatic and manual provider configuration.</p>
 
   <h2 id="automatic-provision-for-non-class-dependencies">
-    <a href="#automatic-provision-for-non-class-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Automatic provision for non-class dependencies">Automatic provision for non-class dependencies</a>
+    <a href="#automatic-provision-for-non-class-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Automatic provision for non-class dependencies">自动提供非类依赖项</a>
   </h2>
   <p>While the <a href="/api/core/Injectable"><code>@Injectable</code></a> decorator with <code>providedIn: &#39;root&#39;</code> works great for services (classes), you might need to provide other types of values globally - like configuration objects, functions, or primitive values. Angular provides <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> for this purpose.</p>
 
@@ -194,7 +194,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="example-creating-component-specific-instances">
-    <a href="#example-creating-component-specific-instances" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Creating component-specific instances">Example: Creating component-specific instances</a>
+    <a href="#example-creating-component-specific-instances" class="docs-anchor" tabindex="-1" aria-label="Link to Example: Creating component-specific instances">示例：创建组件专属实例</a>
   </h3>
   <p>Services with <code>providedIn: &#39;root&#39;</code> can be overridden at the component level. This ties the instance of the service to the life of a component. As a result, when the component gets destroyed, the provided service is also destroyed as well.</p>
 <div class="docs-code">
@@ -218,7 +218,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="injector-hierarchy-in-angular">
-    <a href="#injector-hierarchy-in-angular" class="docs-anchor" tabindex="-1" aria-label="Link to Injector hierarchy in Angular">Injector hierarchy in Angular</a>
+    <a href="#injector-hierarchy-in-angular" class="docs-anchor" tabindex="-1" aria-label="Link to Injector hierarchy in Angular">Angular 中的注入器层次结构</a>
   </h2>
   <p>Angular 的依赖注入系统是分层的。当组件请求依赖项时，Angular 从该组件的注入器开始，沿树向上查找，直到找到该依赖项的提供者。应用树中的每个组件都可以有自己的注入器，这些注入器形成与组件树相对应的层次结构。</p>
 <p>This hierarchy enables:</p>
@@ -281,7 +281,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="provider-configuration-object">
-    <a href="#provider-configuration-object" class="docs-anchor" tabindex="-1" aria-label="Link to Provider configuration object">Provider configuration object</a>
+    <a href="#provider-configuration-object" class="docs-anchor" tabindex="-1" aria-label="Link to Provider configuration object">提供者配置对象</a>
   </h3>
   <p>每个提供者配置对象都有两个主要部分：</p>
 
@@ -300,18 +300,18 @@ graph TD
     </ol>
     
   <h3 id="provider-identifiers">
-    <a href="#provider-identifiers" class="docs-anchor" tabindex="-1" aria-label="Link to Provider identifiers">Provider identifiers</a>
+    <a href="#provider-identifiers" class="docs-anchor" tabindex="-1" aria-label="Link to Provider identifiers">提供者标识符</a>
   </h3>
   <p>Provider identifiers allow Angular's dependency injection (DI) system to retrieve a dependency through a unique ID. You can generate provider identifiers in two ways:</p>
 
     <ol class="docs-ordered-list">
-      <li><a href="#class-names">Class names</a></li>
-<li><a href="#injection-tokens">Injection tokens</a></li>
+      <li><a href="#class-names">类名</a></li>
+<li><a href="#injection-tokens">注入令牌</a></li>
 
     </ol>
     
   <h4 id="class-names">
-    <a href="#class-names" class="docs-anchor" tabindex="-1" aria-label="Link to Class names">Class names</a>
+    <a href="#class-names" class="docs-anchor" tabindex="-1" aria-label="Link to Class names">类名</a>
   </h4>
   <p>Class names use the imported class directly as the identifier:</p>
 <div class="docs-code">
@@ -329,7 +329,7 @@ graph TD
   </div><p>The class serves as both the identifier and the implementation, which is why Angular provides the shorthand <code>providers: [LocalService]</code>.</p>
 
   <h4 id="injection-tokens">
-    <a href="#injection-tokens" class="docs-anchor" tabindex="-1" aria-label="Link to Injection tokens">Injection tokens</a>
+    <a href="#injection-tokens" class="docs-anchor" tabindex="-1" aria-label="Link to Injection tokens">注入令牌</a>
   </h4>
   <p>Angular provides a built-in <a href="api/core/InjectionToken"><code>InjectionToken</code></a> class that creates a unique object reference for injectable values or when you want to provide multiple implementations of the same interface.</p>
 <div class="docs-code" header="/app/tokens.ts">
@@ -358,7 +358,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h4 id="can-typescript-interfaces-be-identifiers-for-injection">
-    <a href="#can-typescript-interfaces-be-identifiers-for-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Can TypeScript interfaces be identifiers for injection?">Can TypeScript interfaces be identifiers for injection?</a>
+    <a href="#can-typescript-interfaces-be-identifiers-for-injection" class="docs-anchor" tabindex="-1" aria-label="Link to Can TypeScript interfaces be identifiers for injection?">TypeScript 接口可以用作注入标识符吗？</a>
   </h4>
   <p>TypeScript interfaces cannot be used for injection because they don't exist at runtime:</p>
 <div class="docs-code">
@@ -390,7 +390,7 @@ graph TD
   </div><p>The InjectionToken provides a runtime value that Angular's DI system can use, while still maintaining type safety through TypeScript's generic type parameter.</p>
 
   <h3 id="provider-value-types">
-    <a href="#provider-value-types" class="docs-anchor" tabindex="-1" aria-label="Link to Provider value types">Provider value types</a>
+    <a href="#provider-value-types" class="docs-anchor" tabindex="-1" aria-label="Link to Provider value types">提供者值类型</a>
   </h3>
   
   <h4 id="useclass">
@@ -417,7 +417,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h4 id="practical-example-logger-substitution">
-    <a href="#practical-example-logger-substitution" class="docs-anchor" tabindex="-1" aria-label="Link to Practical example: Logger substitution">Practical example: Logger substitution</a>
+    <a href="#practical-example-logger-substitution" class="docs-anchor" tabindex="-1" aria-label="Link to Practical example: Logger substitution">实际示例：日志记录器替换</a>
   </h4>
   <p>You can substitute implementations to extend functionality:</p>
 <div class="docs-code">
@@ -480,7 +480,7 @@ graph TD
       </div>
       
   <h4 id="practical-example-application-configuration">
-    <a href="#practical-example-application-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Practical example: Application configuration">Practical example: Application configuration</a>
+    <a href="#practical-example-application-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Practical example: Application configuration">实际示例：应用配置</a>
   </h4>
   <p>A common use case for <code>useValue</code> is providing application configuration:</p>
 <div class="docs-code">
@@ -556,7 +556,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h4 id="practical-example-configuration-based-api-client">
-    <a href="#practical-example-configuration-based-api-client" class="docs-anchor" tabindex="-1" aria-label="Link to Practical example: Configuration-based API client">Practical example: Configuration-based API client</a>
+    <a href="#practical-example-configuration-based-api-client" class="docs-anchor" tabindex="-1" aria-label="Link to Practical example: Configuration-based API client">实际示例：基于配置的 API 客户端</a>
   </h4>
   <p>以下是使用工厂创建带运行时配置的服务的完整示例：</p>
 <div class="docs-code">
@@ -626,7 +626,7 @@ graph TD
       </div>
       
   <h3 id="multiple-providers">
-    <a href="#multiple-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple providers">Multiple providers</a>
+    <a href="#multiple-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple providers">多个提供者</a>
   </h3>
   <p>Use the <code>multi: true</code> flag when multiple providers contribute values to the same token:</p>
 <div class="docs-code">
@@ -646,14 +646,14 @@ graph TD
   <p>Angular 提供多个可注册提供者的层级，每个层级在作用域、生命周期和性能方面都有不同的影响：</p>
 
   <ul class="docs-list">
-    <li><a href="#application-bootstrap"><strong>Application bootstrap</strong></a> - Global singletons available everywhere</li>
+    <li><a href="#application-bootstrap"><strong>应用引导</strong></a> - Global singletons available everywhere</li>
 <li><a href="#component-or-directive-providers"><strong>On an element (component or directive)</strong></a> - Isolated instances for specific component trees</li>
 <li><a href="#route-providers"><strong>路由</strong></a> - Feature-specific services for lazy-loaded modules</li>
 
   </ul>
   
   <h3 id="application-bootstrap">
-    <a href="#application-bootstrap" class="docs-anchor" tabindex="-1" aria-label="Link to Application bootstrap">Application bootstrap</a>
+    <a href="#application-bootstrap" class="docs-anchor" tabindex="-1" aria-label="Link to Application bootstrap">应用引导</a>
   </h3>
   <p>Use application-level providers in <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> when:</p>
 
@@ -677,7 +677,7 @@ graph TD
   </div><p><strong>Benefits:</strong></p>
 
   <ul class="docs-list">
-    <li>Single instance reduces memory usage</li>
+    <li>单实例减少内存占用</li>
 <li>无需额外设置即可在任何地方使用</li>
 <li>更易于管理全局状态</li>
 
@@ -697,14 +697,14 @@ graph TD
   <p>You might want a provider during bootstrap when:</p>
 
   <ul class="docs-list">
-    <li>The provider has side-effects (e.g., installing the client-side router)</li>
-<li>The provider requires configuration (e.g., routes)</li>
+    <li>提供者有副作用（例如安装客户端路由器）</li>
+<li>提供者需要配置（例如路由）</li>
 <li>You're using Angular's <code>provideSomething</code> pattern (e.g., <a href="/api/router/provideRouter"><code>provideRouter</code></a>, <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a>)</li>
 
   </ul>
   
   <h3 id="component-or-directive-providers">
-    <a href="#component-or-directive-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Component or directive providers">Component or directive providers</a>
+    <a href="#component-or-directive-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Component or directive providers">组件或指令提供者</a>
   </h3>
   <p>Use component or directive providers when:</p>
 
@@ -740,15 +740,15 @@ graph TD
   <ul class="docs-list">
     <li>更好的封装与隔离</li>
 <li>更易于单独测试组件</li>
-<li>Multiple instances can coexist with different configurations</li>
+<li>多个实例可以以不同配置共存</li>
 
   </ul>
   <p><strong>Drawbacks:</strong></p>
 
   <ul class="docs-list">
-    <li>New instance created for each component (higher memory usage)</li>
-<li>No shared state between components</li>
-<li>Must be provided wherever needed</li>
+    <li>为每个组件创建新实例（内存占用更高）</li>
+<li>组件之间没有共享状态</li>
+<li>必须在需要的地方提供</li>
 <li>始终与组件或指令打包在同一个 JavaScript 包中，即使该值从未被注入</li>
 
   </ul>
@@ -758,7 +758,7 @@ graph TD
       </div>
       
   <h3 id="route-providers">
-    <a href="#route-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Route providers">Route providers</a>
+    <a href="#route-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Route providers">路由提供者</a>
   </h3>
   <p>Use route-level providers for:</p>
 
@@ -792,7 +792,7 @@ graph TD
 <p>Since these services are instantiated independently of the route’s components, they do not have direct access to route-specific information.</p>
 
   <h2 id="library-author-patterns">
-    <a href="#library-author-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Library author patterns">Library author patterns</a>
+    <a href="#library-author-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Library author patterns">库作者模式</a>
   </h2>
   <p>When creating Angular libraries, you often need to provide flexible configuration options for consumers while maintaining clean APIs. Angular's own libraries demonstrate powerful patterns for achieving this.</p>
 
@@ -840,7 +840,7 @@ graph TD
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="advanced-provider-patterns-with-options">
-    <a href="#advanced-provider-patterns-with-options" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced provider patterns with options">Advanced provider patterns with options</a>
+    <a href="#advanced-provider-patterns-with-options" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced provider patterns with options">带选项的高级提供者模式</a>
   </h3>
   <p>对于更复杂的场景，你可以组合多种配置方法：</p>
 <div class="docs-code" header="/libs/http-client/src/provider.ts">
@@ -954,7 +954,7 @@ graph TD
   <h3 id="why-use-provider-functions-instead-of-direct-configuration">
     <a href="#why-use-provider-functions-instead-of-direct-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Why use provider functions instead of direct configuration?">为什么使用提供者函数而不是直接配置？</a>
   </h3>
-  <p>Provider functions offer several advantages for library authors:</p>
+  <p>提供者函数为库作者提供了多项优势：</p>
 
     <ol class="docs-ordered-list">
       <li><strong>Encapsulation</strong> - Internal tokens and implementation details remain private</li>

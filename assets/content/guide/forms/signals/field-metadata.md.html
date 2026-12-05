@@ -46,14 +46,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>Calling <code>required(path.username)</code> contributes a value to the <a href="/api/forms/signals/REQUIRED"><code>REQUIRED</code></a> metadata key on that field. Reading <code>registrationForm.username().required()</code> returns the accumulated value. The metadata key is the bridge connecting the two.</p>
-<p>Several built-in constraint validators follow this pattern:</p>
+<p>若干内置约束验证器遵循此模式：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
 <th>验证器</th>
-<th>Metadata key</th>
+<th>元数据键</th>
 <th>描述</th>
 <th><a href="/api/forms/signals/FieldState"><code>FieldState</code></a> getter</th>
 </tr>
@@ -118,7 +118,7 @@
     <a href="#when-to-use-custom-metadata" class="docs-anchor" tabindex="-1" aria-label="Link to When to use custom metadata">When to use custom metadata</a>
   </h2>
   <p>When you need reactive data attached to a specific field that built-in state signals like <code>valid()</code>, <a href="/api/forms/signals/disabled"><code>disabled()</code></a>, and <code>touched()</code> do not cover, use <strong>custom metadata</strong>.</p>
-<p>Some examples might include:</p>
+<p>一些示例可能包括：</p>
 
   <ul class="docs-list">
     <li><strong>附加到可复用字段模式的配置。</strong> A currency symbol on a price field, so any template or custom control rendering the field can display it. Or <a href="/api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> and <a href="/api/forms/signals/MAX_DATE"><code>MAX_DATE</code></a> on a date field, read by a reusable range picker.</li>
@@ -129,7 +129,7 @@
   <p>If you find yourself keeping a parallel <code>Map&lt;fieldKey, value&gt;</code> alongside your form to track something per field, that is a sign metadata is the right tool. Metadata stays colocated with the schema, stays reactive, and participates in the field's lifecycle.</p>
 
   <h2 id="creating-a-metadata-key">
-    <a href="#creating-a-metadata-key" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a metadata key">Creating a metadata key</a>
+    <a href="#creating-a-metadata-key" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a metadata key">创建元数据键</a>
   </h2>
   <p>When you want to create a custom key, call <code>createMetadataKey&lt;TWrite&gt;()</code>. The type parameter describes the value your schema rules will contribute.</p>
 <div class="docs-code">
@@ -144,7 +144,7 @@
       </div>
       
   <h2 id="setting-values-from-a-schema">
-    <a href="#setting-values-from-a-schema" class="docs-anchor" tabindex="-1" aria-label="Link to Setting values from a schema">Setting values from a schema</a>
+    <a href="#setting-values-from-a-schema" class="docs-anchor" tabindex="-1" aria-label="Link to Setting values from a schema">从模式设置值</a>
   </h2>
   <p>When you need to register a value for the key on a specific field, use <code>metadata(path, key, logic)</code> inside a schema function.</p>
 <div class="docs-code">
@@ -190,7 +190,7 @@
   </div><p>The logic function receives the field's context, which exposes <code>value</code> as a signal of the field's current value, <code>state</code> as the field's <a href="/api/forms/signals/FieldState"><code>FieldState</code></a>, and methods like <code>valueOf(path)</code> and <code>stateOf(path)</code> for reading other fields in the same form. Any signal the function reads becomes a reactive dependency: when <code>value()</code> changes, the metadata recomputes, and any template reading the key updates.</p>
 
   <h2 id="reading-metadata-from-a-field">
-    <a href="#reading-metadata-from-a-field" class="docs-anchor" tabindex="-1" aria-label="Link to Reading metadata from a field">Reading metadata from a field</a>
+    <a href="#reading-metadata-from-a-field" class="docs-anchor" tabindex="-1" aria-label="Link to Reading metadata from a field">从字段读取元数据</a>
   </h2>
   <p><code>hasMetadata(key)</code> returns <code>true</code> if any schema rule registered the key on this field. <code>state.metadata(key)</code> returns <code>undefined</code> when no rule has registered the key, and a signal of the current reduced value otherwise.</p>
 <div class="docs-code">
@@ -208,7 +208,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)?.();</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// message: string | undefined</span></span></code></pre>
-  </div><p>Or, when the rule is guaranteed to have registered, drop the optional chain and assert:</p>
+  </div><p>或者，当规则保证已注册时，去掉可选链并断言：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
@@ -249,7 +249,7 @@
   </div><p>Notice the two type parameters on <code>createMetadataKey&lt;TWrite, TAcc&gt;</code>: the first is the type each rule contributes, the second is the type the reducer produces. With <code>list()</code>, rules contribute a <code>string</code> and the field reads back a <code>string[]</code>.</p>
 
   <h3 id="built-in-reducers">
-    <a href="#built-in-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in reducers">Built-in reducers</a>
+    <a href="#built-in-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in reducers">内置 reducer</a>
   </h3>
   <p>Angular provides six built-in reducers on the <a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a> namespace. <code>override()</code> has two forms with slightly different semantics, listed separately in the table:</p>
 
@@ -286,25 +286,25 @@
 <tr>
 <td><a href="/api/forms/signals/min"><code>min()</code></a></td>
 <td><code>number | undefined</code></td>
-<td>Keeps the smallest contributed number</td>
+<td>保留贡献的最小数字</td>
 <td><code>undefined</code></td>
 </tr>
 <tr>
 <td><a href="/api/forms/signals/max"><code>max()</code></a></td>
 <td><code>number | undefined</code></td>
-<td>Keeps the largest contributed number</td>
+<td>保留贡献的最大数字</td>
 <td><code>undefined</code></td>
 </tr>
 <tr>
 <td><code>override()</code></td>
 <td><code>T | undefined</code></td>
-<td>Last contribution replaces previous (the default)</td>
+<td>最后一次贡献替换之前的（默认）</td>
 <td><code>undefined</code></td>
 </tr>
 <tr>
 <td><code>override(fn)</code></td>
 <td><code>T</code></td>
-<td>Same, but with a provided initial value</td>
+<td>相同，但提供了初始值</td>
 <td><code>fn()</code></td>
 </tr>
 
@@ -314,7 +314,7 @@
   <p><code>list()</code> is the only built-in reducer whose item type is wider than its accumulator's element type. A rule may contribute <code>undefined</code> and the reducer will silently drop it. This is how the built-in <a href="/api/forms/signals/PATTERN"><code>PATTERN</code></a> key handles dynamic <a href="/api/forms/signals/pattern"><code>pattern()</code></a> rules whose logic function returns <code>undefined</code>: the <code>undefined</code> contribution is skipped rather than included in the final regex list.</p>
 
   <h3 id="how-built-in-validator-keys-use-reducers">
-    <a href="#how-built-in-validator-keys-use-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to How built-in validator keys use reducers">How built-in validator keys use reducers</a>
+    <a href="#how-built-in-validator-keys-use-reducers" class="docs-anchor" tabindex="-1" aria-label="Link to How built-in validator keys use reducers">内置验证器键如何使用 reducer</a>
   </h3>
   <p>While <a href="/api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> and <a href="/api/forms/signals/MetadataReducer#max"><code>MetadataReducer.max()</code></a> are reducers, you may be surprised to learn that they are not validators. <a href="/api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> picks the smallest contribution to a key, while the <a href="/api/forms/signals/min"><code>min()</code></a> validator enforces a lower bound on a field's value. They share a name but solve different problems.</p>
 <p>The built-in constraint keys pick their reducers based on what "strictest" means for the constraint, which is often the opposite of what the key's name suggests:</p>

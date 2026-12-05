@@ -25,10 +25,10 @@
   <h2 id="creating-a-basic-custom-control">
     <a href="#creating-a-basic-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a basic custom control">Creating a basic custom control</a>
   </h2>
-  <p>Let's start with a minimal implementation and add features as needed.</p>
+  <p>我们从最小实现开始，按需添加功能。</p>
 
   <h3 id="minimal-input-control">
-    <a href="#minimal-input-control" class="docs-anchor" tabindex="-1" aria-label="Link to Minimal input control">Minimal input control</a>
+    <a href="#minimal-input-control" class="docs-anchor" tabindex="-1" aria-label="Link to Minimal input control">最小输入控件</a>
   </h3>
   <p>A basic custom input only needs to implement the <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> interface and define the required <code>value</code> model signal.</p>
 <div class="docs-code">
@@ -55,7 +55,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="minimal-checkbox-control">
-    <a href="#minimal-checkbox-control" class="docs-anchor" tabindex="-1" aria-label="Link to Minimal checkbox control">Minimal checkbox control</a>
+    <a href="#minimal-checkbox-control" class="docs-anchor" tabindex="-1" aria-label="Link to Minimal checkbox control">最小复选框控件</a>
   </h3>
   <p>复选框样式的控件需要两样东西：</p>
 
@@ -135,7 +135,7 @@
   <h2 id="understanding-control-interfaces">
     <a href="#understanding-control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding control interfaces">Understanding control interfaces</a>
   </h2>
-  <p>Now that you've seen custom controls in action, let's explore how they integrate with Signal Forms.</p>
+  <p>既然你已经了解了自定义控件的实际应用，让我们探索它们如何与 Signal 表单集成。</p>
 
   <h3 id="control-interfaces">
     <a href="#control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Control interfaces">Control interfaces</a>
@@ -173,13 +173,13 @@
       </div>
       
   <h3 id="optional-state-properties">
-    <a href="#optional-state-properties" class="docs-anchor" tabindex="-1" aria-label="Link to Optional state properties">Optional state properties</a>
+    <a href="#optional-state-properties" class="docs-anchor" tabindex="-1" aria-label="Link to Optional state properties">可选状态属性</a>
   </h3>
   <p>Both <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a> and <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> extend <a href="/api/forms/signals/FormUiControl"><code>FormUiControl</code></a> - a base interface that provides optional properties for integrating with form state.</p>
 <p>所有属性都是可选的，只实现控件需要的内容。</p>
 
   <h4 id="interaction-state">
-    <a href="#interaction-state" class="docs-anchor" tabindex="-1" aria-label="Link to Interaction state">Interaction state</a>
+    <a href="#interaction-state" class="docs-anchor" tabindex="-1" aria-label="Link to Interaction state">交互状态</a>
   </h4>
   <p>Track when users interact with your control:</p>
 
@@ -207,7 +207,7 @@
   </div>
   
   <h4 id="validation-state">
-    <a href="#validation-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validation state">Validation state</a>
+    <a href="#validation-state" class="docs-anchor" tabindex="-1" aria-label="Link to Validation state">验证状态</a>
   </h4>
   <p>向用户显示验证反馈：</p>
 
@@ -259,7 +259,7 @@
 </tr>
 <tr>
 <td><code>disabledReasons</code></td>
-<td>Reasons why the field is disabled</td>
+<td>字段被禁用的原因</td>
 </tr>
 <tr>
 <td><code>readonly</code></td>
@@ -281,7 +281,7 @@
   <h4 id="validation-constraints">
     <a href="#validation-constraints" class="docs-anchor" tabindex="-1" aria-label="Link to Validation constraints">验证约束</a>
   </h4>
-  <p>Receive validation constraint values from the form:</p>
+  <p>从表单接收验证约束值：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -307,11 +307,11 @@
 </tr>
 <tr>
 <td><code>minLength</code></td>
-<td>Minimum string length (undefined if no constraint)</td>
+<td>最小字符串长度（无约束时为 undefined）</td>
 </tr>
 <tr>
 <td><code>maxLength</code></td>
-<td>Maximum string length (undefined if no constraint)</td>
+<td>最大字符串长度（无约束时为 undefined）</td>
 </tr>
 <tr>
 <td><code>pattern</code></td>
@@ -338,16 +338,16 @@
       <tbody>
         <tr>
 <td><code>name</code></td>
-<td>The field's name attribute (which is unique across forms and apps)</td>
+<td>字段的 name 特性（在表单和应用中唯一）</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>The "<a href="#adding-state-signals">Adding state signals</a>" section below shows how to implement these properties in your controls.</p>
+  <p>The "<a href="#adding-state-signals">添加状态信号</a>" section below shows how to implement these properties in your controls.</p>
 
   <h3 id="how-the-formfield-directive-works">
-    <a href="#how-the-formfield-directive-works" class="docs-anchor" tabindex="-1" aria-label="Link to How the FormField directive works">How the FormField directive works</a>
+    <a href="#how-the-formfield-directive-works" class="docs-anchor" tabindex="-1" aria-label="Link to How the FormField directive works">FormField 指令如何工作</a>
   </h3>
   <p>The <code>[formField]</code> directive detects which interface your control implements and automatically binds the appropriate signals:</p>
 <div class="docs-code">
@@ -392,7 +392,7 @@
     </ol>
     
   <h2 id="adding-state-signals">
-    <a href="#adding-state-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Adding state signals">Adding state signals</a>
+    <a href="#adding-state-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Adding state signals">添加状态信号</a>
   </h2>
   <p>The minimal controls shown above work, but they don't respond to form state. You can add optional input signals to make your controls react to disabled state, display validation errors, and track user interaction.</p>
 <p>以下是实现常见状态属性的综合示例：</p>

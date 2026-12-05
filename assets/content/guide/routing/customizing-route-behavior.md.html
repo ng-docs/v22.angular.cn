@@ -131,7 +131,7 @@
   </div><p>描述</p>
 
   <h3 id="configure-trailing-slash-handling">
-    <a href="#configure-trailing-slash-handling" class="docs-anchor" tabindex="-1" aria-label="Link to Configure trailing slash handling">Configure trailing slash handling</a>
+    <a href="#configure-trailing-slash-handling" class="docs-anchor" tabindex="-1" aria-label="Link to Configure trailing slash handling">配置尾部斜杠处理</a>
   </h3>
   <p>By default, the <a href="/api/common/Location"><code>Location</code></a> service strips trailing slashes from URLs on read.</p>
 <p>You can configure the <a href="/api/common/Location"><code>Location</code></a> service to force a trailing slash on all URLs written to the browser by providing the <a href="/api/common/TrailingSlashPathLocationStrategy"><code>TrailingSlashPathLocationStrategy</code></a> in your application.</p>
@@ -287,7 +287,7 @@
       </div>
       
   <h3 id="manually-destroying-detached-route-handles">
-    <a href="#manually-destroying-detached-route-handles" class="docs-anchor" tabindex="-1" aria-label="Link to Manually destroying detached route handles">Manually destroying detached route handles</a>
+    <a href="#manually-destroying-detached-route-handles" class="docs-anchor" tabindex="-1" aria-label="Link to Manually destroying detached route handles">手动销毁分离的路由句柄</a>
   </h3>
   <p>When implementing a custom <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a>, you may need to manually destroy a <a href="/api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> if you decide to discard it without reattaching it. For example, if your strategy has a cache size limit or expires handles after a certain time, you must ensure the component and its state are properly destroyed to avoid memory leaks.</p>
 <p>Since <a href="/api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> is an opaque type, you cannot call a destroy method directly on it. Instead, use the <a href="/api/router/destroyDetachedRouteHandle"><code>destroyDetachedRouteHandle</code></a> function provided by the Router.</p>
@@ -568,7 +568,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="implementing-version-based-routing">
-    <a href="#implementing-version-based-routing" class="docs-anchor" tabindex="-1" aria-label="Link to Implementing version-based routing">Implementing version-based routing</a>
+    <a href="#implementing-version-based-routing" class="docs-anchor" tabindex="-1" aria-label="Link to Implementing version-based routing">实现基于版本的路由</a>
   </h3>
   <p>Consider an API documentation site that needs to route based on version numbers in the URL. Different versions might have different component structures or feature sets:</p>
 <div class="docs-code">
@@ -641,9 +641,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="locale-aware-routing">
-    <a href="#locale-aware-routing" class="docs-anchor" tabindex="-1" aria-label="Link to Locale-aware routing">Locale-aware routing</a>
+    <a href="#locale-aware-routing" class="docs-anchor" tabindex="-1" aria-label="Link to Locale-aware routing">语言环境感知路由</a>
   </h3>
-  <p>International applications often encode locale information in URLs. A custom matcher can extract locale codes and route to appropriate components while making the locale available as a parameter:</p>
+  <p>国际化应用常常在 URL 中编码语言环境信息。自定义匹配器可以提取语言代码并路由到适当的组件，同时将语言环境作为参数提供：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Supported locales</span></span>
@@ -676,7 +676,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="complex-business-logic-matching">
-    <a href="#complex-business-logic-matching" class="docs-anchor" tabindex="-1" aria-label="Link to Complex business logic matching">Complex business logic matching</a>
+    <a href="#complex-business-logic-matching" class="docs-anchor" tabindex="-1" aria-label="Link to Complex business logic matching">复杂业务逻辑匹配</a>
   </h3>
   <p>Custom matchers excel at implementing business rules that would be awkward to express in path patterns. Consider an e-commerce site where product URLs follow different patterns based on product type:</p>
 <div class="docs-code">
@@ -724,12 +724,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="performance-considerations-for-custom-matchers">
-    <a href="#performance-considerations-for-custom-matchers" class="docs-anchor" tabindex="-1" aria-label="Link to Performance considerations for custom matchers">Performance considerations for custom matchers</a>
+    <a href="#performance-considerations-for-custom-matchers" class="docs-anchor" tabindex="-1" aria-label="Link to Performance considerations for custom matchers">自定义匹配器的性能注意事项</a>
   </h3>
   <p>Custom matchers run for every navigation attempt until a match is found. As a result, complex matching logic can impact navigation performance, especially in applications with many routes. Keep matchers focused and efficient:</p>
 
   <ul class="docs-list">
-    <li>Return early when a match is impossible</li>
+    <li>不可能匹配时提前返回</li>
 <li>避免 API 调用或复杂正则表达式等昂贵操作</li>
 <li>Consider caching results for repeated URL patterns</li>
 

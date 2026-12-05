@@ -119,16 +119,16 @@
   </div><p>Once the <code>action</code> function succeeds or returns an error, the <code>submitting()</code> signal automatically resets back to <code>false</code>.</p>
 
   <h2 id="managing-submission-errors">
-    <a href="#managing-submission-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Managing submission errors">Managing submission errors</a>
+    <a href="#managing-submission-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Managing submission errors">管理提交错误</a>
   </h2>
   
   <h3 id="server-errors">
-    <a href="#server-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Server errors">Server errors</a>
+    <a href="#server-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Server errors">服务器错误</a>
   </h3>
   <p>When your <code>action</code> function communicates with a server, the server may return errors that need to appear on specific fields. Return these errors from the <code>action</code> to route them to their target fields.</p>
 
   <h4 id="errors-on-the-submitted-field">
-    <a href="#errors-on-the-submitted-field" class="docs-anchor" tabindex="-1" aria-label="Link to Errors on the submitted field">Errors on the submitted field</a>
+    <a href="#errors-on-the-submitted-field" class="docs-anchor" tabindex="-1" aria-label="Link to Errors on the submitted field">已提交字段上的错误</a>
   </h4>
   <p>By default, errors returned from the <code>action</code> are assigned to the submitted field (the field tree you passed to <a href="/api/forms/signals/submit"><code>submit()</code></a>):</p>
 <div class="docs-code">
@@ -141,7 +141,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h4 id="errors-on-specific-fields">
-    <a href="#errors-on-specific-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Errors on specific fields">Errors on specific fields</a>
+    <a href="#errors-on-specific-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Errors on specific fields">特定字段上的错误</a>
   </h4>
   <p>When you want to route an error to a specific field, include a <code>fieldTree</code> property pointing to that field:</p>
 <div class="docs-code">
@@ -154,7 +154,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h4 id="multiple-errors">
-    <a href="#multiple-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple errors">Multiple errors</a>
+    <a href="#multiple-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple errors">多个错误</a>
   </h4>
   <p>When you want to report errors on multiple fields, return an array:</p>
 <div class="docs-code">
@@ -171,7 +171,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h3 id="auto-clearing-submission-errors">
-    <a href="#auto-clearing-submission-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Auto-clearing submission errors">Auto-clearing submission errors</a>
+    <a href="#auto-clearing-submission-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Auto-clearing submission errors">自动清除提交错误</a>
   </h3>
   <p>Submission errors clear automatically when the user edits the field. If the <code>action</code> returns an error on the email field, that error disappears as soon as the user changes the email value.</p>
 <p>This differs from validation errors, which recompute reactively. Validation rules run again on each change and may produce the same error. Submission errors are one-time results from the server — once cleared, they do not reappear unless the form is submitted again.</p>
@@ -223,11 +223,11 @@
       <tbody>
         <tr>
 <td><code>&#39;pending&#39;</code></td>
-<td>Submit if no validators have failed, even if some are pending (default)</td>
+<td>如果没有验证器失败则提交，即使有些处于待定状态（默认）</td>
 </tr>
 <tr>
 <td><code>&#39;none&#39;</code></td>
-<td>Submit only if all validators pass — pending validators block submission</td>
+<td>仅当所有验证器通过时才提交——待定的验证器会阻止提交</td>
 </tr>
 <tr>
 <td><code>&#39;all&#39;</code></td>
@@ -310,7 +310,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="handling-side-effects">
-    <a href="#handling-side-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Handling side effects">Handling side effects</a>
+    <a href="#handling-side-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Handling side effects">处理副作用</a>
   </h2>
   <p>The <a href="/api/forms/signals/submit"><code>submit()</code></a> function returns a <code>Promise&lt;boolean&gt;</code> — <code>true</code> when the action completes without errors, <code>false</code> when validation fails, the action returns errors, or a submission is already in progress. If the action throws, the promise rejects. Use this to trigger side effects like navigation or notifications.</p>
 <div class="docs-code">
@@ -349,7 +349,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="concurrent-submissions">
-    <a href="#concurrent-submissions" class="docs-anchor" tabindex="-1" aria-label="Link to Concurrent submissions">Concurrent submissions</a>
+    <a href="#concurrent-submissions" class="docs-anchor" tabindex="-1" aria-label="Link to Concurrent submissions">并发提交</a>
   </h2>
   <p>When a submission is in progress, subsequent calls to <a href="/api/forms/signals/submit"><code>submit()</code></a> for the same form or any of its descendants return <code>false</code> immediately without running the action. This prevents duplicate submissions and side effects if a user triggers the submit action multiple times quickly.</p>
 

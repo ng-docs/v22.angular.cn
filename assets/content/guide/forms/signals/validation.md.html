@@ -173,12 +173,12 @@
   </div>
     </div>
   <h2 id="validation-basics">
-    <a href="#validation-basics" class="docs-anchor" tabindex="-1" aria-label="Link to Validation basics">Validation basics</a>
+    <a href="#validation-basics" class="docs-anchor" tabindex="-1" aria-label="Link to Validation basics">验证基础</a>
   </h2>
   <p>Validation in Signal Forms is defined through a schema function passed as the second argument to <a href="/api/forms/signals/form"><code>form()</code></a>.</p>
 
   <h3 id="the-schema-function">
-    <a href="#the-schema-function" class="docs-anchor" tabindex="-1" aria-label="Link to The schema function">The schema function</a>
+    <a href="#the-schema-function" class="docs-anchor" tabindex="-1" aria-label="Link to The schema function">模式函数</a>
   </h3>
   <p>The schema function receives a <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> object that lets you define your validation rules:</p>
 <div class="docs-code" path="adev/src/content/examples/signal-forms/src/login-validation-complete/app/app.ts" visiblelines="29,30,31,32,33,34" header="app.ts">
@@ -237,7 +237,7 @@
       </div>
       
   <h3 id="how-validation-works">
-    <a href="#how-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How validation works">How validation works</a>
+    <a href="#how-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How validation works">验证如何工作</a>
   </h3>
   <p>Validation in Signal Forms follows this pattern:</p>
 
@@ -281,7 +281,7 @@
       <p>To style controls based on validation state, bind classes to field state signals (see <a href="guide/forms/signals/field-state-management#conditional-error-display">字段状态管理</a>) or configure automatic status classes (see <a href="guide/forms/signals/migration#automatic-status-classes">自动状态类</a>).</p>
 
   <h2 id="built-in-validation-rules">
-    <a href="#built-in-validation-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in validation rules">Built-in validation rules</a>
+    <a href="#built-in-validation-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Built-in validation rules">内置验证规则</a>
   </h2>
   <p>Signal Forms provides validation rules for common validation scenarios. All built-in validation rules accept an options object for custom error messages and conditional logic.</p>
 
@@ -595,8 +595,8 @@ in form controls and clear native numeric controls.</li>
     <table>
       <thead>
         <tr>
-<th>Pattern Type</th>
-<th>Regular Expression</th>
+<th>模式类型</th>
+<th>正则表达式</th>
 <th>示例</th>
 </tr>
 
@@ -608,7 +608,7 @@ in form controls and clear native numeric controls.</li>
 <td>555-123-4567</td>
 </tr>
 <tr>
-<td>Postal code (US)</td>
+<td>邮政编码（美国）</td>
 <td><code>/^\d{5}$/</code></td>
 <td>12345</td>
 </tr>
@@ -675,7 +675,7 @@ in form controls and clear native numeric controls.</li>
       </div>
       
   <h3 id="error-structure">
-    <a href="#error-structure" class="docs-anchor" tabindex="-1" aria-label="Link to Error structure">Error structure</a>
+    <a href="#error-structure" class="docs-anchor" tabindex="-1" aria-label="Link to Error structure">错误结构</a>
   </h3>
   <p>每个验证错误对象都包含以下属性：</p>
 
@@ -691,7 +691,7 @@ in form controls and clear native numeric controls.</li>
       <tbody>
         <tr>
 <td><code>kind</code></td>
-<td>The validation rule that failed (e.g., "required", "email", "minLength")</td>
+<td>失败的验证规则（例如 "required"、"email"、"minLength"）</td>
 </tr>
 <tr>
 <td><code>message</code></td>
@@ -751,7 +751,7 @@ in form controls and clear native numeric controls.</li>
   </div><p>自定义消息应清晰、具体，并告诉用户如何解决问题。不要使用"无效输入"，而应使用"出于安全考虑，密码至少需要 12 个字符"。</p>
 
   <h3 id="multiple-errors-per-field">
-    <a href="#multiple-errors-per-field" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple errors per field">Multiple errors per field</a>
+    <a href="#multiple-errors-per-field" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple errors per field">每个字段多个错误</a>
   </h3>
   <p>When a field has multiple validation rules, each validation rule runs independently and can produce an error:</p>
 <div class="docs-code">
@@ -781,7 +781,7 @@ in form controls and clear native numeric controls.</li>
     <table>
       <thead>
         <tr>
-<th>Return Value</th>
+<th>返回值</th>
 <th>含义</th>
 </tr>
 
@@ -848,17 +848,17 @@ in form controls and clear native numeric controls.</li>
         <tr>
 <td><code>value</code></td>
 <td>Signal</td>
-<td>Signal containing the current field value</td>
+<td>包含当前字段值的信号</td>
 </tr>
 <tr>
 <td><code>state</code></td>
 <td>FieldState</td>
-<td>The field state reference</td>
+<td>字段状态引用</td>
 </tr>
 <tr>
 <td><code>fieldTree</code></td>
 <td>FieldTree</td>
-<td>The field tree reference</td>
+<td>字段树引用</td>
 </tr>
 <tr>
 <td><code>valueOf()</code></td>
@@ -878,7 +878,7 @@ in form controls and clear native numeric controls.</li>
 <tr>
 <td><code>pathKeys</code></td>
 <td>Signal</td>
-<td>Path keys from root to current field</td>
+<td>从根到当前字段的路径键</td>
 </tr>
 
       </tbody>
@@ -928,7 +928,7 @@ in form controls and clear native numeric controls.</li>
   </div><p>The <a href="/api/forms/signals/validateTree"><code>validateTree()</code></a> validator function receives the same <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a> object as <a href="/api/forms/signals/validate"><code>validate()</code></a>.</p>
 
   <h3 id="reusable-validation-rules">
-    <a href="#reusable-validation-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Reusable validation rules">Reusable validation rules</a>
+    <a href="#reusable-validation-rules" class="docs-anchor" tabindex="-1" aria-label="Link to Reusable validation rules">可复用验证规则</a>
   </h3>
   <p>Create reusable validation rule functions by wrapping <a href="/api/forms/signals/validate"><code>validate()</code></a>:</p>
 <div class="docs-code">
@@ -1101,12 +1101,12 @@ in form controls and clear native numeric controls.</li>
 <li>Maps the successful response to a validation error or <code>null</code> using <code>onSuccess</code></li>
 <li>Handles request failures (network errors, HTTP errors) using <code>onError</code></li>
 <li>Sets <code>pending()</code> to <code>true</code> while the request is in progress</li>
-<li>Only runs after all synchronous validation rules pass</li>
+<li>仅在所有同步验证规则通过后运行</li>
 
     </ol>
     
   <h3 id="pending-state">
-    <a href="#pending-state" class="docs-anchor" tabindex="-1" aria-label="Link to Pending state">Pending state</a>
+    <a href="#pending-state" class="docs-anchor" tabindex="-1" aria-label="Link to Pending state">pending 状态</a>
   </h3>
   <p>While async validation runs, the field's <code>pending()</code> signal returns <code>true</code>. Use this to show loading indicators:</p>
 <div class="docs-code">
@@ -1138,7 +1138,7 @@ in form controls and clear native numeric controls.</li>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="dynamic-schemas">
-    <a href="#dynamic-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Dynamic schemas">Dynamic schemas</a>
+    <a href="#dynamic-schemas" class="docs-anchor" tabindex="-1" aria-label="Link to Dynamic schemas">动态模式</a>
   </h3>
   <p>Instead of a static schema, you can pass a function that returns the schema. The validation then updates automatically when the signals read by the function change.</p>
 <div class="docs-code">

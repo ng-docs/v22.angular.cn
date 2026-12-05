@@ -14,11 +14,11 @@
     <p>This error occurs when you attempt to retrieve a service from an injector that has already been destroyed. This typically happens when code tries to access dependencies after a component, directive, or module has been destroyed.</p>
 
   <h2 id="common-scenarios">
-    <a href="#common-scenarios" class="docs-anchor" tabindex="-1" aria-label="Link to Common scenarios">Common scenarios</a>
+    <a href="#common-scenarios" class="docs-anchor" tabindex="-1" aria-label="Link to Common scenarios">常见场景</a>
   </h2>
   
   <h3 id="accessing-services-in-callbacks-after-destruction">
-    <a href="#accessing-services-in-callbacks-after-destruction" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing services in callbacks after destruction">Accessing services in callbacks after destruction</a>
+    <a href="#accessing-services-in-callbacks-after-destruction" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing services in callbacks after destruction">销毁后回调中访问服务</a>
   </h3>
   <p>When a component is destroyed, its injector is also destroyed. If an async callback later tries to access services, this error occurs:</p>
 <div class="docs-code">
@@ -37,9 +37,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="accessing-services-after-unsubscribing">
-    <a href="#accessing-services-after-unsubscribing" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing services after unsubscribing">Accessing services after unsubscribing</a>
+    <a href="#accessing-services-after-unsubscribing" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing services after unsubscribing">取消订阅后访问服务</a>
   </h3>
-  <p>Similar issues occur with observables if cleanup happens in the wrong order:</p>
+  <p>如果清理顺序错误，可观察对象也会出现类似问题：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>

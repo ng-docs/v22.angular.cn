@@ -15,7 +15,7 @@
 <p>This guide uses <a href="https://vitest.dev/" target="_blank">Vitest</a>, which Angular CLI projects include by default. For more on testing setup, see the <a href="guide/testing#set-up-for-testing">testing overview guide</a>.</p>
 
   <h2 id="testing-a-service">
-    <a href="#testing-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Testing a service">Testing a service</a>
+    <a href="#testing-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Testing a service">测试服务</a>
   </h2>
   <p>Consider a <code>Calculator</code> service that performs basic arithmetic:</p>
 <div class="docs-code" header="calculator.ts">
@@ -59,7 +59,7 @@
   </div><p>In the example above, the <code>beforeEach</code> block injects a fresh instance of the service before every test. This ensures each test runs in isolation with no leaked state from previous tests.</p>
 
   <h2 id="testing-services-with-dependencies">
-    <a href="#testing-services-with-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Testing services with dependencies">Testing services with dependencies</a>
+    <a href="#testing-services-with-dependencies" class="docs-anchor" tabindex="-1" aria-label="Link to Testing services with dependencies">测试带依赖项的服务</a>
   </h2>
   <p>Most services depend on other services to run properly. By default, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> provides the real implementations of these dependencies, which means your tests exercise the actual code paths your application uses. Sometimes, however, a dependency may be complex, slow, or unpredictable. In those cases, you can substitute it with a controlled replacement.</p>
 <p>Consider an <code>OrderTotal</code> service that relies on a <code>TaxCalculator</code> to compute the final price of an order:</p>
@@ -89,7 +89,7 @@
   </div><p>In this example, <code>OrderTotal</code> uses <code>inject()</code> to request <code>TaxCalculator</code> from Angular's dependency injection system. By default, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> provides the real <code>TaxCalculator</code> which is perfect for simple calculations like this. However, if <code>TaxCalculator</code> involved complex logic, network requests, or unpredictable results, you might want to substitute it with a controlled replacement.</p>
 
   <h3 id="replacing-a-dependency-with-a-stub">
-    <a href="#replacing-a-dependency-with-a-stub" class="docs-anchor" tabindex="-1" aria-label="Link to Replacing a dependency with a stub">Replacing a dependency with a stub</a>
+    <a href="#replacing-a-dependency-with-a-stub" class="docs-anchor" tabindex="-1" aria-label="Link to Replacing a dependency with a stub">用桩替换依赖项</a>
   </h3>
   <p>桩（stub）是一种用返回可预测值的对象或方法来替换依赖项或方法的方式，可让测试结果更易于验证。</p>
 <p>To test <code>OrderTotal</code> without relying on the real <code>TaxCalculator</code>, you can provide a stub in the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration.</p>

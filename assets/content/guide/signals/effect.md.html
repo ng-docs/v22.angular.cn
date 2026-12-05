@@ -32,7 +32,7 @@
       </div>
       
   <ul class="docs-list">
-    <li>Logging signal values, either for analytics or as a debugging tool.</li>
+    <li>记录信号值，用于分析或作为调试工具。</li>
 <li>Keeping data in sync with different kinds of storage: <code>window.localStorage</code>, session storage, cookies, etc.</li>
 <li>添加无法用模板语法表达的自定义 DOM 行为。</li>
 <li>Performing custom rendering to a <code>&lt;canvas&gt;</code> element, charting library, or other third party UI library.</li>
@@ -82,7 +82,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="execution-of-effects">
-    <a href="#execution-of-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Execution of effects">Execution of effects</a>
+    <a href="#execution-of-effects" class="docs-anchor" tabindex="-1" aria-label="Link to Execution of effects">effect 的执行</a>
   </h2>
   <p>Angular 根据 effect 创建时的上下文为其隐式定义两种行为。</p>
 <p>A "View Effect" is an <a href="/api/core/effect"><code>effect</code></a> created in the context of a component instantiation. This includes effects created by services that are tied to component injectors.<br>
@@ -129,7 +129,7 @@ Effects might start long-running operations, which you should cancel if the effe
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h2 id="side-effects-on-dom-elements">
-    <a href="#side-effects-on-dom-elements" class="docs-anchor" tabindex="-1" aria-label="Link to Side effects on DOM elements">Side effects on DOM elements</a>
+    <a href="#side-effects-on-dom-elements" class="docs-anchor" tabindex="-1" aria-label="Link to Side effects on DOM elements">DOM 元素上的副作用</a>
   </h2>
   <p>The <a href="/api/core/effect"><code>effect</code></a> function is a general-purpose tool for running code in reaction to signal changes. However, it runs <em>before</em> the Angular updates the DOM. In some situations, you may need to manually inspect or modify the DOM, or integrate a 3rd-party library that requires direct DOM access.</p>
 <p>For these situations, you can use <a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a>. It functions like <a href="/api/core/effect"><code>effect</code></a>, but runs after Angular has finished rendering and committed its changes to the DOM.</p>
@@ -162,11 +162,11 @@ Effects might start long-running operations, which you should cancel if the effe
       </div>
       
   <h3 id="render-phases">
-    <a href="#render-phases" class="docs-anchor" tabindex="-1" aria-label="Link to Render phases">Render phases</a>
+    <a href="#render-phases" class="docs-anchor" tabindex="-1" aria-label="Link to Render phases">渲染阶段</a>
   </h3>
   <p>Accessing the DOM and mutating it can impact the performance of your application, for example by triggering too many unnecessary <a href="https://developer.mozilla.org/en-US/docs/Glossary/Reflow" target="_blank">reflows</a>.</p>
 <p>To optimize those operations, <a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a> offers four phases to group the callbacks and execute them in an optimized order.</p>
-<p>The phases are:</p>
+<p>阶段包括：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -222,7 +222,7 @@ Effects might start long-running operations, which you should cancel if the effe
       </div>
       
   <h4 id="phase-executions">
-    <a href="#phase-executions" class="docs-anchor" tabindex="-1" aria-label="Link to Phase executions">Phase executions</a>
+    <a href="#phase-executions" class="docs-anchor" tabindex="-1" aria-label="Link to Phase executions">阶段执行</a>
   </h4>
   <p>The <code>earlyRead</code> phase callback receives only the cleanup function. Each subsequent phase receives the return value of the previous phase's callback as a Signal. You can use this to coordinate work across phases.</p>
 <p>effect 按以下阶段顺序运行：</p>
@@ -242,7 +242,7 @@ Effects might start long-running operations, which you should cancel if the effe
   <p>Each phase provides a cleanup callback function as argument. The cleanup callbacks are executed when the <a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a> is destroyed or before re-running phase effects.</p>
 
   <h3 id="server-side-rendering-caveats">
-    <a href="#server-side-rendering-caveats" class="docs-anchor" tabindex="-1" aria-label="Link to Server-side rendering caveats">Server-side rendering caveats</a>
+    <a href="#server-side-rendering-caveats" class="docs-anchor" tabindex="-1" aria-label="Link to Server-side rendering caveats">服务器端渲染注意事项</a>
   </h3>
   <p><a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a>, similarly to <a href="/api/core/afterNextRender"><code>afterNextRender</code></a>/<a href="/api/core/afterEveryRender"><code>afterEveryRender</code></a>, only runs on the client.</p>
 

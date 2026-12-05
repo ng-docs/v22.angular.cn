@@ -14,7 +14,7 @@
     <p>Angular 提供三种构建表单的方法：Signal 表单、响应式表单和模板驱动表单。每种方法在状态管理、验证和数据流方面都有不同的模式。本指南帮助你理解差异并为项目选择合适的方法。</p>
 
   <h2 id="quick-comparison">
-    <a href="#quick-comparison" class="docs-anchor" tabindex="-1" aria-label="Link to Quick comparison">Quick comparison</a>
+    <a href="#quick-comparison" class="docs-anchor" tabindex="-1" aria-label="Link to Quick comparison">快速比较</a>
   </h2>
   
   <div class="docs-table docs-scroll-track-transparent">
@@ -30,7 +30,7 @@
       </thead>
       <tbody>
         <tr>
-<td>Source of truth</td>
+<td>真实来源</td>
 <td>User-defined writable signal model</td>
 <td><a href="/api/forms/FormControl"><code>FormControl</code></a>/<a href="/api/forms/FormGroup"><code>FormGroup</code></a></td>
 <td>User model in component</td>
@@ -43,30 +43,30 @@
 </tr>
 <tr>
 <td>Validation</td>
-<td>Schema with path-based validators</td>
-<td>List of validators passed to Controls</td>
+<td>带基于路径验证器的模式</td>
+<td>传递给控件的验证器列表</td>
 <td>Directive-based</td>
 </tr>
 <tr>
-<td>State management</td>
+<td>状态管理</td>
 <td>Signal-based</td>
 <td>Observable-based</td>
 <td>Angular-managed</td>
 </tr>
 <tr>
 <td>Setup</td>
-<td>Signal + schema function</td>
+<td>Signal + 模式函数</td>
 <td>FormControl 树</td>
 <td>NgModel in template</td>
 </tr>
 <tr>
 <td>最适合</td>
-<td>Signal-based apps</td>
+<td>基于信号的应用</td>
 <td>复杂表单</td>
-<td>Simple forms</td>
+<td>简单表单</td>
 </tr>
 <tr>
-<td>Learning curve</td>
+<td>学习曲线</td>
 <td>中等</td>
 <td>Medium-High</td>
 <td>Low</td>
@@ -83,9 +83,9 @@
   </div>
   
   <h2 id="by-example-login-form">
-    <a href="#by-example-login-form" class="docs-anchor" tabindex="-1" aria-label="Link to By example: Login form">By example: Login form</a>
+    <a href="#by-example-login-form" class="docs-anchor" tabindex="-1" aria-label="Link to By example: Login form">示例：登录表单</a>
   </h2>
-  <p>The best way to understand the differences is to see the same form implemented in all three approaches.</p>
+  <p>理解差异的最佳方式是查看用这三种方法实现的同一个表单。</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code" path="adev/src/content/examples/signal-forms/src/comparison/app/signal-forms.ts" header="Signal forms">
     <div class="docs-code-header"><h3>Signal forms</h3></div>
@@ -299,28 +299,28 @@
   <h3 id="where-your-form-data-lives">
     <a href="#where-your-form-data-lives" class="docs-anchor" tabindex="-1" aria-label="Link to Where your form data lives">Where your form data lives</a>
   </h3>
-  <p>The most fundamental difference is where each approach considers the "source of truth" for form values.</p>
-<p>Signal Forms stores data in a writable signal. When you need the current form values, you call the signal:</p>
+  <p>最根本的区别在于每种方法认为表单值的"真实来源"在哪里。</p>
+<p>Signal 表单将数据存储在可写信号中。当你需要当前表单值时，调用该信号：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> credentials</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">loginModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// { email: '...', password: '...' }</span></span></code></pre>
   </div><p>This keeps your form data in a single reactive container that automatically notifies Angular when values change. The form structure mirrors your data model exactly.</p>
-<p>Reactive Forms stores data inside FormControl and FormGroup instances. You access values through the form hierarchy:</p>
+<p>响应式表单将数据存储在 FormControl 和 FormGroup 实例中。你通过表单层次结构访问值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> credentials</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginForm.value; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// { email: '...', password: '...' }</span></span></code></pre>
   </div><p>This separates form state management from your component's data model. The form structure is explicit but requires more setup code.</p>
-<p>Template-driven Forms stores data in component properties. You access values directly:</p>
+<p>模板驱动表单将数据存储在组件属性中。你直接访问值：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> credentials</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {email: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.email, password: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.password};</span></span></code></pre>
   </div><p>This is the most direct approach but requires manually assembling values when you need them. Angular manages form state through directives in the template.</p>
 
   <h3 id="how-validation-works">
-    <a href="#how-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How validation works">How validation works</a>
+    <a href="#how-validation-works" class="docs-anchor" tabindex="-1" aria-label="Link to How validation works">验证如何工作</a>
   </h3>
   <p>每种方法定义验证规则的方式不同，这会影响验证逻辑的位置和维护方式。</p>
-<p>Signal Forms uses a schema function where you bind validators to field paths:</p>
+<p>Signal 表单使用模式函数，在其中将验证器绑定到字段路径：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">fieldPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -328,14 +328,14 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(fieldPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>所有验证规则都集中在一处。模式函数在表单创建时运行一次，验证器在字段值变化时自动执行。错误消息是验证定义的一部分。</p>
-<p>Reactive Forms attaches validators when creating controls:</p>
+<p>响应式表单在创建控件时附加验证器：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  email: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.email]),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>Validators are tied to individual controls in the form structure. This distributes validation across your form definition. Error messages typically live in your template.</p>
-<p>Template-driven Forms uses directive attributes in the template:</p>
+<p>模板驱动表单在模板中使用指令特性：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> required</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -345,14 +345,14 @@
     <a href="#type-safety-and-autocomplete" class="docs-anchor" tabindex="-1" aria-label="Link to Type safety and autocomplete">Type safety and autocomplete</a>
   </h3>
   <p>TypeScript integration differs significantly between approaches, affecting how much the compiler helps you avoid errors.</p>
-<p>Signal Forms infers types from your model structure:</p>
+<p>Signal 表单从模型结构推断类型：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> loginModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({email: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, password: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> loginForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(loginModel);</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// TypeScript knows: loginForm.email exists and returns FieldState&lt;string&gt;</span></span></code></pre>
   </div><p>You define your data shape once in the signal, and TypeScript automatically knows what fields exist and their types. Accessing <code>loginForm.username</code> (which doesn't exist) produces a type error.</p>
-<p>Reactive Forms requires explicit type annotations with typed forms:</p>
+<p>响应式表单在使用类型化表单时需要显式类型注解：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> loginForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -361,7 +361,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// TypeScript knows: loginForm.controls.email is FormControl&lt;string&gt;</span></span></code></pre>
   </div><p>You specify types for each control individually. TypeScript validates your form structure, but you maintain type information separately from your data model.</p>
-<p>Template-driven Forms offers minimal type safety:</p>
+<p>模板驱动表单提供最低限度的类型安全：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">email </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -370,7 +370,7 @@
   </div><p>TypeScript understands your component properties but has no knowledge of form structure or validation. You lose compile-time checking for form operations.</p>
 
   <h2 id="choose-your-approach">
-    <a href="#choose-your-approach" class="docs-anchor" tabindex="-1" aria-label="Link to Choose your approach">Choose your approach</a>
+    <a href="#choose-your-approach" class="docs-anchor" tabindex="-1" aria-label="Link to Choose your approach">选择你的方法</a>
   </h2>
   
   <h3 id="use-signal-forms-if">
@@ -380,7 +380,7 @@
   <ul class="docs-list">
     <li>You're building new signal-based applications (Angular v22+)</li>
 <li>You want type safety inferred from your model structure</li>
-<li>Schema-based validation appeals to you</li>
+<li>你倾向于基于模式的验证</li>
 <li>Your team is familiar with signals</li>
 
   </ul>

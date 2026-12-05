@@ -22,13 +22,13 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Cannot read properties of undefined (reading 'ɵcmp')</span></span></code></pre>
   </div>
   <h2 id="common-causes">
-    <a href="#common-causes" class="docs-anchor" tabindex="-1" aria-label="Link to Common Causes">Common Causes</a>
+    <a href="#common-causes" class="docs-anchor" tabindex="-1" aria-label="Link to Common Causes">常见原因</a>
   </h2>
   
   <h3 id="mutual-component-imports">
-    <a href="#mutual-component-imports" class="docs-anchor" tabindex="-1" aria-label="Link to Mutual Component Imports">Mutual Component Imports</a>
+    <a href="#mutual-component-imports" class="docs-anchor" tabindex="-1" aria-label="Link to Mutual Component Imports">组件相互导入</a>
   </h3>
-  <p>The most common cause is when two components import each other:</p>
+  <p>最常见的原因是两个组件相互导入：</p>
 <div class="docs-code" header="parent.ts">
     <div class="docs-code-header"><h3>parent.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -53,7 +53,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
   <h3 id="indirect-circular-references">
-    <a href="#indirect-circular-references" class="docs-anchor" tabindex="-1" aria-label="Link to Indirect Circular References">Indirect Circular References</a>
+    <a href="#indirect-circular-references" class="docs-anchor" tabindex="-1" aria-label="Link to Indirect Circular References">间接循环引用</a>
   </h3>
   <p>循环依赖也可能通过中间文件产生：</p>
 <div class="docs-code">
@@ -61,13 +61,13 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>ComponentA -&gt; ComponentB -&gt; ComponentC -&gt; ComponentA</span></span></code></pre>
   </div>
   <h2 id="resolving-the-error">
-    <a href="#resolving-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Resolving the error">Resolving the error</a>
+    <a href="#resolving-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Resolving the error">解决错误</a>
   </h2>
   
   <h3 id="refactor-shared-logic">
-    <a href="#refactor-shared-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Refactor shared logic">Refactor shared logic</a>
+    <a href="#refactor-shared-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Refactor shared logic">重构共享逻辑</a>
   </h3>
-  <p>Move shared functionality to a separate file that doesn't import either component:</p>
+  <p>将共享功能移到不导入任一组件单独文件：</p>
 <div class="docs-code" header="shared.service.ts">
     <div class="docs-code-header"><h3>shared.service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -87,7 +87,7 @@
   </div><p>Type-only imports are erased at compile time and don't contribute to runtime circular dependencies.</p>
 
   <h3 id="restructure-component-hierarchy">
-    <a href="#restructure-component-hierarchy" class="docs-anchor" tabindex="-1" aria-label="Link to Restructure component hierarchy">Restructure component hierarchy</a>
+    <a href="#restructure-component-hierarchy" class="docs-anchor" tabindex="-1" aria-label="Link to Restructure component hierarchy">重构组件层次结构</a>
   </h3>
   <p>考虑循环依赖是否表明存在设计问题。通常，将共享功能提取到第三个组件或服务中是最简洁的解决方案。</p>
 

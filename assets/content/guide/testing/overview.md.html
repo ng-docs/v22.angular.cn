@@ -18,7 +18,7 @@
       </div>
       
   <h2 id="set-up-for-testing">
-    <a href="#set-up-for-testing" class="docs-anchor" tabindex="-1" aria-label="Link to Set up for testing">Set up for testing</a>
+    <a href="#set-up-for-testing" class="docs-anchor" tabindex="-1" aria-label="Link to Set up for testing">为测试做准备</a>
   </h2>
   <p>The Angular CLI downloads and installs everything you need to test an Angular application with the <a href="https://vitest.dev" target="_blank">Vitest testing framework</a>. New projects include <code>vitest</code> and <code>jsdom</code> by default.</p>
 <p>Vitest runs your unit tests in a Node.js environment. To simulate the browser's DOM, Vitest uses a library called <code>jsdom</code>. This allows for faster test execution by avoiding the overhead of launching a browser. You can swap <code>jsdom</code> for an alternative like <code>happy-dom</code> by installing it and uninstalling <code>jsdom</code>. Currently, <code>jsdom</code> and <code>happy-dom</code> are the supported DOM emulation libraries.</p>
@@ -27,7 +27,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span></span></code></pre>
   </div><p>The <code>ng test</code> command builds the application in <em>watch mode</em> and launches the <a href="https://vitest.dev" target="_blank">Vitest test runner</a>.</p>
-<p>The console output looks like this:</p>
+<p>控制台输出如下所示：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">✓</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> src/app/app.spec.ts</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (2)</span></span>
@@ -45,7 +45,7 @@
   <p>The Angular CLI handles most of the Vitest configuration for you. You can customize the test behavior by modifying the <code>test</code> target options in your <code>angular.json</code> file.</p>
 
   <h3 id="angularjson-options">
-    <a href="#angularjson-options" class="docs-anchor" tabindex="-1" aria-label="Link to Angular.json options">Angular.json options</a>
+    <a href="#angularjson-options" class="docs-anchor" tabindex="-1" aria-label="Link to Angular.json options">Angular.json 选项</a>
   </h3>
   
   <ul class="docs-list">
@@ -54,12 +54,12 @@
 <li><code>setupFiles</code>: A list of paths to global setup files (e.g., polyfills or global mocks) that are executed before your tests.</li>
 <li><code>providersFile</code>: The path to a file that exports a default array of Angular providers for the test environment. This is useful for setting up global test providers which are injected into your tests.</li>
 <li><code>coverage</code>: A boolean to enable or disable code coverage reporting. Defaults to <code>false</code>.</li>
-<li><code>browsers</code>: An array of browser names to run tests in a real browser (e.g., <code>[&quot;chromium&quot;]</code>). Requires a browser provider to be installed. See the <a href="#running-tests-in-a-browser">Running tests in a browser</a> section for more details.</li>
+<li><code>browsers</code>: An array of browser names to run tests in a real browser (e.g., <code>[&quot;chromium&quot;]</code>). Requires a browser provider to be installed. See the <a href="#running-tests-in-a-browser">在浏览器中运行测试</a> section for more details.</li>
 
   </ul>
   
   <h3 id="global-test-setup-and-providers">
-    <a href="#global-test-setup-and-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Global test setup and providers">Global test setup and providers</a>
+    <a href="#global-test-setup-and-providers" class="docs-anchor" tabindex="-1" aria-label="Link to Global test setup and providers">全局测试设置与提供者</a>
   </h3>
   <p>The <code>setupFiles</code> and <code>providersFile</code> options are particularly useful for managing global test configuration.</p>
 <p>For example, you could create a <code>src/test-providers.ts</code> file to provide <a href="/api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting</code></a> to all your tests:</p>
@@ -94,7 +94,7 @@
       </div>
       
   <h3 id="advanced-vitest-configuration">
-    <a href="#advanced-vitest-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced Vitest configuration">Advanced Vitest configuration</a>
+    <a href="#advanced-vitest-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced Vitest configuration">高级 Vitest 配置</a>
   </h3>
   <p>For advanced use cases, you can provide a custom Vitest configuration file using the <code>runnerConfig</code> option in <code>angular.json</code>.</p>
 
@@ -135,7 +135,7 @@
 <p>For more detailed information, see the <a href="guide/testing/code-coverage">Code coverage guide</a>.</p>
 
   <h2 id="running-tests-in-a-browser">
-    <a href="#running-tests-in-a-browser" class="docs-anchor" tabindex="-1" aria-label="Link to Running tests in a browser">Running tests in a browser</a>
+    <a href="#running-tests-in-a-browser" class="docs-anchor" tabindex="-1" aria-label="Link to Running tests in a browser">在浏览器中运行测试</a>
   </h2>
   <p>While the default Node.js environment is faster for most unit tests, you can also run your tests in a real browser. This is useful for tests that rely on browser-specific APIs (like rendering) or for debugging.</p>
 <p>To run tests in a browser, you must first install a browser provider. Read more about Vitest's browser mode in the <a href="https://vitest.dev/guide/browser" target="_blank">official documentation</a>.</p>
@@ -213,7 +213,7 @@
   </div>
     </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> For more advanced browser-specific configuration, see the <a href="#advanced-vitest-configuration">Advanced Vitest configuration</a> section.</p>
+        <p><strong>HELPFUL:</strong> For more advanced browser-specific configuration, see the <a href="#advanced-vitest-configuration">高级 Vitest 配置</a> section.</p>
       </div>
       
   <h2 id="other-test-frameworks">
