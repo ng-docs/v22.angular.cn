@@ -55,7 +55,7 @@
   <p>在许多情况下，<a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 可能只记录错误，并允许应用程序继续运行。然而，在测试中，你几乎总是希望暴露这些错误。Angular 的 <a href="/api/core/testing/TestBed"><code>TestBed</code></a> 会重新抛出意外错误，以确保框架捕获的错误不会被无意中遗漏或忽略。在极少数情况下，测试可能专门旨在确保错误不会导致应用程序无响应或崩溃。在这些情况下，你可以通过 <a href="/api/core/testing/TestBed#configureTestingModule({rethrowApplicationErrors: false})"><code>TestBed.configureTestingModule({rethrowApplicationErrors: false})</code></a> 来配置 <a href="/api/core/testing/TestBed"><code>TestBed</code></a>，使其<em>不</em>重新抛出应用错误。</p>
 
   <h3 id="errors-thrown-while-your-app-is-still-starting-up">
-    <a href="#errors-thrown-while-your-app-is-still-starting-up" class="docs-anchor" tabindex="-1" aria-label="Link to Errors thrown while your app is still starting up">Errors thrown while your app is still starting up</a>
+    <a href="#errors-thrown-while-your-app-is-still-starting-up" class="docs-anchor" tabindex="-1" aria-label="Link to Errors thrown while your app is still starting up">应用仍在启动时抛出的错误</a>
   </h3>
   <p>有一个短暂的时刻，Angular 还无法将错误发送到你的 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>：即当它仍在创建应用的根模块或根组件时。Angular 需要该根实例存在，才能查找你提供的 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a>，因此在此之前抛出的错误无处可去。它会像普通的未捕获错误一样处理，而不是通过 <a href="/api/core/ErrorHandler"><code>ErrorHandler</code></a> 报告。</p>
 <p>你最可能在使用 <a href="guide/elements">Angular 元素</a>时遇到这种情况。如果在其标签已存在于页面时定义自定义元素，浏览器会立即升级它，作为该早期启动工作的一部分运行组件的构造函数和 <code>ngOnInit</code>。在那里抛出的任何错误都可能被遗漏丢失。</p>

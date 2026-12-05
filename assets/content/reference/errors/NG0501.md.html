@@ -14,7 +14,7 @@
     <p>此错误与 <a href="errors/NG0500">错误 NG0500</a> 类似，但它表示 Angular 的水合过程预期在 DOM 的特定位置有更多同级节点，却没有找到。请查看 <a href="errors/NG0500">错误 NG0500</a> 页面，了解与直接操作 DOM 相关的原因。</p>
 
   <h2 id="a-common-cause-conditional-content-that-differs-between-server-and-client">
-    <a href="#a-common-cause-conditional-content-that-differs-between-server-and-client" class="docs-anchor" tabindex="-1" aria-label="Link to A common cause: conditional content that differs between server and client">A common cause: conditional content that differs between server and client</a>
+    <a href="#a-common-cause-conditional-content-that-differs-between-server-and-client" class="docs-anchor" tabindex="-1" aria-label="Link to A common cause: conditional content that differs between server and client">常见原因：服务器与客户端之间的条件内容不同</a>
   </h2>
   <p>除了直接操作 DOM 之外，当 <code>@if</code> 或 <code>@for</code> 中的内容在服务器上的渲染结果与客户端 hydration 时不同，也常常会出现此错误。如果服务器将某个条件渲染为 <code>true</code>（或包含更多条目的列表），但客户端在 hydration 运行时将其视为 <code>false</code>（或更短的列表），客户端最终期望的兄弟节点就会少于服务器实际发送的数量。于是 hydration 在遍历兄弟节点时失败。</p>
 <p>这种情况常见于值来自 <a href="/api/core/input"><code>input()</code></a>，但不是直接使用该输入（或通过 <a href="/api/core/computed"><code>computed()</code></a>），而是在 <code>ngOnInit()</code> 或构造函数中一次性将其复制到普通的 <a href="/api/core/signal"><code>signal()</code></a> 中：</p>

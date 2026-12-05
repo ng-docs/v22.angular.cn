@@ -492,7 +492,7 @@
   <p><code>@angular/ssr</code> 为在 Node.js 以外的平台上进行 Angular 应用程序的服务器端渲染提供了必要的 API。它利用 Web API 的标准 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> 和 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank"><code>Response</code></a> 对象，使您能够将 Angular SSR 集成到各种服务器环境中。有关详细信息和示例，请参阅 <a href="api/ssr/AngularAppEngine"><code>@angular/ssr</code> API 参考</a>。</p>
 
   <h3 id="configuring-the-response-body-size-limit">
-    <a href="#configuring-the-response-body-size-limit" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring the response body size limit">Configuring the response body size limit</a>
+    <a href="#configuring-the-response-body-size-limit" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring the response body size limit">配置响应主体大小限制</a>
   </h3>
   <p>在服务端渲染期间，当 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 使用默认 fetch 后端时，Angular 会将每个响应体限制为 1 MB。该限制可防止服务器在渲染期间缓冲意外巨大的响应。如果响应超过配置的限制，请求会以 <a href="errors/NG02825">NG02825</a> 错误失败。</p>
 <p>如果你的应用程序在服务端渲染期间需要获取更大的响应，请在 <code>provideServerRendering</code> 选项中设置 <code>maxResponseBodySize</code>：</p>
